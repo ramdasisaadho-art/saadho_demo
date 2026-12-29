@@ -58,3 +58,25 @@
 [data-state='plain'] > .warm-picture__photo {
   transition: opacity var(--dur-bloom) var(--ease-tone);
 }
+
+/* ---------- One that has no cold picture of its own (pictures.js) stands there pale by a filter, until it is drawn ---------- */
+[data-state='cold'] > .warm-picture__photo.is-plain-cold {
+  filter: grayscale(0.86) brightness(0.92) contrast(0.86);
+}
+
+[data-paper] {
+  background: var(--paper);
+}
+
+[data-paper][data-state='cold'] > .warm-picture__photo {
+  filter: grayscale(1) contrast(0.72) brightness(1.35);
+  mix-blend-mode: multiply;
+}
+
+:is([data-paper], :has(> .is-plain-cold)) > .warm-picture__canvas {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+:is([data-paper], :has(> .is-plain-cold))[data-state='drawn'] > .warm-picture__photo {
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}

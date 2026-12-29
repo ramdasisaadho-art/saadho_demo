@@ -5,11 +5,11 @@
   /* Its first lines are still as the first screen ends */
   background: linear-gradient(var(--warm-ground), var(--warm-back) 220px);
   color: var(--on-dark);
-  transition: --warm-back 4s var(--ease-tone) 900ms;
 }
 
 .warm-power[data-back] {
   --warm-back: var(--warm-lit);
+  transition: --warm-back 4s var(--ease-tone) 900ms;
 }
 
 /* Near to the one who gives: 550 px of the file across a phone. Her face is out of it, so no face is cut */
@@ -70,22 +70,21 @@
 }
 
 .warm-gifts__names {
-  display: flex;
-  justify-content: space-between;
-  gap: 4px;
-  margin: 14px -6px 0;
+  display: grid;
+  justify-items: start;
+  margin: 10px -6px 0;
 }
 
 .warm-gifts__name {
   min-height: 48px;
   padding: 4px 6px;
   color: var(--on-dark-2);
-  white-space: nowrap;
+  text-align: left;
   transition: color var(--dur-slow) var(--ease-tone);
 }
 
 /* The brush's line under the one that is told */
-.warm-gifts__name > span {
+.warm-gifts__name > span:first-child {
   display: inline-block;
   padding-bottom: 7px;
   background: var(--light-stroke) 0 100% / 0% 6px no-repeat;
@@ -96,7 +95,7 @@
   color: var(--ochre);
 }
 
-.warm-gifts__name[aria-selected='true'] > span {
+.warm-gifts__name[aria-selected='true'] > span:first-child {
   background-size: 100% 6px;
 }
 
@@ -133,10 +132,15 @@
   text-wrap: pretty;
 }
 
-/* (its name stands over it already; without script there is no other) */
+/* The Hindi stands small beside the English, never alone */
 .warm-gifts__hindi {
+  margin-left: 6px;
+  color: var(--on-dark-2);
+}
+
+/* (its name stands over it already; without script there is no other) */
+.warm-gifts__one > h3 {
   display: none;
-  color: var(--ochre);
 }
 
 @media (min-width: 861px) {
@@ -192,13 +196,13 @@
     visibility: visible;
   }
 
-  .warm-gifts__hindi {
-    display: inline;
+  .warm-gifts__one > h3 {
+    display: block;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .warm-gifts__name > span {
+  .warm-gifts__name > span:first-child {
     transition: none;
   }
 }

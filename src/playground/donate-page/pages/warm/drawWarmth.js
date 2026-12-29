@@ -1,6 +1,6 @@
 import { FRAGMENT, VERTEX } from './warmth.glsl.js';
 
-const NAMES = ['photo', 'map', 'air', 'finger', 'room', 'box', 'fade', 'gone', 'breath', 'clock', 'mist', 'show', 'bright'];
+const NAMES = ['photo', 'map', 'air', 'finger', 'room', 'box', 'fade', 'gone', 'breath', 'clock', 'mist', 'show', 'bright', 'paper'];
 const AIR = 256;
 
 /** Soft unevenness that has no seam, in four sizes: one 256 px square, made once for the page. */
@@ -35,7 +35,7 @@ function airOf() {
 /**
  * Draws photographs in their cold and their warm light on a canvas (warmth.glsl.js). Null where there is no WebGL 2.
  *   add(key, photo, map)     two pictures that are loaded
- *   draw(scenes)             each over the one before: { key, box, fade, gone, breath, clock, mist, show, bright, finger: { wide, high, heat (bytes), isNew } }
+ *   draw(scenes)             each over the one before: { key, box, fade, gone, breath, clock, mist, show, bright, paper ([red, green, blue, 1]: it stands on that), finger: { wide, high, heat (bytes), isNew } }
  *   size(w, h), free()
  */
 export function warmPainter(canvas) {
@@ -103,7 +103,7 @@ export function warmPainter(canvas) {
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(to.room, canvas.width, canvas.height);
-      for (const { key, box, fade, gone, breath, clock, mist, show, bright = 1, finger } of scenes) {
+      for (const { key, box, fade, gone, breath, clock, mist, show, bright = 1, paper = [0, 0, 0, 0], finger } of scenes) {
         const picture = pictures.get(key);
         if (!picture || show <= 0) continue;
         gl.activeTexture(gl.TEXTURE0);
@@ -125,6 +125,7 @@ export function warmPainter(canvas) {
         gl.uniform1f(to.mist, mist);
         gl.uniform1f(to.show, show);
         gl.uniform1f(to.bright, bright);
+        gl.uniform4fv(to.paper, paper);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
     },

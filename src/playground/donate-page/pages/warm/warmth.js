@@ -96,9 +96,9 @@ function createPicture() {
     gone: (now) => GOINGS.map((name) => level(name, now)),
     isGoing: (now) => GOINGS.some((name) => goings[name] && now < goings[name].at + goings[name].ms),
     has: (name) => goings[name] !== null,
-    go(name, { ms = 0, after = 0, swell = false } = {}) {
+    go(name, { ms = 0, after = 0, swell = false, to = 1 } = {}) {
       const now = performance.now();
-      goings[name] = { from: level(name, now), to: 1, at: now + after, ms, by: swell ? swells : spreads };
+      goings[name] = { from: level(name, now), to, at: now + after, ms, by: swell ? swells : spreads };
     },
     /** Told of the loaded photograph, it can be touched. */
     canBeTouched(image) { this.field ??= createField(image); },

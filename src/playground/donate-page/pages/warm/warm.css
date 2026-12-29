@@ -21,11 +21,11 @@
   --warm-whole: 4.6s;
   --warm-ground: var(--warm-cold);
   overflow-x: clip;
-  transition: --warm-ground var(--warm-whole) var(--ease-tone) 900ms;
 }
 
 .warm[data-given] {
   --warm-ground: var(--warm-lit);
+  transition: --warm-ground var(--warm-whole) var(--ease-tone) 900ms;
 }
 
 /* The phone's bar stands over the page's foot (DanaBar) */

@@ -1,0 +1,87 @@
+/* The first screen with other photographs (WarmOpening.jsx): where each lies, and the words on paper */
+.warm-opening {
+  padding-bottom: 0;
+}
+
+/* A phone: the giving hand and her whole face, 840 px of the file */
+.warm-first [data-key='gift'] {
+  --wide: 190cqw;
+  --left: calc(-0.25 * var(--wide));
+  --top: calc(-0.02 * var(--wide));
+  --fade-bottom: 0.24;
+}
+
+.warm-first [data-key='caps'] {
+  --wide: 102cqw;
+  --left: -1cqw;
+  --fade-left: 0.08;
+  --fade-right: 0.05;
+  --fade-top: 0.02;
+  --fade-bottom: 0.42;
+}
+
+.warm-first [data-key='hands'] {
+  --wide: 250cqw;
+  --left: calc(-0.085 * var(--wide));
+  --top: calc(-0.095 * var(--wide));
+  --fade-bottom: 0.4;
+}
+
+@media (min-width: 861px) {
+  .warm-first [data-key='gift'] {
+    --wide: max(111cqw, 176cqh);
+    --left: calc(103cqw - 0.81 * var(--wide));
+    --top: calc(-0.056 * var(--wide));
+    --fade-left: 0.36;
+    --fade-bottom: 0.26;
+  }
+
+  .warm-first [data-key='caps'] {
+    --wide: min(54cqw, 92cqh);
+    --left: calc(98cqw - var(--wide));
+    --top: 1cqh;
+    --fade-left: 0.16;
+    --fade-right: 0.08;
+    --fade-bottom: 0.3;
+  }
+
+  .warm-first [data-key='hands'] {
+    --wide: max(97cqw, 158cqh);
+    --left: calc(70cqw - 0.29 * var(--wide));
+    --top: calc(-0.075 * var(--wide));
+    --fade-left: 0.18;
+    --fade-bottom: 0.3;
+  }
+}
+
+/* ---------- On paper ---------- */
+.warm-first--paper {
+  --warm-ground: var(--paper);
+  color: var(--ink);
+}
+
+.warm-first--paper .warm-first__shade {
+  background: linear-gradient(to top, var(--warm-ground) 30%, color-mix(in srgb, var(--warm-ground) 78%, transparent) 39%, transparent 50%);
+}
+
+.warm-first--paper :is(.warm-first__name, .warm-first__title) {
+  text-shadow: none;
+}
+
+.warm-first--paper .warm-first__name {
+  color: var(--ink);
+}
+
+.warm-first--paper .warm-first__title {
+  color: var(--clay-600);
+}
+
+.warm-first--paper :is(.warm-first__line, .warm-first__facts, .warm-first__note, .warm-buttons__more > span) {
+  color: var(--ink-2);
+}
+
+@media (min-width: 861px) {
+  .warm-first--paper .warm-first__shade {
+    background: linear-gradient(to top, var(--warm-ground), transparent 16%);
+  }
+}

@@ -46,9 +46,10 @@ function breathsOf(breaths, now, warm) {
  * warmth:   the page's (createWarmth)
  * mist:     how much drifts in the air, 0 to 1
  * onReady(key)   it is drawn for the first time, in sight: the moment for its warmth to begin
+ * onPaper:  it is no winter but a pale wash on the paper it lies on, and colour comes into it
  * ref:      { place(x, y): where a point of the screen is in the photograph on show, [across, down, a CSS px in parts of it] }
  */
-export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = false, className, onReady, ref, alt = true }) {
+export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = false, className, onReady, ref, alt = true, onPaper = false }) {
   const canvas = useRef(null);
   const photos = useRef({});
   const wake = useRef(() => {});
@@ -128,6 +129,7 @@ export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = f
       last = time;
       const by = size();
       const home = el.getBoundingClientRect();
+      const paper = onPaper ? [...getComputedStyle(el.parentElement).backgroundColor.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255), 1] : undefined;
       const scenes = layers.map(({ key: one, at }, i) => {
         const picture = warmth.of(one);
         const box = photos.current[one].getBoundingClientRect();
@@ -148,6 +150,7 @@ export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = f
           mist: now.current.mist * (1 - 0.55 * gone[2]),
           show: come * come * (3 - 2 * come),
           bright: 1 + (PICTURES[one].level - 1) * gone[2],
+          paper,
           finger: picture.field?.field,
         };
       });
@@ -200,10 +203,10 @@ export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = f
     };
     // (the keys of a page don't change while it is open, but with the campaign, which draws the page anew)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isHydrated, isStill, warmth]);
+  }, [isHydrated, isStill, warmth, onPaper]);
 
   return (
-    <div className={cx('warm-picture', className)} data-state={state}>
+    <div className={cx('warm-picture', className)} data-state={state} data-paper={onPaper || undefined}>
       {keys.map((key) => {
         const { photo, cold } = PICTURES[key];
         const isOn = key === show;
@@ -213,7 +216,7 @@ export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = f
           <img
             key={key}
             ref={(img) => { photos.current[key] = img; }}
-            className={cx('warm-picture__photo', isOn && 'is-on')}
+            className={cx('warm-picture__photo', isOn && 'is-on', !cold && 'is-plain-cold')}
             data-key={key}
             src={isOn || state === 'plain' ? src : undefined}
             alt={isOn && alt ? photo.alt : ''}

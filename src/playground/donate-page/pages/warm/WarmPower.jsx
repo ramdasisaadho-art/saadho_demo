@@ -13,7 +13,7 @@ const BACK = { ms: 4400, after: 500 };
 
 /**
  * "Dāna transforms the one who gives": the photograph once more, near to the one who gives, who is still in the cold. As it comes into sight the warmth comes
- * back, once: from the hands along the sleeve, to the face. Under it the quotation, and the four gifts, one at a time, by their Hindi names.
+ * back, once: from the hands along the sleeve, to the face. Under it the quotation, and the four gifts, one at a time, by their names.
  * words: words.dana
  */
 export function WarmPower({ words }) {
@@ -37,7 +37,7 @@ export function WarmPower({ words }) {
   });
 
   function onKeyDown(e) {
-    const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const by = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
     if (!by) return;
     e.preventDefault();
     const to = (at + by + items.length) % items.length;
@@ -67,22 +67,21 @@ export function WarmPower({ words }) {
         <Quote className="warm-power__quote" quote={words.quote.text} name={words.quote.name} size="m" marks />
         <div className="warm-gifts">
           <p className="warm-gifts__lead t-body-s">{words.intro}</p>
-          <div className="warm-gifts__names" role="tablist" aria-label={words.heading} onKeyDown={onKeyDown}>
-            {items.map(({ hindi }, i) => (
+          <div className="warm-gifts__names" role="tablist" aria-orientation="vertical" aria-label={words.heading} onKeyDown={onKeyDown}>
+            {items.map(({ title, hindi }, i) => (
               <button
                 key={hindi}
                 ref={(el) => { names.current[i] = el; }}
                 type="button"
                 role="tab"
                 id={`warm-gift-${i}`}
-                lang="hi"
-                className="warm-gifts__name t-highlight"
+                className="warm-gifts__name t-heading"
                 aria-selected={i === at}
                 aria-controls={`warm-gift-${i}-says`}
                 tabIndex={i === at ? 0 : -1}
                 onClick={() => setAt(i)}
               >
-                <span>{hindi}</span>
+                <span>{title}</span> <span className="warm-gifts__hindi t-meta" lang="hi">{hindi}</span>
               </button>
             ))}
           </div>

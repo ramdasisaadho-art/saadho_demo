@@ -2,11 +2,14 @@ import { parse } from 'yaml';
 import told from '/assets/images.yaml?raw';
 import annadanam from './maps/annadanam.webp?url';
 import ashram from './maps/ashram.webp?url';
+import caps from './maps/caps.webp?url';
+import gift from './maps/gift.webp?url';
+import hands from './maps/hands.webp?url';
 import monthly from './maps/monthly.webp?url';
 import winter from './maps/winter.webp?url';
 
 const ABOUT = parse(told);
-const FILES = import.meta.glob(['/assets/photos/ashram-hall.jpg', '/assets/photos/seva/{hero-winter-drive-1,winter-cold,seva-meal,seva-meal-cold,moment-wa0056}.jpg'], { eager: true, import: 'default' });
+const FILES = import.meta.glob(['/assets/photos/{ashram-hall,folded-hands-close}.jpg', '/assets/photos/seva/{hero-winter-drive-1,winter-cold,seva-meal,seva-meal-cold,moment-wa0056,moment-8509,kit-caps}.jpg'], { eager: true, import: 'default' });
 
 /** A photograph by its name in assets/images.yaml. On the site a section's `read` hands it over (photoNamed, lib/images.js), in several widths; the playground has the one file. */
 function photo(name) {
@@ -19,6 +22,7 @@ function photo(name) {
  * The photographs by the slide's key, each with how warmth goes through it (`map`: maps/make.mjs).
  *   cold     the same in its cold light, for the one that opens the page: it is there before the canvas is
  *   breaths  where somebody breathes, [across, down] in parts of the photograph
+ *   goes     how its warmth begins, where it isn't as the first screen has it (warmth.js, go)
  *   level    how bright its warm light may be
  */
 export const PICTURES = {
@@ -26,4 +30,8 @@ export const PICTURES = {
   annadanam: { photo: photo('seva-meal'), cold: photo('seva-meal-cold'), map: annadanam, breaths: [], level: 0.9 },
   ashram: { photo: photo('ashram-hall'), map: ashram, breaths: [], level: 0.86 },
   monthly: { photo: photo('seva-moment-wa0056'), map: monthly, breaths: [], level: 0.96 },
+  // The other openings (warm-gift, warm-caps, warm-hands). Beyond her it grows only a little warmer
+  gift: { photo: photo('seva-moment-8509'), map: gift, breaths: [], level: 0.97, goes: { first: { ms: 5200, after: 500 }, whole: { ms: 5600, after: 2600, swell: true, to: 0.85 } } },
+  caps: { photo: photo('seva-kit-caps'), map: caps, breaths: [], level: 1, goes: { first: { ms: 6200, after: 600 }, whole: { ms: 3800, after: 4200, swell: true } } },
+  hands: { photo: photo('folded-hands-close'), map: hands, breaths: [], level: 1, goes: { first: { ms: 6400, after: 600 }, whole: { ms: 3800, after: 4200, swell: true } } },
 };

@@ -4,6 +4,7 @@ import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { Facts } from '../../given/Facts.jsx';
 import { SwipeButton } from '../../given/SwipeButton.jsx';
+import { PICTURES } from './pictures.js';
 import { useWarmHand } from './useWarmHand.js';
 import { WarmButtons } from './WarmButtons.jsx';
 import { WarmPicture } from './WarmPicture.jsx';
@@ -22,14 +23,15 @@ const sentences = (text) => text.match(/^(.*?[.!?])(?:\s+(.*))?$/s).slice(1);
  *
  * words: words.hero;  name: the page's;  slide: the one on show;  onSlide(index);  warmth: createWarmth's
  * onGift(button, event);  buttonRef: to the first button (the phone's bar comes once that has gone)
+ * onPaper: the photograph is a wash on paper, and the words are dark
  */
-export function WarmFirst({ words, name, slide, onSlide, warmth, onGift, buttonRef }) {
+export function WarmFirst({ words, name, slide, onSlide, warmth, onGift, buttonRef, onPaper = false }) {
   const { slides } = words;
   const area = useRef(null);
   const picture = useRef(null);
   const at = slides.indexOf(slide);
   const go = useCallback((to) => onSlide((to + slides.length) % slides.length), [onSlide, slides]);
-  const flick = useCallback((by) => go(at + by), [go, at]);
+  const flick = useCallback((by) => slides.length > 1 && go(at + by), [go, at, slides]);
   useWarmHand(area, picture, warmth.of(slide.key), flick);
 
   // The page's name stands on the words of the slide, and glides to where the next one's begin
@@ -45,7 +47,9 @@ export function WarmFirst({ words, name, slide, onSlide, warmth, onGift, buttonR
 
   const begin = (key) => {
     const warm = warmth.of(key);
-    if (!warm.has('first')) warm.go('first', prefersReducedMotion() ? {} : FIRST);
+    if (warm.has('first')) return;
+    const { goes = { first: FIRST } } = PICTURES[key];
+    for (const [name, how] of Object.entries(goes)) warm.go(name, prefersReducedMotion() ? { to: how.to } : how);
   };
 
   function onKeyDown(e) {
@@ -56,8 +60,8 @@ export function WarmFirst({ words, name, slide, onSlide, warmth, onGift, buttonR
   }
 
   return (
-    <section className="warm-first" data-nav="dark" aria-labelledby="warm-name" ref={area}>
-      <WarmPicture ref={picture} show={slide.key} keys={slides.map(({ key }) => key)} warmth={warmth} onReady={begin} eager />
+    <section className={cx('warm-first', onPaper && 'warm-first--paper')} data-nav={onPaper ? undefined : 'dark'} aria-labelledby="warm-name" ref={area}>
+      <WarmPicture ref={picture} show={slide.key} keys={slides.map(({ key }) => key)} warmth={warmth} onReady={begin} onPaper={onPaper} mist={onPaper ? 0 : undefined} eager />
       <div className="warm-first__shade" />
       <div className="container warm-first__in">
         <h1 className="warm-first__name t-title" id="warm-name" ref={title}>{before} <span className="warm-first__name-rest">{after}</span></h1>
@@ -79,7 +83,7 @@ export function WarmFirst({ words, name, slide, onSlide, warmth, onGift, buttonR
           })}
         </div>
         <p className="warm-first__note t-meta">{words.note}</p>
-        <div className="warm-first__turn" onKeyDown={onKeyDown}>
+        {slides.length > 1 && <div className="warm-first__turn" onKeyDown={onKeyDown}>
           <div className="carousel-controls__dots">
             {slides.map((one, i) => (
               <button key={one.key} type="button" className="carousel-controls__dot" aria-label={one.title} aria-current={i === at ? 'true' : undefined} onClick={() => go(i)}>
@@ -88,7 +92,7 @@ export function WarmFirst({ words, name, slide, onSlide, warmth, onGift, buttonR
             ))}
           </div>
           <SwipeButton label={words.hint} onClick={() => go(at + 1)} />
-        </div>
+        </div>}
       </div>
     </section>
   );

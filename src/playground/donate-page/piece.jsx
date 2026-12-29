@@ -7,6 +7,9 @@ export default {
   names: {
     grain: 'A word that gives itself away',
     warm: 'Cold to warm',
+    'warm-gift': 'Cold to warm: a gift from hand to hand',
+    'warm-caps': 'Colour on paper: caps by the road',
+    'warm-hands': 'Colour on paper: folded hands',
     vessel: 'The bowl that never empties',
     both: 'Two who smile',
     cards: 'Cards you swipe',
@@ -24,6 +27,9 @@ export default {
   notes: {
     grain: 'Golden rice falls onto red cloth and lies there as दान. A few grains always leave the word, and new ones come. Go through it with a finger; then give, and watch what the rice does with your name. Only the opening, the inner power and the giving are here.',
     warm: 'Two people sit in blue winter light. Warmth spreads from the hand that lays the shawl. Touch the picture with a finger, and scroll down to see the warmth come back to the one who gives. Only the opening, the inner power and the giving are here.',
+    'warm-gift': 'A volunteer holds out a bag of woollens, and a girl looks up, smiling. Warmth begins in the giving hand, goes over the bag and up into her smile. Only the first screen is here, and its button doesn’t open yet.',
+    'warm-caps': 'The photograph stands pale on our cream paper, like a wash of ink. Colour goes out from the hands, as watercolour does on wet paper, until the picture is whole. Only the first screen is here, and its button doesn’t open yet.',
+    'warm-hands': 'Gurudev with folded hands, first as a pale wash on paper. Colour begins in his hands and goes into the shawl, the leaves and the marigolds. Only the first screen is here, and its button doesn’t open yet.',
     vessel: 'One glowing bowl in the night. Its light goes out, and wherever it arrives somebody was sitting in the dark. Touch the dark places, then give. Only the opening, the inner power and the giving are here.',
     both: 'A young woman lays a shawl round an old woman, and both smile. Further down you see the same photograph again, close to the one who gives, beside the four gifts of giving. You give with one large figure, as when you pay by phone. Look at it on a phone first.',
     cards: 'Four large cards, one for each thing you can give to. On a phone you move them with a finger; on a laptop all four stand side by side. The card you choose becomes the form. Watch it grow, and swipe the wide photograph under “Dāna transforms the one who gives”.',
