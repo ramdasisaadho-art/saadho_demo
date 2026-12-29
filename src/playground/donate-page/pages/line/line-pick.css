@@ -1,0 +1,72 @@
+/* A few answers as words (LinePick.jsx) */
+.line-pick {
+  --pick-gap: 22px;
+  display: flex;
+  gap: 0 var(--pick-gap);
+}
+
+.line-pick--column {
+  flex-direction: column;
+}
+
+.line-pick--square {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+}
+
+.line-pick__one {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  text-align: start;
+  white-space: nowrap;
+  transition:
+    color var(--dur) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+/* (a finger's room beside a short word, where nothing else is) */
+.line-pick--row > .line-pick__one,
+.line-pick--square > .line-pick__one {
+  margin-inline: calc(var(--pick-gap) / -2);
+  padding-inline: calc(var(--pick-gap) / 2);
+}
+
+.line-pick__one:active {
+  transform: scale(calc(1 - 0.03 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) {
+  .line-pick__one:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* The stroke is drawn from the left, and lifts away */
+.line-pick__word {
+  padding-bottom: 5px;
+  background: var(--clay-stroke) 0 100% / 0% 6px no-repeat;
+  transition: background-size var(--dur-draw) var(--ease-calm);
+}
+
+.line-pick__one[aria-pressed='true'] {
+  color: var(--clay-600);
+}
+
+.line-pick__one[aria-pressed='true'] > .line-pick__word {
+  background-size: 100% 6px;
+}
+
+.line-pick__one:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-pick__word {
+    transition: none;
+  }
+}

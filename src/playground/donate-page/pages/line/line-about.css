@@ -1,0 +1,202 @@
+/* What is asked over the line (LineAbout.jsx) */
+.line-about {
+  /* What stands beside what goes by its own width: it is in the panel, and in the sheet, which is narrower */
+  container: line-about / inline-size;
+  --about-gap: 26px;
+  --form-row-gap: 16px;
+}
+
+/* The part's name at the left, what it asks at the right */
+.line-about__part {
+  display: grid;
+  grid-template-columns: minmax(130px, 2fr) 10fr;
+  gap: 0 24px;
+  padding-bottom: var(--about-gap);
+}
+
+.line-about__name-of {
+  color: var(--ink);
+}
+
+.line-about__what {
+  min-width: 0;
+}
+
+.line-about__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--form-row-gap) 24px;
+  /* (a name that takes two lines leaves the writing lines level) */
+  align-items: end;
+}
+
+.line-about__fields--place {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 4.6fr);
+  margin-top: var(--form-row-gap);
+}
+
+/* With room, each as wide as its name and what may be missing need on one line; where that is close, the part's name stands over them for it */
+@container line-about (min-width: 800px) and (max-width: 1019px) {
+  .line-about__part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@container line-about (min-width: 800px) {
+  .line-about__fields {
+    grid-template-columns: minmax(200px, 3fr) minmax(220px, 4fr) minmax(336px, 5fr);
+  }
+
+  .line-about__fields--place {
+    grid-template-columns: 132px 190px minmax(0, 1fr);
+  }
+}
+
+.line-about__question {
+  --form-part-gap: 0px;
+}
+
+.line-about__question .two-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+}
+
+.line-about__own {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 0 24px;
+  align-items: end;
+}
+
+.line-about__own > .line-about__says {
+  padding-bottom: 8px;
+}
+
+.line-about__rupee {
+  flex: none;
+  margin-right: 8px;
+  color: var(--ink-2);
+}
+
+.line-about__length {
+  margin-top: -6px;
+}
+
+.line-about__says {
+  margin-top: 6px;
+  color: var(--ink-3);
+}
+
+/* (an amount is chosen: nothing more to say) */
+.line-about__own > .line-about__says {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.line-about__own > .line-about__says[data-gone] {
+  opacity: 0;
+}
+
+.line-about [data-wrong] {
+  color: var(--clay-500);
+}
+
+/* What is wrong, and under it why it is asked */
+.line-about__receipt [data-wrong] {
+  display: block;
+}
+
+.line-about__receipt {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px;
+  padding-top: var(--form-row-gap);
+}
+
+/* It grows with what is written, on the same line */
+.line-about__address {
+  width: 100%;
+  min-height: 42px;
+  max-height: 4lh;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}
+
+/* The pause stands over the button */
+.line-about__last {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 40px;
+}
+
+.line-about__note {
+  max-width: 62ch;
+  color: var(--ink-3);
+}
+
+.line-about__pause {
+  flex: none;
+  color: var(--ink);
+}
+
+.line-about__failure {
+  margin-top: 12px;
+  color: var(--clay-500);
+}
+
+@media (max-width: 860px) {
+  .line-about {
+    --form-row-gap: var(--section-title-gap);
+  }
+
+  .line-about__part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .line-about__length {
+    --pick-gap: min(2.6vw, 12px);
+  }
+
+  .line-about__fields {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 18px;
+  }
+
+  .line-about__fields--place {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .line-about__asked {
+    grid-column: 1 / -1;
+  }
+
+  .line-about__question .two-words {
+    display: block;
+  }
+
+  .line-about__own,
+  .line-about__receipt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line-about__own > .line-about__says {
+    padding-bottom: 0;
+  }
+
+  .line-about__last {
+    display: block;
+  }
+
+  .line-about__pause {
+    margin-top: 16px;
+  }
+}

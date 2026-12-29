@@ -1,0 +1,122 @@
+/* What the offering goes to (LineCause.jsx) */
+.line-cause {
+  position: relative;
+  min-width: 0;
+}
+
+.line-cause__button {
+  display: block;
+  max-width: 100%;
+  min-height: var(--tap);
+  text-align: start;
+}
+
+.line-cause__label {
+  display: block;
+  color: var(--ink-3);
+}
+
+.line-cause__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .line-cause__button:hover .line-cause__name {
+    color: var(--clay-600);
+  }
+}
+
+.line-cause__sign {
+  --pen: 12px;
+  color: var(--ink-3);
+  transition: rotate var(--dur-fold) var(--ease);
+}
+
+.line-cause[data-open] .line-cause__sign {
+  rotate: 180deg;
+}
+
+/* The paper comes up out of the line, or under it */
+.line-cause__list {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: -16px;
+  z-index: 3;
+  width: max-content;
+  padding: 8px;
+  border-radius: var(--r-md);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+  clip-path: inset(100% 20% 0 0 round var(--r-md));
+  translate: 0 calc(14px * var(--motion));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    clip-path var(--dur-draw) var(--ease-fold),
+    translate var(--dur-draw) var(--ease-fold),
+    opacity var(--dur-quick) var(--ease-tone) 120ms,
+    visibility 0s linear var(--dur-draw);
+}
+
+.line-cause[data-down] .line-cause__list {
+  top: calc(100% + 8px);
+  bottom: auto;
+  clip-path: inset(0 20% 100% 0 round var(--r-md));
+  translate: 0 calc(-10px * var(--motion));
+}
+
+.line-cause[data-open] .line-cause__list {
+  clip-path: inset(-60px);
+  translate: 0 0;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    clip-path var(--dur-fold) var(--ease),
+    translate var(--dur-fold) var(--ease),
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s;
+}
+
+.line-cause__one {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 40px 8px 16px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  text-align: start;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    color var(--dur) var(--ease-tone);
+}
+
+.line-cause__one[aria-pressed='true'] {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .line-cause__one:hover {
+    background: color-mix(in srgb, var(--clay-600) 6%, transparent);
+    color: var(--clay-600);
+  }
+}
+
+.line-cause__one:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Reduced motion: by its light alone */
+@media (prefers-reduced-motion: reduce) {
+  .line-cause__list,
+  .line-cause[data-down] .line-cause__list {
+    clip-path: none;
+    transition:
+      opacity var(--dur-quick) var(--ease-tone),
+      visibility 0s linear var(--dur-quick);
+  }
+}

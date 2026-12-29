@@ -1,0 +1,211 @@
+/* The inner power of Dāna (LinePower.jsx) */
+.line-power__lead {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: center;
+  /* (the page's right margin, however wide the window) */
+  padding-right: max(var(--gutter), 50vw - var(--container) / 2);
+}
+
+.line-power__hands {
+  height: min(82svh, 660px);
+}
+
+.line-power__words {
+  padding-left: clamp(40px, 7vw, 112px);
+}
+
+.line-power__sanskrit {
+  margin-bottom: 10px;
+  color: var(--clay-600);
+}
+
+.line-power__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.line-power__quote {
+  max-width: 21em;
+  color: var(--clay-700);
+}
+
+/* ---------- The four, as steps: each stands higher than the one before ---------- */
+.line-power__gifts {
+  position: relative;
+  margin-top: var(--section-y-half);
+}
+
+/* Over the two low ones */
+.line-power__intro {
+  position: absolute;
+  top: 8svh;
+  left: 0;
+  width: calc(50% - 40px);
+  max-width: 25em;
+  color: var(--ink-2);
+}
+
+.line-power__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: 20px;
+}
+
+.line-gift {
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-template-rows: subgrid;
+}
+
+.line-gift__photo {
+  --high: 40svh;
+  isolation: isolate;
+  align-self: end;
+  height: clamp(var(--least, 250px), var(--high), 760px);
+}
+
+.line-gift:nth-child(2) > .line-gift__photo {
+  --high: 52svh;
+}
+
+.line-gift:nth-child(3) > .line-gift__photo {
+  --high: 66svh;
+}
+
+.line-gift:nth-child(4) > .line-gift__photo {
+  --high: 80svh;
+}
+
+.line-gift__photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--night-painted) 74%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.line-gift__text {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 20px;
+  color: var(--on-dark);
+  opacity: 0;
+  translate: 0 calc(10px * var(--motion));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--dur-fold) var(--ease);
+}
+
+.line-gift.is-open .line-gift__photo::before,
+.line-gift:has(:focus-visible) .line-gift__photo::before {
+  opacity: 1;
+}
+
+.line-gift.is-open .line-gift__text,
+.line-gift:has(:focus-visible) .line-gift__text {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-go),
+    translate var(--dur-slow) var(--ease) var(--dur-go);
+}
+
+@media (hover: hover) {
+  .line-gift__photo:hover::before {
+    opacity: 1;
+  }
+
+  .line-gift__photo:hover > .line-gift__text {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--dur-slow) var(--ease-tone) var(--dur-go),
+      translate var(--dur-slow) var(--ease) var(--dur-go);
+  }
+}
+
+/* With script off the words simply stand there */
+@media (scripting: none) {
+  .line-gift__photo::before,
+  .line-gift__text {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+.line-gift__photo > .photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.line-gift__button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.line-gift__button:focus-visible {
+  outline-color: var(--ochre);
+  outline-offset: -5px;
+}
+
+.line-gift__name {
+  padding-top: 14px;
+}
+
+.line-gift__hindi {
+  color: var(--clay-600);
+}
+
+@media (max-width: 860px) {
+  .line-power {
+    padding-top: var(--section-y-half);
+  }
+
+  .line-power__lead {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 0;
+  }
+
+  .line-power__hands {
+    height: min(108vw, 76svh);
+  }
+
+  .line-power__words {
+    padding: 36px var(--gutter) 0;
+  }
+
+  .line-power__intro {
+    position: static;
+    width: auto;
+    margin-bottom: var(--section-item-gap);
+  }
+
+  .line-power__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 0 14px;
+  }
+
+  .line-gift {
+    grid-row: auto / span 2;
+    padding-bottom: 28px;
+  }
+
+  .line-gift__photo {
+    height: clamp(var(--least), var(--wide), 460px);
+  }
+
+  .line-gift:nth-child(1) > .line-gift__photo { --least: 226px; --wide: 56vw; }
+  .line-gift:nth-child(2) > .line-gift__photo { --least: 282px; --wide: 68vw; }
+  .line-gift:nth-child(3) > .line-gift__photo { --least: 266px; --wide: 66vw; }
+  .line-gift:nth-child(4) > .line-gift__photo { --least: 322px; --wide: 78vw; }
+
+  .line-gift__text {
+    padding: 14px;
+  }
+}

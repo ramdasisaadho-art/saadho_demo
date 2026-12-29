@@ -1,0 +1,131 @@
+/* The two streams (LineStreams.jsx) */
+/* (the room over it is the end of the section before) */
+.line-streams {
+  padding-top: 0;
+}
+
+.line-streams__head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 20px;
+  margin-bottom: var(--section-head-gap);
+}
+
+.line-streams__name {
+  margin-bottom: 0;
+}
+
+.line-streams__intro {
+  max-width: 30em;
+  margin-top: 0;
+}
+
+.line-streams__halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.line-half {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  height: clamp(560px, 84svh, 780px);
+  color: var(--on-dark);
+  background: var(--night-painted);
+}
+
+.line-half__photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+/* The dark the words stand on: as high as they are, and over them it goes out */
+.line-half__words::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -170px 0 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--night-painted) 94%, transparent), color-mix(in srgb, var(--night-painted) 76%, transparent) calc(100% - 176px), color-mix(in srgb, var(--night-painted) 34%, transparent) calc(100% - 80px), transparent);
+}
+
+.line-half__words {
+  position: relative;
+  width: 100%;
+  /* (the first half's words begin at the page's own margin) */
+  padding: 0 var(--gutter) 32px max(var(--gutter), 50vw - var(--container) / 2);
+}
+
+.line-half + .line-half > .line-half__words {
+  padding-left: var(--gutter);
+}
+
+.line-half__group {
+  margin-bottom: 10px;
+  color: var(--ochre);
+}
+
+.line-half__name {
+  min-height: 52px;
+  color: color-mix(in srgb, var(--on-dark) 58%, transparent);
+  text-align: start;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.line-half__item.is-open .line-half__name {
+  color: var(--on-dark);
+}
+
+@media (hover: hover) {
+  .line-half__name:hover {
+    color: var(--on-dark);
+  }
+}
+
+.line-half__text {
+  max-width: 30em;
+  padding-bottom: 14px;
+  color: color-mix(in srgb, var(--on-dark) 86%, transparent);
+}
+
+@media (scripting: none) {
+  .line-half .line-fold {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .line-half {
+    height: auto;
+    min-height: 84svh;
+  }
+}
+
+@media (max-width: 860px) {
+  .line-streams__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line-streams__halves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line-half {
+    height: clamp(600px, 168vw, 740px);
+  }
+
+  /* Its faces stand over the words: the photograph takes the upper part, and dissolves into the night */
+  .line-half__photo {
+    inset: 0 0 auto;
+    height: min(100vw, 62%);
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+
+  .line-half__words {
+    padding-bottom: 24px;
+  }
+}

@@ -1,0 +1,28 @@
+/* The thanks (LineThanks.jsx) */
+.line-thanks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 48px;
+}
+
+.line-thanks__title {
+  outline: none;
+}
+
+.line-thanks__text {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.line-thanks__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 32px;
+}
+
+.line-thanks__cause {
+  color: var(--clay-600);
+}

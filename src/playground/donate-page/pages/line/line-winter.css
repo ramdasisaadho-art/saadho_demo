@@ -1,0 +1,64 @@
+/* Winter Seva (LineWinter.jsx) */
+.line-winter {
+  /* From the photograph to the words */
+  --winter-words: clamp(40px, 5.5vw, 88px);
+  display: grid;
+  padding-top: 0;
+  grid-template-columns: 54vw minmax(0, 1fr);
+  align-items: center;
+}
+
+.line-winter__photo {
+  height: clamp(560px, 90svh, 800px);
+}
+
+.line-winter__words {
+  padding: 0 max(var(--gutter), 50vw - var(--container) / 2) 0 var(--winter-words);
+}
+
+.line-winter__head {
+  margin-bottom: var(--section-text-gap);
+}
+
+.line-winter__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 44px;
+}
+
+/* (small ones, never drawn much larger than they are) */
+.line-winter__card {
+  aspect-ratio: 4 / 3;
+}
+
+.line-winter__name {
+  margin-top: 10px;
+}
+
+.line-winter__told {
+  grid-column: 2;
+  margin-top: var(--section-head-gap);
+  padding: 0 max(var(--gutter), 50vw - var(--container) / 2) 0 var(--winter-words);
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .line-winter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line-winter__photo {
+    height: min(112vw, 80svh);
+  }
+
+  .line-winter__words {
+    padding: 36px var(--gutter) 0;
+  }
+
+  .line-winter__told {
+    grid-column: 1;
+    margin-top: var(--section-item-gap);
+    padding: 0 var(--gutter);
+  }
+}
