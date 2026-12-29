@@ -1,0 +1,74 @@
+/* Glimpses of the sangha (MealGlimpses.jsx) */
+.meal-glimpses {
+  --high: clamp(400px, 66svh, 480px);
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  --gap: 10px;
+  overflow-x: clip;
+}
+
+.meal-glimpses__row {
+  display: flex;
+  gap: var(--gap);
+  height: var(--high);
+  margin-inline: calc(-1 * var(--bleed));
+  padding-inline: var(--bleed);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.meal-glimpses__column {
+  flex: none;
+  display: grid;
+  gap: var(--gap);
+  width: calc(var(--high) * var(--wide));
+}
+
+.meal-glimpses__column--two {
+  grid-template-rows: 1.12fr 1fr;
+}
+
+.meal-glimpses__column--two:last-child {
+  grid-template-rows: 1fr 1.2fr;
+}
+
+.meal-glimpses__one {
+  overflow: hidden;
+  min-height: 0;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+/* Its painted edge stays outside */
+[data-photo='flow-celebration'] > .photo {
+  scale: 1.12;
+}
+
+.meal-glimpses__steps {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .meal-glimpses__head {
+    margin-bottom: 32px;
+  }
+}
+
+@media (min-width: 861px) {
+  .meal-glimpses {
+    --high: clamp(480px, 70svh, 640px);
+    --gap: 14px;
+  }
+
+  .meal-glimpses__head {
+    max-width: 46rem;
+  }
+
+  .meal-glimpses__steps:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    color: var(--section-accent);
+  }
+}

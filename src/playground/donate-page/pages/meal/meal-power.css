@@ -165,25 +165,30 @@
 /* ---------- A laptop: the names beside the photograph, and what the chosen one says under them ---------- */
 @media (min-width: 861px) {
   .meal-power {
-    --stage-h: clamp(560px, 78svh, 760px);
+    --stage-h: clamp(600px, 100svh, 940px);
+  }
+
+  /* The photograph is as high as the window, from its top to its foot */
+  .meal-power.program-section {
+    padding-top: 0;
   }
 
   .meal-power__in {
     --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    grid-template-rows: auto auto 1fr;
-    column-gap: clamp(36px, 5vw, 80px);
+    grid-template-columns: minmax(348px, 4fr) minmax(0, 8fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(28px, 4vw, 64px);
   }
 
   .meal-power__head {
+    grid-area: 2 / 1;
     margin-bottom: 0;
   }
 
   .meal-power__stage {
-    grid-area: 1 / 2 / 4 / 3;
+    grid-area: 1 / 2 / 5 / 3;
     margin: 0 calc(-1 * var(--bleed)) 0 0;
-    border-radius: var(--r-lg) 0 0 var(--r-lg);
   }
 
   .meal-power__photo {
@@ -218,9 +223,8 @@
   .meal-power__names {
     display: grid;
     justify-items: start;
-    align-self: end;
-    grid-area: 2 / 1 / 4 / 2;
-    margin: var(--section-item-gap) -6px 10px;
+    grid-area: 3 / 1;
+    margin: var(--section-item-gap) -6px 0;
   }
 
   .meal-power__name {
@@ -252,7 +256,7 @@
   }
 
   .meal-power__told {
-    inset: auto 40px 34px;
+    inset: auto 48px 48px;
   }
 
   /* (its name is the one that is lit beside it) */
@@ -262,10 +266,10 @@
   }
 
   .meal-power__text {
-    max-width: 32em;
+    max-width: 23em;
     margin: 0;
     color: var(--cream-light);
-    font: var(--font-body);
+    font: var(--font-statement-m);
   }
 }
 

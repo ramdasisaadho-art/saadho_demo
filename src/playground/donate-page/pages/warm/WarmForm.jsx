@@ -37,7 +37,7 @@ const giftLine = ({ amount, cause, monthly, months }, words) =>
  * beside the form. It is as warm as one left it, and no amount changes it. When one has given it opens over the whole sheet, and the cold goes out of it.
  *
  * onPaper: the photograph is a wash on paper. It waits there pale, with colour only where the hands are, until one has given
- * show: the photograph's key, or (summary) => the key for what one gives to, out of `keys`;  warmth: createWarmth's, the page's;  onGiven(): the offering is made
+ * show: the photograph's key, or (summary) => the key for what one gives to, out of `keys`;  warmth: createWarmth's, the page's;  onGiven(), if given: the offering is made
  * ref:  { offer(button, event) }: opens it with what the button of the page's words says (`gift`)
  */
 export function WarmForm({ words, giving, show: showFor, keys, warmth, onPaper = false, ref, onOpenChange, onGiven }) {
@@ -80,7 +80,7 @@ export function WarmForm({ words, giving, show: showFor, keys, warmth, onPaper =
     warm.go('back', isStill ? {} : TO_THE_GIVER);
     warm.go('whole', isStill ? {} : TO_ALL);
     picture.current?.wake();
-    onGiven();
+    onGiven?.();
   }
 
   // On paper it waits, with colour only round the hands

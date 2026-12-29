@@ -15,3 +15,14 @@
     --fade-bottom: 0.26;
   }
 }
+
+/* On the narrowest phones the name takes two lines: the pictures lie a little higher, and the paper begins sooner */
+@media (max-width: 374px) {
+  .warm-first [data-key='food'] {
+    --top: calc(-0.17 * var(--wide));
+  }
+
+  .warm-first--paper .warm-first__shade {
+    background: linear-gradient(to top, var(--warm-ground) 53%, color-mix(in srgb, var(--warm-ground) 80%, transparent) 58%, transparent 66%);
+  }
+}

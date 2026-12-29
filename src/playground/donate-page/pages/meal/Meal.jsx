@@ -3,7 +3,12 @@ import { DanaBar } from '../../given/DanaBar.jsx';
 import { WarmFirst } from '../warm/WarmFirst.jsx';
 import { WarmForm } from '../warm/WarmForm.jsx';
 import { createWarmth } from '../warm/warmth.js';
+import { MealGlimpses } from './MealGlimpses.jsx';
+import { MealNitya } from './MealNitya.jsx';
 import { MealPower } from './MealPower.jsx';
+import { MealPrayer } from './MealPrayer.jsx';
+import { MealStreams } from './MealStreams.jsx';
+import { MealWinter } from './MealWinter.jsx';
 import '../warm/warm.css';
 import '../warm/warm-opening.css';
 import './meal.css';
@@ -20,10 +25,10 @@ const pictureFor = ({ cause }) => PICTURE_OF[cause.key] ?? PICTURE_OF.monthly;
 
 /**
  * Hands that serve: the whole Donate page. A pale picture on our paper wakes into colour out of the hands in two places only, the first screen and the
- * prayer at the end; between them photographs are large and in their own colours. No photograph stands twice (README.md, "Which photograph stands where").
+ * prayer at the end; between them photographs are large and in their own colours. No photograph stands twice (photos.js).
  */
 export default function Meal({ words, giving }) {
-  const { hero, dana, bar, form } = words;
+  const { hero, dana, streams, winter, nitya, fires, prayer, bar, form } = words;
   // The page's pictures wake once; those of the giving wait anew each time it opens
   const [warmth] = useState(createWarmth);
   const [waiting] = useState(createWarmth);
@@ -45,6 +50,11 @@ export default function Meal({ words, giving }) {
         <WarmFirst key={slides.length} words={{ ...hero, slides }} name={form.heading} slide={slides[Math.min(at, slides.length - 1)]} onSlide={setAt} warmth={warmth} onGift={offer} buttonRef={first} onPaper />
       </div>
       <div className="page-part"><MealPower words={dana} /></div>
+      <div className="page-part"><MealStreams words={streams} goesOn={Boolean(winter)} /></div>
+      {winter && <div className="page-part"><MealWinter words={winter} onGift={offer} /></div>}
+      <div className="page-part"><MealNitya words={nitya} onGift={offer} /></div>
+      <div className="page-part"><MealGlimpses words={fires} /></div>
+      <div className="page-part"><MealPrayer words={prayer} warmth={warmth} onGift={offer} buttonRef={last} /></div>
       <div ref={barBox}>
         <DanaBar bar={bar} onGift={(button) => offer(button, { currentTarget: barBox.current.querySelector('.btn') })} after={first} last={last} open={isOpen} />
       </div>
