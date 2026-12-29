@@ -8,9 +8,9 @@ import { photo } from './photos.js';
 import { stroke } from './strokes.js';
 import './brush-ways.css';
 
-/** Tan, man, dhan: what is seen of each, in one stroke there and one back. */
-const SEEN = ['seva-tree', 'seva-hands', 'seva-meal'].map((name, i) => ({
-  photo: photo(name),
+/** Tan, man, dhan: what is seen of each, in one stroke there and one back. The shawl from its top edge: below, a child stands before it. */
+const SEEN = [photo('seva-tree'), { ...photo('seva-winter-drive'), position: '50% 0%' }, photo('seva-meal')].map((seen, i) => ({
+  photo: seen,
   strokes: ['right', 'left'].map((goes, nth) => ({ goes, style: { '--stroke': stroke(`way-${i + 1}-${nth + 1}`) } })),
 }));
 
