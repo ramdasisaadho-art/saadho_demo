@@ -1,0 +1,9 @@
+/* The walk: everything lies on one paper, from the first line to the footer. Two sections meet there without an edge, so each
+   keeps half the usual room at its top and foot, and the two together make the page's own */
+.walk {
+  --section-y: calc(var(--section-y-half) * 1.2);
+  /* What touches the window's edge gets there from the container by this much */
+  --walk-edge: max(var(--gutter), (100vw - var(--container)) / 2);
+  /* …and a scrollbar that takes room has it not matter */
+  overflow-x: clip;
+}

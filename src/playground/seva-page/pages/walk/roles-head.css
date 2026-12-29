@@ -1,0 +1,42 @@
+/* The head of the roles (RolesHead.jsx) and the photograph whose sky it stands in.
+   The words end where the sky does, at every width: the photograph is drawn up under them by as much sky as it shows there. --sky: how far down
+   it the first of its trees and heads stand, less some air: a quarter of its height, less what its crop takes of its top */
+.walk-roles-head {
+  --whole: calc(100vw * 0.667);
+  --high: min(var(--whole), 860px);
+  --frame: 50% 40%;
+  --sky: max(0px, var(--whole) * 0.235 - (var(--whole) - var(--high)) * 0.4);
+}
+
+.walk-roles-head__words {
+  position: relative;
+  z-index: 1;
+  max-width: 36em;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.walk-roles-head__scene {
+  width: 100vw;
+  height: var(--high);
+  margin: calc(-1 * var(--sky)) calc(-1 * var(--walk-edge)) 0;
+  /* (The last: its sky is a dull blue towards the left, and would lie on the paper as a grey) */
+  mask-image:
+    linear-gradient(transparent, rgb(0 0 0 / 0.05) 6%, rgb(0 0 0 / 0.16) 12%, rgb(0 0 0 / 0.36) 18%, rgb(0 0 0 / 0.64) 24%, rgb(0 0 0 / 0.9) 31%, #000 36%),
+    linear-gradient(0deg, transparent, rgb(0 0 0 / 0.08) 4%, rgb(0 0 0 / 0.3) 9%, rgb(0 0 0 / 0.62) 14%, rgb(0 0 0 / 0.9) 20%, #000 24%),
+    radial-gradient(80% 42% at 0 6%, rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.26) 40%, rgb(0 0 0 / 0.66) 72%, #000);
+}
+
+/* One column: the head as every other one, at the left */
+@media (width < 821px) {
+  .walk-roles-head {
+    --whole: min(133vw, 620px);
+    --high: var(--whole);
+    --frame: 14% 100%;
+  }
+
+  .walk-roles-head__words {
+    max-width: none;
+    text-align: start;
+  }
+}

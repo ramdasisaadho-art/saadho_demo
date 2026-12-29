@@ -1,0 +1,115 @@
+/* The list of the roles (RoleList.jsx). It has no lines from side to side but one over each department: what parts two roles is air */
+.walk-role-list {
+  display: grid;
+  gap: calc(var(--section-head-gap) * 1.25);
+  padding-top: var(--section-head-gap);
+}
+
+.walk-role-list__gloss {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.walk-role-list__department {
+  margin-top: var(--section-head-gap);
+}
+
+.walk-role-list__name {
+  padding-bottom: var(--section-eyebrow-gap);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--clay-600);
+}
+
+.walk-role-list__gloss + .walk-role-list__department {
+  margin-top: calc(var(--section-item-gap) * 1.25);
+}
+
+.walk-role-list__all {
+  min-height: var(--tap);
+  margin-top: var(--section-text-gap);
+}
+
+@media (width >= 821px) {
+  .walk-role-list:not([data-single]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(48px, 7vw, 96px);
+  }
+
+  /* One department, or one way: its roles run down the left column and on in the right */
+  .walk-role-list[data-single] .walk-role-list__roles {
+    columns: 2;
+    column-gap: clamp(48px, 7vw, 96px);
+  }
+}
+
+/* ---------- One role ---------- */
+.walk-role-row {
+  position: relative;
+  break-inside: avoid;
+  padding-block: calc(var(--section-item-gap) * 0.875);
+}
+
+.walk-role-row__line {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.walk-role-row__facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  margin-top: var(--line-gap);
+  color: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+}
+
+.walk-role-row__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 32px;
+  margin-top: 12px;
+}
+
+.walk-role-row__way {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease);
+}
+
+/* The whole row is the link's */
+.walk-role-row__way::after {
+  content: '';
+  position: absolute;
+  inset: 0 -16px;
+  border-radius: var(--r-md);
+}
+
+.walk-role-row__way:focus-visible {
+  outline: none;
+}
+
+.walk-role-row__way:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: -4px;
+}
+
+.walk-role-row > h5 {
+  margin: 0;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .walk-role-row:hover > h5,
+  .walk-role-row:hover .walk-role-row__way {
+    color: var(--clay-700);
+  }
+}
+
+.walk-role-row:active > h5 {
+  color: var(--clay-600);
+  transition-duration: var(--dur-press);
+}

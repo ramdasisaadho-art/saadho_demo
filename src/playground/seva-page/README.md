@@ -72,6 +72,13 @@ The photographs are in `assets/photos/seva/`, the paintings in `assets/paintings
     const STROKES = import.meta.glob('/assets/marks/seva-strokes/*.webp', { query: '?url', import: 'default', eager: true });
     const stroke = (name) => STROKES[`/assets/marks/seva-strokes/${name}.webp`];   // url(${stroke('hero-wide-1')}) in a mask-image
 
+## The second three: `walk`, `beside`, `margin`
+
+Their ground, all drafts where it is words: `words.roles.ways` (which departments are Tan, which Man), `words.roles.detail.before` and `next`,
+`words.transforms.items[n].at` (the second of the video where each point is spoken of, 'm:ss') and `words.transforms.playFrom`. Four pictures more:
+`ashram-courtyard`, `gurudev-folded-hands`, `seva-ghat-close` and `seva-shawl` (small: 610 px wide, at most 320 on a page). And `<Video filmRef={ref} />`
+puts the film itself in `ref.current`, so that `ref.current.play(second)` plays it from a second.
+
 ## What to mind
 
 - There is no header here: leave `--nav-h` free at the top.
