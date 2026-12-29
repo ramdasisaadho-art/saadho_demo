@@ -29,14 +29,18 @@ const giftLine = ({ amount, cause, monthly, months }, words) =>
  * The same offering on the site's sheet of paper: from a button further down the page, out of which it opens, and on a phone from a line, which grows
  * into it. On a wide window the line is its foot; on a phone it is its head, or if all of it is chosen already, one sentence that opens it again.
  * gifts: { own, …the lines' }: useGift of each;  words: words.form;  pause: words.prayer.pause
- * ref: { offer(which, { button, from, corner }) }: `which` of the gifts, and what the sheet opens out of (UnfoldMotion.open)
+ * ref: { offer(which, { button, from, corner, asksOwn }) }: `which` of the gifts, what the sheet opens out of (UnfoldMotion.open), and whether it is for an
+ * amount of one's own
  */
 export function LineSheet({ gifts, words, pause, ref, onOpenChange }) {
   const sheet = useRef(null);
   const title = useRef(null);
   const button = useRef(null);
+  const opener = useRef(null);
   const [which, setWhich] = useState(OWN);
   const [isTold, setTold] = useState(false);
+  // An amount of one's own is asked for, though one of the four may be chosen
+  const [asksOwn, setAsksOwn] = useState(false);
   // How many times it has been opened: what was asked the last time is not kept
   const [times, setTimes] = useState(0);
   const [isThanked, setThanked] = useState(false);
@@ -48,14 +52,16 @@ export function LineSheet({ gifts, words, pause, ref, onOpenChange }) {
   if (gift.isDone) given.current = gift.summary;
 
   useImperativeHandle(ref, () => ({
-    offer(key, anchor) {
+    offer(key, { asksOwn: own = false, ...anchor }) {
       flushSync(() => {
         setWhich(key);
-        setTold(key !== OWN && gifts[key].amount !== null);
+        setTold(key !== OWN && gifts[key].amount !== null && !own);
+        setAsksOwn(own);
         setThanked(false);
         setLeft(false);
         setTimes((now) => now + 1);
       });
+      opener.current = anchor.button;
       sheet.current.open(anchor);
     },
   }));
@@ -67,6 +73,10 @@ export function LineSheet({ gifts, words, pause, ref, onOpenChange }) {
       setLeft(tab === 'monthly' && !gift.summary.cause.monthly);
       gift.setTab(tab);
     });
+
+  function onOwn() {
+    turn(() => setAsksOwn(true)).then(() => document.getElementById(`${ID}-own`)?.focus());
+  }
 
   useEffect(() => {
     if (!gift.isDone || !sheet.current.dialog.open) return;
@@ -82,6 +92,8 @@ export function LineSheet({ gifts, words, pause, ref, onOpenChange }) {
   }, [gift.isDone, which]);
 
   function onClosed() {
+    // (the bar of a phone was out of reach while this was open, and couldn't take the keys back at once)
+    if (document.activeElement === document.body) opener.current?.focus({ preventScroll: true, focusVisible: false });
     if (!gift.isDone) gift.close();
     else if (which === OWN) gift.again();
     setThanked(false);
@@ -120,7 +132,7 @@ export function LineSheet({ gifts, words, pause, ref, onOpenChange }) {
           give
         ) : (
           <div className="line-sheet__line">
-            <LineBar gift={gift} words={words} onTab={onTab}>{give}</LineBar>
+            <LineBar gift={gift} words={words} onTab={onTab} onOwn={onOwn}>{give}</LineBar>
           </div>
         )
       }
@@ -143,7 +155,7 @@ export function LineSheet({ gifts, words, pause, ref, onOpenChange }) {
               <LineBar gift={gift} words={words} down onTab={onTab} />
             </div>
           ))}
-          <LineAbout key={times} id={ID} words={words} gift={gift} pause={pause} asksOwn={isPhone && !isTold} isLeft={isLeft} turn={turn} />
+          <LineAbout key={times} id={ID} words={words} gift={gift} pause={pause} asksOwn={asksOwn || (isPhone && !isTold)} isLeft={isLeft} turn={turn} />
         </>
       )}
     </UnfoldSheet>

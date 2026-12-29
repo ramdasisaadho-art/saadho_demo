@@ -9,12 +9,13 @@ const FILES = import.meta.glob(['/assets/photos/*.jpg', '/assets/photos/{seva,gl
  * several widths; the playground draws in the browser, and has the one file.
  * at:     how it is cut (object-position);  narrow: the same where it stands in a narrow frame, on a phone
  * tall:   on a phone it is laid so many times as high as its place, whose foot it stands on: so what is low in it comes higher
+ * hangs:  and then from its head, so that what is at its right goes further to the right
  * whole:  on a phone it fills its place, and doesn't dissolve at its foot
  * beside: how much of a wide place it lies over, at the right, dissolving into the dark at its left: a small one, or one whose left the words need
  */
-const photo = (name, at, { narrow = at, tall, whole = false, beside } = {}) => {
+const photo = (name, at, { narrow = at, tall, hangs = false, whole = false, beside } = {}) => {
   const { file, alt } = ABOUT[name];
-  return { name, src: FILES[`/assets/${file}`], alt, at, narrow, tall, whole, beside };
+  return { name, src: FILES[`/assets/${file}`], alt, at, narrow, tall, hangs, whole, beside };
 };
 
 /** The first screen, by the slide's key; `general` is the one of an offering for everything, given once. */
@@ -22,7 +23,7 @@ export const SLIDES = {
   winter: photo('seva-beyond-cities', '50% 62%', { narrow: '60% 100%', tall: 1.3 }),
   annadanam: photo('seva-meal-row', '50% 50%', { narrow: '50% 46%', beside: '64%' }),
   ashram: photo('ashram-hall', '50% 60%', { narrow: '62% 50%' }),
-  monthly: photo('pouring', '50% 26%', { narrow: '42% 20%', beside: '78%' }),
+  monthly: photo('pouring', '50% 26%', { narrow: '0% 50%', tall: 1.2, hangs: true, beside: '78%' }),
 };
 SLIDES.general = SLIDES.monthly;
 
@@ -34,7 +35,7 @@ export const POWER = {
   // In the words' order
   gifts: [
     photo('glimpse-offering', '62% 24%'),
-    photo('seva-meal-row', '50% 50%'),
+    photo('winter-packet', '8% 50%'),
     photo('seva-moment-wa0056', '100% 60%'),
     photo('seva-ghat-close', '78% 50%'),
   ],

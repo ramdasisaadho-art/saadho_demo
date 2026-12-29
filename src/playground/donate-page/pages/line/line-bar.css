@@ -14,26 +14,51 @@
   padding-inline: 26px;
 }
 
-/* The four amounts two and two, until they fit in a row */
-.line-bar__amounts {
-  display: grid;
-  grid-template-columns: repeat(2, auto);
+/* The four amounts in a row, and under them the way to one's own */
+.line-bar__own {
+  --pick-gap: 16px;
 }
 
 .line-bar__tabs .line-pick__one {
   padding-inline: 0;
 }
 
-@container line-bar (min-width: 1110px) {
-  .line-bar__amounts {
-    display: flex;
+/* Where all of it is close, how often is said in one word */
+@container line-bar (max-width: 1109px) {
+  .line-bar__in {
+    column-gap: 24px;
+  }
+
+  .line-bar__tabs .line-pick__more {
+    display: none;
   }
 }
 
-/* (where all of it is close, how often is said in one word) */
-@container line-bar (max-width: 930px) {
-  .line-bar__tabs .line-pick__more {
-    display: none;
+/* Closer still, the four stand two and two, and one's own beside them in two lines */
+@container line-bar (max-width: 969px) and (min-width: 820px) {
+  .line-bar__in {
+    column-gap: 20px;
+  }
+
+  .line-bar__much {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .line-bar__amounts {
+    --pick-gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+
+  .line-bar__own > .line-pick__one {
+    max-width: calc(7.2em + var(--pick-gap));
+    white-space: normal;
+  }
+
+  .line-bar__give > .btn {
+    padding-inline: 20px;
   }
 }
 
@@ -50,7 +75,6 @@
 
   .line-bar__amounts {
     --pick-gap: 24px;
-    display: flex;
   }
 }
 
@@ -60,15 +84,21 @@
     row-gap: 6px;
   }
 
+  .line-bar__much {
+    grid-column: 1 / -1;
+  }
+
   .line-bar__amounts {
     --pick-gap: 12px;
-    grid-column: 1 / -1;
     justify-content: space-between;
+  }
+
+  .line-bar__own {
+    margin-top: -6px;
   }
 
   .line-bar__give {
     grid-column: 1 / -1;
-    margin-top: 4px;
   }
 }
 

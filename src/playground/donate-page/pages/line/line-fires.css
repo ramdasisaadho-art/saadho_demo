@@ -53,6 +53,9 @@
 }
 
 .line-fires__photo {
+  overflow: hidden;
+  /* (its right touches the window's edge) */
+  border-radius: var(--r-md) 0 0 var(--r-md);
   height: clamp(420px, 74svh, 640px);
   cursor: pointer;
 }
@@ -68,6 +71,7 @@
   }
 
   .line-fires__photo {
+    border-radius: 0;
     height: 84vw;
   }
 }

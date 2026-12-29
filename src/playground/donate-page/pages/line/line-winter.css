@@ -9,6 +9,7 @@
 }
 
 .line-winter__photo {
+  border-radius: 0 var(--r-md) var(--r-md) 0;
   height: clamp(560px, 90svh, 800px);
 }
 
@@ -29,6 +30,7 @@
 
 /* (small ones, never drawn much larger than they are) */
 .line-winter__card {
+  border-radius: var(--r-md);
   aspect-ratio: 4 / 3;
 }
 
@@ -49,6 +51,7 @@
   }
 
   .line-winter__photo {
+    border-radius: 0;
     height: min(112vw, 80svh);
   }
 

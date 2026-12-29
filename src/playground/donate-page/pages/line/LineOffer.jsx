@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { STACKED } from '#lib/breakpoints.js';
 import { useEscape } from '#lib/hooks.js';
-import { afterTransitions, onceDone, px } from '#lib/motion.js';
+import { afterTransitions, drawn, onceDone, px } from '#lib/motion.js';
 import { LineAbout } from './LineAbout.jsx';
 import { LineBar } from './LineBar.jsx';
 import { LineButton } from './LineButton.jsx';
@@ -22,7 +22,7 @@ function bring(card, panel) {
  * it goes back, and the line says the thanks. On a phone the line itself grows into the site's sheet (onSheet), and says the thanks once that is back.
  * gift: useGift;  words: words.form;  pause: words.prayer.pause
  * labels, label: the button's (LineButton);  isOpen, onOpenChange: the page's, for the photograph behind it changes with it
- * onSheet({ button, from, corner }): on a phone;  buttonRef: to the button
+ * onSheet({ button, from, corner, asksOwn }): on a phone;  buttonRef: to the button
  */
 export function LineOffer({ id, gift, words, pause, labels, label, isOpen, onOpenChange, onSheet, onCause, onTab, buttonRef }) {
   const card = useRef(null);
@@ -33,12 +33,18 @@ export function LineOffer({ id, gift, words, pause, labels, label, isOpen, onOpe
   // It is there from the press until it has gone back
   const [isThere, setThere] = useState(false);
   if (isUp && !isThere) setThere(true);
+  // An amount of one's own is asked for, though one of the four may be chosen
+  const [asksOwn, setAsksOwn] = useState(false);
+  const opener = useRef(null);
   const given = useRef(null);
   if (isDone) given.current = gift.summary;
 
   useEffect(() => {
     if (isUp || !isThere) return undefined;
-    return onceDone(afterTransitions(panel.current), () => setThere(false));
+    return onceDone(afterTransitions(panel.current), () => {
+      setThere(false);
+      setAsksOwn(false);
+    });
   }, [isUp, isThere]);
 
   useEffect(() => {
@@ -61,16 +67,34 @@ export function LineOffer({ id, gift, words, pause, labels, label, isOpen, onOpe
   function close() {
     gift.close();
     onOpenChange(false);
-    buttonRef.current.focus({ preventScroll: true });
+    (opener.current ?? buttonRef.current).focus({ preventScroll: true });
   }
   useEscape(isUp, close);
+
+  function open(pressed, own = false) {
+    opener.current = pressed;
+    if (matchMedia(STACKED).matches) {
+      onSheet({ button: pressed, from: card.current, corner: 16, asksOwn: own });
+      return;
+    }
+    setAsksOwn(own);
+    onOpenChange(true);
+  }
+
+  function onOwn(pressed) {
+    if (!isUp) {
+      open(pressed, true);
+      return;
+    }
+    setAsksOwn(true);
+    drawn().then(() => panel.current?.querySelector('[data-own]')?.focus());
+  }
 
   function onSubmit(e) {
     e.preventDefault();
     if (gift.isSending || isDone) return;
     if (isUp) gift.submit();
-    else if (matchMedia(STACKED).matches) onSheet({ button: buttonRef.current, from: card.current, corner: 16 });
-    else onOpenChange(true);
+    else open(buttonRef.current);
   }
 
   function again() {
@@ -83,7 +107,7 @@ export function LineOffer({ id, gift, words, pause, labels, label, isOpen, onOpe
       {isThere && (
         <div ref={panel} className="line-offer__panel" data-open={isUp || undefined} inert={!isUp || gift.isSending} tabIndex={-1} role="group" aria-label={words.steps.details}>
           <div className="line-offer__scroll no-bar">
-            <LineAbout id={id} words={words} gift={gift} pause={pause} />
+            <LineAbout id={id} words={words} gift={gift} pause={pause} asksOwn={asksOwn} />
           </div>
           <button type="button" className="line-offer__close" aria-label={words.close} onClick={close}>
             <PenIcon name="close" />
@@ -92,7 +116,7 @@ export function LineOffer({ id, gift, words, pause, labels, label, isOpen, onOpe
       )}
       <div ref={card} className="line-offer__card">
         <div className="line-offer__line" data-gone={isDone || undefined} inert={isDone || gift.isSending}>
-          <LineBar gift={gift} words={words} onCause={onCause} onTab={onTab}>
+          <LineBar gift={gift} words={words} onCause={onCause} onTab={onTab} onOwn={onOwn}>
             <LineButton ref={buttonRef} all={[...labels, words.button]} label={isUp ? words.button : label} busy={gift.isSending} sending={words.sending} aria-expanded={isUp} />
           </LineBar>
         </div>

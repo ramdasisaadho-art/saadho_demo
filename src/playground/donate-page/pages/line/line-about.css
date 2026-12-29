@@ -45,7 +45,8 @@
 
 @container line-about (min-width: 800px) {
   .line-about__fields {
-    grid-template-columns: minmax(200px, 3fr) minmax(220px, 4fr) minmax(336px, 5fr);
+    grid-template-columns: minmax(215px, 3fr) minmax(220px, 4fr) minmax(336px, 5fr);
+    column-gap: 20px;
   }
 
   .line-about__fields--place {
