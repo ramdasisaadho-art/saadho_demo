@@ -3,6 +3,7 @@ import { isPlainClick } from '#lib/links.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { isTheater } from '#lib/talks/theaterMark.js';
 import { keepTheater } from '../read/sheet/fromTheater.js';
+import { goOnTo } from '../theater/step.js';
 import { letGoOver } from '../wayOver.js';
 
 /**
@@ -49,11 +50,11 @@ export function useHush(next, grown) {
 
   const go = (e) => {
     if (!isPlainClick(e)) return;
-    if (isTheater(e.currentTarget.search)) keepTheater(root.current);
-    if (prefersReducedMotion()) return;
     e.preventDefault();
+    const { href, pathname, search } = e.currentTarget;
+    if (isTheater(search)) keepTheater(root.current, pathname);
+    if (prefersReducedMotion()) return goOnTo(href);
     const { fills, about = fills, closer = {}, looks } = grown;
-    const { href, pathname } = e.currentTarget;
     const how = { duration: ms('--dur-unfold'), easing: token('--ease-unfold'), fill: 'forwards' };
     const place = root.current.getBoundingClientRect();
     const picture = root.current.querySelector(fills);
@@ -78,7 +79,7 @@ export function useHush(next, grown) {
     ];
     Promise.all(growing.current.map((one) => one.finished)).then(() => {
       letGoOver(picture, pathname);
-      window.location.assign(href);
+      goOnTo(href);
     }, () => {});
   };
 

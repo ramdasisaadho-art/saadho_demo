@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent } from 'react';
+import { theaterNow } from '#components/talks/theater/step.js';
 
 const inAddress = () => decodeURIComponent(window.location.hash.slice(1));
 
@@ -10,6 +11,8 @@ const inAddress = () => decodeURIComponent(window.location.hash.slice(1));
 export function useRoleAddress(keys, open, turn) {
   const asked = () => (keys.includes(inAddress()) ? inAddress() : null);
   const follow = useEffectEvent(() => {
+    // A video of the page has gone into the theater, which has an address of its own: the page is as it was under it
+    if (theaterNow()) return;
     const key = asked();
     if (key !== open) turn(key);
     // (Once the browser is done with going back: told so in the midst of it, Safari still takes the page to where it was)

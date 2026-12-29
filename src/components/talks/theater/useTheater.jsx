@@ -48,6 +48,7 @@ const ALONE = {};
  * box:   a ref to what is lifted: the film alone lies in it, and what it stands in has its size
  * q:     the words that were searched for, lit where he says them (may be left out)
  * card:  what stands under the theater, told of it: goesIn(), isThere(), once the film has come to rest over the page, and comesOut()
+ * leadsBack: the page isn't about the talks, and from the theater one always comes back to it (step.js)
  * Returns null for a talk that has no words to read, else
  *   to(moment)  the props of what leads there: { onClick, onPointerEnter, … }. moment: { at, begins, find() } where it is a moment in the talk:
  *               the second it is told with, the one his sentence begins at once that is known, and what finds that; else where the film is
@@ -55,7 +56,7 @@ const ALONE = {};
  *   isUp        its film is over the page: on its way there, there, or on its way home
  *   drawn       the theater, to be drawn beside the card
  */
-export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
+export function useTheater({ talk, playing, from = 0, box, q, card = ALONE, leadsBack = false }) {
   const { features } = useTalksContext();
   const isIn = useSyncExternalStore(followStep, () => theaterNow() === talk.id, never);
   const isNear = useSyncExternalStore(follow, () => nearest === talk.id, never);
@@ -78,6 +79,7 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
 
   const secondOf = (moment) => (moment ? (moment.begins ?? moment.at) : from);
 
+  const goIn = useCallback((asked) => stepIn(talk.id, asked, leadsBack ? box.current.parentElement : null), [talk.id, box, leadsBack]);
   // What was asked for while its code is on the way: { asked }
   const [waits, wait] = useState(null);
   // Where he was let begin before his sentence was known: { at, begins }
@@ -96,7 +98,7 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
     setLate(null);
     if (moment && moment.begins === undefined) moment.find().then((begins) => latest.current === moment && setLate({ at, begins }), () => {});
     const asked = q ? { q, at: Math.floor(Math.max(at ?? playing.second ?? from, moment?.at ?? 0)) } : null;
-    if (Theater) return stepIn(talk.id, asked);
+    if (Theater) return goIn(asked);
     wait({ asked });
     importTheater().catch(() => wait(null));
   };
@@ -104,8 +106,8 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
   useLayoutEffect(() => {
     if (!waits || !Theater) return;
     wait(null);
-    if (playing.hasPlayer) stepIn(talk.id, waits.asked);
-  }, [waits, Theater, playing.hasPlayer, talk.id]);
+    if (playing.hasPlayer) goIn(waits.asked);
+  }, [waits, Theater, playing.hasPlayer, goIn]);
   // From the press on the film is held back for the theater, and as that is there it is let go (useReadingSheet.js). If it doesn't come to that,
   // the film plays here
   const isAwaited = Boolean(waits) || isIn;

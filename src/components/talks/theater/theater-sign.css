@@ -100,3 +100,10 @@
 .theater-sign:focus-visible {
   outline-color: var(--cream-light);
 }
+
+/* It does nothing without script, and the talk's page is a link away */
+@media (scripting: none) {
+  .theater-sign {
+    display: none;
+  }
+}

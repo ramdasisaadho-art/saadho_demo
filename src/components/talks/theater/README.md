@@ -1,7 +1,7 @@
-# From among other talks into the theater
+# From any page into the theater
 
-A talk that stands among others has a second way in: straight to where his words run beside the video over the valley. It is the theater of the
-talk's own page (`../read/sheet/FlowSheet.jsx`), not another one, and it lies over the page one was on.
+A talk that stands among others, or by itself on a page about something else, has a second way in: straight to where his words run beside the video over
+the valley. It is the theater of the talk's own page (`../read/sheet/FlowSheet.jsx`), not another one, and it lies over the page one was on.
 
 - **What one presses:** the small sign beside play (`TheaterSign`), "Go on in the theater" under a video that plays (`UnderFilm`), and
   "Theater" at the foot of an open card (`TheaterAtFoot`). A talk without words to read (`isUnread`) has none.
@@ -14,6 +14,26 @@ talk's own page (`../read/sheet/FlowSheet.jsx`), not another one, and it lies ov
 - **What is open is the browser's step** (`step.js`): `/talks/<talk>?theater`, over the page, whose address is kept as `under`; with words that were
   searched for, `?theater&t=101&q=bhakti`. ×, Esc and Back are all one step back. A reload or a link that was given opens the talk's page with its
   theater open (`lib/talks/theaterMark.js`).
+
+## Over a page that isn't about the talks
+
+`TalkFilm` (`../TalkFilm.jsx`) is how such a page has a video, and it brings the theater along: `<TalkFilm {...film} line={(way) => <MoreLink … {...way} />} />`, with
+`film: { talk, words, features }` as the Seva page's `people.js` reads it. Whoever goes in from there is on that page still, and **always comes back to it**: its step
+says `leadsBack` (`step.js`), and `useTheater` is told so by the prop of that name. The list, what a search finds and a talk's page don't say it, for there a talk's
+own page is as good a place to end up at.
+
+| From the theater | On the list, and on a talk's page | With `leadsBack` |
+|---|---|---|
+| ×, Esc, Back, a swipe back | the page as it was | the page as it was |
+| after a reload up there: × and Esc | the talk's own page, by day | the page, built anew, with its video where it was (`pageUnder.js`) |
+| … and Back | the page, built anew | the same |
+| the next talk, at the video's end: ×, Esc | that talk's own page | the page: a step back leads to the theater that was left, and that one goes on back by itself |
+| … a next talk with nothing to read | its page | isn't offered |
+
+- What was open on the page is so still, but where it had to be built anew: then it is as one finds it, and only the place is kept. After the next talk that is where the
+  browser hasn't kept the page. Not yet so: with a role of the Seva page open, a page built anew goes to the role, whose address it has, and not to the video.
+- In its own place a video ends in its picture and leads nowhere; what comes next is shown in the theater alone.
+- Something on the page that goes by the address asks `theaterNow()` first: while the theater is open it is the talk's (`sections/Roles/useRoleAddress.js`).
 
 ## From the press to the night
 
@@ -48,5 +68,5 @@ Every one of them can be turned round in the middle, by ×, Esc, Back, a pause o
 - **YouTube's own button** is seen only where ours can't do it: a press on ours reached the player in vain, or the player never says a word.
 - **By its address,** and from one theater to the next at a video's end, nobody has pressed anything on this page yet: it opens in `still`, and nothing is tried.
 
-Who has it: the cards of the list (`src/sections/Talks/card/useWayOn.jsx`), what a search finds (`src/sections/Talks/found/useWayFound.jsx`),
+Who has it: every page with a `TalkFilm`, the cards of the list (`src/sections/Talks/card/useWayOn.jsx`), what a search finds (`src/sections/Talks/found/useWayFound.jsx`),
 and the rows that open where they stand, at the end of a talk's page (`../rows/useRowWay.jsx`).

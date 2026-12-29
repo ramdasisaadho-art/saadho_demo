@@ -15,7 +15,7 @@ import { NextOpens } from './next/NextOpens.jsx';
 import { ReadSky } from './read/ReadSky.jsx';
 import { useReading } from './read/useReading.jsx';
 import { TalksContext } from './TalksContext.js';
-import { standOnPageOf } from './theater/step.js';
+import { leadsBack, standOnPageOf, stepBack } from './theater/step.js';
 import { usePlaying } from './usePlaying.js';
 import { useSetting } from './useSetting.js';
 import { useSharing } from './useSharing.jsx';
@@ -55,7 +55,12 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   // The address one came by. Later it may be the one of another talk's theater, over this page (theater/step.js)
   const hydrated = useHydrated();
   const [address, setAddress] = useState(null);
-  if (hydrated && address === null) setAddress(window.location.search);
+  // It was opened in the theater from another page, which one is to come back to
+  const [isPassing, setPassing] = useState(false);
+  if (hydrated && address === null) {
+    setAddress(window.location.search);
+    setPassing(leadsBack());
+  }
   // ?t=43: the moment a link leads to
   const link = useMemo(() => new URLSearchParams(address ?? ''), [address]);
   const at = parseInt(link.get('t'), 10);
@@ -100,7 +105,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   const holdsRead = isRead && Boolean(Read.hasDoor);
   const drawRead = (Door) => (
     <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? near : undefined}>
-      <Read {...reading} Door={Door} PlayFace={PlayFace} opens={isTheater(address ?? '')} onClosed={takeMarkOff} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
+      <Read {...reading} Door={Door} PlayFace={PlayFace} opens={isTheater(address ?? '')} onClosed={takeMarkOff} onLeave={isPassing ? stepBack : undefined} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
     </div>
   );
   const tools = { talk, share, nearShare: near };
