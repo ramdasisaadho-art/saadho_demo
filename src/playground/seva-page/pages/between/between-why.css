@@ -1,0 +1,70 @@
+/* Why seva (BetweenWhy.jsx) */
+.seva-between-why {
+  padding-block: var(--section-y);
+}
+
+.seva-between-why__all {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 0.92fr);
+  column-gap: clamp(28px, 4vw, 56px);
+}
+
+.seva-between-why__photo {
+  border-radius: var(--r-md);
+}
+
+.seva-between-why__left {
+  align-self: start;
+  aspect-ratio: 3 / 4;
+}
+
+.seva-between-why__right {
+  align-self: start;
+  aspect-ratio: 4 / 5;
+  margin-top: 132px;
+}
+
+.seva-between-why__words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-flow-gap);
+  justify-content: space-between;
+  color: var(--ink-2);
+}
+
+.seva-between-why__title {
+  margin-bottom: var(--section-title-gap);
+  color: var(--ink);
+}
+
+.seva-between-why__last {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 19em;
+  margin-top: var(--section-head-gap);
+  color: var(--clay-600);
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 700px) {
+  .seva-between-why__all {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 32px 14px;
+  }
+
+  .seva-between-why__right {
+    grid-area: 1 / 2;
+    margin-top: 64px;
+  }
+
+  .seva-between-why__words {
+    grid-column: 1 / -1;
+  }
+
+  .seva-between-why__last {
+    justify-self: start;
+    margin-top: 8px;
+    text-align: left;
+  }
+}

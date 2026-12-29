@@ -1,0 +1,212 @@
+/* A role, its line and what opens under it (BetweenRole.jsx) */
+.seva-between-role {
+  position: relative;
+}
+
+.seva-between-role__line {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15.5rem 9.5rem 22px;
+  column-gap: 26px;
+  align-items: center;
+  min-height: 88px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* The whole line is to be pressed */
+.seva-between-role__press {
+  text-align: left;
+  letter-spacing: inherit;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.seva-between-role__press::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.seva-between-role__press:focus-visible {
+  outline: none;
+}
+
+.seva-between-role__line:has(> * > :focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+
+@media (hover: hover) {
+  .seva-between-role__line:hover .seva-between-role__press {
+    color: var(--clay-600);
+  }
+}
+
+.seva-between-role__line > .seva-between-role__tag {
+  justify-self: end;
+}
+
+.seva-between-role__sign {
+  grid-area: 1 / 4;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  color: var(--clay-600);
+  rotate: 90deg;
+  transition: rotate var(--dur-unfold) var(--ease-unfold);
+}
+
+.is-open .seva-between-role__sign {
+  rotate: -90deg;
+}
+
+/* Open, a role has its facts beside the way to apply */
+.seva-between-role__line > :is(.seva-between-role__facts, .seva-between-role__tag) {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* …and gets them back once it has closed: until then its photograph is there */
+.seva-between-role:has(> * > [data-folds]) .seva-between-role__line > :is(.seva-between-role__facts, .seva-between-role__tag) {
+  opacity: 0;
+  transition: none;
+}
+
+.is-open .seva-between-role__line > :is(.seva-between-role__facts, .seva-between-role__tag) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+/* ---------- What opens ---------- */
+.seva-between-role__all {
+  display: none;
+  padding-bottom: 56px;
+}
+
+.is-open .seva-between-role__all,
+.seva-between-role__all[data-folds] {
+  display: block;
+}
+
+/* As it closes it takes no room: the lines come together over it */
+.seva-between-role__all[data-folds] {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+}
+
+.seva-between-role__frame {
+  height: 300px;
+  overflow: clip;
+  border-radius: var(--r-md);
+}
+
+.seva-between-role__intro {
+  max-width: 25em;
+  margin-block: 44px;
+}
+
+.seva-between-role__parts {
+  display: grid;
+  grid-template-columns: 4fr 5fr 3fr;
+  column-gap: 32px;
+}
+
+.seva-between-role__part {
+  margin-bottom: var(--section-text-gap);
+}
+
+.seva-between-role__points {
+  display: grid;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.seva-between-role__points > li {
+  position: relative;
+  padding-left: 20px;
+  text-wrap: pretty;
+}
+
+.seva-between-role__dot {
+  position: absolute;
+  top: calc(0.5lh - 3px);
+  left: 2px;
+  width: 6px;
+  color: var(--clay-600);
+}
+
+.seva-between-role__apply {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  align-content: start;
+}
+
+/* The only one there is stands open, and its name is no line of a list */
+.seva-between-role--alone .seva-between-role__line {
+  display: block;
+  border-top: 0;
+}
+
+@media (max-width: 999px) {
+  .seva-between-role__line {
+    grid-template-columns: minmax(0, 1fr) auto 22px;
+    gap: 6px 14px;
+  }
+
+  .seva-between-role__name {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  .seva-between-role__sign {
+    grid-area: 1 / 3;
+  }
+
+  .seva-between-role__line > .seva-between-role__tag {
+    grid-area: 2 / 2 / 3 / 4;
+    align-self: end;
+  }
+
+  .is-open .seva-between-role__line > :is(.seva-between-role__facts, .seva-between-role__tag) {
+    display: none;
+  }
+
+  .is-open > * > .seva-between-role__line {
+    min-height: 0;
+  }
+
+  .seva-between-role__intro {
+    margin-block: 28px;
+  }
+
+  .seva-between-role__parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--section-item-gap);
+  }
+
+  .seva-between-role__apply {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .seva-between-role__frame {
+    height: 210px;
+  }
+
+  .seva-between-role__parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (scripting: none) {
+  .seva-between-role__all {
+    display: block;
+  }
+}

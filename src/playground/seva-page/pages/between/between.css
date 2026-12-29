@@ -1,4 +1,25 @@
-.between {
-  min-height: 100svh;
-  padding: calc(var(--nav-h) + var(--section-y)) var(--gutter) var(--section-y);
+/* Between the words: large letters on our paper, and photographs that open between them */
+.seva-between {
+  /* How long the lines take to part (part.js) */
+  --between-part: 860ms var(--ease-unfold);
+  /* …and the two halves of a line that parts by itself (useParted.js) */
+  --between-first: 1.25s var(--ease-unfold);
+  /* What touches the window's edge gets there from the container by this much */
+  --between-edge: max(var(--gutter), (100vw - var(--container)) / 2);
+  overflow-x: clip;
+  /* What was pressed is kept in its place by part.js; the browser mustn't do it too */
+  overflow-anchor: none;
+}
+
+/* What a section's colour is painted on: it glides with what stands on it */
+.seva-between-ground {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--paper-2);
+}
+
+:has(> .seva-between-ground) {
+  isolation: isolate;
+  --section-line: var(--line-strong);
 }

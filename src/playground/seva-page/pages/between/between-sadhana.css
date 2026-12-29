@@ -1,0 +1,87 @@
+/* Seva is sadhana (BetweenSadhana.jsx) */
+.seva-between-sadhana {
+  position: relative;
+  padding-bottom: var(--section-y);
+  background: var(--bark);
+  color: var(--on-dark);
+}
+
+.seva-between-sadhana__scene {
+  position: relative;
+  height: min(66vw, 1000px);
+}
+
+/* The sky is darker where the heading stands, and the foot of the photograph melts into the slate */
+.seva-between-sadhana__scene::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1px;
+  background:
+    linear-gradient(to top, var(--bark) 1%, color-mix(in srgb, var(--bark) 74%, transparent) 14%, transparent 36%),
+    linear-gradient(color-mix(in srgb, var(--bark) 46%, transparent), transparent 40%);
+}
+
+.seva-between-sadhana__head {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 88px var(--gutter) 0;
+  text-align: center;
+}
+
+.seva-between-sadhana__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ochre);
+}
+
+.seva-between-sadhana__steps {
+  display: grid;
+  gap: var(--section-item-gap);
+  max-width: calc(47rem + 2 * var(--gutter));
+  margin: 24px auto 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.seva-between-sadhana__quote {
+  color: var(--ochre);
+}
+
+.seva-between-sadhana__gurudev {
+  width: min(100%, 35rem);
+  aspect-ratio: 16 / 9;
+  margin: 26px auto;
+  border-radius: var(--r-md);
+  overflow: clip;
+}
+
+/* A step is dim as it comes into the window, and bright where one reads. The inset is said, or the page's scroll-padding would move it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .seva-between-sadhana__step {
+      animation: seva-between-step linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 40% cover 38%;
+    }
+  }
+}
+
+@keyframes seva-between-step {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 700px) {
+  .seva-between-sadhana__scene {
+    height: 150vw;
+  }
+
+  .seva-between-sadhana__head {
+    padding-top: 64px;
+  }
+
+  .seva-between-sadhana__steps {
+    gap: 26px;
+    text-align: left;
+  }
+}

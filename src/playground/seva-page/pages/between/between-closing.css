@@ -1,0 +1,82 @@
+/* The last words (BetweenClosing.jsx) */
+.seva-between-closing {
+  padding-block: var(--section-y);
+}
+
+.seva-between-closing__line {
+  /* The page's largest letters, and all in one line from 701 on */
+  --type-display-size: min(2.5rem + 32 * var(--type-grow), 5.2vw);
+  display: grid;
+  grid-template-columns: 1fr clamp(190px, 24vw, 330px) 1fr;
+  column-gap: 30px;
+}
+
+.seva-between-closing__name {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-area: 1 / 1 / 2 / 4;
+  grid-template-columns: subgrid;
+  align-items: center;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.seva-between-closing__first {
+  justify-self: end;
+}
+
+.seva-between-closing__second {
+  grid-column: 3;
+}
+
+.seva-between-closing__frame {
+  grid-area: 1 / 2;
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+  border-radius: var(--r-md);
+}
+
+.seva-between-closing__says {
+  display: grid;
+  gap: var(--section-flow-gap);
+  justify-items: center;
+  max-width: 34rem;
+  margin: var(--section-item-gap) auto 0;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .seva-between-closing__line {
+    --type-display-size: clamp(2.5rem, 2.5rem + 32 * var(--type-grow), 4.5rem);
+    grid-template: auto auto auto / minmax(0, 1fr);
+  }
+
+  .seva-between-closing__name {
+    grid-area: 1 / 1 / 4 / 2;
+    grid-template: subgrid / minmax(0, 1fr);
+  }
+
+  .seva-between-closing__first {
+    justify-self: start;
+    padding-bottom: 10px;
+  }
+
+  .seva-between-closing__second {
+    grid-area: 3 / 1;
+    justify-self: end;
+    padding-top: 10px;
+  }
+
+  .seva-between-closing__frame {
+    grid-area: 2 / 1;
+    aspect-ratio: 1;
+  }
+
+  .seva-between-closing__says {
+    justify-items: start;
+    margin-top: var(--section-title-gap);
+    text-align: left;
+  }
+}

@@ -1,0 +1,102 @@
+/* The first screen (BetweenHero.jsx). The photograph takes what the words leave of the window, and no less than a photograph needs: in a short window
+   the page is longer than the screen, in a tall one the next part shows */
+.seva-between-hero {
+  display: grid;
+  grid-template: auto auto minmax(clamp(230px, 26vw, 380px), 1fr) auto / minmax(0, 1fr) auto;
+  column-gap: 64px;
+  min-height: min(100svh, 86vw + 220px);
+  padding-block: calc(var(--nav-h) + 4px) 44px;
+}
+
+/* The name lies over all of it: its halves stand above the photograph and under it */
+.seva-between-hero__name {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-area: 2 / 1 / 5 / 3;
+  grid-template: subgrid / subgrid;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.seva-between-hero__first {
+  grid-area: 1 / 1 / 2 / 3;
+  padding: 0 var(--between-edge) 12px;
+}
+
+.seva-between-hero__second {
+  grid-area: 3 / 2;
+  align-self: start;
+  padding: 12px var(--between-edge) 0 0;
+}
+
+.seva-between-hero__eyebrow {
+  grid-area: 1 / 1;
+  padding: 0 var(--between-edge) 8px;
+  color: var(--clay-600);
+}
+
+.seva-between-hero__frame {
+  position: relative;
+  grid-area: 3 / 1 / 4 / 3;
+  overflow: clip;
+}
+
+.seva-between-hero__photo {
+  position: absolute;
+  inset: 0;
+  --at: 50% 62%;
+}
+
+.seva-between-hero__says {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-area: 4 / 1;
+  gap: var(--section-flow-gap);
+  justify-items: start;
+  max-width: calc(var(--between-edge) + 38rem);
+  padding: 24px 0 0 var(--between-edge);
+}
+
+.seva-between-hero__line {
+  color: var(--ink-2);
+}
+
+/* On a phone the second half stands right under the photograph, and what is said follows it */
+@media (max-width: 700px) {
+  .seva-between-hero {
+    grid-template: auto auto minmax(240px, 1fr) auto auto / minmax(0, 1fr);
+    min-height: min(100svh, 150vw + 330px);
+    padding-block: calc(var(--nav-h) + 12px) calc(var(--tabbar-h) + 28px);
+  }
+
+  .seva-between-hero__name {
+    grid-area: 2 / 1 / 5 / 2;
+  }
+
+  .seva-between-hero__first {
+    grid-area: 1 / 1;
+    padding-bottom: 8px;
+  }
+
+  .seva-between-hero__second {
+    grid-area: 3 / 1;
+    justify-self: end;
+    padding-top: 8px;
+  }
+
+  .seva-between-hero__frame {
+    grid-area: 3 / 1;
+  }
+
+  .seva-between-hero__photo {
+    --at: 11% 60%;
+  }
+
+  .seva-between-hero__says {
+    grid-area: 5 / 1;
+    gap: 18px;
+    padding: 14px var(--gutter) 0;
+  }
+}
