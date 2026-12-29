@@ -2,7 +2,7 @@ import { Quotation } from '#components/Quotation.jsx';
 import { BetweenDry } from '#components/articles/look/BetweenDry.jsx';
 import { BoldBrushed } from '#components/articles/look/BoldBrushed.jsx';
 import { ENDS } from '#components/articles/look/ends.js';
-import { PARTS, PLAIN, SHEETED, designsOf } from '#components/articles/look/parts.js';
+import { PARTS, PLAIN as SITE_PLAIN, SHEETED as SITE_SHEETS, designsOf } from '#components/articles/look/parts.js';
 import { QuoteMarkEdge } from '#components/articles/look/QuoteMarkEdge.jsx';
 import { QUOTES } from '#components/articles/look/QuoteStroke.jsx';
 import { asksOf, setsAt } from '../looks/readySets.js';
@@ -21,10 +21,18 @@ const DRAWN = {
   between: { room: { Between: nothing }, dry: { Between: BetweenDry } },
 };
 
-/** The parts of an article's page that can be exchanged, each with the designs the site has for it (components/articles/look/parts.js). */
+// Until a list treatment is picked, the site's lists follow the typography.
+const lists = { bullets: 'plain', numbers: 'plain' };
+export const PLAIN = { ...SITE_PLAIN, ...lists };
+export const SHEETED = [...SITE_SHEETS, ...Object.keys(lists)];
+
+/** The parts of an article's page that can be exchanged, including the study's list markers. */
 export const article = {
   name: 'Article',
-  parts: Object.fromEntries(PARTS.map((part) => [part, Object.fromEntries(designsOf(part).map((name) => [name, DRAWN[part]?.[name] ?? {}]))])),
+  parts: {
+    ...Object.fromEntries(PARTS.map((part) => [part, Object.fromEntries(designsOf(part).map((name) => [name, DRAWN[part]?.[name] ?? {}]))])),
+    ...Object.fromEntries(Object.entries(lists).map(([part, name]) => [part, { [name]: {} }])),
+  },
 };
 
 /** Each part's own design, by name: what content/site/articles.yaml says, which the page tells in its head (looksFirst). */

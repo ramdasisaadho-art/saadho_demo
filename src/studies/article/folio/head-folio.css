@@ -1,0 +1,110 @@
+/* Keep the back link and the two tools together, away from the publication details. */
+:is([data-article-head='folio'], [data-article-head='petal']) .article-page__top {
+  flex-wrap: wrap;
+  gap: 0 var(--line-gap);
+  max-width: none;
+}
+
+:is([data-article-head='folio'], [data-article-head='petal']) .article-head {
+  /* Use the page's own title size even where a short title would grow on phones. */
+  --type-title-size: inherit;
+  --type-title-s-size: var(--type-title-size);
+  padding-top: var(--section-flow-gap);
+  overflow-wrap: anywhere;
+}
+
+:is([data-article-head='folio'], [data-article-head='petal']) .article-head__from {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+/* Folio. The subject begins with a brush of gold. On a narrow page the
+   photograph follows the date and the source, within the same margins. */
+[data-article-head='folio'] .article-page__opening {
+  max-width: 46rem;
+}
+
+[data-article-head='folio'] .article-head {
+  align-items: start;
+  text-align: start;
+}
+
+[data-article-head='folio'] .article-head__subject {
+  display: flex;
+  align-items: center;
+  gap: var(--section-eyebrow-gap);
+}
+
+[data-article-head='folio'] .article-head__subject::before {
+  content: '';
+  flex: none;
+  width: 2.8em;
+  aspect-ratio: 5;
+  background: linear-gradient(90deg, var(--ochre), var(--pigment-gold));
+  mask: url('../../../../assets/icons/tabbar/stroke.svg') center / contain no-repeat;
+}
+
+[data-article-head='folio'] .article-head__title {
+  margin-top: var(--section-title-gap);
+}
+
+[data-article-head='folio'] .article-head__photo {
+  --folio-shape: max(.9, var(--shape));
+  align-self: center;
+  width: min(100%, var(--own), 73svh * var(--folio-shape));
+  aspect-ratio: var(--folio-shape);
+  margin: var(--section-flow-gap) 0 0;
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-md);
+}
+
+/* Equal space above and below the type, even with a short title or no source.
+   The portrait keeps its own framing as the photograph gets a little taller. */
+@media (min-width: 880px) {
+  [data-article-head='folio'] .article-page__opening:has(.article-head__photo) {
+    max-width: 72rem;
+  }
+
+  [data-article-head='folio'] .article-head:has(.article-head__photo) {
+    display: grid;
+    grid-template: 1fr auto auto auto auto 1fr / minmax(0, 1fr) minmax(0, 1.08fr);
+    column-gap: var(--section-head-gap);
+    padding-top: var(--section-item-gap);
+  }
+
+  [data-article-head='folio'] .article-head__subject { grid-area: 2 / 1; }
+  [data-article-head='folio'] .article-head__title { grid-area: 3 / 1; }
+  [data-article-head='folio'] .article-head__day { grid-area: 4 / 1; }
+  [data-article-head='folio'] .article-head__from { grid-area: 5 / 1; }
+
+  [data-article-head='folio'] .article-head__photo {
+    --folio-shape: clamp(.9, var(--shape), 1.28);
+    grid-area: 1 / 2 / -1;
+    justify-self: end;
+    margin: 0;
+  }
+}
+
+/* Petal. The same hand as the navigation lotus, above the subject. The low
+   arch leaves the top of a portrait intact and its foot returns to the paper. */
+[data-article-head='petal'] .article-head__subject::before {
+  content: '';
+  display: block;
+  width: 36px;
+  aspect-ratio: 340 / 266;
+  margin: 0 auto var(--section-eyebrow-gap);
+  background: linear-gradient(var(--pigment-gold), var(--clay-500) 74%, var(--clay-700));
+  mask: url('../../../../assets/icons/tabbar/lotus.svg') center / contain no-repeat;
+}
+
+[data-article-head='petal'] .article-head__title {
+  max-width: 19em;
+  margin-top: var(--section-text-gap);
+}
+
+[data-article-head='petal'] .article-head__photo {
+  width: var(--photo-w);
+  margin: var(--section-item-gap) 0 calc(-1 * var(--section-flow-gap));
+  border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+  mask-image: linear-gradient(var(--ink) 66%, color-mix(in srgb, var(--ink) 88%, transparent) 76%, transparent 99%);
+}

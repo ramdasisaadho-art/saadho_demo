@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect } from 'react';
-import { PLAIN, SHEETED } from '#components/articles/look/parts.js';
 import Study from '../Study.jsx';
 import { chosen, join, useChoices } from '../study.js';
 import { DESIGNS, useDesign } from './ArticlePart.jsx';
-import { OWN } from './article.js';
+import { OWN, PLAIN, SHEETED } from './article.js';
 import { StartPart } from './start/StartPart.jsx';
 
 /** An article's study's controls: every other study's, and in their panel the parts of the page, some of which stand on it more than once. */

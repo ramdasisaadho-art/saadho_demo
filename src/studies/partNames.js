@@ -79,6 +79,8 @@ export const PARTS = {
       headings: { name: 'Small headings', about: 'Where an article has two kinds of headings, only the smaller ones run into their text, or stand in the margin; in the middle stand both.' },
       between: { name: 'Between the parts', about: 'After a quotation or a photo there is none: that is a pause already.' },
       start: { name: 'First paragraph' },
+      bullets: { name: 'Bullet points', about: 'The mark beside each item in a list.' },
+      numbers: { name: 'Numbered lists', about: 'The figures beside a sequence of steps or names.' },
       quote: { name: 'Quotations' },
       bold: { name: 'Bold words' },
       underline: { name: 'Underline', about: 'Under words the text has in slanted letters, and under links. Many articles have none.' },

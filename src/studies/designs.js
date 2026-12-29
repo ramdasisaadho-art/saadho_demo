@@ -22,6 +22,9 @@ import { BetweenDryAlternating } from './article/BetweenAlternating.jsx';
 import { BetweenPair } from './article/BetweenPair.jsx';
 import { BetweenRound } from './article/BetweenRound.jsx';
 import { BetweenWash } from './article/BetweenWash.jsx';
+import { FolioEnd, PetalEnd } from './article/folio/FolioEnd.jsx';
+import { QuoteFolio, QuotePetal } from './article/folio/QuoteFolio.jsx';
+import { StartFolio, StartPetal } from './article/folio/StartFolio.jsx';
 import { TitleMarks } from './article/marked/TitleMarks.jsx';
 import { BoldLined, Underlined } from './article/underline/Underlined.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
@@ -308,6 +311,10 @@ export const STUDIES = {
   article: {
     // How the first paragraph begins: { Start } (article/start/StartPart.jsx)
     start: {
+      // A clay capital two lines high with a touch of gold at its foot
+      folio: { Start: StartFolio },
+      // The first few words in clay over a faint wash of gold
+      petal: { Start: StartPetal },
       // The large letter stands in the margin, and the text keeps its edge. In a narrow window the paragraph steps aside for it
       margin: { Start: StartMargin },
       // The first letter painted with the brush of our icons, in clay with a little gold
@@ -321,6 +328,10 @@ export const STUDIES = {
     },
     // A sentence set apart from the text: { Quote }
     quote: {
+      // A pair of brush marks at the left with a fine stroke of ochre beside the words
+      folio: { Quote: QuoteFolio },
+      // The words centred below a pair of clay quotation marks between two gold strokes
+      petal: { Quote: QuotePetal },
       // One solid white stroke, as the character for “one” is written: heavy at both ends, slender between them
       waist: { Quote: QuoteWaist },
       // One solid white stroke that begins as thin as the brush’s tip, swells under the words and leaves in a sharp, lifted point
@@ -364,6 +375,10 @@ export const STUDIES = {
     },
     // How the page begins, in the page's sheets
     head: {
+      // The title and photograph side by side where there is room, with a brush of gold before the subject
+      folio: {},
+      // The title centred over a photograph that melts into the paper
+      petal: {},
       // One stands in the place first: the photo as wide as the page, its foot gone into the paper, and the title under it: article/land/head-land.css
       land: {},
       // The title at the text’s edge; its subject and its day in the margin beside it: article/margin/head-margin.css
@@ -373,6 +388,10 @@ export const STUDIES = {
     },
     // How the page ends: article/land/end-land.css
     end: {
+      // The last words of a letter beside a lotus pressed into clay
+      folio: { End: FolioEnd },
+      // The blessing under a lotus in a pool of light
+      petal: { End: PetalEnd },
       // The place it began in once more, pale and low, under the blessing and the name. After a portrait there is an empty horizon at dusk
       land: {},
       // As one lesson more: a long stroke, the blessing in the margin, and the name at the text’s edge: article/margin/end-margin.css
@@ -425,6 +444,18 @@ export const STUDIES = {
       wave: { Between: BetweenWave },
       // A long, thin stroke in the margin, beside the name of a large part. An article with one kind of headings has none where those stand in the margin
       margin: { Between: BetweenMargin },
+    },
+    bullets: {
+      // A small leaf in two colours, with a vein of paper
+      folio: {},
+      // A drop of ochre in an open circle of clay
+      petal: {},
+    },
+    numbers: {
+      // Figures underlined in gold. Short names share a line where they fit
+      folio: {},
+      // Each figure in cream on a small clay print
+      petal: {},
     },
     // The text's letters: article/letters-book.css, letters-airy.css
     letters: {

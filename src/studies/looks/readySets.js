@@ -14,6 +14,18 @@
 const READY_SETS = {
   '/articles/': [
     {
+      name: 'folio',
+      title: 'Folio',
+      about: 'A book opening with a portrait beside the title. Small leaves, gold under the figures and a clay seal by the last words.',
+      asks: 'head=folio&start=folio&quote=folio&bullets=folio&numbers=folio&end=folio&letters=serif&headings=line&between=two&bold=brush-stroke&underline=none',
+    },
+    {
+      name: 'petal',
+      title: 'Petal',
+      about: 'A photograph fading into the paper. Centred quotations, gold beads, numbers printed in clay and a lotus to close.',
+      asks: 'head=petal&start=petal&quote=petal&bullets=petal&numbers=petal&end=petal&letters=serif&headings=centred&between=touches&bold=heavier&underline=none',
+    },
+    {
       name: 'before',
       title: 'The page before',
       about: 'All in the middle and in the site’s own letters, with nothing drawn between the parts: as the articles were at first.',

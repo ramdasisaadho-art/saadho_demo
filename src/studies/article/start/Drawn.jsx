@@ -149,3 +149,7 @@ export const letterOf = (token, weight) => {
     };
   };
 };
+
+const serif = letterOf('--font-serif', 400);
+const hindi = letterOf('--font-devanagari', 300);
+export const serifLetter = (letter, lang) => (lang === 'hi' ? hindi : serif)(letter, lang);
