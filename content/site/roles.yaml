@@ -1,0 +1,53 @@
+# The small words of the open roles on the Seva page, and the photographs that stand among them.
+# The roles themselves are in content/roles, a file each; the section's title is in content/pages/seva.mdx.
+#
+# list and detail.close, detail.apply are drafts, pending editorial approval.
+
+# Over the roles: every role, and what the row of departments is called, for people who can't see it
+filters:
+  all: All roles
+  departments: Departments
+
+# On a role: whether it comes with a stipend. One that doesn't say has neither
+card:
+  stipend: With stipend
+  free: Offered freely
+
+# Under them, where there are more than are shown at first
+list:
+  more: Show more roles
+  shown: '{n} of {all}'
+
+# A role that is open
+detail:
+  role: The role
+  requirements: Requirements
+  apply: Apply
+  close: Close
+
+# Where a role is done (a role's `where`): what it is called, and its photographs by their names in assets/images.yaml.
+#   among   two, which stand by turns between the cards
+#   beside  the one beside a role that is open
+#   position  what of it is seen where it is cut: across, then down
+where:
+  ashram:
+    name: Ashram
+    among:
+      - { name: ashram-hall, position: 56% 62% }
+      - { name: seva-garden, position: 50% 30% }
+    beside: { name: ashram-courtyard, position: 50% 60% }
+  city:
+    name: City
+    among:
+      - { name: glimpse-seekers, position: 56% 30% }
+      - { name: garden-satsang, position: 50% 50% }
+    beside: { name: satsang-hero, position: 41% 40% }
+  home:
+    name: From home
+    among:
+      - { name: books-by-lamplight, position: 44% 50% }
+      - { name: nav-teachings, position: 42% 74% }
+    beside: { name: nav-teachings, position: 42% 74% }
+
+# What one sees where a card was, while its role is open
+instead: { name: seva-meal-row, position: 50% 60% }

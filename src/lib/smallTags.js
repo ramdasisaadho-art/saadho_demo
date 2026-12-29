@@ -15,6 +15,10 @@ const days = words
   .refine((on) => on.every((d) => z.iso.date().safeParse(d).success), 'is a day, like "2027-02-13", or a few with commas between them');
 /** An amount alone, "₹13,000" ("₹13,000/-" too): whom it is for has a place of its own. */
 const amount = words.refine((value) => !/\/\s*\p{L}/u.test(value), 'is the amount alone, like "₹13,000"; whom it is for goes in unit="per sadhak"');
+/** What of an image is seen where it is cut, as assets/images.yaml has it too. */
+export const share = z.string().regex(/^\d+(\.\d+)?% \d+(\.\d+)?%$/, 'is "across% down%", like "50% 30%"');
+/** Its framing in this one place, where that isn't what images.yaml says of it; on a phone, positionNarrow. */
+const framed = { position: share.optional(), positionNarrow: share.optional() };
 const time = z.iso.time({ precision: -1, error: 'is an hour and minutes, like "06:30"' });
 
 export const SMALL_TAGS = {
@@ -29,13 +33,29 @@ export const SMALL_TAGS = {
   Note: { attrs: { label: words.optional() }, holds: { opening: 1 } },
   Outro: { attrs: {}, holds: { opening: Infinity } },
   Painting: { attrs: { name: words } },
-  Photo: { attrs: { name: words, label: words.optional(), caption: words.optional() }, holds: { opening: 1 } },
+  // Someone in a photograph, shown close by until the whole of it opens (<People>).
+  //   at       where in the open scene they are, across then down;  closer: how much nearer one stands to them before
+  //   opens    the side of the row its scene opens at: where the person has the least way to go
+  //   runsOut  the photograph is a little wider than the scene and runs out of it at that side, so that nobody there is cut in half
+  Person: {
+    attrs: {
+      photo: words,
+      position: share.optional(),
+      at: share,
+      closer: z.coerce.number({ error: 'is a number, like "1.3"' }).min(1, 'is 1 or more, like "1.3"'),
+      opens: z.enum(['left', 'right']),
+      runsOut: z.enum(['left']).optional(),
+    },
+  },
+  Photo: { attrs: { name: words, ...framed, label: words.optional(), caption: words.optional() }, holds: { opening: 1 } },
   Session: { attrs: { on: days, from: time, to: time.optional() } },
   // form: the element's shape (a yantra's), for a design that draws it
   Syllable: {
     attrs: { sound: words, element: words.optional(), elementScript: words.optional(), script: words.optional(), form: words.optional() },
     holds: { opening: 1 },
   },
+  // A talk's video. name: its file in content/talks;  label: what stands before its title, "Watch";  title: where it is to be written otherwise here
+  Talk: { attrs: { name: words, label: words, title: words.optional() } },
   Voice: { attrs: { name: words, lang: words.optional() }, holds: { opening: Infinity } },
 };
 

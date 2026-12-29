@@ -7,11 +7,13 @@ import { article } from '#lib/articles/article.js';
 import { articlesPage as articlesPageWords } from '#lib/articles/pageWords.js';
 import { articleFiles } from '#lib/articles/loaders.js';
 import { checkTags } from '#lib/pageTags.js';
-import { talkFiles, transcriptFiles } from '#lib/talks/loaders.js';
+import { share } from '#lib/smallTags.js';
+import { files, talkFiles, transcriptFiles } from '#lib/talks/loaders.js';
 import { talk } from '#lib/talks/talk.js';
 import { talksPage as talksPageWords } from '#lib/talks/features.js';
 import { taxonomy as taxonomyShape } from '#lib/talks/taxonomy.js';
 import { transcript } from '#lib/talks/transcript.js';
+import { openRole, rolesWords } from '#sections/Roles/role.js';
 import * as site from '#nav/navSchema.js';
 
 /* What content/ and assets/images.yaml may hold. A file that doesn't fit stops the build and is
@@ -35,6 +37,8 @@ const pages = defineCollection({
   loader: pageFiles(),
   schema: z.strictObject({
     title: z.string(),
+    // What search engines and the browser's tab call it, whole, where that isn't its title and the site's name
+    searchTitle: z.string().optional(),
     // For search engines and shared links
     description: z.string().optional(),
     // Still being worked on: built and reachable, but search engines are asked to leave it out
@@ -56,7 +60,6 @@ const pages = defineCollection({
   }),
 });
 
-const share = z.string().regex(/^\d+(\.\d+)?% \d+(\.\d+)?%$/, 'is "across% down%", like "50% 30%"');
 /** Images by name: what each field is for is at the top of assets/images.yaml. */
 export const image = z.strictObject({
   file: z.string(),
@@ -96,4 +99,8 @@ const transcripts = defineCollection({ loader: transcriptFiles(), schema: transc
 /** An article: content/articles/<slug>.mdx, its front matter and its words. */
 const articles = defineCollection({ loader: articleFiles(), schema: article });
 
-export const collections = { pages, images, forms, navigation, footer, signIn, notReady, taxonomy, talksPage, articlesPage, talks, transcripts, articles };
+/** An open role: content/roles/<key>.yaml is /seva#<key>. The small words of all of them: content/site/roles.yaml. */
+const roles = defineCollection({ loader: files('roles'), schema: openRole });
+const rolesPage = siteFile('roles', rolesWords);
+
+export const collections = { pages, roles, rolesPage, images, forms, navigation, footer, signIn, notReady, taxonomy, talksPage, articlesPage, talks, transcripts, articles };

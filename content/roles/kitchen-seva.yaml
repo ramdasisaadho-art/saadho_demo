@@ -1,0 +1,19 @@
+# A SAMPLE, made up to try the page with. Take this file away, or write a real role in it and take out the line "sample: true".
+order: 20
+sample: true
+title: Kitchen Seva Volunteer
+department: Ashram Hospitality
+line: Help prepare simple meals for the seekers who come to the ashram.
+stipend: false
+time: 4 hours a day for 2 weeks
+where: ashram
+place: Dharamshala, Himachal Pradesh
+intro: The kitchen is the heart of the ashram. Here you serve in the simplest way, with food and with your hands.
+does:
+  - Wash, chop and cook with the kitchen team
+  - Serve meals to everyone at the ashram
+  - Keep the kitchen clean and quiet
+requirements:
+  - No cooking experience is needed
+  - Able to stand and work for several hours
+  - Comfortable working in a team

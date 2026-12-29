@@ -28,6 +28,7 @@ export default {
     margin: 'One calm column of words, as in a well-made book, with headings at the left and small photographs at the right; every role is told in full with its requirements beside it, so there is nothing to open (on a phone they unfold right before “Apply”). Watch the clay dot that goes along the list of roles with you.',
     plain: 'Only to see that the ground holds: every word of the page, in order, then each open role, and a button to the form under it. Nothing is designed. Press “Apply” under a role to open the form; the roles’ states are under “More about it”.',
   },
+  uses: { among: '/seva' },
   on: ['paper'],
   wide: 'page',
   screen: true,

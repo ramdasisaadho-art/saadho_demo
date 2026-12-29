@@ -1,0 +1,328 @@
+/* People side by side, each in a scene that opens (PeopleRow.jsx) */
+
+/* ---------- The six, side by side ----------
+   Nothing is measured: all is in shares of the row's width. Each person's scene lies at its open place, in its open size; until it is
+   open it is moved, brought nearer and cut to the narrow window its person has in the row. So opening is one movement: the window
+   opens, and one steps back from the person, who stays where they were. */
+.people-row {
+  container-type: inline-size;
+}
+
+.people-row__all {
+  --n: 6;
+  --gap: 14px;
+  --wide: 63cqw;
+  /* The free third beside it, for its words */
+  --beside: 44px;
+  --high: calc(var(--wide) / 1.5);
+  --own: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n));
+  --opens: var(--dur-bloom);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+/* Three lines of the row's own: the windows, the words of an open one (where it fills its row), the names */
+.people-row__person {
+  --col: 0;
+  --step: calc(var(--col) * (var(--own) + var(--gap)));
+  /* Where its scene begins, once open, from its own place */
+  --from: calc(var(--side) * (100cqw - var(--wide)) - var(--step));
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template: subgrid / minmax(0, 1fr);
+}
+
+.people-row__person::before {
+  content: '';
+  height: var(--high);
+}
+
+.people-row__person:nth-child(6n + 2) { --col: 1; }
+.people-row__person:nth-child(6n + 3) { --col: 2; }
+.people-row__person:nth-child(6n + 4) { --col: 3; }
+.people-row__person:nth-child(6n + 5) { --col: 4; }
+.people-row__person:nth-child(6n) { --col: 5; }
+
+.people-row__scene {
+  --z: var(--close);
+  /* What is cut away at its left, and over it */
+  --cut-x: calc(var(--x) * var(--wide) - var(--own) / (2 * var(--z)));
+  --cut-y: calc(var(--y) * var(--high) - var(--high) / (2 * var(--z)));
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: var(--from);
+  width: var(--wide);
+  height: var(--high);
+  overflow: hidden;
+  background: var(--paper-3);
+  transform-origin: 0 0;
+  transform: translate(calc(-1 * var(--z) * var(--cut-x) - var(--from)), calc(-1 * var(--z) * var(--cut-y))) scale(var(--z));
+  clip-path: inset(
+    var(--cut-y) calc(var(--wide) - var(--cut-x) - var(--own) / var(--z)) calc(var(--high) - var(--cut-y) - var(--high) / var(--z)) var(--cut-x)
+    round calc(var(--r-md) / var(--z))
+  );
+  /* As it closes it stays over the others until it is back */
+  transition:
+    transform var(--opens) var(--ease-unfold),
+    clip-path var(--opens) var(--ease-unfold),
+    opacity var(--dur-slow) var(--ease-tone),
+    z-index 0s var(--opens);
+}
+
+.people-row__scene--wide > .photo {
+  width: 116%;
+  max-width: none;
+  margin-left: -16%;
+}
+
+.is-open > .people-row__scene {
+  z-index: 3;
+  transform: none;
+  clip-path: inset(0px 0px 0px 0px round var(--r-md));
+  transition-delay: 0s;
+}
+
+/* ---------- Its name, which is the button; the photograph is part of it ---------- */
+.people-row__name {
+  grid-row: 3;
+}
+
+.people-row__button {
+  display: grid;
+  width: 100%;
+  min-height: var(--tap);
+  align-items: start;
+  padding: 14px 6px 0 2px;
+  color: var(--section-ink);
+  text-align: left;
+  outline: none;
+}
+
+.people-row__button > * {
+  grid-area: 1 / 1;
+}
+
+.people-row__button::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: var(--r-md);
+}
+
+.is-open .people-row__button::before {
+  z-index: 4;
+  inset: 0 auto auto var(--from);
+  width: var(--wide);
+  height: var(--high);
+}
+
+.people-row__button:focus-visible::before {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.people-row__title {
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease-tone), opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.4);
+}
+
+.people-row__title .icon {
+  display: inline-block;
+  color: var(--section-accent);
+}
+
+@media (hover: hover) {
+  .people-row__button:hover .people-row__title {
+    color: var(--section-accent);
+  }
+}
+
+.is-open .people-row__title {
+  opacity: 0;
+  transition: opacity var(--dur-go) var(--ease-tone);
+}
+
+/* Open, its name stands large beside the scene; here is the way back */
+.people-row__close {
+  --pen: 18px;
+  margin-top: 5px;
+  color: var(--section-accent);
+  opacity: 0;
+  transition: opacity var(--dur-go) var(--ease-tone);
+}
+
+.is-open .people-row__close {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.45);
+}
+
+/* ---------- What it says ---------- */
+.people-row__said {
+  position: absolute;
+  top: 0;
+  left: calc((1 - var(--side)) * (var(--wide) + var(--beside)) - var(--step));
+  display: grid;
+  align-content: center;
+  gap: var(--section-text-gap);
+  width: calc(100cqw - var(--wide) - var(--beside));
+  height: var(--high);
+  color: var(--section-ink-2);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s var(--dur-go);
+}
+
+.people-row__large {
+  color: var(--section-ink);
+}
+
+.is-open > .people-row__said {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.45);
+}
+
+@media (min-width: 1000px) {
+  /* The others make room by their light */
+  .people-row__all[data-open] > .people-row__person:not(.is-open) > .people-row__scene {
+    opacity: 0;
+  }
+
+  .people-row__all[data-open] > .people-row__person:not(.is-open) .people-row__button::before {
+    inset: auto 0 0;
+    height: calc(100% - var(--high));
+  }
+}
+
+/* ---------- Two or three in a row: a scene fills it ----------
+   Its words come under it, and under those the names of the row, each at its place, so that any of the six can always be pressed. */
+@media (width < 1000px) {
+  .people-row__all {
+    --wide: 100cqw;
+    --n: 3;
+  }
+
+  .people-row__person {
+    --side: 0 !important;
+    padding-bottom: var(--section-flow-gap);
+  }
+
+  .people-row__person:nth-child(3n + 1) { --col: 0; }
+  .people-row__person:nth-child(3n + 2) { --col: 1; }
+  .people-row__person:nth-child(3n) { --col: 2; }
+
+  .people-row__scene {
+    --z: calc(var(--close) * 1.18);
+  }
+
+  .people-row__button::before {
+    bottom: var(--section-flow-gap);
+  }
+
+  .people-row__said {
+    left: calc(-1 * var(--step));
+    width: 100cqw;
+    height: auto;
+    align-content: start;
+    gap: 10px;
+    padding: 18px 2px 8px;
+  }
+
+  .is-open > .people-row__said {
+    position: relative;
+    grid-row: 2;
+  }
+}
+
+@media (width < 1000px) and (width > 700px) {
+  .is-in-its-3:not(.is-open) > .people-row__scene {
+    opacity: 0;
+    transition-delay: calc(var(--opens) * 0.7);
+    transition-duration: 0s;
+  }
+
+  .is-in-its-3:not(.is-open) .people-row__button::before {
+    inset: auto 0 0;
+    height: calc(var(--tap) + var(--section-flow-gap));
+  }
+}
+
+@media (width <= 700px) {
+  .people-row__all {
+    --n: 2;
+  }
+
+  .people-row__person:nth-child(odd) { --col: 0; }
+  .people-row__person:nth-child(even) { --col: 1; }
+
+  .is-in-its-2:not(.is-open) > .people-row__scene {
+    opacity: 0;
+    transition-delay: calc(var(--opens) * 0.7);
+    transition-duration: 0s;
+  }
+
+  .is-in-its-2:not(.is-open) .people-row__button::before {
+    inset: auto 0 0;
+    height: calc(var(--tap) + var(--section-flow-gap));
+  }
+}
+
+/* Reduced motion: the scene is there at once, and comes up by its light */
+@media (prefers-reduced-motion: reduce) {
+  .people-row__all {
+    --opens: 0s;
+  }
+
+  .is-open > .people-row__scene {
+    animation: people-row-lit var(--dur-slow) var(--ease-tone);
+  }
+}
+
+@keyframes people-row-lit {
+  from { opacity: 0; }
+}
+
+/* ---------- The video ---------- */
+.people-film {
+  max-width: 47rem;
+  margin: calc(var(--section-head-gap) * 1.3) auto 0;
+}
+
+.people-film__video {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+
+.people-film__watch {
+  margin-top: var(--section-title-gap);
+}
+
+/* Without script each says its words under its name */
+@media (scripting: none) {
+  .people-row__all {
+    --n: 2;
+    --wide: 100cqw;
+  }
+
+  .people-row__said {
+    position: static;
+    grid-row: 2;
+    width: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .people-row__name {
+    display: none;
+  }
+}

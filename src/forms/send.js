@@ -51,7 +51,7 @@ const SENDS = {
   join: pretend({ inviteUrl: PREVIEW_INVITE }),
   ask: pretend(),
   'mahashivratri-intent': pretend(),
-  // The Seva page's application, for any of its roles (playground/seva-page/given/apply.js)
+  // The Seva page's application, for any of its roles
   'seva-apply': pretend(),
   // The Donate page's gift (playground/donate-page/given/useGift.js). No payment is taken here
   donate: pretend(),

@@ -1,0 +1,17 @@
+# A SAMPLE, made up to try the page with. Take this file away, or write a real role in it and take out the line "sample: true".
+order: 50
+sample: true
+title: Gardener
+department: Ashram Hospitality
+line: Care for the ashram’s gardens and paths.
+time: Mornings, 3 hours a day
+where: ashram
+place: Dharamshala, Himachal Pradesh
+intro: Before the day begins, the garden is already awake. This seva keeps it so.
+does:
+  - Water, weed and plant with the garden team
+  - Keep the paths clean
+  - Bring in flowers for the sadhana hall
+requirements:
+  - No gardening experience is needed
+  - Happy to begin before sunrise

@@ -1,0 +1,13 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import SceneSheet from './SceneSheet.jsx';
+import { sceneSheet } from './scene-sheet.js';
+
+const { design, content, props } = await readSection(Astro, sceneSheet);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={sceneSheet} design={design} content={content} /> : <SceneSheet client:visible={NEAR} {...props} />}
+</div>

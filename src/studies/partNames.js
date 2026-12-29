@@ -7,6 +7,11 @@
 export const SECTIONS = {
   hero: 'Opening',
   satsanghero: 'Opening',
+  amonghero: 'Opening',
+  people: 'How it transforms',
+  scenesheet: 'Photograph and sheet',
+  ways: 'Three ways',
+  roles: 'Open roles',
   prose: 'The invitation',
   flow: 'The night’s hours',
   verse: 'Verse',

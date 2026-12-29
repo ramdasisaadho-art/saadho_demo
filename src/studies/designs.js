@@ -1,4 +1,6 @@
+import { AmongHero } from '#sections/AmongHero/AmongHero.jsx';
 import { ArticlesPage } from '#sections/Articles/ArticlesPage.jsx';
+import { ClosingAmong } from '#sections/Closing/ClosingAmong.jsx';
 import { ProgramClosing } from '#sections/Closing/ProgramClosing.jsx';
 import { FaqAsk } from '#sections/Faq/FaqAsk.jsx';
 import { FlowScenes } from '#sections/Flow/FlowScenes.jsx';
@@ -7,9 +9,12 @@ import { ProgramHero } from '#sections/Hero/ProgramHero.jsx';
 import { ListCarousel } from '#sections/List/ListCarousel.jsx';
 import { MantraMandala } from '#sections/Mantra/MantraMandala.jsx';
 import { ProcessLine } from '#sections/Process/ProcessLine.jsx';
+import { PeopleRow } from '#sections/People/PeopleRow.jsx';
 import { ProseShrine } from '#sections/Prose/ProseShrine.jsx';
 import { RelatedSheet } from '#sections/Related/RelatedSheet.jsx';
+import { RolesWall } from '#sections/Roles/RolesWall.jsx';
 import { SatsangHero } from '#sections/SatsangHero/SatsangHero.jsx';
+import { SceneSheet } from '#sections/SceneSheet/SceneSheet.jsx';
 import { ScheduleDays } from '#sections/Schedule/ScheduleDays.jsx';
 import { StepsVerses } from '#sections/Steps/StepsVerses.jsx';
 import { MoreYears } from '#sections/parts/list/more/MoreYears.jsx';
@@ -17,6 +22,7 @@ import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
+import { WaysBoard } from '#sections/Ways/WaysBoard.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
 import { BetweenDryAlternating } from './article/BetweenAlternating.jsx';
 import { BetweenPair } from './article/BetweenPair.jsx';
@@ -158,6 +164,11 @@ export const PICKED = {
   schedule: ScheduleDays,
   closing: ProgramClosing,
   satsanghero: SatsangHero,
+  amonghero: AmongHero,
+  people: PeopleRow,
+  scenesheet: SceneSheet,
+  ways: WaysBoard,
+  roles: RolesWall,
   talks: TalksPage,
   talk: TalkPage,
   articles: ArticlesPage,
@@ -571,5 +582,7 @@ export const STUDIES = {
     horizon: [ClosingHorizon],
     tiles: [ClosingTiles],
     facing: [ClosingFacing],
+    // A large line among a few of the page's photographs. Seva's own; it needs them
+    among: [ClosingAmong],
   },
 };
