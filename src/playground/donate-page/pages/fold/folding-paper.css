@@ -56,7 +56,7 @@
 .folding-paper__shade {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--pigment-umber) 26%, transparent);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pigment-umber) 8%, transparent), color-mix(in srgb, var(--pigment-umber) 20%, transparent));
   opacity: 0;
 }
 

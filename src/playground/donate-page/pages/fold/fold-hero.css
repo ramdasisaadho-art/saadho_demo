@@ -157,13 +157,13 @@
 
 @media (min-width: 900px) {
   .fold-hero__in {
-    --fold-over: 76px;
-    --fold-gap: 44px;
+    --fold-over: 64px;
+    --fold-gap: 48px;
     grid-template:
       'letter row' auto
       'letter ways' auto
       'letter words' 1fr
-      'letter note' auto / 384px minmax(0, 1fr);
+      'letter note' auto / 368px minmax(0, 1fr);
     column-gap: var(--fold-gap);
   }
 

@@ -3,6 +3,20 @@
   position: relative;
 }
 
+/* STOPGAP: the site's yes and no lie beside each other and break their words where there is no room for that. In a narrow leaf they stand under
+   one another. If this page is picked, that becomes a prop of TwoWords, and this goes */
+.fold-receipt .two-words__row {
+  white-space: nowrap;
+}
+
+@media (min-width: 961px) {
+  .fold-receipt .two-words__row {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+}
+
 .fold-receipt__fault,
 .fold-receipt__why.is-fault {
   color: var(--clay-500);

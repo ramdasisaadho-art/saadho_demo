@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AnsweredLine } from '#forms/AnsweredLine.jsx';
+import { PersonControl } from '#forms/fields/PersonControl.jsx';
 import { PersonFields } from '#forms/fields/PersonFields.jsx';
 import { PanelAction } from '#forms/PanelAction.jsx';
 import { UnfoldSheet } from '#forms/sheet/UnfoldSheet.jsx';
@@ -171,8 +172,8 @@ export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onS
           <div className="fold-form__foot">
             {showsDetails && (
               <div className="fold-form__pause">
-                <p className="t-highlight" data-rise>{prayer.pause}</p>
-                <p className="fold-form__note t-meta" data-rise>{form.note}</p>
+                <p className={inLeaves ? 't-highlight' : 't-statement-s'} data-rise>{prayer.pause}</p>
+                {inLeaves && <p className="fold-form__note t-meta" data-rise>{form.note}</p>}
               </div>
             )}
             {inLeaves && (
@@ -220,8 +221,17 @@ export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onS
                   </>
                 )}
                 <h3 className="fold-form__about t-heading" data-rise>{form.steps.details}</h3>
-                <PersonFields id={ID} content={form.person} {...gift.details} first={!inLeaves || gift.amount !== null} />
-                {!inLeaves && gift.receipt.isAsked && <FoldReceipt id={ID} form={form} gift={gift} controllerRef={controllerRef} />}
+                {inLeaves ? (
+                  <div className="fold-form__person">
+                    {gift.details.asks.map((key) => <PersonControl key={key} id={ID} field={key} content={form.person} {...gift.details} first={gift.amount !== null} />)}
+                  </div>
+                ) : (
+                  <>
+                    <PersonFields id={ID} content={form.person} {...gift.details} first />
+                    {gift.receipt.isAsked && <FoldReceipt id={ID} form={form} gift={gift} controllerRef={controllerRef} />}
+                    <p className="fold-form__note t-meta" data-rise>{form.note}</p>
+                  </>
+                )}
               </div>
             )}
             {inLeaves && (

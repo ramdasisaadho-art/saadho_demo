@@ -53,7 +53,7 @@
 
 @media (min-width: 900px) {
   .fold-letter {
-    --fold-pad: 44px;
+    --fold-pad: 36px;
   }
 
   .fold-letter__head {
