@@ -1,0 +1,13 @@
+/* A photograph in a group (CardsFrame.jsx) */
+:where(.dana-cards-frame) {
+  margin: 0;
+  min-width: 0;
+}
+
+.dana-cards-frame__photo {
+  height: var(--high, auto);
+  aspect-ratio: var(--shape, auto);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}

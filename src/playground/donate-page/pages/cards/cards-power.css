@@ -1,0 +1,209 @@
+/* The inner power of Dāna (CardsPower.jsx) */
+.dana-cards-power {
+  /* How far one goes along the photograph, how wide it is laid (its end, past the tents, is left out), and how high */
+  --way: 930px;
+  --way-photo: 1135px;
+  --way-h: 340px;
+  container-type: inline-size;
+  padding-block: var(--section-y);
+}
+
+.dana-cards-power__sanskrit {
+  color: var(--clay-600);
+}
+
+.dana-cards-power__eyebrow {
+  margin-block: var(--line-gap) var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.dana-cards-power__title {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.dana-cards-power__intro {
+  margin-block: var(--section-title-gap) var(--section-item-gap);
+  color: var(--ink-2);
+}
+
+/* The browser's own scroller, sideways only: a finger going down across it moves the page */
+.dana-cards-power__view {
+  position: relative;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.dana-cards-power__way {
+  position: relative;
+  width: max(100%, var(--way));
+  height: var(--way-h);
+  /* (hidden would make it the scroller its stops belong to) */
+  overflow: clip;
+  background: var(--paper-3);
+}
+
+.dana-cards-power__way > .photo {
+  width: max(100%, var(--way-photo));
+  max-width: none;
+}
+
+.dana-cards-power__stop {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * (max(100cqw, var(--way)) - 100cqw) / 3);
+  width: 1px;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* ---------- The four names, two and two, and under them the words of the one in front ---------- */
+.dana-cards-power__gifts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+}
+
+.dana-cards-power__gift {
+  display: contents;
+}
+
+.dana-cards-power__told {
+  display: none;
+}
+
+.dana-cards-power__to {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  min-height: var(--tap);
+  padding-block: 8px;
+  color: var(--ink-2);
+  text-align: start;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.dana-cards-power__hindi {
+  color: var(--clay-600);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.dana-cards-power__word {
+  padding-bottom: 5px;
+  background: var(--clay-stroke) 0 100% / 0% 6px no-repeat;
+  transition: background-size var(--dur-draw) var(--ease-calm);
+}
+
+.is-here .dana-cards-power__to {
+  color: var(--clay-600);
+}
+
+.is-here .dana-cards-power__word {
+  background-size: 100% 6px;
+}
+
+/* All four lie in one place, as high as the longest, so nothing under them moves */
+.dana-cards-power__text {
+  grid-area: 3 / 1 / 4 / 3;
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-quick);
+}
+
+.is-here > .dana-cards-power__text {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
+}
+
+@media (hover: hover) {
+  .dana-cards-power__to:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 640px) and (width < 1024px) {
+  .dana-cards-power__gifts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .dana-cards-power__text {
+    grid-area: 2 / 1 / 3 / 5;
+    max-width: var(--measure);
+  }
+}
+
+/* ---------- A laptop: all of it at once ---------- */
+@media (min-width: 1024px) {
+  .dana-cards-power {
+    --way: 0px;
+    --way-photo: 0px;
+    --way-h: clamp(380px, 37cqw, 560px);
+  }
+
+  .dana-cards-power__head {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 48px;
+    margin-bottom: var(--section-head-gap);
+  }
+
+  .dana-cards-power__intro {
+    margin: 0;
+  }
+
+  .dana-cards-power__stop {
+    display: none;
+  }
+
+  .dana-cards-power__gifts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(24px, 3cqw, 40px);
+    margin-top: var(--section-head-gap);
+  }
+
+  .dana-cards-power__gift {
+    display: block;
+  }
+
+  .dana-cards-power__to {
+    display: none;
+  }
+
+  .dana-cards-power__told {
+    display: grid;
+    gap: 4px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dana-cards-power__told .dana-cards-power__word {
+    padding: 0;
+    background: none;
+  }
+
+  .dana-cards-power__text {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Without script nobody can press a name: each says its words under it */
+@media (scripting: none) {
+  .dana-cards-power__gift {
+    display: block;
+  }
+
+  .dana-cards-power__text {
+    opacity: 1;
+    visibility: visible;
+  }
+}

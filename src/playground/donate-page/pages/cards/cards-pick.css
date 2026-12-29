@@ -1,0 +1,47 @@
+/* A few short answers (CardsPick.jsx) */
+.dana-cards-pick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dana-cards-pick--large {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dana-cards-pick__one {
+  min-height: var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+.dana-cards-pick--large > .dana-cards-pick__one {
+  min-height: 52px;
+}
+
+.dana-cards-pick__one:active {
+  transform: scale(calc(1 - 0.03 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) {
+  .dana-cards-pick__one:hover {
+    border-color: var(--ochre);
+  }
+}
+
+.dana-cards-pick__one[aria-pressed='true'] {
+  border-color: var(--ochre);
+  background: color-mix(in srgb, var(--ochre) 38%, var(--surface));
+}
+
+.dana-cards-pick__one:focus-visible {
+  border-radius: var(--r-sm);
+}

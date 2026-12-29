@@ -1,0 +1,107 @@
+/* The first screen (CardsHero.jsx) */
+.dana-cards-hero {
+  padding-top: calc(var(--nav-h) + 4px);
+}
+
+.dana-cards-hero__title {
+  /* On one line on the narrowest phone too: into the room at its right */
+  margin-right: calc(4px - var(--gutter));
+  color: var(--ink);
+}
+
+.dana-cards-hero__note {
+  color: var(--ink-3);
+}
+
+.dana-cards-hero__note--beside {
+  display: none;
+}
+
+/* The browser's own scroller, sideways only (useRow.js). The room over and under the cards is for their shadows */
+.dana-cards-hero__row {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 16px var(--gutter) 26px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+}
+
+/* The next one always peeps in */
+.dana-cards-hero__place {
+  flex: none;
+  width: min(100vw - 2 * var(--gutter) - 24px, 360px);
+  /* All of the first card is in sight over a phone's bars */
+  min-height: min(478px, 100svh - 150px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.dana-cards-hero__under {
+  margin-top: -14px;
+}
+
+.dana-cards-hero__facts {
+  margin-top: var(--section-text-gap);
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.dana-cards-hero__facts.is-here {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .dana-cards-hero {
+    padding-top: calc(var(--nav-h) + 8px);
+  }
+
+  .dana-cards-hero__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .dana-cards-hero__note--beside {
+    display: block;
+  }
+
+  .dana-cards-hero__under {
+    display: none;
+  }
+
+  .dana-cards-hero__row {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 14px;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-block: 20px 0;
+    overflow: visible;
+  }
+
+  .dana-cards-hero__place {
+    width: auto;
+    min-height: min(600px, 100svh - var(--nav-h) - 130px);
+  }
+}
+
+/* Four in a smaller window: two and two, each with its photograph beside its words, and the button has its room */
+@media (min-width: 1024px) and (width < 1130px) {
+  .dana-cards-hero__row[data-count='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dana-cards-hero__row[data-count='4'] > .dana-cards-hero__place {
+    min-height: 260px;
+  }
+}
+
+@media (scripting: none) {
+  .dana-cards-hero__facts {
+    opacity: 1;
+  }
+}

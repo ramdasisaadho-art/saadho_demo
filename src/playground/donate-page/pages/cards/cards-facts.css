@@ -1,0 +1,13 @@
+.dana-cards-facts__line {
+  color: var(--ink);
+}
+
+.dana-cards-facts__more {
+  margin-top: var(--line-gap);
+}
+
+/* As high as a finger, however small it looks */
+.dana-cards-facts__more > span {
+  min-height: var(--tap);
+  margin-block: -10px;
+}

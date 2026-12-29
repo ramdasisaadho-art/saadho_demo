@@ -1,0 +1,81 @@
+/* Giving each month (CardsNitya.jsx) */
+.dana-cards-nitya__night {
+  /* The night of the photograph itself, so that its sky goes on over it */
+  --night: color-mix(in srgb, var(--valley-night) 62%, var(--shade));
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--on-dark);
+}
+
+.dana-cards-nitya__photo {
+  --at: 60% 100%;
+  position: absolute;
+  inset: 150px 0 0;
+  mask-image: linear-gradient(transparent, #000 130px);
+}
+
+/* Where it is wider than high its walkers would come up into the words: it begins under them */
+@media (min-width: 480px) and (width < 640px) {
+  .dana-cards-nitya__photo {
+    --at: 60% 64%;
+    inset-block-start: 250px;
+  }
+}
+
+.dana-cards-nitya__sky {
+  position: relative;
+  min-height: 690px;
+  padding-top: var(--section-band-y);
+}
+
+.dana-cards-nitya__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ochre);
+}
+
+.dana-cards-nitya__title {
+  max-width: 11em;
+  margin-bottom: var(--section-title-gap);
+  text-wrap: balance;
+}
+
+.dana-cards-nitya__under {
+  padding-block: var(--section-item-gap) 0;
+}
+
+.dana-cards-nitya__text {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+@media (min-width: 640px) {
+  .dana-cards-nitya__photo {
+    --at: 60% 58%;
+    inset: 0 0 0 42%;
+    mask-image: linear-gradient(90deg, transparent, #000 160px);
+  }
+
+  .dana-cards-nitya__sky {
+    display: grid;
+    grid-template-columns: minmax(0, 40%);
+    align-items: center;
+    min-height: clamp(480px, 52vw, 640px);
+    padding-block: var(--section-band-y);
+  }
+}
+
+@media (min-width: 1024px) {
+  .dana-cards-nitya__under {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 64px;
+    padding-top: var(--section-head-gap);
+  }
+
+  .dana-cards-nitya__under > .dana-cards-buttons {
+    flex: none;
+    margin-top: 0;
+  }
+}
