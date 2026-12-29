@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="ink" x1="0" y1=".35" x2="1" y2=".6">
+      <stop stop-color="#d68b47"/><stop offset=".27" stop-color="#efad59"/><stop offset=".54" stop-color="#ffda8e"/><stop offset=".82" stop-color="#f6bb68"/><stop offset="1" stop-color="#ca773d"/>
+    </linearGradient>
+  </defs>
+  <!-- The wick bends back on itself. -->
+  <path fill="url(#ink)" d="M53 6C58 18 32 27 39 40L38 35Q40 44 51 46C43 39 48 34 54 25L52 30C57 24 61 15 53 6Z"/>
+  <path fill="#ffb54b" d="M53 45C66 40 63 31 59 25C61 35 50 38 53 45ZM36 33Q36 27 48 17Q39 27 36 33Z"/>
+  <!-- A loaded brush turns under the bowl and runs dry on the right. -->
+  <path fill="url(#ink)" fill-rule="evenodd" d="M6 49L15 55L12 51C29 62 49 73 79 57L74 61Q85 56 94 46Q91 53 84 59L90 55C80 69 62 78 47 77L54 76C34 79 16 66 6 49ZM13 56Q26 67 38 70Q23 65 13 56ZM61 72Q76 67 85 57Q74 67 61 72Z"/>
+  <path fill="#f3a74b" d="M10 56Q20 70 36 74Q19 68 10 56ZM40 78Q66 81 84 63Q69 75 52 77ZM79 67L89 56L88 59ZM22 54Q47 60 81 50L73 54L80 53C59 61 39 60 22 54Z"/>
+  <path fill="#ffdf99" d="M15 52Q35 57 58 55Q34 59 15 52ZM27 64Q40 71 61 67Q45 74 27 64ZM41 39Q37 33 51 22Q40 33 41 39ZM44 34Q44 31 53 21Z"/>
+  <path fill="#c37437" opacity=".68" d="M17 56Q38 71 58 66Q35 72 17 56ZM28 70Q44 76 62 72Q46 77 28 70ZM60 70Q73 66 81 59L74 65ZM32 57Q55 61 72 55Q55 62 32 57Z"/>
+  <path fill="#ffc775" d="M19 53Q32 54 43 54Q31 55 19 53ZM67 61Q81 56 89 50L83 55ZM19 66Q30 75 47 78Q32 77 19 66ZM58 77Q69 74 74 71L71 74ZM79 65Q86 58 93 50Q89 57 79 65Z"/>
+  <path fill="#ffc268" d="M23 85L37 82L33 81Q52 79 76 84L64 84L69 86L42 85L49 84ZM32 87L61 86L50 88Z"/>
+</svg>

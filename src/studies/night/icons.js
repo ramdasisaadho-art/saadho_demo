@@ -1,39 +1,12 @@
-import brass from '#studies/assets/marks/night/diya-brass.svg?url';
-import diyaClay from '#studies/assets/marks/night/diya-clay.svg?url';
-import hands from '#studies/assets/marks/night/diya-hands.svg?url';
-import hanging from '#studies/assets/marks/night/diya-hanging.svg?url';
-import floating from '#studies/assets/marks/night/diya-ripples.svg?url';
-import dancing from '#studies/assets/marks/night/flame-dancing.svg?url';
-import seed from '#studies/assets/marks/night/flame-seed.svg?url';
-import sunrise from '#studies/assets/marks/night/flame-sunrise.svg?url';
-import trident from '#studies/assets/marks/night/flame-trident.svg?url';
-import wind from '#studies/assets/marks/night/flame-wind.svg?url';
-import bud from '#studies/assets/marks/night/lotus-bud.svg?url';
-import moon from '#studies/assets/marks/night/lotus-moon.svg?url';
-import open from '#studies/assets/marks/night/lotus-open.svg?url';
-import lotusRipples from '#studies/assets/marks/night/lotus-ripples.svg?url';
-import rosette from '#studies/assets/marks/night/lotus-rosette.svg?url';
-import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
+import { FLAMES, PAINTED_ICONS } from '#components/icons/paintedIcons.js';
 
-/* Paintings under study, added to the site's own (icons/paintedIcons.js) on the study pages only.
-   One that is picked moves there, with its drawing. */
-Object.assign(PAINTED_ICONS, {
-  'diya-clay': diyaClay,
-  'lotus-ripples': lotusRipples,
-  'flame-seed': seed,
-  'diya-ripples': floating,
-  'diya-hands': hands,
-  'diya-brass': brass,
-  'diya-hanging': hanging,
-  'lotus-open': open,
-  'lotus-rosette': rosette,
-  'lotus-bud': bud,
-  'lotus-moon': moon,
-  'flame-dancing': dancing,
-  'flame-trident': trident,
-  'flame-wind': wind,
-  'flame-sunrise': sunrise,
-});
+/* On study pages each painting is named after its file. A picked drawing moves to
+   the site's icons with its entry in paintedIcons.js. */
+const drawings = import.meta.glob('../assets/marks/night/*.svg', { eager: true, query: '?url', import: 'default' });
+for (const [path, url] of Object.entries(drawings)) {
+  const name = path.split('/').pop().replace(/\.svg$/, '');
+  PAINTED_ICONS[name] = url;
+}
 
 /* The three places a section wears one: what of its content says which, and the choices, each the name
    the content would give. `original` is what the night was first drawn with: the brush's diya, the
@@ -52,6 +25,21 @@ const PLACES = {
     names: { brush: 'flame-brush', original: undefined, dancing: 'flame-dancing', seed: 'flame-seed', trident: 'flame-trident', wind: 'flame-wind', sunrise: 'flame-sunrise' },
   },
 };
+
+// A family may be chosen together in Ready looks, or one drawing at a time.
+// The lamp's small flame keeps its own breath, as on the page's painted diya.
+const lamps = {
+  ink: { left: '34%', top: '3%', right: '66%', bottom: '48%', wick: '51%' },
+  reed: { left: '34%', top: '6%', right: '63%', bottom: '47%', wick: '50%' },
+  wash: { left: '33%', top: '6%', right: '65%', bottom: '46%', wick: '50%' },
+  dawn: { left: '61%', top: '5%', right: '84%', bottom: '44%', wick: '68%' },
+};
+for (const [family, flame] of Object.entries(lamps)) {
+  FLAMES[`diya-${family}`] = flame;
+  for (const [place, { names }] of Object.entries(PLACES)) {
+    names[family] = `${place}-${family}`;
+  }
+}
 
 /** The places a section has, by the key of each in the address. */
 export function placesOf(kind, content) {

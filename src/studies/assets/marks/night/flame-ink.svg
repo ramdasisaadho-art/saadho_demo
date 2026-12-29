@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="ink" x1=".35" x2=".56" y2="1">
+      <stop stop-color="#cf813e"/><stop offset=".26" stop-color="#ffda90"/><stop offset=".56" stop-color="#eca458"/><stop offset=".8" stop-color="#ffcf7f"/><stop offset="1" stop-color="#d48142"/>
+    </linearGradient>
+  </defs>
+  <!-- A single turn, thin at the tip and broad through the middle. -->
+  <path fill="url(#ink)" fill-rule="evenodd" d="M50 5C58 24 19 39 25 65L25 57Q23 77 50 89L44 83L49 86C21 57 59 48 61 24L59 29Q63 15 50 5ZM28 60Q30 49 44 36Q29 48 28 60ZM37 67Q38 56 49 45Q37 54 37 67Z"/>
+  <path fill="#f6ab50" fill-rule="evenodd" d="M63 29C66 44 47 53 51 69L53 62Q52 69 56 74C54 65 63 59 67 52C77 67 65 80 54 88L62 85L59 88C81 79 89 53 63 29ZM75 55Q79 68 66 81Q81 68 75 55Z"/>
+  <path fill="#ffecba" d="M48 21Q45 29 31 43Q42 29 48 21ZM22 67Q16 50 40 32Q20 51 22 67ZM28 61Q30 70 35 75Q29 71 28 61ZM46 44L59 27Q55 38 46 44ZM67 36Q78 44 80 57Q75 43 67 36Z"/>
+  <path fill="#ea984a" d="M24 67Q29 80 44 88Q26 80 24 67ZM70 83Q80 73 81 64Q81 75 70 83Z"/>
+  <path fill="#ffda8e" d="M53 12C58 24 39 37 35 45Q61 22 53 12ZM43 82Q28 69 36 53Q31 68 43 82ZM33 60Q33 49 49 36Q35 49 33 60ZM55 61Q56 55 66 41Q64 48 55 61ZM65 81Q77 66 71 55Q73 67 65 81Z"/>
+  <path fill="#c47334" opacity=".63" d="M53 32Q37 47 33 57Q35 47 53 32ZM51 31Q59 20 55 12Q61 21 51 31ZM29 50Q21 65 36 77Q23 63 29 50ZM66 38Q66 46 54 57L62 46ZM67 45Q78 53 73 67Q76 54 67 45Z"/>
+</svg>

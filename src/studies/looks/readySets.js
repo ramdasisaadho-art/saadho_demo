@@ -11,7 +11,37 @@
             change, and a look keeps its look
   '/articles/' is every article, '/articles' only their list (kindOf).
 */
+// Keep the night and its paintings still while comparing the three drawings.
+const nightWith = (hand) =>
+  `theme=nightfall&marks=leaf-gold&icons=brush&tray=ink&hero=centred&prose=shrine&diya=${hand}&flow=scenes-photos&lotus=${hand}&flame=${hand}&daybreak=wide&verse=chant-waves-gold&related=sheet&process=line-misty&price=named&gallery=cards-paper&faq=ask-dark&closing=linga`;
+
 const READY_SETS = {
+  '/programs/mahashivratri': [
+    {
+      name: 'ink',
+      title: 'Ink brush',
+      about: 'Warm ink, a few dry edges and the wave from the Saadho lettering beneath the lotus.',
+      asks: nightWith('ink'),
+    },
+    {
+      name: 'reed',
+      title: 'Fine brush',
+      about: 'A lamp drawn in one arc. Open petals and a slender flame let the night show through.',
+      asks: nightWith('reed'),
+    },
+    {
+      name: 'wash',
+      title: 'Watercolour',
+      about: 'Translucent petals, a warm clay bowl and a drop of light inside the flame.',
+      asks: nightWith('wash'),
+    },
+    {
+      name: 'dawn',
+      title: 'First light',
+      about: 'The wick rests on the lip of the lamp. A lotus bud floats on water and the last mark is the rising sun.',
+      asks: nightWith('dawn'),
+    },
+  ],
   '/articles/': [
     {
       name: 'mist',

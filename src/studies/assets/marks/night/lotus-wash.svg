@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="petal" x1=".38" x2=".62" y2="1">
+      <stop stop-color="#fff0b9"/><stop offset=".49" stop-color="#ffc274"/><stop offset="1" stop-color="#ef7944"/>
+    </linearGradient>
+    <filter id="wash" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="3" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="paint"/>
+      <feColorMatrix in="paper" values="0 0 0 0 1  0 0 0 0 .94  0 0 0 0 .78  .95 0 0 0 -.38"/>
+      <feComposite in2="paint" operator="atop"/>
+    </filter>
+  </defs>
+  <g filter="url(#wash)">
+    <g fill="url(#petal)">
+      <path d="M50 12C65 32 61 45 50 61C37 44 37 27 50 12Z"/>
+      <path d="M10 32C34 35 39 49 46 69C28 66 17 57 10 32Z"/>
+      <path d="M90 30Q87 58 54 69Q63 38 90 30Z"/>
+    </g>
+    <path fill="#ffdb96" opacity=".68" d="M8 64Q26 63 49 75Q69 64 92 62Q76 80 51 79Q21 81 8 64Z"/>
+    <path fill="#fff3bf" opacity=".6" d="M50 14Q41 31 50 49Q54 32 50 14ZM13 35Q28 44 35 56Q20 48 13 35ZM83 36Q78 48 62 58Q71 43 83 36Z"/>
+  </g>
+</svg>
