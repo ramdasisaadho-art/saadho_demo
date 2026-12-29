@@ -1,0 +1,7 @@
+.dana-cards-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+  margin-top: var(--cta-gap-above);
+}

@@ -1,0 +1,129 @@
+/* The giving on the site's sheet (CardsForm.jsx). The sheet itself is forms/sheet: here is how wide it is, and the room it leaves for the photograph */
+#dana-cards-form {
+  /* A card that grows, and no sheet that catches air: its edges stay straight */
+  --hp-bow: 0;
+  --hp-radius: var(--r-md);
+  --hp-rise-at: 260ms;
+  --hp-rise-gap: 24ms;
+}
+
+/* (on its way back into the card no sign of the sheet is left on it) */
+#dana-cards-form#dana-cards-form:has(.is-done):has(.dana-cards-ground__card.is-here) {
+  --hp-signs: transparent;
+}
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  #dana-cards-form {
+    --hp-width: 980px;
+  }
+
+  #dana-cards-form:has(.is-done) {
+    --hp-beside: calc(var(--hp-w) * 0.5);
+  }
+}
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  #dana-cards-form:has(.is-done) {
+    --hp-over: min(330px, 44svh);
+    --hp-signs: var(--cream-light);
+  }
+}
+
+.dana-cards-form__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(36px, 5vw, 60px);
+}
+
+/* The next one, pale until its turn */
+.dana-cards-form__second {
+  position: relative;
+}
+
+.dana-cards-form__second::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(clamp(36px, 5vw, 60px) / -2);
+  width: 1px;
+  background: var(--line);
+}
+
+.dana-cards-form__second > * {
+  opacity: 0.42;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.dana-cards-form__second.is-lit > * {
+  opacity: 1;
+}
+
+.dana-cards-form__name {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ink);
+}
+
+.dana-cards-form__told {
+  margin-bottom: var(--section-title-gap);
+  color: var(--clay-600);
+}
+
+.dana-cards-form__gift {
+  flex: 1;
+  min-width: 0;
+}
+
+.dana-cards-form__foot--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 8px clamp(36px, 5vw, 60px);
+  padding-top: 10px;
+}
+
+.dana-cards-form__note {
+  color: var(--ink-3);
+}
+
+.panel-action + .dana-cards-form__note {
+  margin-top: 14px;
+}
+
+.dana-cards-form__pause {
+  margin-top: var(--section-flow-gap);
+  color: var(--ink);
+}
+
+.dana-cards-form__fault {
+  grid-column: 1 / -1;
+  margin-bottom: var(--line-gap);
+  color: var(--clay-500);
+}
+
+.dana-cards-form__thanks {
+  padding-bottom: 12px;
+}
+
+.dana-cards-form__done {
+  outline: none;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.dana-cards-form__text {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.dana-cards-form__cause {
+  margin-block: var(--section-text-gap) var(--line-gap);
+  color: var(--clay-600);
+}
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  .dana-cards-form__body.is-done {
+    display: grid;
+    align-items: center;
+    min-height: min(440px, 100svh - 180px);
+  }
+}

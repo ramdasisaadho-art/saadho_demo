@@ -1,0 +1,45 @@
+/* How far a row has come, and the next (CardsSteps.jsx) */
+.dana-cards-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+}
+
+.dana-cards-steps__beads {
+  display: flex;
+  gap: 10px;
+}
+
+.dana-cards-steps__bead {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--clay-600) 26%, transparent);
+}
+
+.dana-cards-steps__bead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ochre);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    scale var(--dur-draw) var(--ease);
+}
+
+.dana-cards-steps__bead[data-on]::before {
+  opacity: 1;
+  scale: 1.35;
+}
+
+/* With room for all of them side by side nothing is swiped */
+@media (min-width: 1024px), (scripting: none) {
+  .dana-cards-steps {
+    display: none;
+  }
+}

@@ -1,0 +1,4 @@
+/* The Donate page as cards one swipes (Cards.jsx) */
+.dana-cards {
+  overflow-x: clip;
+}

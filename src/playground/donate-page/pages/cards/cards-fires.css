@@ -1,0 +1,84 @@
+/* The five fires (CardsFires.jsx) */
+.dana-cards-fires__head {
+  max-width: 40rem;
+}
+
+.dana-cards-fires {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px 14px;
+}
+
+.dana-cards-fires__one {
+  --high: 170px;
+  grid-column: span 3;
+}
+
+.dana-cards-fires__one--sangha {
+  --high: 250px;
+  grid-column: 1 / -1;
+}
+
+/* Each row a little uneven, as in an album */
+.dana-cards-fires__one--guru,
+.dana-cards-fires__one--sadhana {
+  grid-column: span 4;
+}
+
+.dana-cards-fires__one--ishta,
+.dana-cards-fires__one--seva {
+  grid-column: span 2;
+}
+
+.dana-cards-fires__name {
+  margin-top: var(--line-gap);
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .dana-cards-fires__one {
+    --high: clamp(210px, 24vw, 300px);
+  }
+
+  .dana-cards-fires__one--sangha {
+    --high: clamp(320px, 38vw, 470px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .dana-cards-fires {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  .dana-cards-fires__one--sangha {
+    --high: 100%;
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / 8;
+    grid-row: 1 / 3;
+    /* (as high as the four beside it) */
+    contain: size;
+  }
+
+  .dana-cards-fires__one--sangha > .dana-cards-frame__photo {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .dana-cards-fires__one--ishta {
+    grid-column: 8 / 10;
+  }
+
+  .dana-cards-fires__one--guru {
+    grid-column: 10 / 13;
+  }
+
+  .dana-cards-fires__one--sadhana {
+    grid-column: 8 / 11;
+  }
+
+  .dana-cards-fires__one--seva {
+    grid-column: 11 / 13;
+  }
+}

@@ -1,0 +1,25 @@
+/* The extra grain (CardsGrain.jsx) */
+.dana-cards-grain {
+  padding-bottom: var(--section-y);
+}
+
+.dana-cards-grain__in {
+  display: grid;
+  gap: var(--section-flow-gap);
+}
+
+.dana-cards-grain__photo {
+  --shape: 1 / 1;
+}
+
+.dana-cards-grain__text {
+  color: var(--clay-600);
+}
+
+@media (min-width: 640px) {
+  .dana-cards-grain__in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+  }
+}

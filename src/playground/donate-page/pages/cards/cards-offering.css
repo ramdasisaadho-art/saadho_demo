@@ -1,0 +1,47 @@
+/* How much, and what for (CardsOffering.jsx) */
+.dana-cards-offering__tabs {
+  --tabs-gap: var(--form-row-gap);
+  --type-label-track: var(--type-label-track-tight);
+}
+
+.dana-cards-offering__tabs > .tabs__list {
+  width: 100%;
+}
+
+/* (the longer of the two in two lines, not in three) */
+.dana-cards-offering__tabs .tabs__tab {
+  padding-inline: 8px;
+}
+
+.dana-cards-offering__asks {
+  display: grid;
+  gap: var(--form-row-gap);
+}
+
+.dana-cards-offering__rupee {
+  flex: none;
+  margin-right: 8px;
+  color: var(--ink-2);
+}
+
+.dana-cards-offering__says {
+  color: var(--ink-3);
+}
+
+/* Right under what it is about */
+.dana-cards-offering__asks > .dana-cards-offering__says {
+  margin-top: calc(var(--line-gap) - var(--form-row-gap));
+}
+
+.dana-cards-offering__fault {
+  color: var(--clay-500);
+}
+
+.dana-cards-offering__name {
+  margin-bottom: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.dana-cards-offering__length > .dana-cards-offering__says {
+  margin-top: 10px;
+}

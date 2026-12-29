@@ -1,0 +1,97 @@
+/* A card of the first screen (CardsCard.jsx) */
+.dana-cards-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-md);
+}
+
+/* It takes what the words leave: all cards are as high as the one that says most */
+.dana-cards-card__photo {
+  position: relative;
+  flex: 1 1 0;
+  min-height: var(--card-photo, 176px);
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.dana-cards-card__photo > .photo {
+  position: absolute;
+  inset: 0;
+}
+
+.dana-cards-card__words {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+}
+
+.dana-cards-card__name {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.dana-cards-card__line {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.dana-cards-card__give {
+  width: 100%;
+  margin-top: var(--section-title-gap);
+}
+
+/* On a phone they stand under the row */
+.dana-cards-card__facts {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .dana-cards-card {
+    --card-photo: 190px;
+  }
+
+  .dana-cards-card__words {
+    padding: 20px 18px 18px;
+  }
+
+  .dana-cards-card__facts {
+    display: block;
+    margin-top: 12px;
+  }
+
+  .dana-cards-card__give {
+    margin-top: 24px;
+  }
+}
+
+/* Four side by side in a smaller window: the button's words keep air round them, and need no arrow for it */
+@media (min-width: 1024px) and (width < 1280px) {
+  .dana-cards-card__give {
+    --type-label-track: var(--type-label-track-tight);
+    padding-inline: 8px;
+  }
+
+  .dana-cards-card__give .icon-arrow {
+    display: none;
+  }
+}
+
+/* (cards-hero.css: two and two) */
+@media (min-width: 1024px) and (width < 1130px) {
+  .dana-cards-card--beside {
+    flex-direction: row;
+  }
+
+  .dana-cards-card--beside > .dana-cards-card__photo {
+    flex: 0 0 41%;
+  }
+
+  .dana-cards-card--beside > .dana-cards-card__words {
+    flex: 1;
+    justify-content: flex-end;
+  }
+}

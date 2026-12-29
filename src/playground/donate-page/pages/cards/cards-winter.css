@@ -1,0 +1,75 @@
+/* Winter Seva (CardsWinter.jsx) */
+.dana-cards-winter {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+.dana-cards-winter__large {
+  --shape: 1 / 1;
+}
+
+.dana-cards-winter__head {
+  margin-bottom: var(--section-text-gap);
+}
+
+.dana-cards-winter__facts {
+  color: var(--section-ink-2);
+}
+
+.dana-cards-winter__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dana-cards-winter__small {
+  --shape: 1 / 1;
+}
+
+.dana-cards-winter__name {
+  margin-top: 10px;
+  color: var(--section-ink);
+}
+
+.dana-cards-winter__text {
+  color: var(--section-ink-2);
+}
+
+@media (min-width: 640px) and (width < 1024px) {
+  .dana-cards-winter__large {
+    --shape: 16 / 9;
+  }
+
+  .dana-cards-winter__small {
+    --shape: 4 / 3;
+  }
+}
+
+/* The large one at the left, as high as all that stands beside it */
+@media (min-width: 1024px) {
+  .dana-cards-winter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 28px clamp(40px, 5vw, 72px);
+  }
+
+  .dana-cards-winter > :not(.dana-cards-winter__large) {
+    grid-column: 2;
+  }
+
+  .dana-cards-winter__large {
+    --shape: auto;
+    --high: 100%;
+    grid-row: 1 / 4;
+    /* (its own size is not to make the row higher) */
+    contain: size;
+  }
+
+  .dana-cards-winter__text {
+    grid-row: 2;
+  }
+
+  .dana-cards-winter__small {
+    --shape: 4 / 3;
+  }
+}

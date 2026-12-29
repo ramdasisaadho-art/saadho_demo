@@ -1,0 +1,107 @@
+/* Where an offering flows (CardsStreams.jsx) */
+.dana-cards-streams__head {
+  max-width: 40rem;
+}
+
+.dana-cards-streams__quote {
+  width: fit-content;
+  margin-block: var(--section-head-gap);
+  color: var(--clay-600);
+  text-wrap: balance;
+}
+
+.dana-cards-streams__name {
+  margin-bottom: var(--section-text-gap);
+  color: var(--clay-600);
+}
+
+/* The large one over the whole width, the small ones under it with their words beside them, now at the left and now at the right */
+.dana-cards-streams__items {
+  display: grid;
+  gap: var(--section-item-gap) 18px;
+}
+
+.dana-cards-streams__item {
+  --shape: 3 / 2;
+}
+
+.dana-cards-streams__title {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--ink);
+}
+
+.dana-cards-streams__text {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+@media (width < 1024px) {
+  .dana-cards-streams__item:not(:first-child) {
+    --shape: 5 / 6;
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .dana-cards-streams__item:nth-child(3) {
+    grid-template-columns: 6fr 5fr;
+  }
+
+  .dana-cards-streams__item:nth-child(3) > .dana-cards-frame__photo {
+    order: 1;
+  }
+
+  .dana-cards-streams__item:not(:first-child) .dana-cards-streams__title {
+    margin-top: 0;
+  }
+}
+
+/* On a tablet the small ones stand beside each other */
+@media (min-width: 640px) and (width < 1024px) {
+  .dana-cards-streams__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dana-cards-streams__item:first-child {
+    --shape: 2 / 1;
+    grid-column: 1 / -1;
+  }
+
+  .dana-cards-streams__items[data-count='2'] > .dana-cards-streams__item:last-child {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dana-cards-streams__quote {
+    margin: var(--section-y) auto;
+  }
+
+  .dana-cards-streams__item {
+    --shape: auto;
+    --high: clamp(300px, 31vw, 400px);
+  }
+
+  .dana-cards-streams__items {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .dana-cards-streams__items[data-count='2'] {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .dana-cards-streams__items[data-count='2'] > .dana-cards-streams__item {
+    --high: clamp(260px, 27vw, 350px);
+  }
+
+  /* The second group the other way round */
+  .dana-cards-streams__items[data-count='2'] > .dana-cards-streams__item:first-child {
+    order: 1;
+  }
+
+  .dana-cards-streams__items[data-count='2'] > .dana-cards-streams__item:first-child .dana-cards-streams__text {
+    max-width: 26em;
+  }
+}
