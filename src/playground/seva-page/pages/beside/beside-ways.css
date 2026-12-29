@@ -1,0 +1,29 @@
+/* Tan, man, dhan (BesideWays.jsx) */
+.seva-beside-ways__head {
+  margin-bottom: calc(var(--section-item-gap) * 1.25);
+}
+
+.seva-beside-ways {
+  display: grid;
+  gap: var(--section-item-gap);
+  margin-bottom: calc(var(--section-item-gap) * 1.25);
+}
+
+.seva-beside-ways__name {
+  text-wrap: balance;
+}
+
+.seva-beside-ways__word {
+  color: var(--clay-600);
+}
+
+.seva-beside-ways__text {
+  max-width: var(--measure);
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.seva-beside-ways__link {
+  align-items: center;
+  min-height: var(--tap);
+}

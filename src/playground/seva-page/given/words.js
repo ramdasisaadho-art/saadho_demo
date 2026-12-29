@@ -45,8 +45,8 @@ export const words = {
       { title: 'Freedom from the karmic loop', at: '17:28', text: '"Every desire creates a karmic loop", says Gurudev. In seva, you act without wanting anything back, not even praise or recognition. This is nishkama karma, desireless action. When action is free of desire, the entanglement behind it falls away.' },
       { title: 'Come closer to your Guru', at: '8:02', text: 'Through seva, you become part of the work your Guru is doing for the world. You begin to feel close to your sadhana, your Guru and the Divine.' },
     ],
-    // `at` of an item: the second of the video where Gurudev begins to speak of that point ('m:ss'), a DRAFT. Found by listening to the talk's
-    // transcript (content/transcripts); the transcript's lines have no finer time than their beginning, so four are a few seconds into a line.
+    // `at` of an item: the second of the video where Gurudev begins to speak of that point ('m:ss'), a DRAFT. Read from the talk's transcript
+    // (content/transcripts), not listened to; its lines have no finer time than their beginning, so four are set a few seconds into a line, by guess.
     // `playFrom`: read aloud by the button that plays the video from there, a DRAFT ({time} is the item's `at`)
     playFrom: 'Play from {time}',
     // A talk of the site (content/talks): Video.jsx draws its film, `href` leads to its page

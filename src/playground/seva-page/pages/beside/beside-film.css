@@ -1,0 +1,103 @@
+/* The video and the line under it (BesideFilm.jsx) */
+.seva-beside-film {
+  --frame-w: 100%;
+  position: relative;
+  display: grid;
+  align-content: center;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  transition:
+    background-color var(--dur-bloom) var(--ease-tone),
+    color var(--dur-slow) var(--ease-tone);
+}
+
+.seva-beside-film[data-on] {
+  background: var(--bark);
+  color: var(--on-dark);
+}
+
+.seva-beside-film__frame {
+  width: var(--frame-w);
+  margin-inline: auto;
+}
+
+.seva-beside-film__says {
+  font-variant-numeric: tabular-nums;
+}
+
+.seva-beside-film__link {
+  display: inline-block;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.seva-beside-film__watch {
+  margin-right: 4px;
+  color: var(--clay-600);
+}
+
+.seva-beside-film__at {
+  margin-right: 6px;
+  color: var(--ochre);
+}
+
+@media (hover: hover) {
+  .seva-beside-film__link:hover {
+    color: var(--clay-600);
+  }
+
+  .seva-beside-film[data-on] .seva-beside-film__link:hover {
+    color: var(--ochre);
+  }
+}
+
+/* ---------- On a phone: from edge to edge over the points, and with them once it is on ---------- */
+.seva-beside-part > .seva-beside-film {
+  /* On a low screen it leaves room for the words */
+  --frame-w: min(100%, 45svh * 16 / 9);
+  z-index: 2;
+
+  .talk-still {
+    border-radius: 0;
+  }
+}
+
+.seva-beside-part > .seva-beside-film .seva-beside-film__says {
+  padding: 9px var(--gutter);
+}
+
+.seva-beside-part > .seva-beside-film[data-stays] {
+  position: sticky;
+  top: var(--nav-h);
+}
+
+/* The words begin further from it than from a picture, which melts into them */
+.seva-beside-film + .seva-beside-part__words {
+  padding-top: var(--section-head-gap);
+}
+
+/* Its dark goes up behind the header */
+.seva-beside-part > .seva-beside-film::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: calc(var(--nav-h) + 1px);
+  background: var(--bark);
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.seva-beside-part > .seva-beside-film[data-on]::before {
+  opacity: 1;
+}
+
+/* ---------- In the pane ---------- */
+.seva-beside-pane .seva-beside-film {
+  --frame-w: calc(100% - 2 * var(--gutter));
+  height: 100%;
+  padding-top: var(--nav-h);
+}
+
+.seva-beside-pane .seva-beside-film__says {
+  width: var(--frame-w);
+  margin: 14px auto 0;
+}

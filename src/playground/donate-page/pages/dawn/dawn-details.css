@@ -1,0 +1,65 @@
+.dawn-details__fields {
+  margin-top: var(--section-title-gap);
+  text-align: left;
+}
+
+.dawn-details__given {
+  margin-bottom: var(--form-row-gap);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dawn-ring);
+}
+
+.dawn-details__chosen {
+  flex: 1;
+  color: var(--ink);
+}
+
+.dawn-details__receipt {
+  outline: none;
+}
+
+.dawn-details__more {
+  padding-top: var(--line-gap);
+}
+
+.dawn-details__more textarea {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}
+
+.dawn-details__why {
+  margin: 6px 0 var(--form-row-gap);
+  color: var(--ink-2);
+}
+
+.dawn-details__wrong {
+  color: var(--clay-500);
+}
+
+.dawn-details__failed {
+  margin-bottom: 12px;
+  color: var(--clay-600);
+}
+
+.dawn-details__note {
+  margin-top: 12px;
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* On the narrowest phone the two answers take the page's margin too, so that each stays on its line */
+@media (max-width: 374px) {
+  .dawn-details__receipt {
+    margin-right: -16px;
+  }
+}

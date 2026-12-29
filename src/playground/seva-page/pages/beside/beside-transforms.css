@@ -1,0 +1,109 @@
+/* How seva transforms you (BesideTransforms.jsx) */
+.seva-beside-points__head {
+  margin-bottom: calc(var(--section-item-gap) * 1.25);
+}
+
+.seva-beside-points {
+  /* Where the times stand, and the line of what was told */
+  --times: 76px;
+  --told: 0;
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+.seva-beside-point {
+  position: relative;
+  padding-left: var(--times);
+}
+
+.seva-beside-point__head {
+  position: relative;
+  color: var(--ink);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.seva-beside-point__play {
+  position: absolute;
+  top: calc((var(--type-heading-size) * var(--type-heading-lh) - var(--tap)) / 2);
+  left: calc(-1 * var(--times));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--times);
+  height: var(--tap);
+  color: var(--clay-600);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+/* The name can be pressed as well */
+.seva-beside-point__play::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * (100cqw - var(--times))) 0 0;
+}
+
+.seva-beside-points {
+  container-type: inline-size;
+}
+
+.seva-beside-point__play .play-icon {
+  flex: none;
+  width: 11px;
+  transition: translate var(--dur-release) var(--ease);
+}
+
+.seva-beside-point__text {
+  max-width: 32em;
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .seva-beside-point__play:hover {
+    color: var(--clay-700);
+  }
+
+  .seva-beside-point__play:hover .play-icon {
+    translate: calc(2px * var(--motion)) 0;
+  }
+
+  .seva-beside-point__head:has(.seva-beside-point__play:hover) {
+    color: var(--clay-600);
+  }
+}
+
+/* As he speaks the other points step back; stopped, all can be read again */
+.seva-beside-points[data-told]:is([data-is='plays'], [data-is='comes']) .seva-beside-point:not([data-now], :hover, :focus-within) :is(.seva-beside-point__head, .seva-beside-point__text, .seva-beside-point__play) {
+  color: var(--ink-3);
+}
+
+/* How far he has come in it: a line that goes down beside its words */
+.seva-beside-point::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--type-heading-size) * var(--type-heading-lh) + var(--line-gap) + 6px);
+  bottom: 6px;
+  left: 5px;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(var(--clay-600) 0 0) 0 0 / 100% calc(var(--told) * 100%) no-repeat color-mix(in srgb, var(--clay-600) 20%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.seva-beside-point[data-now]::before {
+  opacity: 1;
+}
+
+/* On its way, its sign says so */
+.seva-beside-points[data-is='comes'] .seva-beside-point[data-now] .play-icon {
+  animation: seva-beside-comes var(--dur-bloom) var(--ease-tone) var(--dur) infinite alternate;
+}
+
+@keyframes seva-beside-comes {
+  to {
+    opacity: 0.25;
+  }
+}

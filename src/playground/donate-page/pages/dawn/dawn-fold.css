@@ -1,0 +1,38 @@
+.dawn-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s linear var(--dur-fold);
+}
+
+.dawn-fold[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-go),
+    visibility 0s;
+}
+
+.dawn-fold__in {
+  min-height: 0;
+  /* Cut only up and down: a ring round a field may lie beside it */
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.dawn-fold:not([data-open]) .dawn-fold__in {
+  overflow-clip-margin: 0px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dawn-fold,
+  .dawn-fold[data-open] {
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}
