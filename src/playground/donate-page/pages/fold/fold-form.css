@@ -4,7 +4,7 @@
 }
 
 /* Room for three leaves: as wide as the page's column, so that it opens from where the letter lies, and only to the right */
-@media (min-width: 961px) {
+@media (min-width: 1120px) {
   #fold-form {
     --hp-width: var(--container);
     --hp-pad: 36px;
@@ -12,11 +12,13 @@
     --form-head-gap: 16px;
     --form-row-gap: 16px;
     --fold-one: 368px;
+    /* The middle one is never narrower than a field's name and what is wrong with it, on one line */
+    --fold-leaves: var(--fold-one) minmax(388px, 1.12fr) 1fr;
     padding-inline: var(--gutter);
   }
 }
 
-@media (min-width: 861px) and (max-width: 960px) {
+@media (min-width: 861px) and (max-width: 1119px) {
   #fold-form {
     --hp-width: 560px;
   }
@@ -36,7 +38,7 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: var(--fold-one) 1.12fr 1fr;
+  grid-template-columns: var(--fold-leaves);
   pointer-events: none;
   transition: opacity var(--dur-go) var(--ease-tone);
 }
@@ -120,10 +122,10 @@
   color: var(--ink);
 }
 
-@media (min-width: 961px) {
+@media (min-width: 1120px) {
   .fold-form {
     display: grid;
-    grid-template-columns: var(--fold-one) 1.12fr 1fr;
+    grid-template-columns: var(--fold-leaves);
     margin-inline: calc(-1 * var(--hp-pad));
   }
 
@@ -139,12 +141,13 @@
   }
 
   .fold-form__leaf:nth-child(2) {
-    padding-top: 4px;
+    padding: 4px 24px 0 32px;
   }
 
   /* Clear of the close button */
   .fold-form__leaf:nth-child(3) {
     padding-top: 34px;
+    padding-left: 28px;
   }
 
   /* One under another: here a name and what is missing beside it need all of a leaf's width */
@@ -197,7 +200,7 @@
   color: var(--ink-2);
 }
 
-@media (min-width: 961px) {
+@media (min-width: 1120px) {
   .fold-form__foot {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto 200px;

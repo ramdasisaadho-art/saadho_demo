@@ -9,7 +9,7 @@
   white-space: nowrap;
 }
 
-@media (min-width: 961px) {
+@media (min-width: 1120px) {
   .fold-receipt .two-words__row {
     flex-direction: column;
     gap: 0;

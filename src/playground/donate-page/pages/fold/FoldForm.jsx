@@ -18,23 +18,13 @@ import './fold-form.css';
 
 const ID = 'fold-form';
 /** Room for the three leaves beside each other (fold-form.css asks the same). */
-const LEAVES = '(min-width: 961px)';
+const LEAVES = '(min-width: 1120px)';
 
 /** Where `el` lay, seen from what it was there: their feet and their middles on one another. */
 const over = (el, was) => {
   const [a, b] = [rectOf(was), rectOf(el)];
   return { ...b, x: a.x + (a.w - b.w) / 2, y: a.y + a.h - b.h };
 };
-
-/**
- * STOPGAP: the sheet says "no paper" by a class, and React then writes all of them anew, without those its script has put there (the mist over the
- * page goes with them). They are put back in the same moment. Once UnfoldSheet.jsx says it by an attribute, as `data-wide`, this is only flushSync.
- */
-function flushKept(dialog, edit) {
-  const kept = [...dialog.classList].filter((name) => name !== 'hp--no-paper');
-  flushSync(edit);
-  dialog.classList.add(...kept);
-}
 
 /**
  * The letter, opened: the site's sheet with creases on it. With room, three leaves beside each other: the gift, who gives, the receipt; and one
@@ -116,7 +106,7 @@ export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onS
       await folding.current.lay(sheet.seen, columns);
       if (!isOpen()) return;
     }
-    await sheet.change(() => flushKept(sheet.dialog, () => setStage(isStill ? 'sealed' : 'folding')), { leaving: isStill ? sheet.lines : [] });
+    await sheet.change(() => flushSync(() => setStage(isStill ? 'sealed' : 'folding')), { leaving: isStill ? sheet.lines : [] });
     if (!isOpen()) return;
     thanksTitle.current.focus({ preventScroll: true });
     if (isStill) {
@@ -126,7 +116,7 @@ export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onS
     if (!(await folding.current.fold(rectOf(sealed.current))) || !isOpen()) return;
     setStage('laid');
     await folding.current.go();
-    if (isOpen()) flushKept(sheet.dialog, () => setStage('sealed'));
+    if (isOpen()) flushSync(() => setStage('sealed'));
   }
 
   /** Another offering: the seal goes, and the paper unfolds to an empty letter. */

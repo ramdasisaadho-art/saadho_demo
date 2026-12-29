@@ -3,12 +3,13 @@
   isolation: isolate;
   overflow: clip;
   background: var(--night-painted);
+  /* (a night section covers the seam above it with a line of its own dark, which shows over a photograph) */
+  box-shadow: none;
 }
 
 .fold-nitya__photo {
   position: absolute;
-  /* (a little over the top, or the dark shows as a line there where a screen rounds) */
-  inset: -1px 0 auto;
+  inset: 0 0 auto;
   z-index: -1;
   height: 440px;
   background: none;
