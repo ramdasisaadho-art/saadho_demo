@@ -7,7 +7,7 @@ import { litWhenLoaded } from '#components/arrive/litWhenLoaded.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { PaintedIcon } from '#components/icons/PaintedIcon.jsx';
-import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
+import { PAINTED_ICONS, PAINTED_SIZES } from '#components/icons/paintedIcons.js';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { NightPainting } from '#sections/parts/NightPainting.jsx';
@@ -60,7 +60,7 @@ import './flow-scenes.css';
  * has a dawn round it. The design sets the layout, how large the marks are and whether they stand alone.
  * Reduced motion: everything shown and lit, nothing travels.
  */
-export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false, iconScale, noRing }) {
+export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false, iconSize, noRing }) {
   const items = useRef([]);
   const marks = useRef([]);
   const reducedMotion = useReducedMotion();
@@ -86,7 +86,7 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments,
         icon && noRing && 'flow-scenes--bare',
         moments.some((m) => m.photos.length) && 'flow-scenes--photos',
       )}
-      style={{ '--coin-scale': iconScale }}
+      style={{ '--coin-scale': PAINTED_SIZES[iconSize] }}
     >
       <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" wide />
       <div className="flow-scenes__frame">

@@ -93,7 +93,7 @@ export function sectionGroups(choices, section, page, sections) {
     isShrine(content) && page.shrine,
     // The small drawings on the night: the section's content says which are its own
     ...places.map((place) => group(choices, { label: DRAWN[place], keys: [place], ...drawingsFor(place, content) })),
-    ...(places.length ? drawingOptions(kind).map((option) => group(choices, option)) : []),
+    ...(places.length ? drawingOptions(kind, content).map((option) => group(choices, option)) : []),
     kind === 'flow' && content.backdrop && page.daybreak,
     kind === 'process' && hasFigure(content) && page.price,
     kind === 'schedule' && page.tz,

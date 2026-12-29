@@ -42,6 +42,12 @@ const READY_SETS = {
       asks: nightWith('ink'),
     },
     {
+      name: 'painted',
+      title: 'Previous page · painted gold',
+      about: 'The earlier clay lamp and the full-size lotus and sunrise flame in glowing circles.',
+      asks: nightWith('brush'),
+    },
+    {
       name: 'reed',
       title: 'Fine brush',
       about: 'A lamp drawn in one arc. Open petals and a slender flame let the night show through.',

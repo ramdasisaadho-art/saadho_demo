@@ -1,6 +1,8 @@
-import diyaBrush from '#assets/icons/night/diya-brush.svg?url';
-import flameBrush from '#assets/icons/night/flame-brush.svg?url';
-import lotusBrush from '#assets/icons/night/lotus-brush.svg?url';
+import diyaInk from '#assets/icons/night/diya-ink.svg?url';
+import flameInk from '#assets/icons/night/flame-ink.svg?url';
+import lotusInk from '#assets/icons/night/lotus-ink.svg?url';
+
+export const PAINTED_SIZES = { full: 1, small: 0.72, tiny: 0.56 };
 
 /**
  * Small paintings in colours of their own, for the dark: what PaintedIcon draws, by the name a page
@@ -8,12 +10,9 @@ import lotusBrush from '#assets/icons/night/lotus-brush.svg?url';
  * studied in src/studies/night/icons.js.
  */
 export const PAINTED_ICONS = {
-  // A clay lamp with a tall, cupped flame
-  'diya-brush': diyaBrush,
-  // A lotus open on the water, a drop of light over it
-  'lotus-brush': lotusBrush,
-  // Two tongues of flame round the rising sun
-  'flame-brush': flameBrush,
+  'diya-ink': diyaInk,
+  'lotus-ink': lotusInk,
+  'flame-ink': flameInk,
 };
 
 /**
@@ -21,5 +20,5 @@ export const PAINTED_ICONS = {
  * artboard, so that it can be lit after its bowl and move by itself (BurningLamp). `wick`: the middle of its foot.
  */
 export const FLAMES = {
-  'diya-brush': { left: '24%', top: '3%', right: '75%', bottom: '50.4%', wick: '49%' },
+  'diya-ink': { left: '34%', top: '3%', right: '66%', bottom: '48%', wick: '51%' },
 };

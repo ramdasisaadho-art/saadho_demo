@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import { BAR_ICONS } from '#components/icons/barIcons.js';
-import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
+import { PAINTED_ICONS, PAINTED_SIZES } from '#components/icons/paintedIcons.js';
 import { paintingNamed, photoNamed, picturesIn } from '#lib/images.js';
 import { toLines } from '#lib/readSection.js';
 
@@ -17,17 +17,21 @@ export const flow = {
     icon: z.enum([...Object.keys(BAR_ICONS), ...Object.keys(PAINTED_ICONS)]).optional(),
     // A small painting for the last moment; left out, the flame of the page's marks
     lastIcon: z.enum(Object.keys(PAINTED_ICONS)).optional(),
+    iconSize: z.enum(Object.keys(PAINTED_SIZES)).optional(),
+    noRing: z.boolean().optional(),
     painting: z.string().optional(),
   },
   // A moment's <Painting> glows beside it in a design that draws scenes
   holds: { opening: Infinity, items: 1, itemParts: { Photo: Infinity, Painting: 1 } },
-  async read({ opening, items }, { icon, lastIcon, painting }) {
+  async read({ opening, items }, { icon, lastIcon, iconSize, noRing, painting }) {
     if (!items.length) throw new Error('needs a moment: a line that starts with ###');
     if (lastIcon && !icon) throw new Error('has lastIcon="…", which goes with icon="…", the drawing of the other moments');
     return {
       intro: toLines(opening),
       icon,
       lastIcon,
+      iconSize,
+      noRing,
       moments: await Promise.all(
         items.map(async (m) => ({
           name: m.text,

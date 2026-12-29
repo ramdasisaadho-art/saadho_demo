@@ -1,6 +1,6 @@
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
-import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
+import { PAINTED_ICONS, PAINTED_SIZES } from '#components/icons/paintedIcons.js';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { TitleMark } from '#sections/parts/TitleMark.jsx';
@@ -16,14 +16,14 @@ import './prose-shrine.css';
  * his words burns (LampVoice), the painting fades into the dark before the flame.
  * Without a backdrop it is the letter alone. `wide`: our words run on his wider measure.
  */
-export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop, iconScale }) {
+export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop, iconSize }) {
   return (
     <Section
       id={id}
       surface="night"
       column={false}
       className={cx('prose-shrine', wide && 'prose-shrine--wide', backdrop && 'prose-shrine--painted')}
-      style={{ '--night-painted': backdrop?.night, '--diya-scale': iconScale }}
+      style={{ '--night-painted': backdrop?.night, '--diya-scale': PAINTED_SIZES[iconSize] }}
     >
       <SectionHead
         className="prose-shrine__head"

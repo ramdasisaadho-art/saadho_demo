@@ -16,7 +16,7 @@ const rows = [
 const Gold = () => (
   <div className="night-icons">
     <div className="night-icons__gold" aria-label="Diya, lotus and sunrise flame" role="img">
-      {['diya-brush', 'lotus-brush', 'flame-brush'].map((name) => (
+      {['diya-ink', 'lotus-ink', 'flame-ink'].map((name) => (
         <PaintedIcon key={name} name={name} className="night-icons__painting" />
       ))}
     </div>

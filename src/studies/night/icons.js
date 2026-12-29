@@ -1,4 +1,4 @@
-import { FLAMES, PAINTED_ICONS } from '#components/icons/paintedIcons.js';
+import { FLAMES, PAINTED_ICONS, PAINTED_SIZES } from '#components/icons/paintedIcons.js';
 
 /* On study pages each painting is named after its file. A picked drawing moves to
    the site's icons with its entry in paintedIcons.js. */
@@ -28,14 +28,13 @@ const PLACES = {
 
 // A family may be chosen together in Ready looks, or one drawing at a time.
 // The lamp's small flame keeps its own breath, as on the page's painted diya.
-const lamps = {
-  ink: { left: '34%', top: '3%', right: '66%', bottom: '48%', wick: '51%' },
-  reed: { left: '34%', top: '6%', right: '63%', bottom: '47%', wick: '50%' },
-  wash: { left: '33%', top: '6%', right: '65%', bottom: '46%', wick: '50%' },
-  dawn: { left: '61%', top: '5%', right: '84%', bottom: '44%', wick: '68%' },
-};
-for (const [family, flame] of Object.entries(lamps)) {
-  FLAMES[`diya-${family}`] = flame;
+Object.assign(FLAMES, {
+  'diya-brush': { left: '24%', top: '3%', right: '75%', bottom: '50.4%', wick: '49%' },
+  'diya-reed': { left: '34%', top: '6%', right: '63%', bottom: '47%', wick: '50%' },
+  'diya-wash': { left: '33%', top: '6%', right: '65%', bottom: '46%', wick: '50%' },
+  'diya-dawn': { left: '61%', top: '5%', right: '84%', bottom: '44%', wick: '68%' },
+});
+for (const family of ['ink', 'reed', 'wash', 'dawn']) {
   for (const [place, { names }] of Object.entries(PLACES)) {
     names[family] = `${place}-${family}`;
   }
@@ -59,13 +58,12 @@ export function drawingsFor(place, content) {
 }
 
 // Size and frame stay independent of the hand so the same details can be compared.
-const SCALES = { full: 1, small: 0.72, tiny: 0.56 };
 const sizeKey = (kind) => kind === 'prose' ? 'diya-size' : 'marker-size';
 
-export function drawingOptions(kind) {
-  const size = { label: kind === 'prose' ? 'Diya size' : 'Marker size', keys: [sizeKey(kind)], names: Object.keys(SCALES), own: 'full' };
+export function drawingOptions(kind, content) {
+  const size = { label: kind === 'prose' ? 'Diya size' : 'Marker size', keys: [sizeKey(kind)], names: Object.keys(PAINTED_SIZES), own: content.iconSize ?? 'full' };
   if (kind === 'prose') return [size];
-  return [size, { label: 'Frame', keys: ['frame'], names: ['ring', 'bare'], own: 'ring', labels: { ring: 'Circle', bare: 'No circle' } }];
+  return [size, { label: 'Frame', keys: ['frame'], names: ['ring', 'bare'], own: content.noRing ? 'bare' : 'ring', labels: { ring: 'Circle', bare: 'No circle' } }];
 }
 
 /** A section's content with the drawings chosen in place of its own. groups: its menu's (choiceGroups.js) */
@@ -77,7 +75,8 @@ export function redrawn(kind, content, groups) {
     .filter(([, group]) => group.current !== group.own)
     .map(([{ says, names }, group]) => [says, names[group.current]]);
   const scale = groups.find((g) => g.key === sizeKey(kind));
-  if (scale && scale.current !== scale.own) changed.push(['iconScale', SCALES[scale.current]]);
-  if (groups.some((g) => g.key === 'frame' && g.current === 'bare')) changed.push(['noRing', true]);
+  if (scale && scale.current !== scale.own) changed.push(['iconSize', scale.current]);
+  const frame = groups.find((g) => g.key === 'frame');
+  if (frame && frame.current !== frame.own) changed.push(['noRing', frame.current === 'bare']);
   return changed.length ? { ...content, ...Object.fromEntries(changed) } : content;
 }
