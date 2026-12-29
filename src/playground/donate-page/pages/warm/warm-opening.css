@@ -11,6 +11,22 @@
   --fade-bottom: 0.24;
 }
 
+.warm-first [data-key='food'] {
+  --wide: 106cqw;
+  --left: -2cqw;
+  --top: calc(-0.07 * var(--wide));
+  --fade-left: 0.05;
+  --fade-bottom: 0.3;
+}
+
+.warm-first [data-key='circle'] {
+  --wide: 113cqw;
+  --left: -12cqw;
+  --fade-left: 0.14;
+  --fade-top: 0.08;
+  --fade-bottom: 0.34;
+}
+
 .warm-first [data-key='caps'] {
   --wide: 102cqw;
   --left: -1cqw;
@@ -34,6 +50,22 @@
     --top: calc(-0.056 * var(--wide));
     --fade-left: 0.36;
     --fade-bottom: 0.26;
+  }
+
+  .warm-first [data-key='food'] {
+    --wide: max(59cqw, 101cqh);
+    --left: 41.5cqw;
+    --top: 0px;
+    --fade-left: 0.14;
+    --fade-bottom: 0.2;
+  }
+
+  .warm-first [data-key='circle'] {
+    --wide: max(64cqw, 104cqh);
+    --left: 36cqw;
+    --top: calc(-0.02 * var(--wide));
+    --fade-left: 0.18;
+    --fade-bottom: 0.3;
   }
 
   .warm-first [data-key='caps'] {

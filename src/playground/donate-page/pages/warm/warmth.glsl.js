@@ -101,7 +101,10 @@ void main() {
   float wash = smoothstep(.02, .86, hush);
   vec3 ink = mix(vec3(.36, .33, .32), paper.rgb, .1 + .9 * wash) + (texture(air, cloth * 9.).a - .5) * .03;
   float wet = heat * (1. - heat) * 4.;
-  vec3 laid = mix(ink, mix(own, paper.rgb * (.35 + .65 * own), .1), smoothstep(.05, .95, heat));
+  // (what is white in the photograph is the paper itself)
+  float white = smoothstep(.5, .8, round) * (1. - smoothstep(.05, .2, max(near.r, max(near.g, near.b)) - min(near.r, min(near.g, near.b))));
+  vec3 bare = paper.rgb * min(1., .28 + .92 * lit);
+  vec3 laid = mix(ink, mix(own, bare, .06 + .8 * white), smoothstep(.05, .95, heat));
   laid *= 1. - (1. - own) * wet * .16;
   o = mix(o, laid, paper.a);
 

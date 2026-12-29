@@ -76,6 +76,30 @@ const PHOTOS = {
     first: { from: [[600, 770, 40]], speed: { hand: 1.2, bag: 1, dress: 0.95, face: 1.6, hair: 1.1, giver: 0.3, else: 0.1 }, far: 'hair' },
     whole: ['giver', 'dress', 'hair', 'face', 'bag', 'hand'],
   },
+  // The meal is served: from the two hands that serve, with the food over the leaves
+  food: {
+    file: 'assets/photos/sangha/food-seva.jpg',
+    outlines: {
+      far: [[388, 201], [403, 108], [542, 108], [697, 39], [775, 93], [790, 232], [635, 302], [512, 279]],
+      leaf: [[-23, 682], [0, 589], [124, 558], [233, 511], [295, 534], [357, 558], [419, 666], [496, 744], [496, 821], [295, 883], [233, 917], [24, 821]],
+      pots: [[357, 449], [434, 400], [589, 410], [759, 434], [914, 511], [891, 666], [775, 697], [736, 821], [620, 852], [481, 821], [473, 666], [364, 620]],
+      ladle: [[287, 387], [313, 406], [186, 620], [148, 647], [109, 589], [132, 534], [178, 534]],
+      hands: [[279, 387], [310, 271], [434, 225], [465, 108], [558, 116], [496, 279], [388, 356], [318, 403]],
+      other: [[589, 387], [612, 248], [697, 139], [759, 116], [775, 201], [728, 325], [666, 364]],
+    },
+    first: { from: [[320, 330, 30], [620, 330, 26]], speed: { hands: 1.2, other: 1.2, ladle: 1.6, leaf: 1.1, pots: 0.95, far: 0.8, else: 0.4 }, reach: 0.86 },
+    whole: ['hands', 'other', 'leaf', 'pots'],
+  },
+  // The circle round the fire: out of the fire along the arms, into every face
+  circle: {
+    file: 'assets/photos/sangha/fire-circle.jpg',
+    outlines: {
+      people: [[96, 77], [179, 51], [230, 103], [307, 205], [397, 64], [473, 64], [525, 83], [601, 83], [678, 26], [742, 77], [768, 167], [819, 135], [877, 160], [921, 211], [1011, 211], [1062, 307], [1081, 435], [1171, 448], [1171, 1037], [1152, 1165], [64, 1165], [32, 909], [89, 717], [134, 576], [198, 423], [192, 307], [96, 282]],
+      fire: [[525, 461], [614, 352], [672, 365], [685, 487], [697, 563], [537, 570]],
+    },
+    first: { from: ['fire'], speed: { fire: 1.3, people: 1, else: 0.12 }, far: 'people' },
+    whole: ['people', 'fire'],
+  },
   // Caps by the road: out of the hands, to the two children and the one who gives, then the road
   caps: {
     file: 'assets/photos/seva/kit-caps.jpg',

@@ -7,6 +7,8 @@ export default {
   names: {
     grain: 'A word that gives itself away',
     warm: 'Cold to warm',
+    'warm-food': 'Colour on paper: the meal is served',
+    'warm-circle': 'Colour on paper: the circle round the fire',
     'warm-gift': 'Cold to warm: a gift from hand to hand',
     'warm-caps': 'Colour on paper: caps by the road',
     'warm-hands': 'Colour on paper: folded hands',
@@ -27,6 +29,8 @@ export default {
   notes: {
     grain: 'Golden rice falls onto red cloth and lies there as दान. A few grains always leave the word, and new ones come. Go through it with a finger; then give, and watch what the rice does with your name. Only the opening, the inner power and the giving are here.',
     warm: 'Two people sit in blue winter light. Warmth spreads from the hand that lays the shawl. Touch the picture with a finger, and scroll down to see the warmth come back to the one who gives. Only the opening, the inner power and the giving are here.',
+    'warm-food': 'Hands serve dal and rice onto a leaf, first as a pale wash on our cream paper. Colour begins at the hands and goes with the food over the leaves; the white cloth is the paper itself. Only the first screen is here, and its button doesn’t open yet.',
+    'warm-circle': 'People reach into the fire together, first as a pale wash on our cream paper. Colour goes out of the fire, along their arms and into every face; what lies outside the circle stays pale. Only the first screen is here, and its button doesn’t open yet.',
     'warm-gift': 'A volunteer holds out a bag of woollens, and a girl looks up, smiling. Warmth begins in the giving hand, goes over the bag and up into her smile. Only the first screen is here, and its button doesn’t open yet.',
     'warm-caps': 'The photograph stands pale on our cream paper, like a wash of ink. Colour goes out from the hands, as watercolour does on wet paper, until the picture is whole. Only the first screen is here, and its button doesn’t open yet.',
     'warm-hands': 'Gurudev with folded hands, first as a pale wash on paper. Colour begins in his hands and goes into the shawl, the leaves and the marigolds. Only the first screen is here, and its button doesn’t open yet.',
