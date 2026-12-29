@@ -23,6 +23,9 @@ import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { WaysBoard } from '#sections/Ways/WaysBoard.jsx';
+import { WordsFoot } from './amonghero/WordsFoot.jsx';
+import { WordsGold } from './amonghero/WordsGold.jsx';
+import { WordsLarge } from './amonghero/WordsLarge.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
 import { BetweenDryAlternating } from './article/BetweenAlternating.jsx';
 import { BetweenPair } from './article/BetweenPair.jsx';
@@ -573,6 +576,15 @@ export const STUDIES = {
   faq: {
     // The questions on the sand
     ask: [FaqAsk],
+  },
+  // The words of Seva's first screen: { Words }, given what src/sections/AmongHero/FirstWords.jsx says. The photograph is the same in all of them
+  amonghero: {
+    // As the program pages have it: the title beside her face, what seva is in gold under it, and the words come into focus one after another
+    gold: [AmongHero, { Words: WordsGold }],
+    // All of it low, along one long brush stroke, so that the photograph is free. The title lights up as the stroke is drawn under it
+    foot: [AmongHero, { Words: WordsFoot }],
+    // “Volunteer” very large at the height of her eyes, “with Saadho” in gold under it, and the rest at the foot. The large word settles in one breath
+    large: [AmongHero, { Words: WordsLarge }],
   },
   closing: {
     // Gurudev's words large under the lit flame (word); the invitation on a sheet lit from its head
