@@ -45,6 +45,11 @@
   text-wrap: balance;
 }
 
+/* (A box, so that it can move as it comes: article-comes.css) */
+:where(.article-name) {
+  display: block;
+}
+
 .article-text h2 {
   --type-heading-size: var(--type-read-heading-size);
   --type-heading-lh: var(--type-heading-l-lh);

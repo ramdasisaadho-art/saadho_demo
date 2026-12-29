@@ -22,6 +22,10 @@
   display: inline;
 }
 
+[data-article-headings='run-in'] .article-text > :is(h2, h3):has(+ p) > .article-name {
+  display: inline;
+}
+
 /* What is inline has no room over it: the place between the parts, a block in it, keeps that, and parts one paragraph from the next */
 [data-article-headings='run-in'] .article-text > * + h3:has(+ p) > .article-between,
 [data-article-headings='run-in'] .article-text:not(:has(> h3)) > * + h2:has(+ p) > .article-between {

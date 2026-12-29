@@ -1,4 +1,4 @@
-import { ms, token } from '#lib/motion.js';
+import { drawn, ms, token } from '#lib/motion.js';
 import { beStill, hurry, isStill, onItsWay } from './onItsWay.js';
 import './arrive.css';
 
@@ -16,6 +16,10 @@ import './arrive.css';
         <p data-lights="1">…</p>            and this one step later
       </div>
     </li>
+
+  Words that stay still, and only something at them is painted (the leaf before a line of a list, the colour under a word): arrivesPainted(el).
+  While it waits it says data-below="paint". Its own sheet says how it looks until then, without a transition, and as that goes its own
+  transitions bring it, before it, after it or in it. Nobody waits for those, so they keep their pace, whatever comes with them.
 
   In React it is the thing's ref (one that has a ref of its own calls it in an effect: useLayoutEffect(() => arrives(card.current), [])).
   It gives back what ends it. How far a thing rises: --arrive-rise.
@@ -51,6 +55,8 @@ const PUT_IN = 0.6;
 const waiting = new Set();
 // Those that were put in where one looks (arrivesHere)
 const here = new WeakSet();
+// Those of which only something at the words is painted (arrivesPainted)
+const painted = new WeakSet();
 let watcher = null;
 let cameAt = -Infinity;
 // How far one has gone just now, and when that was
@@ -61,14 +67,36 @@ const flies = () => goneBy(performance.now()) > window.innerHeight * A_LEAP;
 
 function waits(el) {
   waiting.add(el);
-  el.dataset.below = el.querySelector('[data-lights], [data-rises]') ? 'parts' : 'whole';
+  el.dataset.below = painted.has(el) ? 'paint' : el.querySelector('[data-lights], [data-rises]') ? 'parts' : 'whole';
 }
 
 /** It waits no longer. */
-function isThere(el) {
+function waitsNoMore(el) {
   watcher.unobserve(el);
   waiting.delete(el);
   delete el.dataset.below;
+}
+
+/** …and is there at once. */
+function isThere(el) {
+  if (el.dataset.below === 'paint') {
+    // (without its own transitions: styles/base.css, "Arrived unseen")
+    el.dataset.arrived = 'still';
+    drawn().then(() => delete el.dataset.arrived);
+  }
+  waitsNoMore(el);
+}
+
+/** What its sheet has for it begins. after: as comes() has it */
+function isPainted(el, after) {
+  waitsNoMore(el);
+  const waitsFor = after * ms('--stagger') * STEP;
+  for (const one of el.getAnimations({ subtree: true })) {
+    // (what was under way in it before is not of this)
+    if (!one.pending) continue;
+    if (waitsFor) one.effect.updateTiming({ delay: one.effect.getTiming().delay + waitsFor });
+    onItsWay(one);
+  }
 }
 
 /** It comes, from where it waits (arrive.css). after: how many steps it waits for those before it; pace: 1, or less for one who hurries */
@@ -80,7 +108,7 @@ function comes(el, after, pace) {
   const duration = ms('--dur-slow') * pace;
   const step = ms('--stagger') * STEP * pace;
   const runs = (part, frames, steps, easing) => onItsWay(part.animate(frames, { duration, delay: steps * step, easing: token(easing), fill: 'backwards' }));
-  isThere(el);
+  waitsNoMore(el);
   moves.forEach((part, i) => runs(part, { translate: [from[i], 'none'] }, after, '--ease'));
   lights.forEach((part) => runs(part, { opacity: [0, 1] }, after + (Number(part.dataset.lights) || 0), '--ease-tone'));
 }
@@ -100,12 +128,20 @@ function noticed(entries) {
   const far = reached.filter(({ at }) => at.top < window.innerHeight * (1 - A_LEAP));
   const leapt = isStill() || flies() || far.some(({ target }) => !here.has(target));
   const now = performance.now();
-  const pace = Math.max(QUICKEST, Math.min(far.length ? PUT_IN : 1, (now - cameAt) / AT_EASE_MS));
-  cameAt = now;
+  let pace = 1;
+  if (reached.some(({ target }) => !painted.has(target))) {
+    pace = Math.max(QUICKEST, Math.min(far.length ? PUT_IN : 1, (now - cameAt) / AT_EASE_MS));
+    cameAt = now;
+  }
   if (pace < 1) hurry(1 / pace);
   reached
     .sort((a, b) => a.at.top - b.at.top || a.at.left - b.at.left)
-    .forEach(({ target }, i) => (leapt || target.contains(document.activeElement) ? isThere(target) : comes(target, Math.min(i, AT_MOST), pace)));
+    .forEach(({ target }, i) => {
+      const after = Math.min(i, AT_MOST);
+      if (leapt || target.contains(document.activeElement)) isThere(target);
+      else if (painted.has(target)) isPainted(target, after);
+      else comes(target, after, pace);
+    });
 }
 
 function watch() {
@@ -146,6 +182,12 @@ export function arrivesHere(el) {
   // Before it is drawn
   waits(el);
   return ends;
+}
+
+/** …and one whose words stay still, while something at them is painted. */
+export function arrivesPainted(el) {
+  if (el) painted.add(el);
+  return arrives(el);
 }
 
 /**

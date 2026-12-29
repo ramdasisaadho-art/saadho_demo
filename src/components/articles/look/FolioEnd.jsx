@@ -1,3 +1,4 @@
+import { arrives } from '#components/arrive/arrives.js';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { print } from '#components/icons/brushDrawings.js';
 import { cx } from '#lib/cx.js';
@@ -6,19 +7,19 @@ import { Ending } from './Ending.jsx';
 import './folio-end.css';
 
 /**
- * The site's lotus, and the last words with it. What it is given: ArticleEnd.jsx, and
+ * The site's lotus, and the last words with it: as one gets there it comes up, and the words just after. What it is given: ArticleEnd.jsx, and
  *   look  its name in the sheet;  under: what lies under the lotus;  as: the role its blessing is set in
  */
 export function Colophon({ signed, look, under, as, ...given }) {
   return (
     <Ending {...given} className={cx('colophon', `colophon--${look}`)}>
-      <div className="colophon__sign">
-        <span className="colophon__lotus" aria-hidden="true">
+      <div className="colophon__sign" ref={arrives}>
+        <span className="colophon__lotus" data-lights aria-hidden="true">
           {under}
           <BarIcon name="sadhana" />
         </span>
         {signed && (
-          <div className="colophon__words">
+          <div className="colophon__words" data-rises data-lights="1">
             {signed.blessing && <p className={as} data-said="blessing">{signed.blessing}</p>}
             {signed.name && <p className="colophon__name t-statement-s" data-said="name">{signed.name}</p>}
           </div>

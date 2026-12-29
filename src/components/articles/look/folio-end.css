@@ -47,8 +47,17 @@
   content: '';
   grid-area: 1 / 2;
   height: 5px;
+  clip-path: inset(0);
   background: var(--clay-stroke) center / 100% 100% no-repeat;
   opacity: .36;
+  transition: clip-path var(--dur-bloom) var(--ease-calm) var(--dur-release);
+}
+
+/* The brush goes on from the words to the tools */
+@media screen and (scripting: enabled) {
+  .colophon--folio:not(.is-here)::before {
+    clip-path: inset(0 calc(100% * var(--motion)) 0 0);
+  }
 }
 
 .colophon--folio .colophon__lotus {
