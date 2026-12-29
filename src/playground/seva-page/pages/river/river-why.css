@@ -1,0 +1,46 @@
+/* Why seva (RiverWhy.jsx) */
+.seva-river-why__sides {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.seva-river-why__head {
+  margin-bottom: var(--section-title-gap);
+}
+
+.seva-river-why__text {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+/* The page's own image, in the colour of its labels */
+.seva-river-why__last {
+  max-width: 24em;
+  margin-top: var(--section-item-gap);
+  color: var(--clay-600);
+}
+
+.seva-river-why__plate {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.seva-river-why__photo {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 800px) {
+  .seva-river-why__sides {
+    grid-template-columns: 6fr 5fr;
+    align-items: center;
+    gap: clamp(48px, 7vw, 88px);
+  }
+
+  .seva-river-why__plate {
+    aspect-ratio: 5 / 6;
+  }
+}

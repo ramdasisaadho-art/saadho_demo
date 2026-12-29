@@ -1,0 +1,274 @@
+/* An open role in the list, and opened (RiverRole.jsx) */
+.seva-river-role {
+  /* How far the sheet reaches out beside the row, whose words stay where they are */
+  --out: min(36px, var(--gutter) - 4px);
+  border-top: 1px solid var(--line);
+  transition: border-color var(--dur-slow) var(--ease-tone);
+}
+
+.seva-river-role:first-child,
+.seva-river-role.is-open,
+.seva-river-role.is-open + .seva-river-role {
+  border-color: transparent;
+}
+
+.seva-river-role__sheet {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section-item-gap);
+}
+
+/* The sheet: its shadow (::before) and its paper (::after). While it goes, sheetGrows.js moves both */
+.seva-river-role__sheet::before,
+.seva-river-role__sheet::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px calc(-1 * var(--out)) calc(4px - var(--sheet-more, 0px));
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  opacity: 0;
+  pointer-events: none;
+  /* It goes last, as its words are folded away */
+  transition: opacity var(--dur-draw) var(--ease-tone) calc(var(--motion) * (var(--dur-unfold) - var(--dur-draw)));
+}
+
+.seva-river-role__sheet::before {
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-md);
+  transform-origin: 50% 0;
+}
+
+.is-open > .seva-river-role__sheet::before,
+.is-open > .seva-river-role__sheet::after {
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* ---------- The row ---------- */
+.seva-river-role__head {
+  position: relative;
+  display: grid;
+  gap: 12px 40px;
+}
+
+.seva-river-role__department {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.seva-river-role__line {
+  max-width: 34em;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.seva-river-role__facts {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  justify-items: start;
+  color: var(--ink-2);
+}
+
+.seva-river-role__tag {
+  margin-bottom: 6px;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+}
+
+.seva-river-role__tag--stipend {
+  border-color: transparent;
+  background: var(--ochre-soft);
+  color: var(--ink);
+}
+
+.seva-river-role__cue {
+  --pen: 14px;
+  /* The words are gone before the arrow comes by where they were (Turns) */
+  --word-goes: var(--dur-go) var(--ease-tone);
+  --word-comes: var(--dur-draw) var(--ease-tone) calc(var(--dur-go) * 2);
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  min-height: var(--tap);
+  margin-block: -8px -12px;
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* All of the row can be pressed */
+.seva-river-role__cue::after {
+  content: '';
+  position: absolute;
+  inset: -20px calc(-1 * var(--out)) -12px;
+}
+
+.seva-river-role__cue .pen-icon,
+.seva-river-role__turn .pen-icon {
+  transition: rotate var(--unfold);
+}
+
+.is-open > * > * > .seva-river-role__cue .pen-icon,
+.is-open > * > .seva-river-role__turn .pen-icon {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .seva-river-role__head:hover > .seva-river-role__cue,
+  .seva-river-role__turn:hover {
+    color: var(--clay-700);
+  }
+}
+
+@media (min-width: 720px) {
+  .seva-river-role__head {
+    grid-template: auto 1fr / minmax(0, 1fr) 17rem;
+  }
+
+  .seva-river-role__facts {
+    grid-area: 1 / 2 / span 2;
+    padding-top: 4px;
+  }
+}
+
+/* ---------- Opened ----------
+   What unfolds comes up by its light as well, a moment after the edge has gone over it: so no line is seen cut in two, nor under Apply as
+   that goes down over it. As it folds, its light goes first */
+.seva-river-role__in,
+.seva-river-role__needs > .seva-river-points {
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
+}
+
+@starting-style {
+  .seva-river-role__in,
+  .seva-river-role__needs > .seva-river-points {
+    opacity: 0;
+  }
+}
+
+[data-folds] > .seva-river-role__in,
+[data-folds] > .seva-river-points {
+  opacity: 0;
+  transition: opacity var(--dur-draw) var(--ease-tone);
+}
+
+.is-open > * > .seva-river-role__opened {
+  margin-bottom: calc(4px - var(--section-item-gap));
+}
+
+.seva-river-role:not(.is-open) .seva-river-role__opened:not([data-folds]) > .seva-river-role__in {
+  display: none;
+}
+
+.seva-river-role__in {
+  /* It goes down to the sheet's own foot, so that what is uncovered is uncovered by the paper's edge */
+  padding-block: calc(var(--section-item-gap) - 4px);
+}
+
+.seva-river-role__intro {
+  max-width: 34em;
+}
+
+.seva-river-role__part {
+  margin-block: var(--section-item-gap) var(--section-text-gap);
+  color: var(--clay-600);
+}
+
+.seva-river-points {
+  display: grid;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.seva-river-points > li {
+  position: relative;
+  break-inside: avoid;
+  max-width: 34em;
+  padding-left: 22px;
+  text-wrap: pretty;
+}
+
+.seva-river-points__dot {
+  position: absolute;
+  top: calc(0.5lh - 3px);
+  left: 2px;
+  width: 6px;
+  color: var(--clay-600);
+}
+
+/* The line with the requirements and Apply. Once they are open, Apply stands after them, still at the right */
+.seva-river-role__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  margin-top: var(--section-item-gap);
+  padding-top: var(--section-title-gap);
+  border-top: 1px solid var(--line-strong);
+}
+
+.seva-river-role__needs-name {
+  margin: 0;
+}
+
+.seva-river-role__turn {
+  --pen: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--clay-600);
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.seva-river-role__count {
+  color: var(--ink-3);
+}
+
+.seva-river-role__needs {
+  grid-area: 2 / 1 / auto / -1;
+}
+
+.seva-river-role__apply {
+  grid-area: 1 / 2;
+}
+
+.is-open > .seva-river-role__apply {
+  grid-row: 3;
+  margin-top: var(--section-flow-gap);
+}
+
+.seva-river-role__needs > .seva-river-points {
+  padding-top: 12px;
+}
+
+.seva-river-role__foot:not(.is-open) > .seva-river-role__needs:not([data-folds]) > .seva-river-points {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .seva-river-points--in-two {
+    display: block;
+    columns: 2;
+    column-gap: 40px;
+  }
+
+  .seva-river-points--in-two > li {
+    padding-bottom: 10px;
+  }
+}
+
+/* Without script all of it is there */
+@media (scripting: none) {
+  .seva-river-role.seva-river-role .seva-river-role__in,
+  .seva-river-role__foot.seva-river-role__foot > .seva-river-role__needs > .seva-river-points {
+    display: grid;
+  }
+
+  .seva-river-role__cue {
+    display: none;
+  }
+}

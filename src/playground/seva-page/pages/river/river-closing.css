@@ -1,0 +1,7 @@
+/* The closing (RiverClosing.jsx); all else of it is ClosingCall's */
+.seva-river-closing__mark {
+  width: 76px;
+  height: 76px;
+  margin-bottom: var(--icon-gap-below);
+  color: var(--clay-600);
+}

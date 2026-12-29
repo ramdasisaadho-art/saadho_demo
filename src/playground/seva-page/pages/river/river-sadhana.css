@@ -1,0 +1,31 @@
+/* Seva is sadhana (RiverSadhana.jsx) */
+.seva-river-sadhana {
+  padding-block: calc(var(--section-y) * 1.4);
+}
+
+.seva-river-sadhana__wash {
+  --ahead: 46vh;
+  --at: 100% 40%;
+  --fades: linear-gradient(transparent, rgb(0 0 0 / 0.1) 4%, rgb(0 0 0 / 0.5) 15%, rgb(0 0 0 / 0.9) 27%, #000 33%, #000 64%, rgb(0 0 0 / 0.9) 70%, rgb(0 0 0 / 0.5) 83%, rgb(0 0 0 / 0.1) 96%, transparent);
+  inset: -90px 0 -60px;
+}
+
+.seva-river-sadhana__words {
+  --clear: 84%;
+  --clear-out: -14% -26%;
+  max-width: 36em;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* The stroke under a title, in the last light's gold */
+.seva-river-mark {
+  color: var(--ochre);
+}
+
+.seva-river-sadhana__text {
+  /* The brush lies behind these words, and over the sea */
+  position: relative;
+  isolation: isolate;
+  color: var(--ink-2);
+}

@@ -1,0 +1,177 @@
+/* A watercolour that is painted before one's eyes (RiverWash.jsx).
+   The parent gives it its place, and may set:
+     --front    how deep its wet edge is
+     --ahead    (down) how far under the foot of the screen the edge has already come
+     --begins   (in) how far of its way it still has to go as it begins, 0 to 1: just before the first paint is to be seen
+     --fades    a mask for the painting itself, so that it has no end anywhere (one gradient, or two that both hold)
+   Every fade is eased at both its ends: a straight one shows as a line where it begins. */
+.seva-river-wash {
+  --front: 64vh;
+  --ahead: 18vh;
+  /* The paint thins out over this much of its edge; what runs ahead of it goes to the end */
+  --thins: calc(var(--front) * 0.62);
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  view-timeline: --seva-river-wash block;
+}
+
+.seva-river-wash__front {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--front));
+  mask-image:
+    linear-gradient(
+      to top,
+      transparent calc(var(--front) - var(--thins)),
+      rgb(0 0 0 / 0.12) calc(var(--front) - var(--thins) * 0.8),
+      rgb(0 0 0 / 0.5) calc(var(--front) - var(--thins) * 0.5),
+      rgb(0 0 0 / 0.88) calc(var(--front) - var(--thins) * 0.2),
+      #000 var(--front)
+    ),
+    radial-gradient(34% 100% at 58% 0, #000, rgb(0 0 0 / 0.8) 35%, rgb(0 0 0 / 0.3) 70%, transparent),
+    radial-gradient(22% 78% at 24% 0, #000, rgb(0 0 0 / 0.8) 35%, rgb(0 0 0 / 0.3) 70%, transparent);
+  mask-position: 0 0, 0 100%, 0 100%;
+  mask-size: 100% 100%, 100% var(--front), 100% var(--front);
+  mask-repeat: no-repeat;
+}
+
+.seva-river-wash__still {
+  position: absolute;
+  inset: 0 0 var(--front);
+  /* It keeps the layer it was painted in, so that nothing blinks as it comes to rest */
+  will-change: transform;
+}
+
+.seva-river-wash__paint {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--at, 50% 50%);
+  mask-image: var(--fades, none);
+  mask-composite: intersect;
+}
+
+/* Where the foot of the screen is once all of it is painted */
+.seva-river-wash__foot {
+  position: absolute;
+  top: calc(100% + var(--front) - var(--ahead));
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
+@keyframes seva-river-front-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes seva-river-still-down {
+  from {
+    transform: translateY(calc(100% + var(--front)));
+  }
+}
+
+@keyframes seva-river-front-in {
+  from {
+    transform: translateX(calc(-100% * var(--begins)));
+  }
+}
+
+@keyframes seva-river-still-in {
+  from {
+    transform: translateX(calc((100% + var(--front)) * var(--begins)));
+  }
+}
+
+.seva-river-wash--down > .seva-river-wash__front {
+  animation: seva-river-front-down linear both;
+}
+
+.seva-river-wash--down > .seva-river-wash__front > .seva-river-wash__still {
+  animation: seva-river-still-down linear both;
+}
+
+@supports (animation-timeline: view()) {
+  .seva-river-wash--down > .seva-river-wash__front,
+  .seva-river-wash--down > .seva-river-wash__front > .seva-river-wash__still {
+    animation-timeline: --seva-river-wash;
+    animation-range: entry-crossing calc(0% - var(--ahead)) entry-crossing calc(100% + var(--front) - var(--ahead));
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .seva-river-wash--down > .seva-river-wash__front,
+  .seva-river-wash--down > .seva-river-wash__front > .seva-river-wash__still {
+    animation-duration: 1.8s;
+    animation-timing-function: var(--ease-calm);
+    animation-play-state: paused;
+  }
+}
+
+/* From the left, once: the same edge, turned */
+.seva-river-wash--in {
+  --front: 60vw;
+  --begins: 0.76;
+}
+
+.seva-river-wash--in > .seva-river-wash__front {
+  inset: 0 calc(-1 * var(--front)) 0 0;
+  mask-image:
+    linear-gradient(
+      to left,
+      transparent calc(var(--front) - var(--thins)),
+      rgb(0 0 0 / 0.12) calc(var(--front) - var(--thins) * 0.8),
+      rgb(0 0 0 / 0.5) calc(var(--front) - var(--thins) * 0.5),
+      rgb(0 0 0 / 0.88) calc(var(--front) - var(--thins) * 0.2),
+      #000 var(--front)
+    ),
+    radial-gradient(100% 34% at 0 62%, #000, rgb(0 0 0 / 0.8) 35%, rgb(0 0 0 / 0.3) 70%, transparent),
+    radial-gradient(78% 26% at 0 26%, #000, rgb(0 0 0 / 0.8) 35%, rgb(0 0 0 / 0.3) 70%, transparent);
+  mask-position: 0 0, 100% 0, 100% 0;
+  mask-size: 100% 100%, var(--front) 100%, var(--front) 100%;
+  animation: seva-river-front-in 1.9s var(--ease-tone) both paused;
+}
+
+.seva-river-wash--in > .seva-river-wash__front > .seva-river-wash__still {
+  inset: 0 var(--front) 0 0;
+  animation: seva-river-still-in 1.9s var(--ease-tone) both paused;
+}
+
+.seva-river-wash.is-coming > .seva-river-wash__front,
+.seva-river-wash.is-coming > .seva-river-wash__front > .seva-river-wash__still {
+  animation-play-state: running;
+}
+
+/* Painted, it stays, also as one goes back up */
+.seva-river-wash[data-painted] > .seva-river-wash__front {
+  animation: none;
+  mask-image: none;
+}
+
+.seva-river-wash[data-painted] > .seva-river-wash__front > .seva-river-wash__still {
+  animation: none;
+}
+
+/* Reduced motion: it is simply there. So it is without script */
+@media (prefers-reduced-motion: reduce) {
+  .seva-river-wash.seva-river-wash > .seva-river-wash__front {
+    animation: none;
+    mask-image: none;
+  }
+
+  .seva-river-wash.seva-river-wash > .seva-river-wash__front > .seva-river-wash__still {
+    animation: none;
+  }
+}
+
+@media (scripting: none) {
+  .seva-river-wash.seva-river-wash > .seva-river-wash__front {
+    animation: none;
+    mask-image: none;
+  }
+
+  .seva-river-wash.seva-river-wash > .seva-river-wash__front > .seva-river-wash__still {
+    animation: none;
+  }
+}
