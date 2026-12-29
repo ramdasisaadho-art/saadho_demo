@@ -526,3 +526,13 @@ gold-focus:
 
 gold-restful-sleep:
   file: icons/gold/restful-sleep.svg
+
+# ---------- The Donate page, `warm`: two photographs in the cold light their warmth begins from (made of seva-winter-drive and seva-meal) ----------
+
+winter-seva-cold:
+  file: photos/seva/winter-cold.jpg
+  alt: 'A young person laying a shawl round the shoulders of an old woman, in cold winter light, in a camp of tents'
+
+seva-meal-cold:
+  file: photos/seva/seva-meal-cold.jpg
+  alt: 'A row of people seated on the ground, eating a simple meal from steel plates under the trees, in pale morning light'

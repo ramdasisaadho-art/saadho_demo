@@ -1,0 +1,204 @@
+/* "Dāna transforms the one who gives" (WarmPower.jsx): the winter's dark goes on, and grows warm with the one who gives */
+.warm-power {
+  position: relative;
+  --warm-back: var(--warm-ground);
+  /* Its first lines are still as the first screen ends */
+  background: linear-gradient(var(--warm-ground), var(--warm-back) 220px);
+  color: var(--on-dark);
+  transition: --warm-back 4s var(--ease-tone) 900ms;
+}
+
+.warm-power[data-back] {
+  --warm-back: var(--warm-lit);
+}
+
+/* Near to the one who gives: 550 px of the file across a phone. Her face is out of it, so no face is cut */
+.warm-power__scene {
+  position: relative;
+  height: min(118vw, 74svh);
+}
+
+.warm-power [data-key='winter'] {
+  --wide: 169cqw;
+  --left: calc(-0.342 * var(--wide));
+  --top: calc(-0.115 * var(--wide));
+  --fade-top: 0;
+}
+
+.warm-power__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--warm-ground), color-mix(in srgb, var(--warm-ground) 40%, transparent) 9%, transparent 24%),
+    linear-gradient(to left, color-mix(in srgb, var(--warm-back) 62%, transparent), transparent 42%),
+    linear-gradient(to top, var(--warm-back) 2%, color-mix(in srgb, var(--warm-back) 72%, transparent) 16%, transparent 42%);
+  pointer-events: none;
+}
+
+.warm-power__in {
+  position: relative;
+  padding-bottom: var(--section-y);
+}
+
+.warm-power__head {
+  margin-top: -76px;
+}
+
+.warm-power__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ochre);
+}
+
+.warm-power__head > .t-title {
+  max-width: 10em;
+  color: var(--cream-light);
+  text-wrap: balance;
+}
+
+.warm-power__quote {
+  margin-top: var(--section-item-gap);
+}
+
+/* ---------- The four gifts, one at a time ---------- */
+.warm-gifts {
+  margin-top: var(--section-head-gap);
+}
+
+.warm-gifts__lead {
+  color: var(--on-dark-2);
+  text-wrap: pretty;
+}
+
+.warm-gifts__names {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 14px -6px 0;
+}
+
+.warm-gifts__name {
+  min-height: 48px;
+  padding: 4px 6px;
+  color: var(--on-dark-2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+/* The brush's line under the one that is told */
+.warm-gifts__name > span {
+  display: inline-block;
+  padding-bottom: 7px;
+  background: var(--light-stroke) 0 100% / 0% 6px no-repeat;
+  transition: background-size var(--dur-bloom) var(--ease-calm);
+}
+
+.warm-gifts__name[aria-selected='true'] {
+  color: var(--ochre);
+}
+
+.warm-gifts__name[aria-selected='true'] > span {
+  background-size: 100% 6px;
+}
+
+@media (hover: hover) {
+  .warm-gifts__name:hover {
+    color: var(--ochre);
+  }
+}
+
+.warm-gifts__all {
+  display: grid;
+  margin-top: var(--section-title-gap);
+  touch-action: pan-y pinch-zoom;
+}
+
+.warm-gifts__one {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-quick);
+}
+
+.warm-gifts__one.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.warm-gifts__one > .t-body {
+  margin-top: 10px;
+  color: color-mix(in srgb, var(--on-dark) 86%, transparent);
+  text-wrap: pretty;
+}
+
+/* (its name stands over it already; without script there is no other) */
+.warm-gifts__hindi {
+  display: none;
+  color: var(--ochre);
+}
+
+@media (min-width: 861px) {
+  .warm-power {
+    --half: 52%;
+  }
+
+  .warm-power__scene {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--half);
+    height: auto;
+    mask-image: linear-gradient(to left, transparent, #000 40%);
+  }
+
+  .warm-power [data-key='winter'] {
+    --wide: max(150cqw, 150cqh);
+    --left: calc(-0.352 * var(--wide));
+    --top: calc(-0.13 * var(--wide));
+  }
+
+  .warm-power__shade {
+    background:
+      linear-gradient(var(--warm-ground), transparent 22%),
+      linear-gradient(to top, var(--warm-back), transparent 22%);
+  }
+
+  .warm-power__in {
+    padding-block: var(--section-y);
+  }
+
+  .warm-power__in > * {
+    margin-left: calc(var(--half) + 1vw);
+  }
+
+  .warm-power__head {
+    margin-top: 0;
+  }
+}
+
+@media (scripting: none) {
+  .warm-gifts__names {
+    display: none;
+  }
+
+  .warm-gifts__all {
+    gap: 28px;
+  }
+
+  .warm-gifts__one {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .warm-gifts__hindi {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warm-gifts__name > span {
+    transition: none;
+  }
+}

@@ -1,0 +1,238 @@
+/* The giving on the site's sheet (WarmForm.jsx) */
+#warm-form {
+  /* The photograph beside the form, or over it */
+  --warm-beside: 392px;
+  /* While a phone's keys are up there is less of it, and it is still in sight */
+  --warm-band: clamp(84px, var(--hp-max-h, 560px) * 0.29, 190px);
+  --warm-high: min(var(--hp-max-h, 600px), 620px);
+}
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  #warm-form {
+    --hp-width: 920px;
+    --hp-pad: 44px;
+    --hp-beside: var(--warm-beside);
+  }
+}
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  #warm-form {
+    --hp-over: calc(var(--warm-band) - 18px);
+    --hp-signs: var(--cream-light);
+  }
+
+  #warm-form .hp__close {
+    background: color-mix(in srgb, var(--warm-cold) 30%, transparent);
+  }
+}
+
+#warm-form:has(.warm-form__thanks) {
+  --hp-over: 0px;
+  --hp-beside: 0px;
+  --hp-signs: var(--cream-light);
+}
+
+/* ---------- The photograph ---------- */
+.warm-form__picture {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: hidden;
+  background: var(--warm-ground);
+  transition:
+    width var(--hp-glide),
+    height var(--hp-glide);
+}
+
+/* What is drawn is always as large as the sheet may be: the frame only uncovers it */
+.warm-form__scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--hp-w);
+  height: var(--hp-max-h);
+}
+
+.warm-form__picture .warm-picture__photo {
+  transition:
+    left var(--hp-glide),
+    top var(--hp-glide),
+    width var(--hp-glide);
+}
+
+.warm-form__picture[data-place='band'] {
+  width: 100%;
+  height: var(--warm-band);
+  /* It ends on the paper as mist does */
+  background: none;
+  mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+}
+
+.warm-form__picture[data-place='beside'] {
+  width: var(--warm-beside);
+  height: 100%;
+}
+
+.warm-form__picture:is([data-place='whole'], [data-place='wide']) {
+  width: 100%;
+  height: 100%;
+}
+
+/* Both faces in the band, however low it is */
+[data-place='band'] [data-key='winter'] {
+  --wide: min(160cqw, 3.03 * (var(--warm-band) - 20px));
+  --left: calc(50cqw - 0.3785 * var(--wide));
+  --top: calc(-0.186 * var(--wide));
+  --fade-left: 0.1;
+  --fade-right: 0.1;
+}
+
+[data-place='band'] [data-key='annadanam'] {
+  --wide: 130cqw;
+  --top: calc(-0.22 * var(--wide));
+}
+
+[data-place='band'] [data-key='ashram'] {
+  --wide: 150cqw;
+  --left: calc(50cqw - 0.565 * var(--wide));
+  --top: calc(-0.12 * var(--wide));
+}
+
+[data-place='band'] [data-key='monthly'] {
+  --wide: 104cqw;
+  --left: -2cqw;
+  --top: calc(-0.5 * var(--wide));
+}
+
+/* As on the page's first screen */
+:is([data-place='whole'], [data-place='beside']) [data-key] {
+  --pane: 100cqw;
+  --fade-bottom: 0.3;
+}
+
+[data-place='beside'] [data-key] {
+  --pane: var(--warm-beside);
+}
+
+:is([data-place='whole'], [data-place='beside']) [data-key='winter'] {
+  --wide: min(1.603 * var(--pane), 118cqh);
+  --left: calc(0.5 * var(--pane) - 0.3785 * var(--wide));
+  --top: calc(-0.13 * var(--wide));
+}
+
+:is([data-place='whole'], [data-place='beside']) [data-key='annadanam'] {
+  --wide: calc(1.3 * var(--pane));
+}
+
+:is([data-place='whole'], [data-place='beside']) [data-key='ashram'] {
+  --wide: calc(2.36 * var(--pane));
+  --left: calc(0.5 * var(--pane) - 0.565 * var(--wide));
+}
+
+:is([data-place='whole'], [data-place='beside']) [data-key='monthly'] {
+  --wide: calc(1.12 * var(--pane));
+  --left: calc(-0.06 * var(--pane));
+  --top: calc(-0.24 * var(--wide));
+}
+
+[data-place='wide'] [data-key] {
+  --wide: 100cqw;
+}
+
+/* The words at the left, as on the page */
+[data-place='wide'] [data-key='winter'] {
+  --wide: 92cqw;
+  --left: 30cqw;
+  --top: calc(-0.12 * var(--wide));
+  --fade-left: 0.26;
+}
+
+[data-place='wide'] [data-key='annadanam'] {
+  --top: calc(-0.02 * var(--wide));
+}
+
+[data-place='wide'] [data-key='monthly'] {
+  --top: calc(-0.44 * var(--wide));
+}
+
+/* The dark the thanks stand on, which grows warm with the picture */
+.warm-form__shade {
+  position: absolute;
+  inset: 0;
+  height: var(--hp-h);
+  background: linear-gradient(to top, var(--warm-ground) 8%, color-mix(in srgb, var(--warm-ground) 86%, transparent) 32%, color-mix(in srgb, var(--warm-ground) 40%, transparent) 46%, transparent 62%);
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.warm-form__picture:is([data-place='whole'], [data-place='wide']) .warm-form__shade {
+  opacity: 1;
+}
+
+/* ---------- What stands on the paper ---------- */
+.warm-form__body,
+.warm-form__title {
+  outline: none;
+}
+
+.warm-form__told {
+  margin-bottom: var(--form-part-gap);
+  color: var(--ink);
+}
+
+.warm-form__given {
+  flex: 1;
+  min-width: 0;
+}
+
+.warm-form__note {
+  margin-top: var(--form-part-gap);
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.warm-form__foot {
+  display: grid;
+}
+
+.warm-form__failure {
+  margin-bottom: var(--line-gap);
+  color: var(--clay-500);
+}
+
+/* ---------- The thanks ---------- */
+.warm-form__thanks {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(var(--warm-high) - 100px);
+  color: var(--on-dark);
+}
+
+.warm-form__title {
+  max-width: 13em;
+  color: var(--cream-light);
+  text-wrap: balance;
+}
+
+.warm-form__text {
+  max-width: 26em;
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+
+.warm-form__cause {
+  margin-top: 14px;
+  color: var(--ochre);
+}
+
+.warm-form__again {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warm-form__picture,
+  .warm-form__picture .warm-picture__photo {
+    transition: none;
+  }
+}

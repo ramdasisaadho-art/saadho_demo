@@ -1,0 +1,34 @@
+/* Who one is (WarmAbout.jsx) */
+.warm-about__asked {
+  margin-top: var(--form-part-gap);
+}
+
+.warm-about__receipt {
+  display: grid;
+  gap: var(--form-row-gap);
+  padding-top: var(--form-row-gap);
+}
+
+.warm-about__says {
+  margin-top: 6px;
+  color: var(--ink-3);
+}
+
+.warm-about__wrong {
+  display: block;
+  color: var(--clay-500);
+}
+
+/* It grows with what is written, on the same line */
+.warm-about__address {
+  width: 100%;
+  min-height: 42px;
+  max-height: 4lh;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}
