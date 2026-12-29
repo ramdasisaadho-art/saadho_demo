@@ -1,0 +1,5 @@
+/* The dot is in the fact before it, joined to it by a no-break space (Facts.jsx), so no line begins with one */
+.facts__fact--whole,
+.facts__dates {
+  white-space: nowrap;
+}

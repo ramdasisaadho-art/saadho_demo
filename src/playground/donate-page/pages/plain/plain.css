@@ -32,3 +32,13 @@
 .donate-plain__error {
   display: block;
 }
+
+.donate-plain__card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.donate-plain__drawing {
+  width: 64px;
+  color: var(--clay-600);
+}

@@ -350,10 +350,12 @@ export class UnfoldMotion {
 
   /* ---------------------------------------------- opening and closing */
 
-  /** The button's own shape, where the paper comes from and goes back to. */
+  /** The button's own shape, where the paper comes from and goes back to. Something larger than a button (a letter, a door) names its
+      own corner, in px: data-hp-corner="16"; the others are pills */
   get origin() {
-    const r = rectOf(this.anchor.button);
-    return { ...r, r: this.isBare() ? 4 : r.h / 2 };
+    const { button } = this.anchor;
+    const r = rectOf(button);
+    return { ...r, r: this.isBare() ? 4 : 'hpCorner' in button.dataset ? Number(button.dataset.hpCorner) : r.h / 2 };
   }
 
   /** Over the page, which is held still and out of reach. */

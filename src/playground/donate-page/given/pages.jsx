@@ -5,8 +5,8 @@ import { wordsOf } from './words.js';
 /** Each page is fetched only where it is shown (pageVersions). */
 const FILES = import.meta.glob('../pages/*/*.jsx');
 
-/** The pages there are, as a piece's versions: { plain: draw }. `plain` last. A page is given `{ words, giving }`, with or without Winter Seva (README.md). */
+/** The pages there are, as a piece's versions: { plain: draw }: those named come first, then any other, and `plain` last. A page is given `{ words, giving }`, with or without Winter Seva (README.md). */
 export const PAGES = pageVersions(FILES, {
-  order: [],
+  order: ['fold', 'sankalp', 'doors', 'dawn', 'walk'],
   given: ({ winter = true }) => ({ words: wordsOf(winter), giving: givingOf(winter) }),
 });
