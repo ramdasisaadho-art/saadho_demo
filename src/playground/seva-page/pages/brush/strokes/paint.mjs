@@ -31,9 +31,10 @@ const SHEETS = {
     { goes: 'right', box: [6, 0, 350, 142], full: 250, seed: 41, rises: 0.03, before: 12 },
     { goes: 'left', box: [10, 98, 346, 142], full: 250, seed: 50, rises: 0.02, before: 12 },
   ]],
+  // The second of man goes on for longer: a face is near the left edge there
   'way-2': [[360, 240], 3, [
     { goes: 'right', box: [14, 0, 340, 140], full: 236, seed: 59, rises: 0.02, before: 12 },
-    { goes: 'left', box: [0, 94, 352, 146], full: 258, seed: 68, rises: 0.04, before: 12 },
+    { goes: 'left', box: [0, 94, 352, 146], full: 322, seed: 68, rises: 0.04, before: 12 },
   ]],
   'way-3': [[360, 240], 3, [
     { goes: 'right', box: [2, 0, 348, 146], full: 246, seed: 77, rises: 0.04, before: 12 },
