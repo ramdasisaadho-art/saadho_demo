@@ -1,0 +1,65 @@
+/* The giving on the site's sheet (WalkForm.jsx). The sheet itself is forms/sheet: here is how wide it is, and the room it leaves for the photograph */
+#dana-walk-form {
+  /* From the paper's edge to the photograph, on a wide window */
+  --dana-walk-edge: 12px;
+  /* The photograph is on it from the first moment, so it opens a little flatter, and its lines come sooner */
+  --hp-bow: 0.5;
+  --hp-rise-at: 340ms;
+}
+
+@media (min-width: 861px) {
+  #dana-walk-form {
+    --hp-width: 1040px;
+    --dana-walk-photo: calc(var(--hp-w) * 0.39);
+    --hp-beside: calc(var(--dana-walk-photo) + var(--dana-walk-edge));
+  }
+
+  /* So that the sheet, and the photograph with it, is nearly as tall for the thanks as for the rest */
+  .dana-walk-form__body {
+    min-height: min(440px, 100svh - 330px);
+  }
+}
+
+/* On a phone the photograph is a band across the top, where there is room for it (walk-stage.css) */
+@media (max-width: 860px) and (min-height: 740px) {
+  #dana-walk-form {
+    --hp-over: 124px;
+  }
+
+  #dana-walk-form:has(.dana-walk-stage[data-band='low']) {
+    --hp-over: 68px;
+  }
+}
+
+.dana-walk-form__body {
+  outline: none;
+}
+
+.dana-walk-form__foot {
+  position: relative;
+  display: grid;
+}
+
+.dana-walk-form__failure {
+  margin-bottom: var(--line-gap);
+  color: var(--clay-500);
+}
+
+.dana-walk-form__note {
+  margin-top: 12px;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* The two strokes, in a row of their own under the button: they place themselves from its foot */
+.dana-walk-form__steps {
+  position: relative;
+  height: 24px;
+  margin-bottom: -10px;
+}
+
+.dana-walk-form__given {
+  margin-top: var(--form-part-gap);
+  padding-top: var(--section-text-gap);
+  border-top: 1px solid var(--line);
+}

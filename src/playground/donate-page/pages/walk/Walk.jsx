@@ -4,6 +4,7 @@ import { DanaBar } from '../../given/DanaBar.jsx';
 import { MOMENTS } from './photos.js';
 import { WalkAnnadanam } from './WalkAnnadanam.jsx';
 import { WalkDana } from './WalkDana.jsx';
+import { WalkForm } from './WalkForm.jsx';
 import { WalkHero } from './WalkHero.jsx';
 import { WalkNitya } from './WalkNitya.jsx';
 import { WalkPrayer } from './WalkPrayer.jsx';
@@ -25,7 +26,7 @@ export default function Walk({ words, giving }) {
   const slideButtons = useMemo(() => hero.slides.map(() => createRef()), [hero.slides]);
   // The button the form was opened from, while it is open
   const [pressed, setPressed] = useState(null);
-  const offer = (button, event, picture) => giftForm.current?.offer(button, event, picture);
+  const offer = (button, event, picture) => giftForm.current.offer(button, event, picture);
 
   return (
     <main className="dana-walk">
@@ -64,6 +65,7 @@ export default function Walk({ words, giving }) {
           onGift={(button) => offer(button, { currentTarget: barBox.current.querySelector('button'), nativeEvent: {} })}
         />
       </div>
+      <WalkForm ref={giftForm} words={form} giving={giving} onActiveChange={setPressed} />
     </main>
   );
 }
