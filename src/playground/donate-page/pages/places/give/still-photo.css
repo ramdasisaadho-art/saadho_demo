@@ -1,0 +1,13 @@
+/* A photograph at rest in a frame (StillPhoto.jsx) */
+.places-still {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.places-still__photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}

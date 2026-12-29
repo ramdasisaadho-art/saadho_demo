@@ -1,0 +1,187 @@
+/* The giving (PlacesGive.jsx): as large as the window, the photograph at the left, the paper at the right; on a phone over it */
+.places-give {
+  --places-photo: 41vw;
+  --form-part-gap: var(--section-flow-gap);
+  --form-row-gap: var(--section-text-gap);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--ink);
+}
+
+.places-give::backdrop {
+  background: none;
+}
+
+/* The page's words give way to the same paper */
+.places-give__paper {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+@starting-style {
+  .places-give[open] .places-give__paper {
+    opacity: 0;
+  }
+}
+
+.places-give__all {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* What stands there is unseen as long as it is in the air (the chosen one's small photograph never is: the large one is) */
+.places-give[data-flying] .places-give__all {
+  overflow: hidden;
+}
+
+.places-give[data-flying] :is(.places-give__large, .give-cause:not(:has(:checked)) .give-cause__photo, .give-thanks__photo) {
+  visibility: hidden;
+}
+
+.places-give__air {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.places-give__flies {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  visibility: hidden;
+  transform-origin: 0 0;
+}
+
+.places-give__large {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--places-photo);
+  overflow: hidden;
+}
+
+.places-give__one {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.places-give:not([data-flying]) .places-give__one.is-shown {
+  visibility: visible;
+}
+
+.places-give__form {
+  display: grid;
+  align-content: center;
+  min-height: 100dvh;
+  margin-left: var(--places-photo);
+  padding: 56px clamp(40px, 6vw, 96px) 40px;
+  animation: comes-lit var(--dur-slow) var(--ease-tone) 120ms backwards;
+}
+
+/* As the photographs move aside, the words wait for them to have gone by */
+.places-give[data-flying] .places-give__form {
+  animation-delay: 420ms;
+}
+
+.places-give__form > * {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.places-give__title {
+  margin-bottom: var(--section-title-gap);
+  outline: none;
+}
+
+.places-give__form > .places-give__go {
+  --h: 50px;
+  margin-top: var(--section-title-gap);
+}
+
+.places-give__note {
+  margin-top: 14px;
+  color: var(--ink-3);
+}
+
+.places-give__close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper-sheet) 86%, transparent);
+  color: var(--ink-2);
+  transition:
+    color var(--dur) var(--ease-tone),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .places-give__close:hover {
+    color: var(--clay-600);
+  }
+}
+
+@starting-style {
+  .places-give[open] .places-give__close {
+    opacity: 0;
+  }
+}
+
+/* ---------- Going back ---------- */
+.places-give[data-leaving] :is(.places-give__panel, .places-give__close) {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.places-give[data-leaving] .places-give__paper {
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone) 160ms;
+}
+
+/* ---------- One under another ---------- */
+@media (max-width: 860px) {
+  .places-give__large {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(176px, 27svh, 260px);
+  }
+
+  .places-give__form {
+    align-content: start;
+    min-height: 0;
+    margin-left: 0;
+    padding: 22px var(--gutter) 40px;
+  }
+
+  .places-give__title {
+    margin-bottom: var(--section-text-gap);
+  }
+
+  .places-give__close {
+    top: 12px;
+    right: 14px;
+  }
+}

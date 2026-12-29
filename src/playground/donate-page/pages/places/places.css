@@ -1,4 +1,4 @@
+/* What the sections of the page share (Places.jsx) */
 .places {
-  min-height: 100svh;
-  padding: calc(var(--nav-h) + var(--section-y)) var(--gutter) var(--section-y);
+  overflow-x: clip;
 }

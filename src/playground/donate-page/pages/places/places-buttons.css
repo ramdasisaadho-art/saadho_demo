@@ -1,0 +1,18 @@
+/* The buttons of a slide or a section (PlacesButtons.jsx) */
+.places-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+}
+
+.places-buttons .places-buttons__more {
+  align-items: center;
+  min-height: var(--tap);
+}
+
+@media (max-width: 440px) {
+  .places-buttons {
+    column-gap: 18px;
+  }
+}
