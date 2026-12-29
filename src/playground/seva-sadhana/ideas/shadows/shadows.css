@@ -1,0 +1,217 @@
+/* Out of the night on to the page: the photograph's foot is the paper, and the walkers' shadows reach over it (Shadows.jsx) */
+.shadows {
+  /* The night over the river, as the photograph has it */
+  --night: #1f2020;
+  /* How deep the evening is, before it is night */
+  --dusk: clamp(240px, 24vw, 340px);
+  /* How wide the photograph is drawn, and one of its 1500 px; in those, how much is cut at its left, and where it begins and ends */
+  --wide: 100vw;
+  --u: calc(var(--wide) / 1500);
+  --cut: 0;
+  --from: 390;
+  --to: 1840;
+  /* How far it reaches up behind the words */
+  --over: calc(340 * var(--u));
+  /* The shadows: how long at first and at last, of a person's height, and how far each leans to the left */
+  --long: 0.86;
+  --short: 0.16;
+  --lean-left: -0.5;
+  --lean-middle: -0.42;
+  --lean-right: -0.34;
+  /* The way they draw back: from the feet in the middle of the window until they have gone out of it at its top */
+  --draw-back: cover 30% cover 60%;
+  position: relative;
+  overflow: clip;
+  background: var(--paper);
+}
+
+/* ---------- The night ---------- */
+.shadows__night {
+  /* The evening falls on the ground before it, softly at both ends: each step is so much of the night */
+  --dusk-warm: color-mix(in oklab, var(--night) 82%, var(--ochre));
+  padding-top: calc(var(--dusk) - 12px);
+  background:
+    linear-gradient(
+      var(--paper-2),
+      color-mix(in oklab, var(--dusk-warm) 3%, var(--paper-2)) 10%,
+      color-mix(in oklab, var(--dusk-warm) 11%, var(--paper-2)) 20%,
+      color-mix(in oklab, var(--dusk-warm) 23%, var(--paper-2)) 30%,
+      color-mix(in oklab, var(--dusk-warm) 39%, var(--paper-2)) 40%,
+      color-mix(in oklab, var(--dusk-warm) 56%, var(--paper-2)) 50%,
+      color-mix(in oklab, var(--dusk-warm) 72%, var(--paper-2)) 60%,
+      color-mix(in oklab, var(--dusk-warm) 86%, var(--paper-2)) 71%,
+      color-mix(in oklab, var(--dusk-warm) 95%, var(--paper-2)) 82%,
+      var(--night)
+    ) top / 100% var(--dusk) no-repeat,
+    var(--night);
+}
+
+.shadows__night > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.shadows__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ochre);
+}
+
+.shadows__title {
+  color: var(--cream-light);
+}
+
+.shadows__first {
+  max-width: 25em;
+  margin-top: var(--section-title-gap);
+  color: var(--on-dark);
+}
+
+/* ---------- The walkers ---------- */
+.shadows__walk {
+  position: relative;
+  height: calc((var(--to) - var(--from)) * var(--u));
+  margin-top: calc(-1 * var(--over));
+}
+
+/* Down to the walkers' hands */
+.shadows__dark {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc((1230 - var(--from)) * var(--u));
+}
+
+.shadows__people {
+  position: absolute;
+  top: calc(var(--from) * -1 * var(--u));
+  left: calc(var(--cut) * -1 * var(--u));
+  width: var(--wide);
+  aspect-ratio: 3 / 4;
+  /* It comes out of the night, and runs out into the paper from the knees down; the legs are left whole */
+  mask-image:
+    linear-gradient(
+      transparent calc(var(--from) * var(--u)),
+      rgb(0 0 0 / 0.2) calc((var(--from) + 80) * var(--u)),
+      rgb(0 0 0 / 0.8) calc((var(--from) + 240) * var(--u)),
+      #000 calc((var(--from) + 330) * var(--u)),
+      #000 calc(1500 * var(--u)),
+      rgb(0 0 0 / 0.86) calc(1610 * var(--u)),
+      rgb(0 0 0 / 0.5) calc(1700 * var(--u)),
+      rgb(0 0 0 / 0.14) calc(1785 * var(--u)),
+      transparent calc(var(--to) * var(--u))
+    ),
+    var(--feet);
+  mask-size: 100% 100%;
+}
+
+/* ---------- Their shadows ---------- */
+.shadows__fall {
+  position: absolute;
+  top: calc((1700 - var(--from)) * var(--u));
+  left: calc(var(--cut) * -1 * var(--u));
+  width: var(--wide);
+  height: calc(900 * var(--long) * var(--u));
+  view-timeline: --shadows-fall block;
+  /* (else the page's scroll-padding, for the header, begins it too early) */
+  view-timeline-inset: 0px;
+}
+
+.shadows__one {
+  /* Down along the ground: its own height leans to the left, its own width lies from foot to foot */
+  --lies: matrix(1, var(--turns), var(--lean), 1, 0, 0);
+  position: absolute;
+  top: calc((var(--y) - 1700 - var(--up)) * var(--u));
+  left: calc((var(--x) - var(--in)) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  background: var(--ink);
+  mask: var(--shape) center / 100% 100% no-repeat;
+  /* Where the scroll can't move them they lie half drawn back */
+  transform: var(--lies) scaleY(calc(var(--long) * 0.6));
+  transform-origin: calc(var(--in) * var(--u)) calc(var(--up) * var(--u));
+  opacity: 0.4;
+}
+
+.shadows__one--left {
+  --lean: var(--lean-left);
+}
+
+.shadows__one--middle {
+  --lean: var(--lean-middle);
+}
+
+.shadows__one--right {
+  --lean: var(--lean-right);
+}
+
+@supports (animation-timeline: view()) {
+  .shadows__one {
+    animation: shadows-draw-back linear both;
+    animation-timeline: --shadows-fall;
+    animation-range: var(--draw-back);
+  }
+}
+
+/* Reduced motion: they keep their length, and only grow pale */
+@keyframes shadows-draw-back {
+  from {
+    transform: var(--lies) scaleY(var(--long));
+    opacity: 0.53;
+  }
+
+  50% {
+    opacity: 0.44;
+  }
+
+  to {
+    transform: var(--lies) scaleY(calc(var(--long) - (var(--long) - var(--short)) * var(--motion)));
+    opacity: 0.1;
+  }
+}
+
+/* ---------- The words on the paper ---------- */
+.shadows__words {
+  position: relative;
+  padding-top: 24px;
+  padding-bottom: var(--section-y);
+}
+
+.shadows__patterns {
+  display: grid;
+  gap: var(--section-text-gap);
+  color: var(--ink);
+}
+
+.shadows__pattern {
+  text-wrap: balance;
+}
+
+.shadows__after {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 27em));
+  gap: var(--section-para-gap) 64px;
+  margin-top: var(--section-head-gap);
+  color: var(--ink-read);
+}
+
+@media (width <= 700px) {
+  .shadows {
+    --wide: 132vw;
+    --cut: 190;
+    --from: 470;
+    --over: calc(330 * var(--u));
+    --dusk: 210px;
+    --long: 1.2;
+    --lean-left: -0.3;
+    --lean-middle: -0.24;
+    --lean-right: -0.18;
+    --draw-back: cover 34% cover 74%;
+  }
+
+  .shadows__night {
+    padding-bottom: 44px;
+  }
+
+  .shadows__after {
+    grid-template-columns: none;
+  }
+}
