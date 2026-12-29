@@ -51,7 +51,7 @@
 @media (width < 860px) {
   .doors-power__quote {
     margin-top: var(--section-item-gap);
-    padding-left: 0.42em;
+    padding-left: 0;
   }
 }
 

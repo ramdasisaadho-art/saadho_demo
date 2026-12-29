@@ -1,0 +1,74 @@
+/* Who gives, and the receipt (GiveDetails.jsx) */
+.doors-person {
+  outline: none;
+}
+
+.doors-person__fields,
+.doors-person__number {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--form-row-gap) 24px;
+}
+
+.doors-person__receipt {
+  position: relative;
+  outline: none;
+}
+
+.doors-person__receipt :where(.two-words) {
+  margin-top: var(--form-row-gap);
+}
+
+.doors-person__fault {
+  color: var(--clay-500);
+}
+
+.doors-person__number {
+  align-items: start;
+  margin-top: var(--line-gap);
+}
+
+.doors-person__why {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}
+
+.doors-person__why[data-fault] {
+  color: var(--clay-500);
+}
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  .doors-person {
+    margin-top: var(--form-row-gap);
+  }
+
+  .doors-person__fields {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 0;
+    margin-inline: -12px;
+  }
+
+  .doors-person__fields > * {
+    grid-column: span 6;
+    padding-inline: 12px;
+  }
+
+  .doors-person__fields > .doors-person__city,
+  .doors-person__fields > .doors-person__country {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .doors-person__name,
+  .doors-person__email,
+  .doors-person__phone,
+  .doors-person__number > * {
+    grid-column: 1 / -1;
+  }
+
+  .doors-person__fields {
+    column-gap: 20px;
+  }
+}

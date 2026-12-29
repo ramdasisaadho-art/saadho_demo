@@ -1,0 +1,100 @@
+/* The sheet of the giving (DoorsGive.jsx): its measures. What stands on it has its own sheets of style */
+#doors-form {
+  --doors-beside: 392px;            /* the photograph, beside the form */
+  --doors-whole: 720px;             /* …and once it is given: as wide as the sheet is then */
+  --doors-whole-high: 500px;        /* the same on a phone, where it opens downwards */
+  --doors-at-side: 0.3;             /* which part of the whole picture is seen beside the form, from its left to its right */
+  --doors-shade: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--shade) 84%, transparent),
+    color-mix(in srgb, var(--shade) 66%, transparent) 16%,
+    color-mix(in srgb, var(--shade) 30%, transparent) 34%,
+    transparent 58%
+  );
+}
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  #doors-form {
+    --hp-width: 1050px;
+    --hp-beside: var(--doors-beside);
+  }
+
+  #doors-form:has(.doors-thanks) {
+    --hp-width: var(--doors-whole);
+  }
+}
+
+#doors-form:has(.doors-thanks) {
+  --hp-beside: 0px;
+  --hp-signs: var(--cream-light);
+}
+
+/* On a phone it lies across the top, and is higher while one chooses, lower in the second step */
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  #doors-form {
+    --hp-over: 176px;
+    --hp-signs: var(--cream-light);
+  }
+
+  #doors-form:has([data-choosing]) {
+    --hp-over: 232px;
+  }
+
+  #doors-form:has(.doors-given[data-step='details']) {
+    --hp-over: 112px;
+  }
+
+  #doors-form:has(.doors-thanks) {
+    --hp-over: 0px;
+  }
+}
+
+.doors-give__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.doors-give__sanskrit {
+  font: var(--type-hindi-weight) var(--type-body-size) / 1 var(--font-devanagari);
+  letter-spacing: 0;
+  color: var(--clay-600);
+}
+
+/* ---------- The foot ---------- */
+.doors-give__foot {
+  display: grid;
+}
+
+.doors-give__note {
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  .doors-give__foot {
+    grid-template-columns: minmax(0, 1fr) 170px;
+    align-items: center;
+    gap: 2px 28px;
+  }
+
+  .doors-give__foot > .btn {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .doors-give__sanskrit {
+    display: none;
+  }
+
+  .doors-give__pause {
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .doors-give__note {
+    margin-top: var(--form-row-gap);
+  }
+}

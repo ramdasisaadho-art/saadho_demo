@@ -1,0 +1,215 @@
+/*
+  The photograph on the sheet (GivePhoto.jsx). Its frame is a part of the sheet; the picture in it is as large, from the start, as it will be once it is
+  given and the frame opens over all of it. So it is only uncovered, as in the doors of the page.
+*/
+.doors-given {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--doors-beside);
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper-3);
+  opacity: 1;
+  transition:
+    width var(--hp-glide),
+    height var(--hp-glide),
+    border-radius var(--hp-open),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* From a door it has that door's arch, and loses it on the way */
+.doors-given.is-shut.is-from-door {
+  border-radius: 50% 50% 14px 14px / 58px 58px 14px 14px;
+  transition: border-radius var(--hp-close);
+}
+
+/* From a button it comes by its light, once there is paper under it */
+.doors-given.is-shut:not(.is-from-door) {
+  opacity: 0;
+  transition: opacity var(--hp-leave);
+}
+
+.doors-given__picture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--doors-whole);
+  height: 100%;
+  translate: calc((var(--doors-beside) - var(--doors-whole)) * var(--doors-at-side)) 0;
+  transition: translate var(--hp-glide);
+}
+
+.doors-given__photo {
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.doors-given__photo.is-on {
+  opacity: 1;
+}
+
+.doors-given__shade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hp-h);
+  background: var(--doors-shade);
+}
+
+.doors-given.is-whole {
+  width: 100%;
+}
+
+.doors-given.is-whole .doors-given__picture {
+  translate: none;
+}
+
+/* ---------- What it says ---------- */
+.doors-given__told {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: var(--doors-beside);
+  height: var(--hp-h);
+  padding: 0 28px 24px 30px;
+  color: var(--cream-light);
+  text-shadow: var(--glow-on-photo);
+  pointer-events: none;
+}
+
+.doors-given__told :is(button, ul) {
+  pointer-events: auto;
+}
+
+.doors-given__told :focus-visible {
+  outline-color: var(--ochre);
+}
+
+.doors-given__cause {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  text-align: left;
+}
+
+.doors-given__chevron {
+  --pen: 14px;
+  flex: none;
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+/* The others are over it */
+.doors-given__cause:not([aria-expanded='true']) .doors-given__chevron {
+  rotate: 180deg;
+}
+
+.doors-given__amount {
+  color: var(--ochre);
+}
+
+.doors-given__others {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s linear var(--dur-fold);
+}
+
+.doors-given__others.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+.doors-given__others > ul {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.doors-given__other {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  text-align: left;
+  opacity: 0.78;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .doors-given__other:hover {
+    opacity: 1;
+  }
+}
+
+.doors-given__other:focus-visible {
+  outline-offset: -3px;
+  opacity: 1;
+}
+
+/* ---------- On a phone ----------
+   A strip across the sheet's top, and it opens downwards */
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .doors-given {
+    width: 100%;
+    height: var(--hp-over);
+  }
+
+  .doors-given.is-whole {
+    height: var(--doors-whole-high);
+  }
+
+  .doors-given__picture {
+    width: 100%;
+    height: var(--doors-whole-high);
+    translate: 0 calc((var(--hp-over) - var(--doors-whole-high)) * var(--doors-at-side));
+  }
+
+  .doors-given__shade {
+    height: 100%;
+  }
+
+  .doors-given__told {
+    width: 100%;
+    height: var(--hp-over);
+    padding: 0 20px 6px 24px;
+  }
+
+  .doors-given__amount {
+    position: absolute;
+    right: 22px;
+    bottom: 13px;
+  }
+
+  .doors-given__told[data-step='details'] .doors-given__cause {
+    padding-right: 5.5em;
+  }
+
+  .doors-given__cause > .t-heading {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doors-given,
+  .doors-given__picture {
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  .doors-given__others,
+  .doors-given__others.is-open {
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+}
