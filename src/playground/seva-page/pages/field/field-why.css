@@ -11,9 +11,14 @@
   border-radius: var(--r-lg);
 }
 
+/* The whole photograph (930 × 1080) lies larger than its plate, which shows its upper part, the two and the shawl: a child at its foot stays outside,
+   at every width */
 .field-why__photo {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: -9%;
+  width: 123%;
+  aspect-ratio: 930 / 1080;
 }
 
 .field-why__head {

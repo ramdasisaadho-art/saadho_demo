@@ -4,7 +4,7 @@
    never seen blank. Its edges bow less */
 dialog[id^='field-role'] {
   --hp-bow: 0.5;
-  --hp-rise-at: 330ms;
+  --hp-rise-at: 170ms;
   --hp-leave: 280ms var(--ease-tone);
 }
 
@@ -21,6 +21,11 @@ dialog[id^='field-role'] {
 
 .field-role__facts {
   margin-top: 4px;
+}
+
+/* The title comes to rest over them: they wait until it has gone by */
+dialog.is-on .field-role__facts {
+  animation: comes-lit var(--dur) var(--ease-tone) var(--dur-fold) both;
 }
 
 /* On the sheet its time comes first, as it is read on from the title */
