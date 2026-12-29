@@ -36,7 +36,7 @@ What is given to a design:
 | Prop | What it is |
 |---|---|
 | `talk` | the talk that is over |
-| `next` | `{ talk: { id, title, seconds }, reason, href }`; or `null`: nothing comes next, or it couldn't be fetched. It may come late |
+| `next` | `{ talk: { id, title, seconds }, reason, href }`; or `null`: nothing comes next, or it couldn't be fetched, or it has no theater where one is to come back from this one (`../theater/README.md`). It may come late |
 | `onAgain()` | the film once more, from its beginning. The still's own sign to play is put away meanwhile, so it has a button for that, the first in it: the keyboard goes there from the player |
 | `words` | the words of `content/site/talks.yaml` |
 

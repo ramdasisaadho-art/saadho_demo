@@ -1,7 +1,8 @@
 import { getEntry } from 'astro:content';
 import { photoFramed } from '#lib/images.js';
 import { toLines } from '#lib/readSection.js';
-import { talksForPage } from '#lib/talks/load.js';
+import { filmWords } from '#lib/talks/filmWords.js';
+import { listedTalks } from '#lib/talks/listed.js';
 import { placed } from './placed.js';
 
 /** People side by side, each a ### with its <Person /> and its words; six make a row. Then, if there is one, a video: <Talk />. */
@@ -35,7 +36,7 @@ async function videoIn(parts) {
   const { name, label, title } = tag.attrs;
   const entry = await getEntry('talks', name);
   if (!entry || entry.data.draft) throw new Error(`has a <Talk name="${name}" />, and ${entry ? 'that talk is still a draft' : `there is no file content/talks/${name}.yaml`}`);
-  const [talk] = talksForPage([entry]);
-  const { card, features } = (await getEntry('talksPage', 'talks')).data;
-  return { talk, words: { card: { play: card.play } }, resume: features.resume, label, title: title ?? talk.title, href: `/talks/${name}` };
+  const [talk] = await listedTalks([entry]);
+  const { data } = await getEntry('talksPage', 'talks');
+  return { film: { talk, words: filmWords(data), features: data.features }, label, title: title ?? talk.title, href: `/talks/${name}` };
 }

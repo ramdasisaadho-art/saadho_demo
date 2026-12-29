@@ -1,0 +1,9 @@
+/* A video by itself (TalkFilm.jsx). It has the film's place while that is up in the theater (theater/inTopLayer.js) */
+.talk-film {
+  position: relative;
+}
+
+/* What stands under it has the same room, while it plays and while it doesn't */
+.talk-film:not(:last-child) {
+  margin-bottom: var(--section-title-gap);
+}

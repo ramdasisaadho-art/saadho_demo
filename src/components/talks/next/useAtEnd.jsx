@@ -4,6 +4,7 @@ import { afterTransitions, onceDone } from '#lib/motion.js';
 import { theaterAddress } from '#lib/talks/theaterMark.js';
 import { useFetched } from '#lib/useFetched.js';
 import { useTalksContext } from '../TalksContext.js';
+import { leadsBack } from '../theater/step.js';
 import { stillOf } from '../TalkStill.jsx';
 import './at-end.css';
 
@@ -17,7 +18,7 @@ const importOwn = () => import('./HushDawn.jsx');
  * AtEnd:      another design of it (README.md); null: nothing, the still is as before
  * Which talk comes next is a small file of its own (pages/talks/next/), fetched with the design and its picture once the film
  * has begun. Without it, or where nothing comes next, there is only "Play again". It leads to that talk's page, and from the theater to its
- * theater: one goes on as one watched.
+ * theater: one goes on as one watched. Where one is to come back from the theater to another page, a talk without one isn't offered.
  * Returns { isOver: something lies there, and stands for the still's own signs; end: it, to be drawn on the still }. As it is taken off
  * it goes by its light, over what has come under it.
  */
@@ -58,10 +59,12 @@ export function useAtEnd({ talk, film, AtEnd }) {
   }, [isOver, stop]);
 
   const theater = useInTheater(box, isOver);
+  const goesOn = theater.isIn && !next?.talk.isUnread;
+  const onward = next && (goesOn || !theater.leadsBack) ? { ...next, href: goesOn ? theaterAddress(next.talk.id) : `/talks/${next.talk.id}` } : null;
   const end = isDrawn && Design && (
     <div className="at-end" ref={box} inert={!isOver} data-home={theater.wasLarger || undefined} style={{ '--drawn': theater.drawn }}>
       <div className="at-end__all">
-        <Ending Design={Design} talk={talk} next={next && { ...next, href: theater.isIn && !next.talk.isUnread ? theaterAddress(next.talk.id) : `/talks/${next.talk.id}` }} onAgain={() => film.play(0)} />
+        <Ending Design={Design} talk={talk} next={onward} onAgain={() => film.play(0)} />
       </div>
     </div>
   );
@@ -72,7 +75,7 @@ const Ending = ({ Design, ...given }) => <Design {...given} words={useTalksConte
 
 /** Drawn larger or smaller than this, words are no longer of a size to read. */
 const FAR = 1.25;
-const HOME = { isIn: false, drawn: 1, wasLarger: false };
+const HOME = { isIn: false, leadsBack: false, drawn: 1, wasLarger: false };
 
 /**
  * Whether the film has been taken into the theater (useEvening.js, `data-lifted`), whatever holds it. A small card's film is drawn much
@@ -91,7 +94,7 @@ function useInTheater(box, isOver) {
       was = is;
       if (is) {
         const by = box.current.getBoundingClientRect().width / box.current.offsetWidth;
-        set({ isIn: true, drawn: by > FAR || by < 1 / FAR ? Math.round(by * 1000) / 1000 : 1, wasLarger: false });
+        set({ isIn: true, leadsBack: leadsBack(), drawn: by > FAR || by < 1 / FAR ? Math.round(by * 1000) / 1000 : 1, wasLarger: false });
         return;
       }
       set(({ drawn }) => ({ ...HOME, wasLarger: Boolean(isHome) && drawn !== 1 }));

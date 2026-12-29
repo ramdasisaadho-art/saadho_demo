@@ -31,7 +31,7 @@ const IN_A_ROW = [2, 3, 6];
  *   x, y    where in it the person is, as a share of it;  close: how much nearer one stands to them before
  *   side    where in the row the scene opens, 0 left or 1 right: where the person has the least way to go
  *   wide    the photograph is wider than the scene and runs out of it at the left, so that nobody there is cut in half
- * video: { talk, words, resume, label, title, href }: a talk (TalkFilm), and the link to its page
+ * video: { film, label, title, href }: a talk, all that TalkFilm takes, and the words under it, a link to its page that leads into the theater here
  */
 export function PeopleRow({ id, eyebrow, title, titleEm, intro, items, video }) {
   return (
@@ -40,8 +40,7 @@ export function PeopleRow({ id, eyebrow, title, titleEm, intro, items, video }) 
       <People items={items} />
       {video && (
         <div className="people-film">
-          <div className="people-film__video"><TalkFilm talk={video.talk} words={video.words} resume={video.resume} /></div>
-          <MoreLink className="people-film__watch" hint={video.label} label={video.title} href={video.href} />
+          <TalkFilm {...video.film} line={(way) => <MoreLink hint={video.label} label={video.title} href={video.href} {...way} />} />
         </div>
       )}
     </Section>

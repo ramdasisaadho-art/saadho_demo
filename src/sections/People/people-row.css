@@ -461,16 +461,6 @@
   margin: calc(var(--section-head-gap) * 1.3) auto 0;
 }
 
-.people-film__video {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--r-md);
-}
-
-.people-film__watch {
-  margin-top: var(--section-title-gap);
-}
-
 /* Without script each says its words under its name */
 @media (scripting: none) {
   .people-row__all {

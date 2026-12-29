@@ -11,9 +11,10 @@ import './doored.css';
  * fetch(): asks for that code
  * Door:    what stands on the page, as the design of what the talk is about draws it (../about/README.md)
  * opens:   it is found open, for the page's address says so;  onClosed(): it was open, and is closed
+ * onLeave(): instead of closing it, one leaves the page: it was opened over another
  * the rest is given on to the sheet
  */
-export function Doored({ Sheet, fetch, Door, opens, onClosed, ...given }) {
+export function Doored({ Sheet, fetch, Door, opens, onClosed, onLeave, ...given }) {
   const { words, text, film, asked } = given;
   const sentences = useSentences(given);
   const { pieces, now } = sentences;
@@ -58,7 +59,7 @@ export function Doored({ Sheet, fetch, Door, opens, onClosed, ...given }) {
       />
       <h2 className="doored__name t-heading">{words.title}</h2>
       {!text.lines && <div className="doored__built">{text.built}</div>}
-      {isNear && pieces && Sheet && <Sheet {...given} sentences={sentences} door={{ button, pressed, tell }} />}
+      {isNear && pieces && Sheet && <Sheet {...given} sentences={sentences} door={{ button, pressed, tell, onLeave }} />}
     </section>
   );
 }

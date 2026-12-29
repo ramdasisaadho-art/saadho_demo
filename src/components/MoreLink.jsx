@@ -11,11 +11,12 @@ const SECOND = { tabIndex: -1, 'aria-hidden': true };
  * that brings more in place. Parents place it (className, style).
  * second: a title beside it already leads there. This one is for the eye and the finger; Tab and a
  * screen reader have the title, and don't meet the same way twice.
+ * The rest is the link's own, or the button's.
  */
-export function MoreLink({ hint, label, href, second, onClick, className, style }) {
+export function MoreLink({ hint, label, href, second, className, ...rest }) {
   const Tag = href ? 'a' : 'button';
   return (
-    <Tag type={href ? undefined : 'button'} className={cx('more-link', 't-meta', className)} href={href} {...(second && SECOND)} onClick={onClick} style={style}>
+    <Tag type={href ? undefined : 'button'} className={cx('more-link', 't-meta', className)} href={href} {...(second && SECOND)} {...rest}>
       {hint}
       <span className="t-strong">
         {label} <ArrowIcon className="icon-arrow--sm" />

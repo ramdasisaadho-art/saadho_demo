@@ -10,6 +10,7 @@ import './breath.css';
 import favicon from '#assets/brand/favicon.svg?url';
 import PaintedFooter from '#footer/PaintedFooter.jsx';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
+import pageUnder from '#components/talks/theater/pageUnder.js?raw';
 import { NEAR } from '#lib/near.js';
 import firstPaint from '#nav/firstPaint.js?raw';
 import { readNav } from '#nav/readNav.js';
@@ -96,6 +97,8 @@ const { nav, footer } = await readNav(section);
       </div>
       {/* The header's look over this page, before the first paint (nav/firstPaint.js) */}
       <script is:inline set:html={firstPaint} />
+      {/* A page that was left from a theater over it, and is built anew, stands where it was, before the first paint too (components/talks/theater/pageUnder.js) */}
+      <script is:inline set:html={pageUnder} />
       {/* Where SiteChrome puts the phone menu and the bottom bar, last on the page */}
       <div id="site-end"></div>
     </div>
