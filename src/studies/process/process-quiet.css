@@ -1,0 +1,25 @@
+/* Keep the ink light enough for the painted sky to show through. */
+.process-quiet.process-quiet--petals,
+.process-quiet.process-quiet--beads {
+  --step-ink: color-mix(in srgb, var(--section-accent) 64%, var(--pigment-umber));
+  --step-light: color-mix(in srgb, var(--pigment-umber) 55%, var(--ochre));
+  --stroke-ink: color-mix(in srgb, var(--step-ink) 32%, transparent);
+  --stroke-h: 3px;
+  --mark-gap: var(--section-text-gap);
+  --leg-gap: 7px;
+}
+
+.process-quiet.process-quiet--petals {
+  --mark-w: clamp(18px, 18px + 4 * var(--type-grow), 22px);
+}
+
+.process-quiet.process-quiet--beads {
+  --mark-w: 12px;
+}
+
+/* No gutter when stacked. In a row the label keeps its usual gap above the title. */
+.process-quiet.process-quiet--words {
+  --mark-w: 0px;
+  --mark-h: var(--section-text-gap);
+  --mark-gap: 0px;
+}

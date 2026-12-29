@@ -43,10 +43,10 @@ const Earth = (props) => <Ornament {...props} name="rule-l" />;
  * drawings: 'seed-to-lotus' (the content's): a plant at each step in place of the dots and the flame, a
  *          seed at the first and the open lotus at the last (growthOf), all out of one ground, which is
  *          the line. Where the line arrives the plant grows; the last has a little light behind it.
- * markers: other ornaments in step order, used when there is one for every step.
+ * markers: other ornaments in step order, used when there is one for every step. False leaves the words alone.
  * Reduced motion: nothing travels; the strokes fade in where they would be drawn.
  */
-export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, ground = false, stacked = 'line', Figure = ProcessFigure, drawings, markers }) {
+export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, ground = false, stacked = 'line', Figure = ProcessFigure, drawings, markers, className }) {
   const list = useRef(null);
   const items = useRef([]);
   const row = useRowFits(list);
@@ -54,7 +54,8 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
   const last = steps.length - 1;
   const centred = stacked === 'centred';
   const painted = ground && Boolean(backdrop);
-  const growing = drawings === 'seed-to-lotus';
+  const marked = markers !== false;
+  const growing = marked && drawings === 'seed-to-lotus';
   const signs = growing ? growthOf(steps.length) : markers;
   const illustrated = signs?.length === steps.length;
   const Thread = illustrated ? Earth : StepThread;
@@ -64,7 +65,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
       surface="sand"
       column={false}
       foot={painted ? backdrop : undefined}
-      className={cx('process-line', centred && 'process-line--centred', painted && 'process-line--ground', illustrated && 'process-line--illustrated', growing && 'process-line--growing')}
+      className={cx('process-line', centred && 'process-line--centred', painted && 'process-line--ground', illustrated && 'process-line--illustrated', growing && 'process-line--growing', className)}
     >
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" className="process-line__head" />
       <ol
@@ -86,22 +87,24 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               className={cx('process-line__step', !s.label && 'process-line__step--bare')}
               style={{ '--i': i }}
             >
-              <span className="process-line__mark" data-arrived={walk.mark(i)} aria-hidden="true">
-                {growing && arrival && <span className={cx('process-line__light', i < walk.reached && 'is-lit')} />}
-                <Marker
-                  className={cx('process-line__marker', arrival && 'process-line__marker--arrival')}
-                  name={signs?.[i]}
-                  drawn={i < walk.reached}
-                />
-              </span>
+              {marked && (
+                <span className="process-line__mark" data-arrived={walk.mark(i)} aria-hidden="true">
+                  {growing && arrival && <span className={cx('process-line__light', i < walk.reached && 'is-lit')} />}
+                  <Marker
+                    className={cx('process-line__marker', arrival && 'process-line__marker--arrival')}
+                    name={signs?.[i]}
+                    drawn={i < walk.reached}
+                  />
+                </span>
+              )}
               {/* Stacked and centred, the brush's divider stands in the marks' place between steps */}
-              {centred && i > 0 && (
+              {marked && centred && i > 0 && (
                 <StrokesAround className="process-line__divider" drawn={i < walk.reached} aria-hidden="true">
                   <Marker className={cx('process-line__dab', arrival && 'process-line__dab--arrival')} name={signs?.[i]} drawn={i < walk.reached} />
                 </StrokesAround>
               )}
               {/* The stroke on to the next step's mark, drawn as that step is reached */}
-              {!arrival && (
+              {marked && !arrival && (
                 <span className="process-line__leg" data-arrived={walk.mark(i + 1)} aria-hidden="true">
                   <Thread className="process-line__stroke" stretch={row || 'down'} drawn={i + 1 < walk.reached} />
                 </span>

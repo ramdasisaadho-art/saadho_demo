@@ -76,5 +76,5 @@ export const GROWTH = ['growth-seed', 'growth-sprout', 'growth-bud', 'growth-lot
 
 /** One of them for each of so many steps: the first is the seed and the last the lotus, however many there
     are. With fewer than four a stage between is left out; with more, one lasts two steps. One step alone is the lotus. */
-export const growthOf = (count) =>
-  Array.from({ length: count }, (_, i) => GROWTH[count > 1 ? Math.round((i * (GROWTH.length - 1)) / (count - 1)) : GROWTH.length - 1]);
+export const growthOf = (count, stages = GROWTH) =>
+  Array.from({ length: count }, (_, i) => stages[count > 1 ? Math.round((i * (stages.length - 1)) / (count - 1)) : stages.length - 1]);

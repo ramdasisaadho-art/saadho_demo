@@ -72,6 +72,7 @@ import { GalleryWindowNumeral } from './gallery/GalleryWindowNumeral.jsx';
 import { STAMPS } from './night/marks.js';
 import { ProcessLedger } from './process/ProcessLedger.jsx';
 import { ProcessPath } from './process/ProcessPath.jsx';
+import { ProcessQuiet } from './process/ProcessQuiet.jsx';
 import { ProcessRows } from './process/ProcessRows.jsx';
 import { ProcessSentence } from './process/ProcessSentence.jsx';
 import { RelatedDiptych } from './related/RelatedDiptych.jsx';
@@ -501,6 +502,12 @@ export const STUDIES = {
     layered: [RelatedLayered],
   },
   process: {
+    // A petal opens into a tiny lotus beside the labels, with a faint brush stroke between steps.
+    petals: [ProcessQuiet, { variant: 'petals' }],
+    // Small open beads on a slender thread, with a single dab of clay at the end.
+    beads: [ProcessQuiet, { variant: 'beads' }],
+    // The step labels lead the eye across the mountains. No drawings or thread.
+    words: [ProcessQuiet, { variant: 'words' }],
     // The line with a dot at each step and a small flame at the last
     'dots-and-flame': [ProcessLine, { ground: true, drawings: undefined }],
     // A seed opening into a lotus along the line: Mahashivratri's own
