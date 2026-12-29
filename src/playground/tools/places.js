@@ -58,6 +58,15 @@ export const PAGES = {
       end: { name: 'How an article ends', about: 'The blessing and the name under the text, with Save and Share.', at: '[data-part="end"]', address: '/articles/profound-life-lessons-i-learnt-from-the-ocean' },
     },
   },
+  seva: {
+    name: 'Seva',
+    address: '/seva',
+    isAt: /^\/seva/,
+    parts: {
+      // The page itself isn't on the site yet: it is made in its piece, whole
+      page: { name: 'The whole page', about: 'Volunteering: why seva, how it transforms, and the open roles with their form.', at: '#main' },
+    },
+  },
   satsang: {
     name: 'Satsang',
     address: '/satsang',

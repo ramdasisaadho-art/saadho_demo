@@ -159,6 +159,41 @@ nav-teachings:
   band: '48% 82%'
   focus: '50% 60%'
 
+# The Seva page (playground/seva-page). `position` is the crop of the first design that uses it; the others take their own, as the page says
+seva-field:
+  file: photos/seva/seva-field.jpg
+  alt: 'Three friends sitting close together in a field of green wheat, smiling at the camera'
+  position: '50% 34%'
+  positionNarrow: '41% 30%'
+
+seva-cloth:
+  file: photos/seva/seva-cloth.jpg
+  alt: 'Two women kneeling over a long white cloth laid on a colourful rug, painting it with fine brushes and small pots of ink'
+  position: '55% 40%'
+
+# A cut of seva-cloth (700 × 525 px, only the hands and the pots of ink): small, for a small place
+seva-hands:
+  file: photos/seva/seva-hands.jpg
+  alt: 'Hands painting a blue pattern on a white cloth, small pots of ink beside them'
+  position: '50% 50%'
+
+seva-tree:
+  file: photos/seva/seva-tree.jpg
+  alt: 'A man tying a red and yellow thread round the branch of a tree hung with small bells, a drum and a coconut'
+  position: '46% 40%'
+
+seva-garden:
+  file: photos/seva/seva-garden.jpg
+  alt: 'Gurudev standing among ferns in the ashram garden, his hands held open before him, a woman bowing at the left'
+  position: '20% 30%'
+  positionNarrow: '26% 20%'
+
+# The meal of flow-prasadam, without the green edge it has there (716 × 716 px)
+seva-meal:
+  file: photos/seva/seva-meal.jpg
+  alt: 'A row of people seated on the ground, eating a simple meal from steel plates under the trees'
+  position: '50% 62%'
+
 # ---------- Photographs of the articles (the library) ----------
 
 article-pitru-paksha:
@@ -293,6 +328,18 @@ misty-mountains:
   file: paintings/misty-mountains.webp
   width: 1600
   height: 900
+
+# The Seva page's three watercolours, translucent: they lie on the page as they are, with no blend mode. Made at 1400 px, as light as they can be
+# (alpha softened, as it is the paper's grain): about 250 KB each
+seva-spring:
+  file: paintings/seva-spring.webp
+
+# Upright
+seva-river:
+  file: paintings/seva-river.webp
+
+seva-sea:
+  file: paintings/seva-sea.webp
 
 # ---------- Icons brushed in gold ----------
 
