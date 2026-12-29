@@ -1,6 +1,7 @@
 ---
 import { NEAR } from '#lib/near.js';
 import { readSection } from '#lib/readSection.js';
+import ClosingAmong from './ClosingAmong.jsx';
 import ProgramClosing from './ProgramClosing.jsx';
 import { closing } from './closing.js';
 
@@ -9,5 +10,11 @@ const Study = Astro.locals.study;
 ---
 
 <div class="page-part">
-  {Study ? <Study kind={closing} design={design} content={content} /> : <ProgramClosing client:visible={NEAR} {...props} />}
+  {Study ? (
+    <Study kind={closing} design={design} content={content} />
+  ) : design === 'among' ? (
+    <ClosingAmong client:visible={NEAR} {...props} />
+  ) : (
+    <ProgramClosing client:visible={NEAR} {...props} />
+  )}
 </div>

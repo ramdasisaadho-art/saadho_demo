@@ -1,0 +1,25 @@
+# A SAMPLE, made up to try the page with. Take this file away, or write a real role in it and take out the line "sample: true".
+order: 30
+sample: true
+title: Guest Welcome Host
+department: Ashram Hospitality
+line: Be the first warm face a new seeker meets at the ashram.
+stipend: true
+time: During retreat weeks, for 3 months
+where: ashram
+place: Dharamshala, Himachal Pradesh
+intro: Many seekers arrive tired and a little unsure. A kind word at the door changes how their stay begins.
+does:
+  - Receive guests and show them to their rooms
+  - Answer their questions about the day
+  - Tell the team what a guest needs
+  - Be available in the evenings
+requirements:
+  - Good Hindi and English
+  - A patient and friendly way with people
+  - Able to stay at the ashram for the full 3 months
+  - Earlier time at the ashram, if you can
+  - Available in the evenings
+  - Able to climb the ashram’s paths with a guest’s bag
+  - Calm when things are busy
+  - A phone for the team’s messages

@@ -1,5 +1,9 @@
 # The Seva page, in several designs
 
+**`among` ("One of many") was picked, and is the site's page now:** `content/pages/seva.mdx`, its parts in `src/sections` (`AmongHero`, `People`,
+`SceneSheet`, `Ways`, `Roles`, and the design `among` of `Closing`), the roles in `content/roles`, their small words in `content/site/roles.yaml`, the form in
+`content/forms/seva-apply.yaml`. Its folder here only hands those parts the playground's words and roles. A change to it is made there.
+
 Each design is a whole page for `/seva` (volunteering). It is a folder of its own, `pages/<name>/`, and takes nothing from another
 design: what two would share is in `given/`, or in the site. `plain` lists everything bare, to show that the ground holds; it is
 deleted once the designs are here.
@@ -41,12 +45,12 @@ Beside these, from `given/` and the site:
   ("on one at a time", "which of the old patterns appear"). The small labels of an open role are `words.roles.detail`: `role` is the
   document's, `requirements` the owner's word, `apply` a **draft**.
 - An item's `title` is its first words (the document sets a colon or a full stop after them): a design may set it apart; it needs no mark of its own.
-- Of the roles, only the Digital Media Lead is the document's (its `intro` is a draft, and whether it has a stipend isn't said: no tag).
+- The roles are the site's own files, `content/roles`. Of them only the Digital Media Lead is the document's (its `intro` is a draft, and whether it has a stipend isn't said: no tag).
   The other eight and the repeats of `many` are **samples** (`sample: true`), made to try the page with. A role of unknown stipend has
   no `stipend`: a design shows neither tag.
 - `roles.list` (`more`, `shown`, `department`) and `roles.detail.close` are the small words of the directions, all **drafts**:
   `<MoreFoot words={words.roles} … />` takes them as they are.
-- The form's questions (`given/apply.js`) are drafts. Its answers go nowhere: `send.js` pretends, as for every form here.
+- The form's questions (`content/forms/seva-apply.yaml`) are drafts. Its answers go nowhere: `send.js` pretends, as for every form here.
 - Mind the lengths: one title is very long, one very short; requirements run from 1 to 8; `many` is 40 roles in five departments.
 
 ## The pictures
@@ -90,4 +94,4 @@ puts the film itself in `ref.current`, so that `ref.current.play(second)` plays 
 
 - As a real page: `/playground/seva-page?version=<name>&tools=0`, and `&state=` one of `roles` (nine), `one` (the real one only) or `many` (40).
 - Beside the others: `/playground/seva-page?version=<name>`; `&room=phone`, `tablet`, `laptop`, `all` or a width, `556`.
-- `/seva` itself doesn't exist yet: on the page "Seva" of the playground the site's "not ready" page stands where the page will be.
+- The page itself, with header, footer and bottom bar: `/seva`; other designs of its parts are tried at `/study/seva`.

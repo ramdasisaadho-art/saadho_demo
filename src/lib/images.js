@@ -90,5 +90,11 @@ export async function photoNamed(name) {
   return photo;
 }
 
+/** …framed as a page's content says for one place of it: { name, position?, positionNarrow? }. What it leaves out is images.yaml's. */
+export async function photoFramed({ name, position, positionNarrow }) {
+  const photo = await photoNamed(name);
+  return { ...photo, position: position ?? photo.position, positionNarrow: positionNarrow ?? position ?? photo.positionNarrow };
+}
+
 /** The images of a section's small tags of one kind (<Photo name="…" />), in order. */
 export const picturesIn = (parts, tag, named) => Promise.all(parts.filter((p) => p.is === tag).map((p) => named(p.attrs.name)));

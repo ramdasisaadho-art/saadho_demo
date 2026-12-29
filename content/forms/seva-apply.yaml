@@ -1,0 +1,51 @@
+# The application for an open role on the Seva page (content/roles): who someone is, their path, and what draws them.
+# The form is one for all roles: {role}, {department} and {place} are filled in with those of the role it was opened from.
+#
+# DRAFTS, pending editorial approval: the note, the questions `before` and `intention`, and the words once it is sent.
+# The sadhanas to choose from, and the small words between the parts, are the Form of Intent's (mahashivratri-intent.yaml),
+# approved on 28 December 2026.
+
+kind: apply
+
+title: '{role}'
+byline: '{department} · {place}'
+note: This application is for one person, and for this one role. If you would like to offer seva in another way too, please send a separate application. The Saadho team will read yours and write to you.
+
+# The second part: what they have completed. As many as they like, or `none`, which stands last and by itself
+completed:
+  question: Please select all the Sadhanas you have completed with Saadho.
+  choices:
+    - Namo Abhyas Sadhana
+    - Svabodh Sadhana Retreat
+    - Navratri Naad Sadhana
+    - Monsoon Sadhana
+    - Swasthyam - Saadho Well-being Program
+  none: None of the above
+  # When nothing is chosen
+  missing: Please choose
+  # Once it is answered it stands as one line: the first of them, and how many more; or this, in place of `none`
+  more: and {n} more
+  noneYet: No Sadhanas yet
+
+# …and whether they have offered seva before. It may stay unanswered
+before:
+  question: Have you offered seva with Saadho before?
+  yes: 'Yes'
+  no: 'No'
+
+# The third part: a page to write on
+intention:
+  question: What draws you to this seva?
+  placeholder: In your own words
+  missing: Please write what draws you
+
+continue: Continue
+edit: Edit
+part: Part {n} of {all}
+send: Submit
+
+# Once it is sent
+done:
+  emblem: seva
+  title: Your application is on its way to the Saadho team
+  text: Thank you for offering your seva. The team will read it, and write to you about the next step.

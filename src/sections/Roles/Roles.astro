@@ -1,0 +1,37 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import { OpenRole } from './OpenRole.jsx';
+import RolesWall from './RolesWall.jsx';
+import { roles } from './roles.js';
+import { PIECE } from './wallOf.js';
+
+const { design, content, props } = await readSection(Astro, roles);
+const Study = Astro.locals.study;
+// Those the wall doesn't have at first
+const rest = props.roles.slice(PIECE);
+---
+
+<div class="page-part">
+  {Study ? (
+    <Study kind={roles} design={design} content={content} />
+  ) : (
+    <Fragment>
+      <RolesWall client:visible={NEAR} {...props} />
+      {/* Whoever comes by a role's address (#web-developer), or goes back to it from another page, is brought to it, and the wall's script opens it
+          (useRoleAddress.js). The browser doesn't always: it may be further down than the wall goes at first, and an open role has told it to
+          leave the place alone */}
+      <script is:inline define:vars={{ id: props.id, keys: props.roles.map(({ key }) => key) }}>
+        addEventListener('DOMContentLoaded', () => {
+          const key = location.hash.slice(1);
+          if (keys.includes(key)) (document.getElementById(key) ?? document.getElementById(id)).scrollIntoView({ behavior: 'instant' });
+        }, { once: true });
+      </script>
+      {rest.length > 0 && (
+        <noscript>
+          <div class="container">{rest.map((role) => <OpenRole role={role} words={props.words} place={props.places[role.where]} alone />)}</div>
+        </noscript>
+      )}
+    </Fragment>
+  )}
+</div>

@@ -1,0 +1,13 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import PeopleRow from './PeopleRow.jsx';
+import { people } from './people.js';
+
+const { design, content, props } = await readSection(Astro, people);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={people} design={design} content={content} /> : <PeopleRow client:visible={NEAR} {...props} />}
+</div>

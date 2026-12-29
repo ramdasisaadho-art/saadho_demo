@@ -1,0 +1,12 @@
+/* A part on sand that grows or shortens as something in it opens (lib/glide.js). What is under it on the page glides there a moment later, and must
+   neither show the sand through itself nor leave a gap: so the sand goes on under it, and every part after it has a ground of its own.
+   Its class goes on the Section */
+.ground-grows {
+  overflow-x: clip;
+  box-shadow: 0 60vh 0 var(--ground);
+}
+
+:where(.page-part):has(.ground-grows) ~ :where(.page-part) {
+  position: relative;
+  background: var(--paper);
+}

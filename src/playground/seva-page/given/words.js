@@ -1,5 +1,6 @@
 /*
   Every word of the Seva page, by section, as the document has it (archive/docs/7. Seva_1.1 Updated.docx), typographic marks included.
+  They are what the designs of the playground are drawn with. The site's page has its own, in content/pages/seva.mdx and content/site/roles.yaml.
   A page draws these and never writes a word of its own. Two slips of the document are mended: "on one at a time", "which of the old patterns appear".
 
     meta        title, description: for the head of the page

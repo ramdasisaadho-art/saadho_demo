@@ -1,0 +1,20 @@
+# A SAMPLE, made up to try the page with. Take this file away, or write a real role in it and take out the line "sample: true".
+order: 80
+sample: true
+title: Retreat Photographer
+department: Marketing & Communications
+line: Photograph the days of a retreat, quietly and with respect.
+stipend: true
+time: 10 days in March 2027
+where: ashram
+place: Dharamshala, Himachal Pradesh
+intro: A retreat passes in a few days, and the photographs stay. You are asked to see it with respect.
+does:
+  - Photograph satsangs, sadhana and daily life at the ashram
+  - Choose and edit the best pictures each evening
+  - Hand them to the media team with a name for each
+requirements:
+  - A portfolio of events or documentary work
+  - Your own camera and lenses
+  - Able to be at the ashram for all 10 days
+  - Quiet and unnoticed in the sadhana hall

@@ -1,0 +1,19 @@
+# A SAMPLE, made up to try the page with. Take this file away, or write a real role in it and take out the line "sample: true".
+order: 70
+sample: true
+title: Web Developer
+department: Technology
+line: Help build and keep Saadho’s website, which many seekers visit every day.
+stipend: true
+time: 20 hours a week, for 6 months
+where: home
+place: Online, from anywhere
+intro: The website is how many seekers meet Saadho first. Help keep it clear, quick and quiet.
+does:
+  - Build new pages with the design team
+  - Make the site quick and easy to read on a phone
+  - Fix what is broken, and say what you did
+requirements:
+  - At least 2 years of building websites with React or a similar tool
+  - Care for small details
+  - Able to work with a design team and share your progress each week

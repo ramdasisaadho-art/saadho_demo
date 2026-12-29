@@ -1,0 +1,53 @@
+/* The departments over the roles (RolesFilter.jsx) */
+.roles-filter {
+  /* (stroked-word.css) */
+  --word-gap: 26px;
+  margin: 0 calc(var(--word-gap) / -2) var(--section-flow-gap);
+}
+
+.roles-filter__words {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.roles-filter__word {
+  position: relative;
+  min-height: var(--tap);
+  padding-inline: calc(var(--word-gap) / 2);
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.roles-filter__word:focus-visible {
+  outline-offset: -4px;
+}
+
+.roles-filter__count {
+  margin-left: 2px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-on > .roles-filter__word {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .roles-filter__word:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (width <= 700px) {
+  .roles-filter {
+    --word-gap: 20px;
+  }
+}
+
+@media (scripting: none) {
+  .roles-filter {
+    display: none;
+  }
+}

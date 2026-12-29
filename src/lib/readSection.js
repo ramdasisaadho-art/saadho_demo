@@ -171,7 +171,7 @@ function bodyOf(blocks) {
       items.push(into);
     } else if (b.is === 'p') {
       (passed && into.paragraphs === opening ? body : into.paragraphs).push(b);
-    } else if (b.is === 'Note' || b.is === 'Outro' || b.is === 'Cta') {
+    } else if (['Note', 'Outro', 'Cta', 'Talk'].includes(b.is)) {
       // About the section, wherever they stand
       parts.push(b);
     } else if (b.is !== 'h1' && b.is !== 'h2' && b.is !== 'quote') {

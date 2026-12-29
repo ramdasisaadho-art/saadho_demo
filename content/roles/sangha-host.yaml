@@ -1,0 +1,19 @@
+# A SAMPLE, made up to try the page with. Take this file away, or write a real role in it and take out the line "sample: true".
+order: 90
+sample: true
+title: Local Sangha Host
+department: Programs & Retreats
+line: Open your home once in a while to seekers of your city, for a small satsang.
+stipend: false
+time: 2 evenings a month
+where: city
+place: Bengaluru
+intro: "A satsang needs very little: a room, a talk and a few people who wish to listen. Your home can be that room."
+does:
+  - Open your home for a satsang and a shared meal
+  - Play Gurudev’s talk, and sit together after
+  - Stay in touch with the seekers who come
+requirements:
+  - A home with room for 10 to 15 people
+  - A warm welcome
+  - Living in or near Bengaluru

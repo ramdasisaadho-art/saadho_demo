@@ -1,0 +1,20 @@
+# A SAMPLE, made up to try the page with. Take this file away, or write a real role in it and take out the line "sample: true".
+order: 40
+sample: true
+title: Transcript Translator, Hindi to English
+department: Talks & Translation
+line: Turn Gurudev’s Hindi talks into clear English, so more seekers can read them.
+stipend: false
+time: 5 hours a week
+where: home
+place: Online, from anywhere
+intro: Gurudev’s talks reach those who speak Hindi first. Your words let them reach everyone else.
+does:
+  - Read a talk’s Hindi transcript and write it in English
+  - Keep Gurudev’s words and feeling as they are
+  - Check your work against the video
+requirements:
+  - Fluent Hindi and English
+  - A quiet place to work
+  - Care for the meaning, not only the words
+  - Writing or translating before is a gift, though not needed

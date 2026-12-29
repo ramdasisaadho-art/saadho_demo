@@ -21,7 +21,7 @@ import Icons from './Icons.astro';
 /**
  * Every page's frame: its head, its look (on <html>, so the header, the menus and the footer wear
  * it too), the navigation and the footer.
- * page:    { title, description?, theme?, marks?, section?, draft? }, as a page's content says them
+ * page:    { title, searchTitle?, description?, theme?, marks?, section?, draft? }, as a page's content says them
  * address: the page the navigation marks as this one: the content's own, so a study of a page is marked
  *          as the page is, and a page of one subject of the talks as the talks
  * foot:    'light', where the page is known to end on a light ground: a list, a talk, an article (footer/painted-footer.css says why)
@@ -30,7 +30,7 @@ import Icons from './Icons.astro';
  * slot "head": what a page needs in its head besides
  */
 const { page, address = '/', foot, change = 'fade', look } = Astro.props;
-const { title, description, theme, marks, section, draft } = page;
+const { title, searchTitle = `${title} · Saadho`, description, theme, marks, section, draft } = page;
 const { nav, footer } = await readNav(section);
 ---
 
@@ -40,7 +40,7 @@ const { nav, footer } = await readNav(section);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#F7F1E7" />
-    <title>{title} · Saadho</title>
+    <title>{searchTitle}</title>
     {description && <meta name="description" content={description} />}
     {draft && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={favicon} />

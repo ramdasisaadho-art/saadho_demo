@@ -1,6 +1,6 @@
 import { stopFor } from './check.js';
 
-/* Astro's own complaints about one file of the talks or the articles, said as the other mistakes are, in the words of
+/* Astro's own complaints about one file of the talks, the articles or the open roles, said as the other mistakes are, in the words of
    an editor: "content/talks/<file>.yaml, <what is wrong>". Two kinds come from Astro itself: a file
    whose words do not fit the shape (talk.js, transcript.js, ../articles/article.js), and a file that is not YAML at all.
    Anything else is let through as it is. */
@@ -15,6 +15,7 @@ const WRITE = {
 // What a file can't be without, said where it is empty
 const NEEDS = {
   talks: 'A talk needs youtube, title, published, length, language, topics and tags (content/talks/README.md)',
+  roles: 'A role needs title, department, time, where, place, intro, does and requirements (content/roles/README.md)',
   articles: 'An article needs title, language, published, topics, tags and opening',
 };
 const A = { string: 'text', number: 'a number', boolean: 'true or false', array: 'a list', object: 'a group of fields', null: 'nothing' };
@@ -68,7 +69,7 @@ function yamlProblem(file, reason) {
 export function plainly(error, folder, extension = '.yaml') {
   // Astro makes parts of its message bold with **
   const message = String(error?.message ?? '').replace(/\*\*/g, '');
-  const whose = folder === 'articles' ? 'articles' : 'talks';
+  const whose = ['articles', 'roles'].includes(folder) ? folder : 'talks';
   const fit = /^\w+ → (\S+) data does not match collection schema\.\n([\s\S]*)$/.exec(message);
   if (fit) return catching(() => stopFor(fitProblems(`content/${folder}/${fit[1]}${extension}`, fit[2], folder), whose));
   const parse = /content\/([^\s]+?\.(?:yaml|mdx)) failed to parse: ([\s\S]*)$/.exec(message);

@@ -1,0 +1,14 @@
+---
+import { readSection } from '#lib/readSection.js';
+import AmongHero from './AmongHero.jsx';
+import { amongHero } from './among-hero.js';
+
+const { design, content, props } = await readSection(Astro, amongHero);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {/* The header over the photograph is light from the first, also where the page comes slowly (nav/firstPaint.js says it for every page, at its end) */}
+  <script is:inline>document.querySelector('.nav').classList.add('nav--light');</script>
+  {Study ? <Study kind={amongHero} design={design} content={content} /> : <AmongHero client:load {...props} />}
+</div>

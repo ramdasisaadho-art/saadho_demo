@@ -1,0 +1,246 @@
+/* A role: its card, and its sheet (OpenRole.jsx) */
+.open-role {
+  position: relative;
+  height: 100%;
+}
+
+/* ---------- The card ---------- */
+.open-role__card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding: 22px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  text-align: left;
+  transition: box-shadow var(--dur) var(--ease-tone);
+}
+
+.open-role__card:focus-visible {
+  border-radius: var(--r-md);
+}
+
+.open-role__name {
+  color: var(--ink);
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .open-role__card:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .open-role__card:hover .open-role__name {
+    color: var(--clay-600);
+  }
+}
+
+.open-role__facts {
+  display: grid;
+  margin-top: auto;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.open-role__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+}
+
+.open-role__foot > .icon {
+  margin-left: auto;
+  color: var(--clay-600);
+}
+
+.open-role__tag {
+  flex: none;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.open-role__tag--stipend {
+  border-color: transparent;
+  background: var(--ochre-soft);
+  color: var(--ink);
+}
+
+/* ---------- The sheet ---------- */
+.open-role__sheet {
+  position: relative;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1.06fr) minmax(0, 1fr) minmax(0, 1.16fr);
+  column-gap: clamp(28px, 4vw, 48px);
+  padding: 14px clamp(28px, 3.6vw, 44px) 14px 14px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+/* As high as the words beside it, whatever its own shape */
+.open-role__place {
+  grid-row: 1 / 3;
+  min-height: 100%;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+
+.open-role__head {
+  grid-column: 2 / 4;
+  padding: 18px var(--tap) 0 0;
+}
+
+/* The keyboard is brought here to read on: there is nothing to press */
+.open-role__head > h3 {
+  outline: none;
+  /* It goes to the card's from here (useRoleGrows.js) */
+  transform-origin: 0 0;
+}
+
+.open-role__told {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+.open-role__intro {
+  margin-block: 20px 24px;
+  color: var(--ink);
+}
+
+.open-role__part {
+  padding-bottom: 26px;
+}
+
+.open-role__points {
+  display: grid;
+  gap: 8px;
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.open-role__points > li {
+  position: relative;
+  padding-left: 20px;
+  text-wrap: pretty;
+}
+
+.open-role__points > li::before {
+  content: '';
+  position: absolute;
+  top: calc(0.5lh - 3px);
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clay-600);
+}
+
+.open-role__apply {
+  display: flex;
+  margin-top: var(--section-flow-gap);
+}
+
+.open-role__close {
+  --pen: 18px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  color: var(--clay-600);
+}
+
+@media (width < 1000px) {
+  .open-role__sheet {
+    grid-template: auto auto 1fr / repeat(2, minmax(0, 1fr));
+    padding: 14px 14px 0;
+  }
+
+  /* The name first, as on the card: so it stays where it was pressed */
+  .open-role__head {
+    grid-area: 1 / 1 / 2 / 3;
+    padding: 12px var(--tap) 0 12px;
+  }
+
+  .open-role__place {
+    grid-area: 2 / 1 / 3 / 3;
+    height: clamp(210px, 34vw, 300px);
+    min-height: 0;
+    margin-bottom: 26px;
+  }
+
+  .open-role__part {
+    padding-inline: 12px;
+  }
+}
+
+@media (width <= 700px) {
+  .open-role__card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 14px;
+    height: auto;
+    padding: 18px;
+  }
+
+  .open-role__name {
+    grid-column: 1;
+  }
+
+  .open-role__facts {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .open-role__foot {
+    display: contents;
+  }
+
+  .open-role__foot > .icon {
+    grid-area: 1 / 2;
+    margin-top: 0.7em;
+  }
+
+  .open-role__foot > .open-role__tag {
+    grid-column: 1;
+    justify-self: start;
+    margin-top: 4px;
+  }
+
+  .open-role__sheet {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 10px 0;
+  }
+
+  .open-role__head {
+    order: -1;
+    padding: 8px 32px 0 8px;
+  }
+
+  .open-role__intro {
+    margin-bottom: 22px;
+  }
+
+  .open-role__part {
+    padding-inline: 8px;
+  }
+
+  .open-role__close {
+    top: 6px;
+    right: 6px;
+  }
+}
