@@ -52,9 +52,15 @@
     + (var(--doors-before)) * (var(--doors-wide) - var(--doors-narrow))
     + var(--doors-shift)
   );
-  /* How much of the open picture is cut away, and how much of that at its left */
+  /* How much of the open picture is cut away, and how much of that at its left: so that the point that matters (closed, photos.js) lies where it
+     should, however wide the door is. The picture's width and place are the photograph's own (door-photo.css) */
+  --doors-img: max(var(--doors-wide) * var(--doors-near), var(--doors-high) * var(--doors-ratio) * var(--doors-tall));
   --doors-cut: calc(var(--doors-wide) - var(--doors-w));
-  --doors-left: calc(var(--doors-cut) * var(--doors-keeps));
+  --doors-left: clamp(
+    0px,
+    var(--doors-img) * var(--doors-closed) - var(--doors-w) * var(--doors-closed-over) + clamp(var(--doors-wide) - var(--doors-img), var(--doors-wide) * var(--doors-over) - var(--doors-img) * var(--doors-across), 0px),
+    var(--doors-cut)
+  );
   position: absolute;
   left: 0;
   top: 0;
@@ -87,6 +93,7 @@
 }
 
 .doors-row__frame {
+  container-type: size;
   position: absolute;
   left: 0;
   top: 0;

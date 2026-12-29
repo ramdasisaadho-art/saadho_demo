@@ -9,7 +9,7 @@
   width: var(--doors-beside);
   height: 100%;
   overflow: hidden;
-  background: var(--paper-3);
+  background: var(--shade);
   opacity: 1;
   transition:
     width var(--hp-glide),
@@ -35,14 +35,20 @@
   left: 0;
   top: 0;
   width: var(--doors-whole);
-  height: 100%;
-  translate: calc((var(--doors-beside) - var(--doors-whole)) * var(--doors-at-side)) 0;
-  transition: translate var(--hp-glide);
+  height: var(--doors-whole-high);
+  container-type: size;
 }
 
 .doors-given__photo {
+  --doors-window-wide: var(--doors-beside);
   opacity: 0;
-  transition: opacity var(--dur-bloom) var(--ease-tone);
+  transition:
+    translate var(--hp-glide),
+    opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.doors-given.is-whole .doors-given__photo {
+  --doors-window-wide: 100cqw;
 }
 
 .doors-given__photo.is-on {
@@ -77,10 +83,6 @@
 /* All that is said now stands on it, whatever the picture is there */
 .doors-given.is-whole .doors-given__shade::after {
   opacity: 1;
-}
-
-.doors-given.is-whole .doors-given__picture {
-  translate: none;
 }
 
 /* The door's own name, in its place there (door-row.css), goes by light as the sheet opens, and is there again when it is back */
@@ -228,8 +230,15 @@
 
   .doors-given__picture {
     width: 100%;
-    height: var(--doors-whole-high);
-    translate: 0 calc((var(--hp-over) - var(--doors-whole-high)) * var(--doors-at-side));
+  }
+
+  .doors-given__photo {
+    --doors-window-wide: 100cqw;
+    --doors-window-high: var(--hp-over);
+  }
+
+  .doors-given.is-whole .doors-given__photo {
+    --doors-window-high: 100cqh;
   }
 
   /* The words reach higher up in the strip */
@@ -280,7 +289,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .doors-given,
-  .doors-given__picture {
+  .doors-given__photo {
     transition: opacity var(--dur-slow) var(--ease-tone);
   }
 

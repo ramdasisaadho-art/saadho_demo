@@ -13,6 +13,13 @@
   text-wrap: balance;
 }
 
+/* At 360 too in two lines: a third would reach the faces */
+@media (max-width: 380px) {
+  .doors-thanks__title {
+    margin-right: -14px;
+  }
+}
+
 .doors-thanks__given {
   margin-top: var(--line-gap);
   color: var(--ochre);

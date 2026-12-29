@@ -1,5 +1,5 @@
 import { cx } from '#lib/cx.js';
-import { DoorPhoto } from './DoorPhoto.jsx';
+import { DoorPhoto, framing } from './DoorPhoto.jsx';
 import './door-row.css';
 
 // A row can have six doors: each has a value of its own that says how far it is open (door-row.css)
@@ -41,7 +41,7 @@ export function DoorRow({ doors, row, label, as: Name = 'div', canClose = false,
               const isOpen = i === at;
               const stays = isOpen && (isSwiped || !canClose);
               return (
-                <li key={key} className={cx('doors-row__door', isOpen && 'is-open')} style={{ '--i': i, '--doors-own': openOf(i), '--doors-before': sum(all.slice(0, i).map(openOf)), '--doors-keeps': photo.keeps }}>
+                <li key={key} className={cx('doors-row__door doors-framed', isOpen && 'is-open')} style={{ ...framing(photo), '--i': i, '--doors-own': openOf(i), '--doors-before': sum(all.slice(0, i).map(openOf)) }}>
                   <Name className="doors-row__heading">
                     <button type="button" className="doors-row__press" data-door={key} aria-label={title} aria-expanded={isOpen} aria-disabled={stays || undefined} onClick={stays ? undefined : () => go(isOpen ? null : i)}>
                       <span className="doors-row__frame" style={{ '--tint': photo.tint }}>

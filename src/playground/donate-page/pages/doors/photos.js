@@ -16,40 +16,65 @@ const ABOUT = parse(list);
  * A photograph of the page by its name in assets/images.yaml, as <DoorPhoto> takes it.
  * On the site a section's `read` hands it over in several widths (photoNamed, lib/images.js); the playground draws in the browser, and has the one file.
  *
- * across, down  what of it is framed, in % (object-position), and the point it comes nearer to
- * near          how much nearer than its frame needs: 1.2
- * keeps         in a door that opens: which part of the open picture is still seen while it is closed, from 0 (its left edge) to 1 (its right one)
+ * frame   how it stands in its frame. A face is whole or not there at all: that is what these are measured by
+ *   across, down  a point of the picture, in %, and
+ *   over, under   where in the frame that point lies, in %: the same, unless it is said. The picture always reaches the frame's edges
+ *   near          how much larger than its frame needs it is, 1 to begin with;  tall: the same, where the frame is the higher of the two
+ *   closed        in a door that opens: a point of the picture and where in the closed door it lies, both across, in %; without it, the picture's left is seen
+ * places  what is different where it stands otherwise: `swipe` (a door on a phone), and in the form `side` (beside it), `band` (over it, on a phone),
+ *         `low` (the same in the second step) and `whole` (the thanks). side and whole, and the phone's, have one size: it is only uncovered
+ * low     another photograph for `low`, where this one has no part that suits so low a band
  */
-const photoOf = (name, across, down, near = 1, keeps = 0.5) => {
+const photoOf = (name, frame, places = {}, low) => {
   const { file, position: _, ...about } = ABOUT[name];
   const { src, width, height } = FILES[`/assets/${file}`];
-  return { name, ...about, src, width, height, across, down, near, keeps };
+  return { name, ...about, src, width, height, frame, places, low };
 };
 
 /** The four doors, by the key of their slide */
 export const SLIDE_PHOTOS = {
-  winter: photoOf('seva-winter-drive', 100, 15, 1.1, 0.5),
-  annadanam: photoOf('seva-meal', 0, 56, 1.3, 0.82),
-  ashram: photoOf('ashram-hall', 64, 84, 1.3, 0.5),
-  monthly: photoOf('glimpse-offering', 66, 62, 1, 0.5),
+  winter: photoOf(
+    'seva-winter-drive',
+    { across: 100, down: 0, near: 1.1, closed: [56, 50] },
+    {
+      swipe: { across: 42.5, over: 50, down: 30, under: 40, tall: 1.54, closed: [100, 100] },
+      side: { across: 42.5, over: 50, down: 0 },
+      band: { across: 42.5, over: 50, down: 14.5, under: 0 },
+      whole: { across: 14, over: 0, down: 0 },
+    },
+    photoOf('seva-beyond-cities', { across: 24, over: 0, down: 38.5, under: 0 }),
+  ),
+  annadanam: photoOf(
+    'seva-meal',
+    { across: 78, over: 100, down: 56, near: 1.28, closed: [78, 100] },
+    {
+      swipe: { across: 77, over: 100, down: 45, under: 42, near: 1.3 },
+      side: { across: 77, over: 100, down: 0 },
+      band: { across: 77, over: 100, down: 30, under: 0, near: 1.3 },
+      low: { across: 77, over: 100, down: 62, under: 0, near: 1.3 },
+      whole: { across: 77, over: 100, down: 0 },
+    },
+  ),
+  ashram: photoOf('ashram-hall', { across: 64, down: 84, near: 1.3, closed: [57.7, 50] }),
+  monthly: photoOf('glimpse-offering', { across: 66, down: 62, closed: [50, 50] }),
 };
 
 /** …and what the form shows beside a cause: its slide's. The general offering has the monthly one's */
 export const causePhoto = (cause) => SLIDE_PHOTOS[cause] ?? SLIDE_PHOTOS.monthly;
 
-export const STREAM_PHOTOS = [photoOf('satsang-hero', 46, 50), photoOf('ashram-courtyard', 50, 60)];
+export const STREAM_PHOTOS = [photoOf('satsang-hero', { across: 46, down: 50 }), photoOf('ashram-courtyard', { across: 50, down: 60 })];
 
-export const WINTER_PHOTOS = [photoOf('seva-moment-8551', 13, 52, 1.2), photoOf('seva-beyond-cities', 64, 58, 1.9)];
+export const WINTER_PHOTOS = [photoOf('seva-moment-8551', { across: 13, down: 52, near: 1.2 }), photoOf('seva-beyond-cities', { across: 64, down: 58, near: 1.9 })];
 
-export const OPEN_DOOR = photoOf('pouring', 58, 40);
+export const OPEN_DOOR = photoOf('pouring', { across: 58, down: 40 });
 
 /** By the emblem of the fire */
 export const FIRE_PHOTOS = {
-  isht: photoOf('seva-tree', 45, 50, 1, 0.45),
-  guru: photoOf('garden-satsang', 62, 40, 1.1, 0.6),
-  sadhana: photoOf('flow-awakening', 45, 40, 1.1, 0.33),
-  sangha: photoOf('flow-celebration', 50, 40, 1.1, 0.5),
-  seva: photoOf('seva-cloth', 40, 60, 1, 0.45),
+  isht: photoOf('seva-tree', { across: 66, down: 50, closed: [70, 50] }, { swipe: { across: 90, down: 50 } }),
+  guru: photoOf('garden-satsang', { across: 62, down: 40, near: 1.1, closed: [60.5, 50] }, { swipe: { across: 62, down: 40, near: 1.1 } }),
+  sadhana: photoOf('flow-awakening', { across: 45, down: 3.5, under: 0, near: 1.1, closed: [37, 50] }, { swipe: { across: 75, down: 3.5, under: 0, near: 1.06 } }),
+  sangha: photoOf('flow-celebration', { across: 50, down: 40, near: 1.1, closed: [53.3, 25] }, { swipe: { across: 50, down: 40, near: 1.1 } }),
+  seva: photoOf('seva-cloth', { across: 40, down: 60, closed: [72, 90] }, { swipe: { across: 70, down: 60 } }),
 };
 
-export const PRAYER_PHOTO = photoOf('receiving', 58, 40);
+export const PRAYER_PHOTO = photoOf('receiving', { across: 58, down: 40 });

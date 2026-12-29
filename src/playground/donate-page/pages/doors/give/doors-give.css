@@ -1,9 +1,8 @@
 /* The sheet of the giving (DoorsGive.jsx): its measures. What stands on it has its own sheets of style */
 #doors-form {
   --doors-beside: 352px;            /* the photograph, beside the form */
-  --doors-whole: 720px;             /* …and once it is given: as wide as the sheet is then */
-  --doors-whole-high: 500px;        /* the same on a phone, where it opens downwards */
-  --doors-at-side: 0.3;             /* which part of the whole picture is seen beside the form, from its left to its right */
+  --doors-whole: 640px;             /* …and once it is given: as wide as the sheet is then */
+  --doors-whole-high: 790px;        /* the picture's, more than the sheet is high */
   --doors-shade: linear-gradient(
     to top,
     color-mix(in srgb, var(--shade) 84%, transparent),
@@ -32,12 +31,14 @@
 /* On a phone it lies across the top, and is higher while one chooses, lower in the second step */
 @media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
   #doors-form {
-    --hp-over: 176px;
+    --doors-whole-high: 500px;
+    /* Both faces of the winter's photograph over the words, whatever the sheet's width: the picture is as wide */
+    --hp-over: min(max(157px, (100vw - 16px) * 0.366) + 72px, 268px);
     --hp-signs: var(--cream-light);
   }
 
   #doors-form:has([data-choosing]) {
-    --hp-over: 252px;
+    --hp-over: 296px;
   }
 
   #doors-form:has(.doors-given[data-step='details']) {

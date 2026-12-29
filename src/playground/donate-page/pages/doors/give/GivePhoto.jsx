@@ -22,11 +22,14 @@ export function GivePhoto({ ref, gift, form, step, isShut, door, isWhole, onBack
   const chosen = useRef(null);
   const [isChoosing, setChoosing] = useState(false);
   const { summary, causes } = gift;
-  const shown = causePhoto(gift.cause).name;
+  const own = causePhoto(gift.cause);
+  const place = isWhole ? 'whole' : { all: 'side', gift: 'band', details: 'low' }[step];
+  // On its way to the door it is the door's own
+  const shown = (place === 'low' && !isShut && own.low ? own.low : own).name;
   // One picture for each, though two causes may share it
-  const photos = [...new Map(causes.concat(summary.cause).map(({ key }) => [causePhoto(key).name, causePhoto(key)])).values()];
+  const photos = [...new Map(causes.concat(summary.cause).flatMap(({ key }) => [causePhoto(key), causePhoto(key).low ?? []].flat()).map((photo) => [photo.name, photo])).values()];
 
-  useImperativeHandle(ref, () => ({ get frame() { return frame.current; }, picture: () => pictures.current[shown] }), [shown]);
+  useImperativeHandle(ref, () => ({ get frame() { return frame.current; }, picture: () => pictures.current[own.name] }), [own.name]);
 
   const choose = (key) => {
     onChange(() => {
@@ -59,6 +62,7 @@ export function GivePhoto({ ref, gift, form, step, isShut, door, isWhole, onBack
               key={photo.name}
               ref={(el) => (pictures.current[photo.name] = el)}
               photo={{ ...photo, alt: '' }}
+              place={photo.places[place] ? place : photo.places.band && place === 'low' ? 'band' : 'side'}
               className={cx('doors-given__photo', photo.name === shown && 'is-on')}
               sizes="720px"
             />
