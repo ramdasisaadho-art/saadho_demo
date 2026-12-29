@@ -1,5 +1,10 @@
 /* People side by side, each in a scene that opens (PeopleRow.jsx) */
 
+/* How far a scene is open, and how near a pointer is to one that isn't. Numbers, so that all that follows from them (where the window is, how
+   near one stands, what is cut away) is right at every moment of the way, and one that is pressed on the way turns round where it is */
+@property --people-row-open { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --people-row-near { syntax: '<number>'; inherits: false; initial-value: 0; }
+
 /* ---------- The six, side by side ----------
    Nothing is measured: all is in shares of the row's width. Each person's scene lies at its open place, in its open size; until it is
    open it is moved, brought nearer and cut to the narrow window its person has in the row. So opening is one movement: the window
@@ -17,6 +22,11 @@
   --high: calc(var(--wide) / 1.5);
   --own: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n));
   --opens: var(--dur-bloom);
+  /* When its words come */
+  --says: calc(var(--opens) * 0.45);
+  /* From a photograph to its name, and from its edge to where the name begins */
+  --under: var(--section-text-gap);
+  --indent: 2px;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -38,6 +48,7 @@
 
 .people-row__person::before {
   content: '';
+  grid-area: 1 / 1;
   height: var(--high);
 }
 
@@ -48,10 +59,19 @@
 .people-row__person:nth-child(6n) { --col: 5; }
 
 .people-row__scene {
-  --z: var(--close);
+  --open: var(--people-row-open);
+  --shut: calc(1 - var(--open));
+  /* How near one stands: before, and now */
+  --z-shut: calc(var(--close) * (1 + 0.035 * var(--people-row-near) * var(--motion)));
+  --z: calc(var(--z-shut) * var(--shut) + var(--open));
+  /* The window: its left edge, and how wide it is. The photograph's own corner */
+  --left: calc(var(--from) * var(--open));
+  --width: calc(var(--own) * var(--shut) + var(--wide) * var(--open));
+  --photo-x: calc((var(--own) / 2 - var(--z-shut) * var(--x) * var(--wide)) * var(--shut) + var(--from) * var(--open));
+  --photo-y: calc((var(--high) / 2 - var(--z-shut) * var(--y) * var(--high)) * var(--shut));
   /* What is cut away at its left, and over it */
-  --cut-x: calc(var(--x) * var(--wide) - var(--own) / (2 * var(--z)));
-  --cut-y: calc(var(--y) * var(--high) - var(--high) / (2 * var(--z)));
+  --cut-x: calc((var(--left) - var(--photo-x)) / var(--z));
+  --cut-y: calc(-1 * var(--photo-y) / var(--z));
   position: absolute;
   z-index: 1;
   top: 0;
@@ -61,15 +81,15 @@
   overflow: hidden;
   background: var(--paper-3);
   transform-origin: 0 0;
-  transform: translate(calc(-1 * var(--z) * var(--cut-x) - var(--from)), calc(-1 * var(--z) * var(--cut-y))) scale(var(--z));
+  transform: translate(calc(var(--photo-x) - var(--from)), var(--photo-y)) scale(var(--z));
   clip-path: inset(
-    var(--cut-y) calc(var(--wide) - var(--cut-x) - var(--own) / var(--z)) calc(var(--high) - var(--cut-y) - var(--high) / var(--z)) var(--cut-x)
+    var(--cut-y) calc(var(--wide) - var(--cut-x) - var(--width) / var(--z)) calc(var(--high) - var(--cut-y) - var(--high) / var(--z)) var(--cut-x)
     round calc(var(--r-md) / var(--z))
   );
   /* As it closes it stays over the others until it is back */
   transition:
-    transform var(--opens) var(--ease-unfold),
-    clip-path var(--opens) var(--ease-unfold),
+    --people-row-open var(--opens) var(--ease-unfold),
+    --people-row-near var(--dur-slow) var(--ease),
     opacity var(--dur-slow) var(--ease-tone),
     z-index 0s var(--opens);
 }
@@ -81,30 +101,32 @@
 }
 
 .is-open > .people-row__scene {
+  --people-row-open: 1;
   z-index: 3;
-  transform: none;
-  clip-path: inset(0px 0px 0px 0px round var(--r-md));
+  transition-duration: var(--opens), var(--dur-slow), var(--dur-draw), 0s;
   transition-delay: 0s;
+}
+
+/* A step nearer to the one the pointer is on */
+@media (hover: hover) {
+  .people-row__person:not(.is-open):has(.people-row__button:hover) > .people-row__scene {
+    --people-row-near: 1;
+  }
 }
 
 /* ---------- Its name, which is the button; the photograph is part of it ---------- */
 .people-row__name {
-  grid-row: 3;
+  grid-area: 3 / 1;
 }
 
 .people-row__button {
-  display: grid;
+  display: block;
   width: 100%;
   min-height: var(--tap);
-  align-items: start;
-  padding: 14px 6px 0 2px;
+  padding: var(--under) 0 0 var(--indent);
   color: var(--section-ink);
   text-align: left;
   outline: none;
-}
-
-.people-row__button > * {
-  grid-area: 1 / 1;
 }
 
 .people-row__button::before {
@@ -128,13 +150,25 @@
 }
 
 .people-row__title {
+  --line-at: 7px;
+  position: relative;
+  display: block;
+  /* Short names break in two as well: so the arrows stand on one line, and none points at the name beside it */
+  max-width: 8.35em;
   text-wrap: balance;
-  transition: color var(--dur) var(--ease-tone), opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.4);
+  transition: color var(--dur) var(--ease-tone);
 }
 
-.people-row__title .icon {
+/* Its end may reach into the gap, or a name would go to a third line only for it */
+.people-row__arrow {
   display: inline-block;
+  margin-right: -6px;
   color: var(--section-accent);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.people-row__arrow .icon {
+  display: inline-block;
 }
 
 @media (hover: hover) {
@@ -143,23 +177,47 @@
   }
 }
 
+/* The open one's keeps its place among the others, with the brush's line under it */
 .is-open .people-row__title {
-  opacity: 0;
-  transition: opacity var(--dur-go) var(--ease-tone);
+  --near: 1;
+  color: var(--section-accent);
 }
 
-/* Open, its name stands large beside the scene; here is the way back */
+.is-open .people-row__arrow {
+  opacity: 0;
+}
+
+/* The way back, on the scene's corner */
 .people-row__close {
   --pen: 18px;
-  margin-top: 5px;
-  color: var(--section-accent);
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  left: calc(var(--from) + var(--wide) - 10px - var(--tap));
+  box-sizing: content-box;
+  padding: calc((var(--tap) - var(--pen)) / 2);
+  border-radius: 50%;
+  color: var(--cream-light);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
   opacity: 0;
-  transition: opacity var(--dur-go) var(--ease-tone);
+  pointer-events: none;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    opacity var(--dur-go) var(--ease-tone);
 }
 
-.is-open .people-row__close {
+.is-open > .people-row__close {
   opacity: 1;
-  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.45);
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.75);
+}
+
+@media (hover: hover) {
+  .people-row__name:hover + .people-row__close {
+    background: color-mix(in srgb, var(--shade) 78%, transparent);
+  }
 }
 
 /* ---------- What it says ---------- */
@@ -169,9 +227,10 @@
   left: calc((1 - var(--side)) * (var(--wide) + var(--beside)) - var(--step));
   display: grid;
   align-content: center;
-  gap: var(--section-text-gap);
+  gap: var(--section-title-gap);
   width: calc(100cqw - var(--wide) - var(--beside));
-  height: var(--high);
+  min-height: var(--high);
+  padding-left: var(--indent);
   color: var(--section-ink-2);
   opacity: 0;
   visibility: hidden;
@@ -184,30 +243,49 @@
   color: var(--section-ink);
 }
 
+/* Open, it has room of its own: words longer than the scene is high push the names down */
 .is-open > .people-row__said {
+  position: relative;
+  grid-area: 1 / 1;
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.45);
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--says);
+}
+
+.people-row__small {
+  display: none;
 }
 
 @media (min-width: 1000px) {
-  /* The others make room by their light */
-  .people-row__all[data-open] > .people-row__person:not(.is-open) > .people-row__scene {
+  .people-row__person:nth-child(n + 7) {
+    margin-top: var(--section-item-gap);
+  }
+
+  /* Beside a scene as large they are read as a feature card's (.t-body-l) */
+  .people-row__words {
+    font-size: var(--type-body-l-size);
+    line-height: var(--type-body-l-lh);
+  }
+
+  /* The others of its row make room by their light */
+  .is-beside-in-6 > .people-row__scene {
     opacity: 0;
   }
 
-  .people-row__all[data-open] > .people-row__person:not(.is-open) .people-row__button::before {
-    inset: auto 0 0;
-    height: calc(100% - var(--high));
+  .is-beside-in-6 .people-row__button::before {
+    inset: calc(var(--high) + var(--under) / 2) 0 0;
   }
 }
 
 /* ---------- Two or three in a row: a scene fills it ----------
-   Its words come under it, and under those the names of the row, each at its place, so that any of the six can always be pressed. */
+   Its words come under it, and under those the others of its row, each small beside its name, so that any of the six can always be pressed. */
 @media (width < 1000px) {
   .people-row__all {
     --wide: 100cqw;
     --n: 3;
+    /* How the others share the row: how many they are, and how wide each is */
+    --others: calc(var(--n) - 1);
+    --share: calc((100cqw - (var(--others) - 1) * var(--gap)) / var(--others));
   }
 
   .people-row__person {
@@ -220,7 +298,7 @@
   .people-row__person:nth-child(3n) { --col: 2; }
 
   .people-row__scene {
-    --z: calc(var(--close) * 1.18);
+    --z-shut: calc(var(--close) * 1.18);
   }
 
   .people-row__button::before {
@@ -230,44 +308,89 @@
   .people-row__said {
     left: calc(-1 * var(--step));
     width: 100cqw;
-    height: auto;
+    min-height: 0;
     align-content: start;
     gap: 10px;
-    padding: 18px 2px 8px;
+    padding-block: 18px 8px;
   }
 
   .is-open > .people-row__said {
-    position: relative;
-    grid-row: 2;
+    grid-area: 2 / 1;
   }
 
-  /* However long its words, the way back is on the photograph's corner, in reach at once (not under the words, below the bottom bar) */
-  .people-row__close {
-    --pen: 18px;
+  .people-row__title {
+    transition:
+      color var(--dur) var(--ease-tone),
+      opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.4);
+  }
+
+  /* It stands large over its words already */
+  .is-open .people-row__button {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .is-open .people-row__title {
     position: absolute;
-    z-index: 5;
-    top: 10px;
-    left: calc(100cqw - var(--step) - 54px);
-    box-sizing: content-box;
-    margin: 0;
-    padding: 13px;
-    border-radius: 50%;
-    color: var(--cream-light);
-    background: var(--frost-dark);
-    backdrop-filter: var(--frost-dark-filter);
+    opacity: 0;
+    transition: none;
+  }
+
+  .people-row__small {
+    --w: 68px;
+    --h: 84px;
+    /* The same person, as near as in the row, and a little nearer */
+    --photo-h: calc(var(--h) * var(--close) * 1.5);
+    position: relative;
+    flex: none;
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+    border-radius: var(--r-sm);
+    background: var(--paper-3);
+  }
+
+  .people-row__small > .photo {
+    position: absolute;
+    top: calc(var(--h) / 2 - var(--y) * var(--photo-h));
+    left: calc(var(--w) / 2 - var(--x) * var(--photo-h) * 1.5);
+    width: calc(var(--photo-h) * 1.5);
+    max-width: none;
+    height: var(--photo-h);
   }
 }
 
 @media (width < 1000px) and (width > 700px) {
-  .is-in-its-3:not(.is-open) > .people-row__scene {
+  .is-beside-in-3 > .people-row__scene {
     opacity: 0;
     transition-delay: calc(var(--opens) * 0.7);
     transition-duration: 0s;
   }
 
-  .is-in-its-3:not(.is-open) .people-row__button::before {
-    inset: auto 0 0;
-    height: calc(var(--tap) + var(--section-flow-gap));
+  .is-beside-in-3 > .people-row__name {
+    width: var(--share);
+    margin-left: calc(var(--spot) * (var(--share) + var(--gap)) - var(--step));
+  }
+
+  .is-beside-in-3 .people-row__button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: people-row-lit var(--dur-slow) var(--ease-tone) var(--says) backwards;
+  }
+
+  .is-beside-in-3 .people-row__button::before {
+    inset: var(--under) 0 0;
+  }
+
+  .is-beside-in-3 .people-row__title {
+    flex: 1;
+    max-width: none;
+  }
+
+  .is-beside-in-3 .people-row__small {
+    display: block;
   }
 }
 
@@ -276,18 +399,43 @@
     --n: 2;
   }
 
+  .people-row__person {
+    --spot: 0 !important;
+  }
+
   .people-row__person:nth-child(odd) { --col: 0; }
   .people-row__person:nth-child(even) { --col: 1; }
 
-  .is-in-its-2:not(.is-open) > .people-row__scene {
+  .is-beside-in-2 > .people-row__scene {
     opacity: 0;
     transition-delay: calc(var(--opens) * 0.7);
     transition-duration: 0s;
   }
 
-  .is-in-its-2:not(.is-open) .people-row__button::before {
-    inset: auto 0 0;
-    height: calc(var(--tap) + var(--section-flow-gap));
+  .is-beside-in-2 > .people-row__name {
+    width: var(--share);
+    margin-left: calc(-1 * var(--step));
+  }
+
+  .is-beside-in-2 .people-row__button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: people-row-lit var(--dur-slow) var(--ease-tone) var(--says) backwards;
+  }
+
+  .is-beside-in-2 .people-row__button::before {
+    inset: var(--under) 0 0;
+  }
+
+  .is-beside-in-2 .people-row__title {
+    flex: 1;
+    max-width: none;
+  }
+
+  .is-beside-in-2 .people-row__small {
+    display: block;
   }
 }
 
@@ -295,6 +443,7 @@
 @media (prefers-reduced-motion: reduce) {
   .people-row__all {
     --opens: 0s;
+    --says: var(--dur-draw);
   }
 
   .is-open > .people-row__scene {
@@ -332,8 +481,10 @@
   .people-row__said {
     position: static;
     grid-row: 2;
+    align-content: start;
     width: auto;
-    height: auto;
+    min-height: 0;
+    padding-block: var(--section-text-gap) var(--section-item-gap);
     opacity: 1;
     visibility: visible;
   }
