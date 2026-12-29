@@ -36,6 +36,19 @@
   margin-top: 22px;
 }
 
+/* A little more dark behind them, where the stone's edge of gold runs through */
+.dana-gold-hero__slides {
+  position: relative;
+}
+
+.dana-gold-hero__slides::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -50px -90px -40px -120px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--dana-gold-night) 82%, transparent) 46%, transparent);
+}
+
 /* All in one place, so that nothing under them moves */
 .dana-gold-slide {
   grid-area: 1 / 1;
@@ -219,6 +232,10 @@
 
   .dana-gold-hero__slides {
     margin-top: 14px;
+  }
+
+  .dana-gold-hero__slides::before {
+    content: none;
   }
 
   .dana-gold-slide__line {

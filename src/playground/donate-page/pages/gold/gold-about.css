@@ -28,7 +28,8 @@
   margin-right: -14px;
 }
 
-.dana-gold-about__name {
+/* Name and email share a row; the number, with its country's code, has one of its own */
+.dana-gold-about__phone {
   grid-column: 1 / -1;
 }
 
@@ -69,6 +70,7 @@
     column-gap: 20px;
   }
 
+  .dana-gold-about__name,
   .dana-gold-about__email,
   .dana-gold-about__phone,
   .dana-gold-about__receipt > * {
