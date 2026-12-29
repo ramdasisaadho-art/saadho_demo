@@ -60,10 +60,12 @@ export const PAGES = {
   },
   seva: {
     name: 'Seva',
-    address: '/seva',
-    isAt: /^\/seva/,
+    // Until the page is on the site its map shows the piece, alone (a map has no frame in it then). It becomes '/seva' once it is there,
+    // and `says` goes
+    address: '/playground/seva-page?version=plain&tools=0',
+    says: 'Not on the site yet: seen here, in its piece',
+    isAt: /^\/(seva|playground\/seva-page)/,
     parts: {
-      // The page itself isn't on the site yet: it is made in its piece, whole
       page: { name: 'The whole page', about: 'Volunteering: why seva, how it transforms, and the open roles with their form.', at: '#main' },
     },
   },
