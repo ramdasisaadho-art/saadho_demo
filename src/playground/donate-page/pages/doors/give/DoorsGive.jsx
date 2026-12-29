@@ -13,6 +13,9 @@ import { GiveThanks } from './GiveThanks.jsx';
 import './doors-give.css';
 
 const ID = 'doors-form';
+// Room for the person's details in two rows (give-details.css), and too little for a high foot
+const ROWS = '(min-width: 1100px)';
+const LOW = '(max-height: 620px)';
 // The foot's corners of a door, which the paper begins with (door-row.css)
 const CORNER = 14;
 
@@ -26,6 +29,8 @@ const CORNER = 14;
  */
 export function DoorsGive({ ref, gift, form, sanskrit, pause, onOpen }) {
   const isStacked = useMediaQuery(STACKED);
+  const isInRows = useMediaQuery(ROWS);
+  const isLow = useMediaQuery(LOW);
   const sheet = useRef(null);
   const photo = useRef(null);
   const title = useRef(null);
@@ -119,7 +124,7 @@ export function DoorsGive({ ref, gift, form, sanskrit, pause, onOpen }) {
           form={form}
           step={isStacked ? gift.step : 'all'}
           isShut={state === 'closed' || state === 'closing'}
-          isFromDoor={Boolean(door.current)}
+          door={door.current?.querySelector('.doors-row__name--wide').textContent}
           isWhole={isThanked}
           onBack={() => turn(gift.back)}
           onChange={(edit) => sheet.current.change(() => flushSync(edit), { pace: 'nudge' })}
@@ -135,7 +140,7 @@ export function DoorsGive({ ref, gift, form, sanskrit, pause, onOpen }) {
       footer={isThanked ? null : (
         <div className={cx('doors-give__foot', isLast && 'doors-give__foot--last')} data-rise>
           {isLast && <p className="doors-give__pause t-highlight">{pause}</p>}
-          {!isStacked && <p className="doors-give__note t-body-s">{form.note}</p>}
+          {!isStacked && !isLow && <p className="doors-give__note t-body-s">{form.note}</p>}
           <PanelAction
             type="submit"
             form={`${ID}-fields`}
@@ -148,12 +153,12 @@ export function DoorsGive({ ref, gift, form, sanskrit, pause, onOpen }) {
       )}
     >
       {isThanked ? (
-        <GiveThanks id={`${ID}-thanks`} gift={gift} form={form} titleRef={title} isStacked={isStacked} sheet={sheet} onAgain={() => turn(() => { setThanked(false); gift.again(); })} />
+        <GiveThanks id={`${ID}-thanks`} gift={gift} form={form} titleRef={title} isStacked={isStacked} sheet={sheet} onAgain={() => turn(() => { setThanked(false); gift.again(); }).then(() => sheet.current?.focusFirst(false))} />
       ) : (
         <>
           {(!isStacked || gift.step === 'gift') && <GiveGift ref={giftPart} gift={gift} form={form} />}
-          {isLast && <GiveDetails id={ID} gift={gift} form={form} />}
-          {isStacked && isLast && <p className="doors-give__note t-body-s" data-rise>{form.note}</p>}
+          {isLast && <GiveDetails id={ID} gift={gift} form={form} isWide={isInRows} bring={(el) => sheet.current?.bring(el)} />}
+          {(isStacked || isLow) && isLast && <p className="doors-give__note doors-give__note--end t-body-s" data-rise>{form.note}</p>}
         </>
       )}
     </UnfoldSheet>,

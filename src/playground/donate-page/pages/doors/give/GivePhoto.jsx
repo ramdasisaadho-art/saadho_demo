@@ -9,13 +9,14 @@ import './give-photo.css';
 /**
  * What lies on the sheet from edge to edge: the photograph of the cause, and on it "Your offering goes to", the cause and the amount. A press on the cause
  * brings the others up over it, and the photograph changes with the choice.
- * step:     'all' (a laptop), or a phone's step: in its second the cause is a line with the way back (onBack)
- * isShut, isFromDoor: the sheet is closed or closing, and it goes to a door: its photograph has the arch there
+ * step:     'all' (a laptop), or a phone's step: in its second the cause and the amount are the way back (onBack)
+ * isShut:   the sheet is closed or closing
+ * door:     the name on the door it comes out of, if it is one: there the photograph has that door's arch, and its name
  * isWhole:  it is given: the photograph opens over the whole sheet
  * onChange(edit): makes a change that gives the photograph another height
  * ref:      { frame, picture() }: the frame, and the picture in it that is seen, which travel
  */
-export function GivePhoto({ ref, gift, form, step, isShut, isFromDoor, isWhole, onBack, onChange }) {
+export function GivePhoto({ ref, gift, form, step, isShut, door, isWhole, onBack, onChange }) {
   const frame = useRef(null);
   const pictures = useRef({});
   const chosen = useRef(null);
@@ -45,7 +46,7 @@ export function GivePhoto({ ref, gift, form, step, isShut, isFromDoor, isWhole, 
   return (
     <>
       <div
-        className={cx('doors-given', isShut && 'is-shut', isFromDoor && 'is-from-door', isWhole && 'is-whole')}
+        className={cx('doors-given', isShut && 'is-shut', door && 'is-from-door', isWhole && 'is-whole')}
         data-step={step}
         data-choosing={isChoosing || undefined}
         ref={frame}
@@ -64,13 +65,15 @@ export function GivePhoto({ ref, gift, form, step, isShut, isFromDoor, isWhole, 
           ))}
         </div>
         <span className="doors-given__shade" />
+        {door && <span className="doors-given__door t-title-s">{door}</span>}
       </div>
       {!isWhole && (
-        <div className="doors-given__told" data-step={step} data-stay data-rise>
-          <p className="t-body-s" id="doors-given-label">{form.cause.label}</p>
+        <div className={cx('doors-given__told', isShut && 'is-shut')} data-step={step} data-stay>
+          {!isBack && <p className="doors-given__label t-body-s" id="doors-given-label">{form.cause.label}</p>}
           {isBack ? (
-            <button type="button" className="doors-given__cause" onClick={onBack}>
-              <span className="t-heading">{name}</span>
+            <button type="button" className="doors-given__back" onClick={onBack}>
+              <span className="doors-given__name t-heading">{name}</span>
+              {amount}
               <span className="doors-given__edit t-body-s t-strong">{form.edit}</span>
             </button>
           ) : (
@@ -90,12 +93,12 @@ export function GivePhoto({ ref, gift, form, step, isShut, isFromDoor, isWhole, 
                 aria-describedby="doors-given-label"
                 onClick={() => (isChoosing ? choose() : onChange(() => setChoosing(true)))}
               >
-                <span className="t-heading">{name}</span>
+                <span className="doors-given__name t-heading">{name}</span>
                 <PenIcon name="down" className="doors-given__chevron" />
               </button>
             </>
           )}
-          {amount}
+          {!isBack && amount}
         </div>
       )}
     </>

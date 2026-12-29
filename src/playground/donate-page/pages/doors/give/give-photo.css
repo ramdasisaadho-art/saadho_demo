@@ -56,12 +56,56 @@
   background: var(--doors-shade);
 }
 
+/* While one chooses it is deeper, so that all the names are read on it */
+.doors-given__shade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--shade) 70%, transparent) 40%, transparent 72%);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.doors-given[data-choosing] .doors-given__shade::after {
+  opacity: 1;
+}
+
 .doors-given.is-whole {
   width: 100%;
 }
 
+/* All that is said now stands on it, whatever the picture is there */
+.doors-given.is-whole .doors-given__shade::after {
+  opacity: 1;
+}
+
 .doors-given.is-whole .doors-given__picture {
   translate: none;
+}
+
+/* The door's own name, in its place there (door-row.css), goes by light as the sheet opens, and is there again when it is back */
+.doors-given__door {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  width: calc(100% - 48px);
+  color: var(--cream-light);
+  text-shadow: var(--glow-on-photo);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.is-shut > .doors-given__door {
+  opacity: 1;
+  transition-delay: var(--dur);
+}
+
+@media (width < 960px) {
+  .doors-given__door {
+    left: 18px;
+    bottom: 16px;
+    width: calc(100% - 36px);
+  }
 }
 
 /* ---------- What it says ---------- */
@@ -78,6 +122,18 @@
   color: var(--cream-light);
   text-shadow: var(--glow-on-photo);
   pointer-events: none;
+}
+
+/* What stands on it comes once the sheet is open */
+.doors-given__told :is(.doors-given__label, .doors-given__chevron, .doors-given__edit, .doors-given__amount, .doors-given__name) {
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur),
+    rotate var(--dur-release) var(--ease);
+}
+
+.doors-given__told.is-shut :is(.doors-given__label, .doors-given__chevron, .doors-given__edit, .doors-given__amount, .doors-given__name) {
+  opacity: 0;
+  transition: opacity var(--hp-leave);
 }
 
 .doors-given__told :is(button, ul) {
@@ -99,7 +155,6 @@
 .doors-given__chevron {
   --pen: 14px;
   flex: none;
-  transition: rotate var(--dur-release) var(--ease);
 }
 
 /* The others are over it */
@@ -144,7 +199,7 @@
   width: 100%;
   min-height: var(--tap);
   text-align: left;
-  opacity: 0.78;
+  opacity: 0.88;
   transition: opacity var(--dur) var(--ease-tone);
 }
 
@@ -177,8 +232,19 @@
     translate: 0 calc((var(--hp-over) - var(--doors-whole-high)) * var(--doors-at-side));
   }
 
+  /* The words reach higher up in the strip */
   .doors-given__shade {
     height: 100%;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--shade) 84%, transparent),
+      color-mix(in srgb, var(--shade) 58%, transparent) 45%,
+      transparent
+    );
+  }
+
+  .doors-given.is-whole .doors-given__shade {
+    background: var(--doors-shade);
   }
 
   .doors-given__told {
@@ -193,12 +259,22 @@
     bottom: 13px;
   }
 
-  .doors-given__told[data-step='details'] .doors-given__cause {
-    padding-right: 5.5em;
+  /* The second step: the name, and under it the amount and Edit */
+  .doors-given__back {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 14px;
+    padding-block: 6px;
+    text-align: left;
   }
 
-  .doors-given__cause > .t-heading {
-    text-wrap: balance;
+  .doors-given__back > .doors-given__name {
+    width: 100%;
+  }
+
+  .doors-given__back > .doors-given__amount {
+    position: static;
   }
 }
 

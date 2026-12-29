@@ -16,10 +16,6 @@
   outline: none;
 }
 
-.doors-person__receipt :where(.two-words) {
-  margin-top: var(--form-row-gap);
-}
-
 .doors-person__fault {
   color: var(--clay-500);
 }
@@ -42,33 +38,49 @@
   .doors-person {
     margin-top: var(--form-row-gap);
   }
+}
 
+/* In two rows, each part as wide as its name and the longest of what may be wrong need in one line */
+@media (min-width: 1100px) {
   .doors-person__fields {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 0;
-    margin-inline: -12px;
+    grid-template-columns: 220fr 122fr 102fr 128fr;
+    column-gap: 16px;
   }
 
-  .doors-person__fields > * {
-    grid-column: span 6;
-    padding-inline: 12px;
+  .doors-person__email,
+  .doors-person__phone,
+  .doors-person__country {
+    grid-column: span 2;
   }
 
-  .doors-person__fields > .doors-person__city,
-  .doors-person__fields > .doors-person__country {
-    grid-column: span 3;
+  .doors-person__receipt {
+    grid-column: 1 / -1;
+  }
+
+  .doors-person__receipt .two-words {
+    margin-top: 0;
   }
 }
 
-@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+@media (max-width: 1099px) {
   .doors-person__name,
   .doors-person__email,
   .doors-person__phone,
+  .doors-person__receipt,
   .doors-person__number > * {
     grid-column: 1 / -1;
   }
 
   .doors-person__fields {
     column-gap: 20px;
+  }
+
+  /* Both answers in one line: the room a press has beside the second one may lie outside the column */
+  .doors-person__receipt {
+    margin-right: -20px;
+  }
+
+  .doors-person__receipt .two-words {
+    margin-top: 4px;
   }
 }

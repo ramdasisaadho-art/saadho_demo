@@ -18,6 +18,10 @@
   color: var(--ochre);
 }
 
+.doors-thanks__sum {
+  white-space: nowrap;
+}
+
 .doors-thanks__text {
   margin-top: var(--section-text-gap);
   text-wrap: pretty;

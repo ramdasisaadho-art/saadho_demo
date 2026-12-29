@@ -1,6 +1,6 @@
 /* The sheet of the giving (DoorsGive.jsx): its measures. What stands on it has its own sheets of style */
 #doors-form {
-  --doors-beside: 392px;            /* the photograph, beside the form */
+  --doors-beside: 352px;            /* the photograph, beside the form */
   --doors-whole: 720px;             /* …and once it is given: as wide as the sheet is then */
   --doors-whole-high: 500px;        /* the same on a phone, where it opens downwards */
   --doors-at-side: 0.3;             /* which part of the whole picture is seen beside the form, from its left to its right */
@@ -37,7 +37,7 @@
   }
 
   #doors-form:has([data-choosing]) {
-    --hp-over: 232px;
+    --hp-over: 252px;
   }
 
   #doors-form:has(.doors-given[data-step='details']) {
@@ -85,16 +85,19 @@
 }
 
 @media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
-  .doors-give__sanskrit {
-    display: none;
-  }
-
   .doors-give__pause {
     margin-bottom: 10px;
     text-align: center;
   }
+}
 
-  .doors-give__note {
-    margin-top: var(--form-row-gap);
+/* It ends the form where the foot has no room for it (DoorsGive.jsx) */
+.doors-give__note--end {
+  margin-top: var(--form-row-gap);
+}
+
+@media (max-width: 1099px) {
+  .doors-give__sanskrit {
+    display: none;
   }
 }

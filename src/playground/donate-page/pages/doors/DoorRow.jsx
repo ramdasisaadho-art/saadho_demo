@@ -2,9 +2,7 @@ import { cx } from '#lib/cx.js';
 import { DoorPhoto } from './DoorPhoto.jsx';
 import './door-row.css';
 
-/** How many doors a row can have: each has a value of its own that says how far it is open (door-row.css) */
-export const MOST = 6;
-
+// A row can have six doors: each has a value of its own that says how far it is open (door-row.css)
 const sum = (terms) => (terms.length ? terms.join(' + ') : '0');
 const openOf = (i) => `var(--doors-open-${i})`;
 

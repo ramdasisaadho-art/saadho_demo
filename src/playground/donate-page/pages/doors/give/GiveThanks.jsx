@@ -21,7 +21,7 @@ export function GiveThanks({ id, gift, form, titleRef, isStacked, sheet, onAgain
     <div className="doors-thanks" ref={place} role="status">
       <h2 className="doors-thanks__title t-title-s" id={id} ref={titleRef} tabIndex={-1} data-rise>{form.done.title}</h2>
       <p className="doors-thanks__given t-highlight" data-rise>
-        {cause.name} · {rupees(amount)}{monthly && ` ${form.amount.monthly}`}
+        {cause.name} · <span className="doors-thanks__sum">{rupees(amount)}{monthly && ` ${form.amount.monthly}`}</span>
       </p>
       <p className="doors-thanks__text t-body" data-rise>{monthly ? form.done.monthly : form.done.text}</p>
       <div className="doors-thanks__again" data-rise>
