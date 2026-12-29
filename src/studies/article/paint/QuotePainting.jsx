@@ -55,7 +55,7 @@ export function QuoteIndigo(props) {
   return (
     <Painting {...props} look="indigo" strokes={(here) => (
       <>
-        <Ink className="quote-painting__blue" draw={sweep} seed={17} gold={[[.81, .99], [.57, 1]]} />
+        <Ink className="quote-painting__blue" draw={sweep} seed={17} gold={[[.87, .99], [.57, 1]]} />
         <Ink className="quote-painting__edge" draw={dry} seed={9} />
         <span className="quote-painting__moon" aria-hidden="true"><BetweenMoon drawn={here} nth={0} /></span>
       </>
