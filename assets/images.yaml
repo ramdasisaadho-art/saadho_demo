@@ -214,8 +214,8 @@ seva-circle:
   positionNarrow: '52% 50%'
 
 # Upright, 1500 × 2000 px. The same walk as seva-moment-wa0056, from the front
-seva-night-walk:
-  file: photos/seva/seva-night-walk.jpg
+seva-walk-by-night:
+  file: photos/seva/seva-walk-by-night.jpg
   alt: 'Five people walking towards us along a river bank at night, folded blankets in their arms'
   position: '50% 80%'
   positionNarrow: '50% 100%'

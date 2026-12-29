@@ -14,7 +14,7 @@ function Dusk({ children }) {
   return <Suspense>{children}</Suspense>;
 }
 
-const ideas = pageVersions(FILES, { order: ['shore', 'letters', 'widens', 'night', 'cloth'], given: () => PART });
+const ideas = pageVersions(FILES, { order: ['shore', 'letters', 'widens', 'night'], given: () => PART });
 
 /** The part as it is on the site, and the ideas there are: ideas/<name>/<Name>.jsx makes the version <name>, and is given PART (section.js) as its props. On its page, or `alone`. */
 export const IDEAS = {

@@ -21,7 +21,7 @@ It draws all that stands between the wall and the six people, with the room over
 | `wide` | the photograph the page has there now, `seva-beyond-cities` |
 | `photoOf(name, { position, positionNarrow })` | `given/section.js`: any photograph of `assets/photos/seva`, and `article-ocean`, by its name in `assets/images.yaml` |
 
-New for these ideas: `seva-circle`, `seva-embrace`, `seva-serving`, `seva-night-walk`. The last three are tried in `playground/seva-sadhana` too, as `sadhana-…`: on
+New for these ideas: `seva-circle`, `seva-embrace`, `seva-serving`, `seva-walk-by-night`. The last three are tried in `playground/seva-sadhana` too, as `sadhana-…`: on
 the page a photograph stands once, so what is picked there and here must not share one.
 
 ## Seeing it

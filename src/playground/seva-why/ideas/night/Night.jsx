@@ -6,7 +6,7 @@ import { photoOf } from '../../given/section.js';
 import { useLampLight } from './useLampLight.js';
 import './night.css';
 
-const WALK = photoOf('seva-night-walk');
+const WALK = photoOf('seva-walk-by-night');
 
 /**
  * The page's evening. Its paper darkens into the blue hour, where the words can be read already, dim, and five people come along the river in the
