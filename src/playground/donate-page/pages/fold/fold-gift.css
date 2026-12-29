@@ -83,13 +83,13 @@
 .fold-gift__cause {
   position: relative;
   /* Room for the quiet line under it */
-  padding-bottom: 28px;
+  padding-bottom: 34px;
 }
 
 .fold-gift__once {
   position: absolute;
   inset-inline: 0;
-  bottom: 1px;
+  bottom: 9px;
   color: var(--ink-3);
   white-space: nowrap;
   opacity: 0;
