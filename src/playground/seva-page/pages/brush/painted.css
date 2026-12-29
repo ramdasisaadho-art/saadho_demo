@@ -1,0 +1,53 @@
+/* A stroke of the very large brush, painted on (usePainted.js): a photograph, or a colour, seen through the stroke's mask (strokes.js),
+   which is uncovered the way the brush goes. What uncovers it is a brush too: solid behind, its hairs in front.
+   What a stroke says:
+     data-goes    right or left
+     --stroke     its mask
+     --nth        which one it is, from 0
+   What holds them: data-painted, and
+     --stroke-takes   how long one is on its way
+     --stroke-next    how long after it the next begins */
+.seva-brush-stroke {
+  --hidden: 100% 0;
+  --seen: 0 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: var(--stroke), var(--front, var(--front-right));
+  mask-size: 100% 100%, 250% 100%;
+  mask-position: 0 0, var(--hidden);
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+  transition: mask-position var(--stroke-takes, 1.1s) var(--ease-calm) calc(var(--nth, 0) * var(--stroke-next, 260ms));
+}
+
+.seva-brush-stroke[data-goes='left'] {
+  --front: var(--front-left);
+  --hidden: 0 0;
+  --seen: 100% 0;
+}
+
+[data-painted] > .seva-brush-stroke {
+  mask-position: 0 0, var(--seen);
+}
+
+/* Reduced motion: no brush goes there, they come by their light */
+@media (prefers-reduced-motion: reduce) {
+  .seva-brush-stroke {
+    mask-position: 0 0, var(--seen);
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  [data-painted] > .seva-brush-stroke {
+    opacity: 1;
+  }
+}
+
+@media (scripting: none) {
+  .seva-brush-stroke {
+    mask-position: 0 0, var(--seen);
+    opacity: 1;
+  }
+}

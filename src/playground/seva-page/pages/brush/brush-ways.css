@@ -1,0 +1,47 @@
+/* Tan, man, dhan (BrushWays.jsx): under each other, from 700 beside each other */
+.seva-brush-ways {
+  display: grid;
+  gap: var(--section-head-gap);
+  margin-bottom: var(--section-head-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.seva-brush-ways__one {
+  max-width: 30rem;
+}
+
+/* A little beyond the column, as a brush goes: the words then stand under what is solid of it */
+.seva-brush-ways__photo {
+  aspect-ratio: 3 / 2;
+  margin: 0 -8px var(--section-title-gap);
+}
+
+.seva-brush-ways__gloss {
+  margin-top: 2px;
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.seva-brush-ways__text {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.seva-brush-ways__link {
+  min-height: var(--tap);
+  align-items: center;
+}
+
+@media (width >= 700px) {
+  .seva-brush-ways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  /* One after another, as they come together */
+  .seva-brush-ways__photo > * {
+    transition-delay: calc(var(--way) * 180ms + var(--nth) * 260ms);
+  }
+}

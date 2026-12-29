@@ -1,0 +1,9 @@
+/* A photograph in strokes (PaintedPhoto.jsx) */
+.seva-brush-photo {
+  position: relative;
+}
+
+.seva-brush-photo__layer {
+  max-width: none;
+  object-fit: cover;
+}

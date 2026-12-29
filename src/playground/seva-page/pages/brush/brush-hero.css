@@ -1,0 +1,78 @@
+/* The page's opening (BrushHero.jsx). A phone: the photograph from edge to edge, the words under it */
+.seva-brush-hero {
+  position: relative;
+  padding-top: var(--nav-h);
+  overflow-x: clip;
+}
+
+.seva-brush-hero__photo {
+  height: min(87vw, 52svh);
+}
+
+.seva-brush-hero__photo > * {
+  --stroke: var(--stroke-narrow);
+}
+
+.seva-brush-hero__words {
+  display: grid;
+  justify-items: start;
+  padding-top: var(--section-item-gap);
+}
+
+.seva-brush-hero__words > :nth-child(2) {
+  --arrive-after: 120ms;
+}
+
+.seva-brush-hero__words > :nth-child(3) {
+  --arrive-after: 240ms;
+}
+
+.seva-brush-hero__words > :nth-child(4) {
+  --arrive-after: 360ms;
+}
+
+.seva-brush-hero__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.seva-brush-hero__line {
+  max-width: 27em;
+  margin-top: var(--section-flow-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.seva-brush-hero__call {
+  margin-top: var(--section-item-gap);
+}
+
+/* Beside each other. The photograph goes off the screen at the right, and grows with it */
+@media (width >= 1000px) {
+  .seva-brush-hero {
+    --photo-w: min(100vw - 440px, max(760px, 50vw), 105svh);
+    --beyond: 14px;
+    display: grid;
+    align-items: center;
+    min-height: calc(var(--nav-h) + 10px + var(--photo-w) * 640 / 720);
+  }
+
+  .seva-brush-hero__photo {
+    position: absolute;
+    top: calc(var(--nav-h) + 10px);
+    right: calc(-1 * var(--beyond));
+    width: var(--photo-w);
+    height: auto;
+    aspect-ratio: 720 / 640;
+  }
+
+  .seva-brush-hero__photo > * {
+    --stroke: var(--stroke-wide);
+  }
+
+  .seva-brush-hero__words {
+    --from-left: max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter));
+    max-width: min(28rem, 100vw + var(--beyond) - var(--photo-w) - var(--from-left) - 16px);
+    padding-block: 0 var(--section-item-gap);
+  }
+}

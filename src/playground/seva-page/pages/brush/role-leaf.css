@@ -1,0 +1,313 @@
+/* The leaf a role is read on (RoleLeaf.jsx).
+   .seva-brush-leaf__head, __page [data-state]   'asked' (on show) | 'leaving' (turning away) | none (unseen)
+   .seva-brush-leaf__points[data-on]             the list of the tab that is chosen
+   --ask-h       how high the higher of the two lists on show is (useAsk);  --leaf-tab  how high the chosen one is
+   --leaf-above  how far down the leaf they begin */
+.seva-brush-leaf {
+  --leaf-pad: clamp(24px, 24px + 12 * var(--type-grow), 34px);
+  --leaf-top: calc(var(--nav-h) + 20px);
+  /* A leaf turning: the old words lift away quickly, then the new ones rise, their head first (as the questions' card) */
+  --leaf-rise: 10px;
+  --leaf-out: var(--dur) var(--ease-tone);
+  --leaf-head-at: calc(var(--dur) * 0.6);
+  --leaf-list-at: calc(var(--leaf-head-at) + var(--stagger) * 3);
+  position: relative;
+  isolation: isolate;
+  padding: var(--leaf-pad);
+}
+
+/* Its paper, a thing of its own, so that it can come out of a card (useLeafInPlace) */
+.seva-brush-leaf::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow:
+    0 0 0 1px var(--edge-soft),
+    var(--shadow-md);
+}
+
+.seva-brush-leaf__back {
+  --pen: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  min-height: var(--tap);
+  margin: -14px 0 4px;
+  color: var(--clay-600);
+}
+
+.seva-brush-leaf__back > .pen-icon {
+  rotate: 90deg;
+}
+
+/* ---------- What it is ---------- */
+
+/* All in one place, which is as high as the highest: what lies under it never moves */
+.seva-brush-leaf__heads {
+  display: grid;
+}
+
+.seva-brush-leaf__head {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.seva-brush-leaf__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  /* As high with a tag as without */
+  min-height: 27px;
+  margin-bottom: 10px;
+  color: var(--section-accent);
+}
+
+.seva-brush-leaf__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.seva-brush-leaf__facts {
+  display: grid;
+  margin-top: 8px;
+  color: var(--section-ink-2);
+}
+
+.seva-brush-leaf__intro {
+  /* What room is left over by a short head lies above and below it */
+  margin-block: auto;
+  padding-top: 20px;
+  color: var(--section-ink);
+  text-wrap: pretty;
+}
+
+/* ---------- The line, and what the tab holds ---------- */
+
+.seva-brush-leaf__line {
+  position: relative;
+  margin-top: 24px;
+}
+
+.seva-brush-leaf__tabs {
+  --tabs-place: 0 auto;
+  --tabs-gap: 20px;
+  --tabs-line: var(--line-strong);
+}
+
+/* STOPGAP: Tabs makes its cells equally wide, which breaks "Requirements 8" on a phone. Until it can do otherwise, its cells are as wide as
+   their words here, and stand closer on the narrowest phones */
+.seva-brush-leaf .tabs__list {
+  grid-auto-columns: auto;
+}
+
+.seva-brush-leaf .tabs__tab {
+  text-wrap: nowrap;
+}
+
+@media (width < 400px) {
+  .seva-brush-leaf .tabs__tab {
+    padding-inline: clamp(8px, (100vw - 324px) / 5, 18px);
+  }
+}
+
+.seva-brush-leaf__count {
+  margin-left: 3px;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.seva-brush-leaf__pages {
+  position: relative;
+  /* (the others would make it longer to scroll) */
+  overflow: clip;
+}
+
+.seva-brush-leaf__page {
+  display: grid;
+  min-width: 0;
+}
+
+.seva-brush-leaf__page:not([data-state='asked']) {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+/* Both lists lie in one place, so that from one tab to the other the leaf keeps its size */
+.seva-brush-leaf__points {
+  grid-area: 1 / 1;
+  display: grid;
+  align-self: start;
+  gap: 10px;
+  max-width: var(--measure);
+  padding: 0;
+  color: var(--section-ink-2);
+  list-style: none;
+  text-wrap: pretty;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s var(--dur-go);
+}
+
+.seva-brush-leaf__points[data-on] {
+  visibility: inherit;
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
+}
+
+.seva-brush-leaf__points > li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.seva-brush-leaf__points > li::before {
+  content: '';
+  position: absolute;
+  top: calc(0.5lh - 2.5px);
+  left: 1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--clay-500);
+}
+
+/* ---------- The leaf turns ---------- */
+
+.seva-brush-leaf :is(.seva-brush-leaf__head, .seva-brush-leaf__page) {
+  --at: var(--leaf-head-at);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 calc(var(--leaf-rise) * var(--motion));
+  transition:
+    opacity var(--leaf-out),
+    translate 0s linear var(--dur),
+    visibility 0s linear var(--dur);
+}
+
+.seva-brush-leaf .seva-brush-leaf__page {
+  --at: var(--leaf-list-at);
+}
+
+.seva-brush-leaf :is(.seva-brush-leaf__head, .seva-brush-leaf__page)[data-state='asked'] {
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--at),
+    translate var(--dur-slow) var(--ease) var(--at);
+}
+
+.seva-brush-leaf :is(.seva-brush-leaf__head, .seva-brush-leaf__page)[data-state='leaving'] {
+  translate: 0 calc(var(--leaf-rise) * -0.6 * var(--motion));
+  transition:
+    opacity var(--leaf-out),
+    translate var(--dur-fold) var(--ease-fold),
+    visibility 0s linear var(--dur);
+}
+
+/* ---------- Beside the list, or in its place ---------- */
+
+@media (width >= 1000px) {
+  .seva-brush-leaf {
+    position: sticky;
+    top: var(--leaf-top);
+    scroll-margin-top: var(--leaf-top);
+  }
+
+  .seva-brush-leaf__back {
+    display: none;
+  }
+
+  /* Never higher than the window: then only the list scrolls, under the line that stands still */
+  .seva-brush-leaf__scroll {
+    --room: calc(100svh - var(--leaf-top) - 20px - var(--leaf-above, 0px) - var(--leaf-pad));
+    height: min(var(--ask-h, auto), max(160px, var(--room)));
+    transition: height calc(var(--dur-slow) * var(--motion)) var(--ease);
+  }
+
+  /* There is only so much to scroll as the chosen list has */
+  .seva-brush-leaf__pages {
+    height: var(--leaf-tab, auto);
+  }
+}
+
+@media (width < 1000px) {
+  /* One at a time is read here: only it has room */
+  .seva-brush-leaf__head:not([data-state='asked']),
+  .seva-brush-leaf__page:not([data-state='asked']),
+  .seva-brush-leaf__points:not([data-on]) {
+    display: none;
+  }
+}
+
+.seva-brush-leaf__apply {
+  display: flex;
+}
+
+/* On the tabs' line, at its right */
+@media (width >= 560px) {
+  .seva-brush-leaf__apply {
+    position: absolute;
+    top: 0;
+    right: 0;
+    align-items: center;
+    height: calc(var(--tap) + 10px);
+  }
+}
+
+/* As wide as the leaf, at the screen's foot over the bottom bar and its circle, as long as one reads */
+@media (width < 560px) {
+  .seva-brush-leaf {
+    padding-bottom: 0;
+  }
+
+  /* What is under Apply is paper as far as the leaf goes, so that no words are seen below it */
+  .seva-brush-leaf__line {
+    clip-path: inset(-20px calc(var(--leaf-pad) * -1) 0 round 0 0 var(--r-lg) var(--r-lg));
+  }
+
+  .seva-brush-leaf__apply > * {
+    pointer-events: auto;
+  }
+
+  .seva-brush-leaf__apply::after {
+    content: '';
+    position: absolute;
+    inset: calc(100% - var(--r-lg)) 0 auto;
+    z-index: -1;
+    height: calc(var(--under) + var(--r-lg));
+    background: var(--paper-sheet);
+  }
+
+  /* Apply never stands over the tabs: the room over it, which it can't leave, is as high as they are, and lies on the list's foot */
+  .seva-brush-leaf__tabs {
+    margin-bottom: calc(var(--over) * -1);
+  }
+
+  .seva-brush-leaf__line {
+    --over: 64px;
+  }
+
+  .seva-brush-leaf__apply {
+    --under: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 26px);
+    position: sticky;
+    bottom: var(--under);
+    z-index: 1;
+    display: grid;
+    margin-inline: calc(var(--leaf-pad) * -1);
+    padding: calc(var(--over) + 28px) var(--leaf-pad) var(--leaf-pad);
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+    background: linear-gradient(transparent var(--over), var(--paper-sheet) calc(var(--over) + 24px));
+    pointer-events: none;
+  }
+}

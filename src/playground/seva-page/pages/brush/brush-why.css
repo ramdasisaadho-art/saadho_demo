@@ -1,0 +1,30 @@
+/* Why seva (BrushWhy.jsx): two sides from 900 */
+.seva-brush-why__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.seva-brush-why__text {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.seva-brush-why__last {
+  max-width: 24em;
+  color: var(--section-accent);
+}
+
+.seva-brush-why__text > .seva-brush-why__last {
+  margin-top: var(--section-item-gap);
+}
+
+@media (width >= 900px) {
+  .seva-brush-why {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(48px, 7vw, 96px);
+  }
+
+  .seva-brush-why__head {
+    margin-bottom: 0;
+  }
+}

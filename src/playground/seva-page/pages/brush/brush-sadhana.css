@@ -1,0 +1,75 @@
+/* Seva is sadhana (BrushSadhana.jsx). The brush goes across the page; from 900 it runs dry at its right end */
+.seva-brush-sadhana {
+  --section-ink: var(--cream-light);
+  --section-ink-2: var(--on-dark);
+  --section-accent: var(--ochre-soft);
+  position: relative;
+  isolation: isolate;
+  padding-block: calc(var(--section-y) * 1.15);
+  background: linear-gradient(var(--paper-2) 30%, var(--paper) 70%);
+  scroll-margin-top: var(--nav-h);
+}
+
+.seva-brush-sadhana__clay {
+  --stroke-takes: 1.3s;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.seva-brush-sadhana__stroke {
+  --stroke: var(--clay-narrow);
+  background: var(--clay-600);
+}
+
+/* The words come once there is clay under them */
+.seva-brush-sadhana__words {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone) 600ms;
+}
+
+[data-painted] + .container > .seva-brush-sadhana__words {
+  opacity: 1;
+}
+
+[data-arrived='still'] + .container > .seva-brush-sadhana__words {
+  transition: none;
+}
+
+.seva-brush-sadhana__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.seva-brush-sadhana__text {
+  max-width: 31em;
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.seva-brush-sadhana__his {
+  color: var(--ochre-soft);
+}
+
+@media (width >= 900px) {
+  .seva-brush-sadhana__stroke {
+    --stroke: var(--clay-wide);
+  }
+
+  .seva-brush-sadhana__words {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(48px, 7vw, 96px);
+    /* Off the last tenth of the stroke, wherever the column ends */
+    padding-right: max(0px, 11vw - max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter)));
+  }
+
+  .seva-brush-sadhana__head {
+    margin-bottom: 0;
+  }
+}
+
+@media (scripting: none) {
+  .seva-brush-sadhana__words {
+    opacity: 1;
+  }
+}
