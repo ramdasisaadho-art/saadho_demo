@@ -273,6 +273,28 @@ seva-shawl:
   alt: 'A young person laying a grey shawl round the shoulders of an old woman'
   position: '50% 50%'
 
+# ---- “Before you begin” on the Seva page: photographs of the ideas in playground/seva-sadhana. The ideas for “Why seva” may have the same ones
+# under other names: once both are picked, one of each is left, and no photograph is on the page twice ----
+
+# 2000 × 1334 px
+sadhana-embrace:
+  file: photos/seva/sadhana-embrace.jpg
+  alt: 'Three friends in one close embrace, one of them smiling with lowered eyes, trees behind them'
+  position: '52% 40%'
+  positionNarrow: '47% 40%'
+
+# 1549 × 1033 px
+sadhana-still:
+  file: photos/seva/sadhana-still.jpg
+  alt: 'A young woman in a blue wool shawl sitting with closed eyes, brick steps and ferns behind her'
+  position: '40% 40%'
+
+# Upright, 1500 × 2000 px
+sadhana-night-walk:
+  file: photos/seva/sadhana-night-walk.jpg
+  alt: 'Five people walking towards us along a river bank at night, their arms full of grey blankets, long shadows before them'
+  position: '50% 70%'
+
 # ---------- Photographs of the articles (the library) ----------
 
 article-pitru-paksha:

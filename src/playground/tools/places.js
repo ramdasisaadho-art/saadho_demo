@@ -65,6 +65,7 @@ export const PAGES = {
     parts: {
       why: { name: '“Why seva”, under the photographs', about: 'Why one serves: a photograph, a paragraph, and the river that opens the ocean of your heart.', at: '.among-hero-why' },
       page: { name: 'The whole page', about: 'Volunteering: why seva, how it transforms, and the open roles with their form.', at: '#main' },
+      sadhana: { name: '“Before you begin”', about: 'Seva is sadhana, not a task: what to know before one serves, and its photograph.', at: '#sadhana' },
     },
   },
   donate: {

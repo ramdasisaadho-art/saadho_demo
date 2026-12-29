@@ -1,0 +1,146 @@
+/* What goes on inside (Inside.jsx) */
+.sadhana-inside {
+  /* The photograph from the window's left edge, and how far down the window it reaches */
+  --wide: 68vw;
+  --high: 100svh;
+  --foot: 13%;
+  /* Between two paragraphs: one is read as the light changes, the next is on its way */
+  --apart: 40svh;
+  /* Where the heart is in the frame, and how far the light goes out from it */
+  --heart-x: 40%;
+  --heart-y: 74%;
+  --sun: 62vw;
+  --turn: 1.7s var(--ease-calm);
+  display: grid;
+  grid-template-columns: var(--wide) minmax(0, 1fr);
+}
+
+/* ---------- The photograph ---------- */
+.sadhana-inside__picture {
+  position: sticky;
+  top: 0;
+  height: var(--high);
+}
+
+.sadhana-inside__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* It runs out into the paper, at the side of the words and at its foot. Paper laid over it, no mask: so pale a garden behind a mask shows fine stripes */
+.sadhana-inside__frame::after {
+  --side: linear-gradient(to left, var(--paper), color-mix(in srgb, var(--paper) 62%, transparent) 10%, color-mix(in srgb, var(--paper) 18%, transparent) 20%, transparent 28%);
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--side), linear-gradient(to top, var(--paper), transparent var(--foot));
+}
+
+.sadhana-inside__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 20% 0%;
+}
+
+.sadhana-inside__garden,
+.sadhana-inside__ember,
+.sadhana-inside__lit {
+  transition: opacity var(--turn);
+}
+
+.sadhana-inside__ember,
+.sadhana-inside__lit,
+.sadhana-inside__sun {
+  opacity: 0;
+}
+
+.sadhana-inside[data-at='1'] .sadhana-inside__garden { opacity: 0.36; }
+.sadhana-inside[data-at='1'] .sadhana-inside__ember { opacity: 1; }
+
+/* A breath of the garden stays, close round the hair too: on bare paper it would look cut out */
+.sadhana-inside[data-at='2'] .sadhana-inside__garden { opacity: 0.1; }
+.sadhana-inside[data-at='2'] :is(.sadhana-inside__ember, .sadhana-inside__lit) { opacity: 1; }
+
+/* The light goes out from the heart into the garden, behind the one who sits */
+.sadhana-inside__sun {
+  inset: auto;
+  left: calc(var(--heart-x) - var(--sun));
+  top: calc(var(--heart-y) - var(--sun));
+  width: calc(2 * var(--sun));
+  height: calc(2 * var(--sun));
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pigment-gold) 90%, transparent) 30%, transparent);
+  mix-blend-mode: soft-light;
+  transform: scale(calc(1 - 0.85 * var(--motion)));
+  transition: opacity var(--turn), transform 2.4s var(--ease-calm);
+}
+
+.sadhana-inside[data-at='3'] .sadhana-inside__sun {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- The words ---------- */
+.sadhana-inside__words {
+  display: grid;
+  align-content: start;
+  gap: var(--apart);
+  max-width: 28rem;
+  padding: 32svh var(--gutter) 38svh 0;
+}
+
+.sadhana-inside__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.sadhana-inside__first {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- Under each other ----------
+   The photograph stays at the top, under the header, and the words come up from below and go under its foot. */
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .sadhana-inside {
+    --high: 57svh;
+    --foot: 16%;
+    --apart: 21svh;
+    --heart-x: 36%;
+    --sun: 120vw;
+    /* The last paragraph is still under the photograph as both go up together */
+    --last: 11rem;
+    display: block;
+  }
+
+  .sadhana-inside__picture {
+    z-index: 1;
+    margin-bottom: var(--last);
+  }
+
+  .sadhana-inside__frame::after {
+    --side: none;
+  }
+
+  /* A word goes into the paper under its foot, and is never read through the photograph */
+  .sadhana-inside__picture::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 24px;
+    background: linear-gradient(var(--paper), transparent);
+  }
+
+  .sadhana-inside__layer {
+    object-position: 43% 0%;
+  }
+
+  .sadhana-inside__words {
+    max-width: 34rem;
+    margin-top: calc(-1 * var(--last));
+    padding: 12px var(--gutter) 0;
+  }
+}
