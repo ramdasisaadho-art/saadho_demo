@@ -1,0 +1,106 @@
+/* The open roles, by where one is (BesideRoles.jsx) */
+.seva-beside-roles [hidden] {
+  display: none;
+}
+
+.seva-beside-roles__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.seva-beside-roles__places {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.seva-beside-roles__places[data-turning] {
+  opacity: 0;
+  transition-duration: var(--dur-quick);
+}
+
+.seva-beside-place__name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  color: var(--clay-600);
+}
+
+.seva-beside-place__count {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.seva-beside-place--first {
+  margin-top: var(--section-head-gap);
+}
+
+.seva-beside-roles[data-reads] .seva-beside-place {
+  margin-top: 0;
+}
+
+/* ---------- With no room for a pane ---------- */
+/* The next place's photograph goes from edge to edge, and its words come up over it as any part's */
+.seva-beside-place:not(.seva-beside-place--first) {
+  position: relative;
+  margin: var(--section-y) calc(-1 * var(--gutter)) 0;
+}
+
+.seva-beside-place:not(.seva-beside-place--first) > .seva-beside-place__words {
+  position: relative;
+  z-index: 1;
+  padding: 12px var(--gutter) 0;
+  background: var(--paper);
+}
+
+.seva-beside-place > .seva-beside-part__photo + .seva-beside-place__words::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: clamp(56px, 16vw, 110px);
+  background: linear-gradient(
+    to top,
+    var(--paper),
+    color-mix(in srgb, var(--paper) 74%, transparent) 30%,
+    color-mix(in srgb, var(--paper) 26%, transparent) 66%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* ---------- Beside the pane ---------- */
+@media (min-width: 821px) and (scripting: enabled) {
+  .seva-beside-roles {
+    align-content: start;
+  }
+
+  .seva-beside-roles > .seva-beside-part__words {
+    padding-top: calc(var(--nav-h) + var(--section-head-gap));
+  }
+
+  .seva-beside-roles[data-reads] > .seva-beside-part__words {
+    padding-top: calc(var(--nav-h) + 16px);
+  }
+
+  .seva-beside-place:not(.seva-beside-place--first, [hidden]) {
+    display: grid;
+    align-content: center;
+    min-height: 86svh;
+    margin: 0;
+  }
+
+  .seva-beside-place:not(.seva-beside-place--first) > .seva-beside-place__words {
+    padding: var(--section-y) 0 0;
+    background: none;
+  }
+
+  .seva-beside-place > .seva-beside-part__photo + .seva-beside-place__words::before {
+    display: none;
+  }
+}
+
+/* Without script every role follows under the lists, whole */
+@media (scripting: none) {
+  .seva-beside-roles .seva-beside-role[hidden] {
+    display: block;
+    margin-top: var(--section-head-gap);
+  }
+}

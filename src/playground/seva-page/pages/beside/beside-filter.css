@@ -1,0 +1,60 @@
+/* The departments over the roles (BesideFilter.jsx) */
+.seva-beside-filter {
+  /* (stroked-word.css) */
+  --word-gap: 26px;
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.seva-beside-filter__line {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  padding-inline: calc(var(--gutter) - var(--word-gap) / 2);
+}
+
+.seva-beside-filter__one {
+  position: relative;
+  min-height: var(--tap);
+  padding-inline: calc(var(--word-gap) / 2);
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.seva-beside-filter__one:focus-visible {
+  outline-offset: -4px;
+}
+
+.seva-beside-filter__count {
+  margin-left: 2px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-on > .seva-beside-filter__one {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .seva-beside-filter__one:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 821px) {
+  .seva-beside-filter {
+    margin-inline: calc(var(--word-gap) / -2);
+  }
+
+  .seva-beside-filter__line {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-inline: 0;
+  }
+}
+
+@media (scripting: none) {
+  .seva-beside-filter {
+    display: none;
+  }
+}

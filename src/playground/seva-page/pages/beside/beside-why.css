@@ -1,0 +1,13 @@
+/* Why seva (BesideWhy.jsx) */
+.seva-beside-why__text {
+  max-width: var(--measure);
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.seva-beside-why__river {
+  max-width: 17em;
+  margin-top: var(--section-item-gap);
+  color: var(--clay-600);
+  text-wrap: balance;
+}

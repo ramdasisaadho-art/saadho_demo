@@ -1,0 +1,32 @@
+/* The page "Beside you" (Beside.jsx): the pane and the words, 44 to 56, from 821px up. The roles' colours are those of the site's sections
+   (section.css), for SectionHead */
+.seva-beside {
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --section-accent: var(--clay-600);
+  --section-line: var(--line);
+  /* Room between the pane and the words, and at their right */
+  --beside-gap: var(--gutter);
+  position: relative;
+  color: var(--ink);
+  /* A role's name is larger than its line for a moment, as it goes back into it (useRoleInPlace.js) */
+  overflow-x: clip;
+}
+
+@media (min-width: 821px) {
+  .seva-beside {
+    --beside-gap: clamp(48px, 6.4vw, 112px);
+  }
+
+  .seva-beside__two {
+    display: grid;
+    grid-template-columns: 44fr 56fr;
+  }
+}
+
+/* Without script nothing would turn the pane: each part has its own picture there too */
+@media (scripting: none) {
+  .seva-beside__two {
+    display: block;
+  }
+}

@@ -1,0 +1,54 @@
+/* A role as a line of its list (BesideRow.jsx) */
+.seva-beside-row {
+  position: relative;
+  border-top: 1px solid var(--line-strong);
+}
+
+.seva-beside-row__in {
+  padding-block: 22px 14px;
+}
+
+.seva-beside-row__name {
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.seva-beside-row__line {
+  max-width: 32em;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.seva-beside-row__facts {
+  margin-top: var(--line-gap);
+}
+
+.seva-beside-row__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  white-space: nowrap;
+  min-height: var(--tap);
+}
+
+.seva-beside-row__way::after {
+  content: '';
+  position: absolute;
+  inset: 0 -14px;
+}
+
+.seva-beside-row__way:focus-visible {
+  outline: none;
+}
+
+.seva-beside-row__way:focus-visible::after {
+  outline: var(--focus-ring);
+  border-radius: 6px;
+}
+
+@media (hover: hover) {
+  .seva-beside-row:hover .seva-beside-row__name {
+    color: var(--clay-600);
+  }
+}
