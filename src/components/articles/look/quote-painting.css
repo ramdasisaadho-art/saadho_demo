@@ -28,6 +28,8 @@
 /* Saffron. The first pair of brush marks sits just above the stroke. */
 .quote-painting--saffron {
   --quotation-side: start;
+  /* The words are dark enough to be read before the paint is there: they come with it */
+  --says-at: 0ms;
   text-align: start;
   padding: 68px clamp(16px, 4vw, 56px) 62px clamp(10px, 3vw, 32px);
 }
