@@ -10,8 +10,9 @@
   --everyone-long: 400px;
   --everyone-tall: 510px;
   --dark: 230px;
-  /* Where one photograph runs into the next */
-  --melt: 60px;
+  /* Where the first photograph runs into the next, in the light, and that one into the last, in the dark */
+  --melt: 96px;
+  --dusk: 96px;
   /* A photograph goes on under the land, so that its edge is never seen */
   --under: 10cqw;
   --deep: color-mix(in srgb, var(--shade) 86%, var(--clay-600));
@@ -38,35 +39,37 @@
   right: 0;
 }
 
+/* Its cloth goes into the light of the garden */
 .why-widens__photo--hands {
   z-index: 1;
   top: 0;
   width: calc(var(--hands) + var(--under));
-  height: calc(var(--hands-long) + var(--melt) / 2);
-  mask: linear-gradient(to right, transparent, #000 var(--under)), linear-gradient(to top, transparent, #000 var(--melt));
+  height: calc(var(--hands-long) + var(--melt) * .5);
+  mask: linear-gradient(to right, transparent, #000 var(--under)), linear-gradient(to top, transparent, rgb(0 0 0 / .16) calc(var(--melt) * .3), rgb(0 0 0 / .84) calc(var(--melt) * .85), #000 calc(var(--melt) * 1.15));
   mask-composite: intersect;
 }
 
 .why-widens__photo--three {
-  top: calc(var(--hands-long) - var(--melt) / 2);
+  top: calc(var(--hands-long) - var(--melt) * 1.35);
   width: calc(var(--three) + var(--under));
-  height: calc(var(--three-long) + var(--melt) * 1.5);
-  mask: linear-gradient(to top, transparent, #000 calc(var(--melt) * 2.4));
+  height: calc(var(--three-long) + var(--melt) * 1.35 + var(--dusk) * .6);
+  mask: linear-gradient(to top, transparent, #000 calc(var(--dusk) * 1.6));
 }
 
 .why-widens__photo--everyone {
   top: calc(var(--hands-long) + var(--three-long));
   height: var(--everyone-tall);
-  mask: linear-gradient(transparent, #000 calc(var(--melt) * 1.6), #000 58%, transparent);
+  mask: linear-gradient(transparent, #000 var(--dusk), #000 58%, transparent);
 }
 
 /* ---------- The land ----------
    A reach is a sheet of paper as far as the water comes (__land), and beside it the bend, drawn as wide as the river grows here. Opening, the sheet goes to the
    left and the bend stretches after it, by the same measure. */
 .why-widens__bank {
-  /* How far it opens; with the bay (the bend's -.16) */
+  /* How far it opens; and the sheet a little further, for the edge is uneven (bank.js draws each to -160 of its 1000) */
   --opens: calc(var(--to) - var(--from));
   --draws: calc(var(--opens) * 1.16);
+  --rest: calc(var(--everyone-tall) + var(--dark) - var(--everyone-long));
   position: relative;
   z-index: 1;
   height: var(--long);
@@ -95,6 +98,12 @@
   transform-origin: 100% 0;
 }
 
+.why-widens__bend--wide { display: none; }
+.why-widens__bend--rest { right: calc(var(--to) - 100px); width: 100px; height: var(--rest); }
+
+.why-widens__wet { opacity: .8; }
+.why-widens__soft { position: absolute; width: 0; height: 0; }
+
 .why-widens__below {
   position: absolute;
   inset: 100% 0 auto;
@@ -106,7 +115,7 @@
   top: 0;
   right: var(--to);
   width: 100cqw;
-  height: calc(var(--everyone-tall) + var(--dark) - var(--everyone-long));
+  height: var(--rest);
   background: var(--paper);
 }
 
@@ -129,16 +138,22 @@
     --everyone-long: clamp(280px, 28cqw, 540px);
     --everyone-tall: clamp(600px, 66cqw, 1260px);
     --dark: 170px;
-    --melt: 90px;
+    --melt: 130px;
+    --dusk: 144px;
   }
 
   .why-widens__photo {
     --frame: var(--pos);
   }
 
+  .why-widens__bend--narrow { display: none; }
+  .why-widens__bend--wide { display: block; }
+
   .why-widens__two {
     position: absolute;
     z-index: 2;
+    /* A step larger beside so much river */
+    --type-statement-l-size: var(--type-title-s-size);
     top: calc(var(--hands-long) * 0.3);
     left: var(--side);
     width: min(21em, 100cqw - var(--hands) * 1.1 - var(--side) - var(--section-item-gap));
@@ -170,7 +185,7 @@
     }
 
     .why-widens__land { animation-name: why-widens-draws-back; }
-    .why-widens__bend { animation-name: why-widens-bends; }
+    .why-widens__bend:not(.why-widens__bend--rest) { animation-name: why-widens-bends; }
     .why-widens__below { animation-name: why-widens-goes-along; }
 
     .why-widens__last {
