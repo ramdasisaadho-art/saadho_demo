@@ -1,0 +1,56 @@
+/* The offering on the site's sheet (LineSheet.jsx) */
+#line-sheet {
+  --hp-width: 1040px;
+}
+
+.line-sheet__line {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.line-sheet__choices {
+  padding-bottom: 14px;
+  /* (over the fields under it: what the offering goes to opens over them) */
+  position: relative;
+  z-index: 2;
+}
+
+.line-sheet__told {
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--clay-600);
+}
+
+.line-sheet__gift {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The thanks: a photograph, and beside it the words */
+.line-sheet__thanks {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 48px;
+  padding-block: 28px 16px;
+}
+
+.line-sheet__photo {
+  overflow: hidden;
+  height: min(420px, 100svh - 200px);
+  border-radius: var(--r-sm);
+}
+
+@media (max-width: 860px) {
+  .line-sheet__thanks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 44px;
+  }
+
+  .line-sheet__photo {
+    height: auto;
+    aspect-ratio: 5 / 4;
+  }
+}

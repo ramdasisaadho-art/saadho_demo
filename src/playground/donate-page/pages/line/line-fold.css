@@ -1,0 +1,45 @@
+/* What opens after an answer (LineFold.jsx) */
+.line-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-fold);
+}
+
+.line-fold[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
+    visibility 0s;
+}
+
+/* (a field's line and the keyboard's ring reach a little past it) */
+.line-fold__in {
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+
+.line-fold:not([data-open]) > .line-fold__in {
+  overflow-clip-margin: 0px;
+}
+
+/* The sheet glides to fit by itself (UnfoldMotion.change) */
+.hp .line-fold,
+.hp .line-fold[data-open] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-fold,
+  .line-fold[data-open] {
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

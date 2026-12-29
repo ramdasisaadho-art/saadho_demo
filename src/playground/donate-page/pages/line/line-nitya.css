@@ -1,0 +1,57 @@
+/* Giving as a daily practice (LineNitya.jsx) */
+.line-nitya {
+  padding-top: 0;
+}
+
+.line-nitya__photo {
+  height: clamp(380px, 70svh, 600px);
+  background: var(--night-painted);
+}
+
+.line-nitya__words {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin-top: var(--section-head-gap);
+}
+
+.line-nitya__head {
+  grid-row: 1 / span 2;
+  margin-bottom: 0;
+}
+
+.line-nitya__quote {
+  max-width: 22em;
+  color: var(--clay-700);
+}
+
+.line-nitya__text {
+  grid-column: 2;
+  max-width: 34em;
+  margin-top: var(--section-head-gap);
+  color: var(--ink-2);
+}
+
+.line-nitya__head .section-head__title {
+  max-width: 11em;
+}
+
+@media (max-width: 860px) {
+  .line-nitya__photo {
+    height: min(88vw, 70svh);
+  }
+
+  .line-nitya__words {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 36px;
+  }
+
+  .line-nitya__head {
+    margin-bottom: var(--section-flow-gap);
+  }
+
+  .line-nitya__text {
+    grid-column: 1;
+    margin-top: var(--section-item-gap);
+  }
+}

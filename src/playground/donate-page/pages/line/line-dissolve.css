@@ -1,0 +1,53 @@
+/* One frame whose picture changes (LineDissolve.jsx) */
+.line-dissolve {
+  position: relative;
+  overflow: hidden;
+}
+
+.line-dissolve__one {
+  position: absolute;
+  inset: 0;
+}
+
+.line-dissolve__one > .photo {
+  object-position: var(--at);
+}
+
+.line-dissolve__one--comes {
+  transition: opacity var(--line-dissolve, var(--dur-bloom)) var(--ease-tone);
+}
+
+@starting-style {
+  .line-dissolve__one--comes {
+    opacity: 0;
+  }
+}
+
+/* One that lies only over the right of a wide place, on the dark of that place, into which its left dissolves */
+@media (min-width: 861px) {
+  .line-dissolve__one--beside {
+    background: var(--line-ground, var(--night-painted));
+  }
+
+  .line-dissolve__one--beside > .photo {
+    width: var(--beside);
+    margin-left: auto;
+    mask-image: linear-gradient(90deg, transparent, color-mix(in srgb, black 34%, transparent) 16%, #000 42%);
+  }
+}
+
+@media (max-width: 860px) {
+  .line-dissolve__one > .photo {
+    position: absolute;
+    bottom: 0;
+    height: calc(100% * var(--tall, 1));
+    object-position: var(--at-narrow);
+  }
+}
+
+/* Reduced motion: light still changes, a little sooner */
+@media (prefers-reduced-motion: reduce) {
+  .line-dissolve {
+    --line-dissolve: var(--dur-slow);
+  }
+}

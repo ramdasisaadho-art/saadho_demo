@@ -1,0 +1,58 @@
+/* A photograph in its frame (LineFrame.jsx) */
+.line-frame {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  translate: 0 calc(28px * var(--motion));
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) calc(var(--late) * 90ms),
+    translate var(--dur-bloom) var(--ease) calc(var(--late) * 90ms);
+}
+
+.line-frame.is-here {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.line-frame > .photo {
+  object-position: var(--at);
+}
+
+/* It is a little higher than its frame, and goes from its foot to its head while the frame crosses the screen */
+@supports (animation-timeline: view()) {
+  .line-frame--drifts {
+    view-timeline: --line-frame block;
+  }
+
+  .line-frame--drifts > .photo {
+    height: 110%;
+    animation: line-frame-drifts linear both;
+    animation-timeline: --line-frame;
+  }
+}
+
+@keyframes line-frame-drifts {
+  from {
+    transform: translateY(calc(-9% * var(--motion)));
+  }
+}
+
+@media (max-width: 860px) {
+  .line-frame > .photo {
+    object-position: var(--at-narrow);
+  }
+}
+
+@media (scripting: none) {
+  .line-frame {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-frame--drifts > .photo {
+    height: 100%;
+    animation: none;
+  }
+}

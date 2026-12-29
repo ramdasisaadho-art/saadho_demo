@@ -1,0 +1,80 @@
+/* The line (LineBar.jsx). It asks how wide it is itself, for it stands on a photograph, in a sheet, and in a phone's card */
+.line-bar {
+  container: line-bar / inline-size;
+}
+
+.line-bar__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  column-gap: clamp(20px, 3cqi, 40px);
+}
+
+.line-bar__give > .btn {
+  padding-inline: 26px;
+}
+
+/* The four amounts two and two, until they fit in a row */
+.line-bar__amounts {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+}
+
+.line-bar__tabs .line-pick__one {
+  padding-inline: 0;
+}
+
+@container line-bar (min-width: 1110px) {
+  .line-bar__amounts {
+    display: flex;
+  }
+}
+
+/* (where all of it is close, how often is said in one word) */
+@container line-bar (max-width: 930px) {
+  .line-bar__tabs .line-pick__more {
+    display: none;
+  }
+}
+
+/* In two rows: what for and how often; how much and the button */
+@container line-bar (max-width: 819px) {
+  .line-bar__in {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 12px;
+  }
+
+  .line-bar__tabs {
+    justify-self: end;
+  }
+
+  .line-bar__amounts {
+    --pick-gap: 24px;
+    display: flex;
+  }
+}
+
+/* A phone's card */
+@container line-bar (max-width: 559px) {
+  .line-bar__in {
+    row-gap: 6px;
+  }
+
+  .line-bar__amounts {
+    --pick-gap: 12px;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+
+  .line-bar__give {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+}
+
+/* The narrowest: the amounts a step smaller, or four don't fit */
+@container line-bar (max-width: 309px) {
+  .line-bar__amounts > .line-pick__one {
+    font-size: var(--type-statement-s-size);
+  }
+}

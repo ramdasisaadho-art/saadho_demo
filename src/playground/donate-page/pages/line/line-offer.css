@@ -1,0 +1,176 @@
+/* The line on its photograph, and the panel that rises out of it (LineOffer.jsx) */
+.line-offer {
+  --line-pad: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* The line's shadow lies under the panel, or it would show where the two meet */
+.line-offer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+}
+
+.line-offer__card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  min-height: 104px;
+  padding: 8px 20px 8px var(--line-pad);
+  border-radius: var(--r-md);
+  background: var(--paper-sheet);
+  transition: border-radius var(--unfold);
+}
+
+/* The two are one paper */
+.line-offer[data-up] > .line-offer__card {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* A fine line between them, once there are two */
+.line-offer__card::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--line-pad) auto;
+  height: 1px;
+  background: var(--line);
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.line-offer[data-up] > .line-offer__card::before {
+  opacity: 1;
+}
+
+/* The line and the thanks in one place: the one goes, then the other comes */
+.line-offer__line,
+.line-offer__thanks {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-fold);
+}
+
+.line-offer__card > [data-gone] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-quick);
+}
+
+/* It rises out of the line's upper edge, as wide as the line, and never higher than the header leaves room for */
+.line-offer__panel {
+  position: absolute;
+  z-index: 1;
+  /* (it reaches a little way behind the line, so that the line's round corners show paper and not the photograph as it comes and goes) */
+  inset: auto 0 calc(100% - var(--r-md));
+  padding-bottom: var(--r-md);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+  clip-path: inset(100% -80px 0);
+  transition: clip-path var(--fold);
+}
+
+.line-offer__panel[data-open] {
+  clip-path: inset(-80px -80px 0);
+  transition: clip-path var(--unfold);
+}
+
+.line-offer__scroll {
+  max-height: calc(100svh - var(--nav-h) - var(--line-foot, 60px) - 116px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 30px calc(var(--line-pad) + 44px) 24px var(--line-pad);
+  opacity: 0;
+  translate: 0 calc(24px * var(--motion));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--fold);
+}
+
+.line-offer__panel[data-open] > .line-offer__scroll {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-go),
+    translate var(--unfold);
+}
+
+@starting-style {
+  .line-offer__panel[data-open] {
+    clip-path: inset(100% -80px 0);
+  }
+
+  .line-offer__panel[data-open] > .line-offer__scroll {
+    opacity: 0;
+    translate: 0 calc(24px * var(--motion));
+  }
+}
+
+.line-offer__close {
+  --pen: 18px;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .line-offer__close:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (max-width: 860px) {
+  .line-offer {
+    --line-pad: 20px;
+  }
+
+  .line-offer__card {
+    padding: 16px var(--line-pad) 20px;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 861px) {
+  .line-offer {
+    --line-pad: 26px;
+  }
+}
+
+/* Reduced motion: the panel comes by its light */
+@media (prefers-reduced-motion: reduce) {
+  .line-offer__card {
+    transition: none;
+  }
+
+  .line-offer__panel {
+    clip-path: inset(-80px -80px 0);
+    opacity: 0;
+    transition: opacity var(--dur-fold) var(--ease-tone);
+  }
+
+  .line-offer__panel[data-open] {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  @starting-style {
+    .line-offer__panel[data-open] {
+      clip-path: inset(-80px -80px 0);
+      opacity: 0;
+    }
+  }
+}

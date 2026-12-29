@@ -1,0 +1,73 @@
+/* The five fires (LineFires.jsx) */
+.line-fires {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54vw;
+  align-items: end;
+  padding-top: 0;
+}
+
+.line-fires__words {
+  padding: 0 clamp(32px, 5vw, 80px) 12px max(var(--gutter), 50vw - var(--container) / 2);
+}
+
+.line-fires__head {
+  margin-bottom: var(--section-title-gap);
+}
+
+.line-fires__text {
+  color: var(--ink-2);
+}
+
+.line-fires__kept {
+  white-space: nowrap;
+}
+
+/* A name in the sentence: a stroke of the brush under each, full under the one on show */
+.line-fires__name {
+  position: relative;
+  /* (its stroke takes no room from the lines) */
+  margin-bottom: -4px;
+  padding-bottom: 4px;
+  background: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.line-fires__name:not([aria-pressed='true']) {
+  background-image: linear-gradient(var(--clay-outline), var(--clay-outline));
+  background-position: 0 calc(100% - 1px);
+  background-size: 100% 1px;
+}
+
+/* (room for a finger) */
+.line-fires__name::after {
+  content: '';
+  position: absolute;
+  inset: -9px -3px;
+}
+
+@media (hover: hover) {
+  .line-fires__name:hover {
+    color: var(--clay-700);
+  }
+}
+
+.line-fires__photo {
+  height: clamp(420px, 74svh, 640px);
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .line-fires {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .line-fires__words {
+    padding: 0 var(--gutter);
+  }
+
+  .line-fires__photo {
+    height: 84vw;
+  }
+}
