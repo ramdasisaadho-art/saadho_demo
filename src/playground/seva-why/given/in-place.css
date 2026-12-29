@@ -1,0 +1,8 @@
+/* An idea stands where the opening has its own last part: that one is left out, with the room under it. Only here, to try ideas on the page */
+.why-in-place > .among-hero {
+  padding-bottom: 0;
+}
+
+.why-in-place > .among-hero > .container {
+  display: none;
+}

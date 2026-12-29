@@ -1,0 +1,166 @@
+@property --letters-open {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.letters {
+  /* The letters: as large as the window lets the sentence be. How long the water runs */
+  --letters-size: min(10.1vw, 18.5svh);
+  --letters-runs: 3.2s;
+  padding-top: var(--section-head-gap);
+}
+
+.letters__two {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+  color: var(--ink);
+  font: var(--type-statement-l-weight) var(--type-statement-l-size) / 1.45 var(--font-serif);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- The scene: all of it in one place, one over another ---------- */
+.letters__scene {
+  display: grid;
+  min-height: min(100svh - var(--nav-h), 66vw);
+  margin-top: var(--section-item-gap);
+}
+
+.letters__scene > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* It gives the scene no height of its own */
+.letters__photo {
+  --frame: var(--pos);
+  position: relative;
+  contain: size;
+}
+
+/* The sentence keeps its room where it isn't seen, so nothing moves as it goes */
+.letters__large {
+  --type-display-size: var(--letters-size);
+  --type-display-lh: 1.12;
+  --type-display-track: -0.035em;
+  --type-display-weight: 500;
+  align-self: center;
+  padding: 0 var(--gutter) 0.12em;
+  color: var(--ink);
+  text-align: center;
+  text-wrap: balance;
+  visibility: hidden;
+}
+
+.letters__water {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.letters__small {
+  position: relative;
+  display: grid;
+  align-content: end;
+  align-self: end;
+  /* The shade is whole from the first line down, however many there are: cream is read on it whatever the photograph has there */
+  --letters-fades: 4.6em;
+  padding: var(--letters-fades) max(var(--gutter), (100vw - 1200px) / 2) var(--section-head-gap);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--shade) 86%, transparent),
+    color-mix(in srgb, var(--shade) 60%, transparent) calc(100% - var(--letters-fades)),
+    color-mix(in srgb, var(--shade) 24%, transparent) calc(100% - var(--letters-fades) / 2.2),
+    transparent
+  );
+  color: var(--cream-light);
+}
+
+/* ---------- It opens ----------
+   Without script, in print and with reduced motion the photograph is whole from the first. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .letters__scene:not([data-is='open']) {
+    & > .letters__large {
+      visibility: visible;
+    }
+
+    & > .letters__water {
+      display: block;
+    }
+
+    & > .letters__photo,
+    & > .letters__small {
+      opacity: 0;
+    }
+  }
+
+  /* (drawn there, letter for letter) */
+  .letters__scene[data-water] > .letters__large {
+    color: transparent;
+  }
+
+  .letters__scene[data-is='opens'] {
+    --letters-open: 1;
+    transition: --letters-open var(--letters-runs) ease-in-out;
+
+    & > .letters__small {
+      opacity: 1;
+      transition: opacity var(--dur-settle) var(--ease-tone) calc(0.8 * var(--letters-runs));
+    }
+  }
+
+  /* The photograph itself lies there just before the drawing of it goes */
+  .letters__scene[data-is='opens'][data-water] > .letters__photo {
+    opacity: 1;
+    transition: opacity 0s calc(0.97 * var(--letters-runs));
+  }
+
+  /* Where the water can't be drawn, one melts into the other */
+  .letters__scene[data-is='opens']:not([data-water]) {
+    & > .letters__photo {
+      opacity: 1;
+      transition: opacity var(--dur-settle) var(--ease-tone);
+    }
+
+    & > .letters__large {
+      opacity: 0;
+      transition: opacity var(--dur-settle) var(--ease-tone);
+    }
+  }
+}
+
+@media (width < 700px) {
+  .letters {
+    --letters-size: 15.6vw;
+    padding-top: 0;
+  }
+
+  .letters__two {
+    color: var(--ink-2);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-lh) var(--font-sans);
+    text-align: left;
+    text-wrap: wrap;
+  }
+
+  .letters__scene {
+    min-height: min(100svh - var(--nav-h) - var(--tabbar-h), 42rem);
+    margin-top: var(--section-flow-gap);
+  }
+
+  .letters__photo {
+    --frame: var(--pos-narrow);
+  }
+
+  .letters__large {
+    --type-display-lh: 1.06;
+    padding-bottom: 0.28em;
+    text-align: left;
+    text-wrap: wrap;
+  }
+
+  .letters__small {
+    padding-bottom: var(--section-item-gap);
+  }
+}
