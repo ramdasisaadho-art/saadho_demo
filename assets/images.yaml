@@ -422,6 +422,87 @@ seva-shawl-round:
   alt: 'A young person laying a grey shawl round the shoulders of an old woman'
   position: '50% 50%'
 
+# ---- Third round of the Seva and Donate pages: photographs of the winter drive (the owner has agreed to show them) ----
+
+# 1600 × 1067 px
+seva-hero-8507:
+  file: photos/seva/hero-8507.jpg
+  alt: 'A child in a blue spotted dress smiles as a volunteer brings warm clothes'
+  position: '50% 20%'
+
+# 1600 × 1067 px
+seva-moment-8432:
+  file: photos/seva/moment-8432.jpg
+  alt: 'Two volunteers hand warm clothes to families in front of their tents'
+  position: '60% 34%'
+
+# 1600 × 1067 px
+seva-moment-8520:
+  file: photos/seva/moment-8520.jpg
+  alt: 'A child in a striped shirt smiles at the new clothes a volunteer has just given'
+  position: '34% 30%'
+
+# 1400 × 933 px
+seva-moment-settlement:
+  file: photos/seva/moment-settlement.webp
+  alt: 'Three people, two of them volunteers, hold a bag of warm clothes between the tents'
+  position: '36% 60%'
+
+# Upright, 900 × 1200 px
+seva-kit-caps:
+  file: photos/seva/kit-caps.jpg
+  alt: 'A volunteer gives a small packet to two children in new blue caps by the road'
+  position: '50% 10%'
+
+# The cuts of the Donate page (no frame can touch a face in them); the first four are 1:1 cuts of the originals above
+# 1552 × 1067 px
+winter-smile:
+  file: photos/seva/winter-smile.jpg
+  alt: 'A child in a blue dotted dress, smiling, as a volunteer hands over a packet of warm clothes'
+  position: '45% 35%'
+
+# 1184 × 1067 px
+winter-packet:
+  file: photos/seva/winter-packet.jpg
+  alt: 'A child in a striped shirt, smiling at the packet of woollens just received'
+  position: '50% 40%'
+
+# 540 × 402 px
+winter-caps:
+  file: photos/seva/winter-caps.jpg
+  alt: 'Two children in new blue woollen caps on a dusty road'
+  position: '40% 40%'
+
+# 360 × 270 px
+winter-socks:
+  file: photos/seva/winter-socks.jpg
+  alt: 'Hands passing on a pair of grey woollen socks'
+  position: '50% 50%'
+
+# A cut of seva-meal, 512 × 716 px
+seva-meal-row:
+  file: photos/seva/seva-meal-row.jpg
+  alt: 'A row of people seated on the ground, eating a simple meal from steel plates under the trees'
+  position: '50% 50%'
+
+# A cut of seva-meal, 387 × 272 px
+seva-meal-hands:
+  file: photos/seva/seva-meal-hands.jpg
+  alt: 'Hands taking a simple meal from steel plates on the ground'
+  position: '50% 50%'
+
+# A close cut of gurudev-folded-hands, 2022 × 1707 px
+folded-hands-close:
+  file: photos/folded-hands-close.jpg
+  alt: 'Gurudev in a wool shawl under a green tree, his hands folded and his eyes lowered'
+  position: '50% 50%'
+
+# 947 × 1502 px, upright
+abhishekam-kalash:
+  file: photos/abhishekam-kalash.jpg
+  alt: 'A copper kalash over the Shivalinga, a drop falling from it'
+  position: '50% 30%'
+
 # The first sky of the page: a painting, peach and gold, wide (2172 × 724 px)
 dawn-clouds:
   file: paintings/dawn-clouds.webp

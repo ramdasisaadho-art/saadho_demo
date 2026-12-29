@@ -11,6 +11,6 @@ const ROLES_OF = { roles: ROLES, one: ONE_ROLE, many: manyRoles(40) };
 
 /** The pages there are, as a piece's versions: { plain: draw }. Those named come first, then any other, and `plain` last. */
 export const PAGES = pageVersions(FILES, {
-  order: ['field', 'river', 'brush'],
+  order: ['between', 'among', 'passing', 'field', 'river', 'brush'],
   given: ({ list = 'roles' }) => ({ words, roles: ROLES_OF[list], applyTo }),
 });
