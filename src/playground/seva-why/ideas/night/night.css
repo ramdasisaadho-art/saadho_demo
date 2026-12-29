@@ -1,0 +1,240 @@
+/* By night, along the river (Night.jsx) */
+
+.night {
+  /* The photograph, in its own pixels: cut at the left, and at the right just before the lamp's post. --px is how large one of them is drawn */
+  --cut: 180;
+  --wide: 100vw;
+  --px: calc(var(--wide) / (1484 - var(--cut)));
+  --lamp-right: calc(26 * var(--px));
+  --lamp-bottom: calc((2000 - 275) * var(--px));
+
+  /* How far the lamp reaches before it is lit, and how many times farther once it is */
+  --reach: calc(0.34 * 100vw);
+  --grows: 10;
+  --comes: 4.2s;
+
+  --sky: color-mix(in srgb, var(--night-painted) 78%, var(--shade));
+  --path: color-mix(in oklab, var(--ochre-soft) 62%, var(--ochre));
+  --dusk: 220px;
+  --settles: 150px;
+
+  /* The lamp's own glow, which breathes (sections/parts/Lamplight) */
+  --lamp-x: calc(100% - var(--lamp-right));
+  --lamp-at: calc(100% - var(--lamp-bottom));
+  --lamp-reach: calc(3.4 * var(--reach));
+  --lamp-shape: 1;
+  --lamp-heart: var(--pigment-gold);
+  --lamp-tone: var(--pigment-gold);
+  --lamp-glow: 46%;
+  --lamp-glow-mid: 15%;
+  --lamp-mid-at: 42%;
+  --lamp-from: 0.5;
+  --lamp-kindle: var(--comes) var(--ease-calm);
+  --lamp-play: paused;
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  background: var(--sky);
+  padding-top: var(--dusk);
+}
+
+.night[data-near] {
+  --lamp-play: running;
+}
+
+/* Where it is dark enough for the header and the bar to turn light */
+.night__hours {
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--dusk) * 0.5) 0 calc(var(--settles) * 0.6);
+}
+
+.night__walk {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: var(--wide);
+  height: calc(2000 * var(--px));
+  overflow: hidden;
+  mask: linear-gradient(transparent, #000 14%);
+}
+
+.night__photo {
+  position: absolute;
+  left: calc(-1 * var(--cut) * var(--px));
+  width: calc(1500 * var(--px));
+  max-width: none;
+  /* They come a few steps nearer, out from under the lamp, which stays where it is */
+  transform-origin: calc(1458 * var(--px)) calc(275 * var(--px));
+}
+
+.night:not([data-light='waits']) .night__photo {
+  scale: calc(1 + 0.035 * var(--motion));
+}
+
+[data-light='comes'] .night__photo {
+  transition: scale 9s var(--ease-calm);
+}
+
+.night__people {
+  position: absolute;
+  top: calc(940 * var(--px));
+  height: calc(180 * var(--px));
+  width: 1px;
+}
+
+/* The lamp was a white one: what is near it is laid with gold */
+.night__walk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle calc(1500 * var(--px)) at calc((1458 - var(--cut)) * var(--px)) calc(275 * var(--px)),
+    color-mix(in srgb, var(--pigment-gold) 30%, white),
+    color-mix(in srgb, var(--pigment-gold) 44%, white) 22%,
+    color-mix(in srgb, var(--pigment-gold) 14%, white) 60%,
+    white
+  );
+  mix-blend-mode: multiply;
+}
+
+/* ---------- The words ---------- */
+.night__words {
+  position: relative;
+  display: grid;
+  gap: var(--section-flow-gap);
+  margin-bottom: calc(1930 * var(--px));
+}
+
+.night__two {
+  color: var(--on-dark);
+}
+
+.night__last {
+  /* On a phone a step below the page's name, so that the words and the people are in the window together */
+  --type-display-size: calc(var(--type-title-size) * 1.15);
+  color: var(--cream-light);
+}
+
+/* ---------- The dark ----------
+   A square round the lamp, with a hole in it that lets the light out: as the square grows, the light goes out over everything. Past the hole all of
+   it is dark, also in its corners. It is drawn small and laid four times as large: a soft picture that is cheap to move */
+.night__dark {
+  --deep: 66%;
+  --rim: color-mix(in oklab, var(--pigment-umber) 70%, var(--bark));
+  position: absolute;
+  right: var(--lamp-right);
+  bottom: var(--lamp-bottom);
+  width: calc(2.5 * var(--reach));
+  height: calc(2.5 * var(--reach));
+  translate: 50% 50%;
+  scale: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--rim) 1%, transparent) 2%,
+    color-mix(in srgb, var(--rim) calc(var(--deep) * 0.14), transparent) 5%,
+    color-mix(in srgb, var(--rim) calc(var(--deep) * 0.5), transparent) 10%,
+    color-mix(in srgb, color-mix(in oklab, var(--rim) 45%, var(--bark)) calc(var(--deep) * 0.84), transparent) 15%,
+    color-mix(in srgb, var(--bark) var(--deep), transparent) 22%
+  );
+}
+
+.night__dark--over {
+  --deep: 40%;
+}
+
+[data-light='is'] > .night__dark,
+[data-light='comes'] > .night__dark {
+  scale: calc(4 * (1 + (var(--grows) - 1) * var(--motion)));
+  opacity: 0;
+  visibility: hidden;
+}
+
+[data-light='comes'] > .night__dark {
+  transition:
+    visibility 0s var(--comes),
+    scale var(--comes) var(--ease-calm),
+    opacity calc(var(--comes) * 0.6) var(--ease-tone) calc(var(--comes) * 0.4);
+}
+
+/* ---------- Dusk over it, the sand under it ----------
+   A colour goes out to 1% of itself, not to `transparent`: Safari would lead it through grey */
+.night__dusk,
+.night__sand {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--dusk);
+  pointer-events: none;
+}
+
+.night__dusk {
+  background:
+    linear-gradient(in oklab, var(--paper) 4%, color-mix(in srgb, var(--paper) 1%, transparent) 46%, transparent 47%),
+    radial-gradient(
+      230% 100% at 80% 0 in oklab,
+      var(--paper),
+      color-mix(in oklab, var(--valley-late) 80%, var(--paper)) 20%,
+      color-mix(in oklab, var(--valley-rose) 46%, var(--valley-late)) 38%,
+      color-mix(in oklab, var(--valley-rose) 46%, var(--bark-2)) 57%,
+      color-mix(in oklab, color-mix(in oklab, var(--valley-violet) 34%, var(--bark-2)) 80%, transparent) 76%,
+      color-mix(in oklab, var(--bark) 36%, transparent) 90%,
+      color-mix(in oklab, var(--bark) 1%, transparent)
+    );
+}
+
+.night__sand {
+  inset: auto 0 0;
+  height: var(--settles);
+  background: linear-gradient(in oklab, color-mix(in oklab, var(--path) 1%, transparent), color-mix(in oklab, var(--path) 50%, transparent) 40%, var(--paper-2) 96%);
+}
+
+/* ---------- Side by side ---------- */
+@media (width >= 760px) {
+  .night {
+    --cut: 0;
+    --wide: 60vw;
+    --reach: 20vw;
+    --dusk: 250px;
+    --settles: 180px;
+    align-content: center;
+    min-height: calc(2000 * var(--px) + 140px);
+  }
+
+  .night__walk {
+    mask: linear-gradient(to right, transparent, #000 30%), linear-gradient(transparent, #000 14%);
+    mask-composite: intersect;
+  }
+
+  .night__words {
+    gap: var(--section-item-gap);
+    margin-bottom: var(--settles);
+  }
+
+  /* From the page's margin to where the first of the people walks */
+  .night__words > * {
+    max-width: calc(100vw - var(--wide) - max(var(--gutter), (100vw - var(--container)) / 2) + 0.12 * var(--wide));
+  }
+}
+
+@media (width >= 1000px) {
+  .night {
+    --wide: min(54vw, 900px);
+    --dusk: 290px;
+    --settles: 200px;
+  }
+
+  .night__last {
+    --type-display-size: inherit;
+  }
+}
+
+/* Nobody lights the lamp: it is lit */
+@media print, (scripting: none) {
+  .night__dark {
+    display: none;
+  }
+}
