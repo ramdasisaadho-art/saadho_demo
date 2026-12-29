@@ -240,6 +240,22 @@
     position: relative;
     grid-row: 2;
   }
+
+  /* However long its words, the way back is on the photograph's corner, in reach at once (not under the words, below the bottom bar) */
+  .people-row__close {
+    --pen: 18px;
+    position: absolute;
+    z-index: 5;
+    top: 10px;
+    left: calc(100cqw - var(--step) - 54px);
+    box-sizing: content-box;
+    margin: 0;
+    padding: 13px;
+    border-radius: 50%;
+    color: var(--cream-light);
+    background: var(--frost-dark);
+    backdrop-filter: var(--frost-dark-filter);
+  }
 }
 
 @media (width < 1000px) and (width > 700px) {
