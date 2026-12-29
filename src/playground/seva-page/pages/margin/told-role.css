@@ -1,0 +1,181 @@
+/* A role told whole (ToldRole.jsx) */
+.seva-margin-role {
+  scroll-margin-top: var(--seva-under);
+}
+
+/* (It is given the focus as it comes; the index says where one is) */
+.seva-margin-role:focus {
+  outline: none;
+}
+
+@media (scripting: enabled) {
+  .seva-margin-role.is-away {
+    display: none;
+  }
+}
+
+/* Room, a hairline, and room again */
+.seva-margin-role + .seva-margin-role {
+  --between: calc(var(--section-head-gap) - 4px);
+  position: relative;
+  margin-top: calc(2 * var(--between));
+}
+
+.seva-margin-role + .seva-margin-role::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--between)) 0 auto;
+  border-top: 1px solid var(--line-strong);
+}
+
+.seva-margin-role__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+.seva-margin-role__fact {
+  display: inline-block;
+}
+
+.seva-margin-role__tag {
+  flex: none;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+}
+
+.seva-margin-role__tag--stipend {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--pigment-gold) 26%, transparent);
+  color: var(--ink);
+}
+
+.seva-margin-role__intro {
+  margin-top: var(--section-title-gap);
+}
+
+/* The small names in it, as those in the margin of an article */
+.seva-margin-role__part {
+  margin-block: var(--section-flow-gap) 10px;
+  color: var(--clay-600);
+}
+
+.seva-margin-role__count {
+  margin-left: 0.2em;
+  color: var(--ink-2);
+}
+
+.seva-margin-points {
+  display: grid;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.seva-margin-points > li {
+  position: relative;
+  padding-left: 20px;
+  text-wrap: pretty;
+}
+
+.seva-margin-points__dot {
+  position: absolute;
+  top: calc(0.5lh - 3px);
+  left: 1px;
+  width: 6px;
+  color: var(--clay-600);
+}
+
+.seva-margin-role__apply {
+  margin-top: var(--section-flow-gap);
+}
+
+.seva-margin-role__line {
+  margin: 0;
+}
+
+/* ---------- One column: what is asked is a line before Apply ---------- */
+@media (max-width: 759px) {
+  .seva-margin-role__part--beside {
+    display: none;
+  }
+
+  .seva-margin-role__needs {
+    margin-top: var(--section-title-gap);
+    border-block: 1px solid var(--line-strong);
+  }
+
+  .seva-margin-role__turn {
+    --pen: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    color: var(--clay-600);
+    text-align: start;
+  }
+
+  .seva-margin-role__turn .pen-icon {
+    margin-right: 2px;
+    transition: rotate var(--unfold);
+  }
+
+  .is-open > * > .seva-margin-role__turn .pen-icon {
+    rotate: 180deg;
+  }
+
+  .seva-margin-role__asked > ul {
+    padding-block: 2px var(--section-title-gap);
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
+  }
+
+  @starting-style {
+    .seva-margin-role__asked > ul {
+      opacity: 0;
+    }
+  }
+
+  /* As it folds, its light goes first */
+  .seva-margin-role__asked[data-folds] > ul {
+    opacity: 0;
+    transition: opacity var(--dur-draw) var(--ease-tone);
+  }
+}
+
+@media (max-width: 759px) and (scripting: enabled) {
+  .seva-margin-role__needs:not(.is-open) > .seva-margin-role__asked:not([data-folds]) > ul {
+    display: none;
+  }
+}
+
+/* ---------- Beside it ----------
+   Both begin on one line; what is asked may be the longer of the two, and Apply stays close to what one will do */
+@media (min-width: 760px) {
+  .seva-margin-role {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, var(--seva-text)) minmax(200px, 1fr);
+    column-gap: var(--seva-gap);
+    align-items: first baseline;
+  }
+
+  .seva-margin-role__line {
+    display: none;
+  }
+
+  .seva-margin-role__needs {
+    grid-area: 1 / 2 / -1;
+  }
+
+  .seva-margin-role__part--beside {
+    margin-top: 0;
+  }
+
+  .seva-margin-role__apply {
+    grid-area: 2 / 1;
+    align-self: start;
+  }
+}

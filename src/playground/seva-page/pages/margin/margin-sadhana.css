@@ -1,0 +1,5 @@
+/* (The stroke behind Gurudev's words lies over the page's ground, and under them) */
+.seva-margin-sadhana__text {
+  position: relative;
+  isolation: isolate;
+}
