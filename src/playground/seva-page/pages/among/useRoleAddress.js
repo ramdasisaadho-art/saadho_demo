@@ -12,7 +12,8 @@ export function useRoleAddress(keys, open, turn) {
   const follow = useEffectEvent(() => {
     const key = asked();
     if (key !== open) turn(key);
-    if (!key) window.history.scrollRestoration = 'auto';
+    // (Once the browser is done with going back: told so in the midst of it, Safari still takes the page to where it was)
+    if (!key) setTimeout(() => !inAddress() && (window.history.scrollRestoration = 'auto'), 300);
   });
   const arrive = useEffectEvent(() => asked() && turn(asked(), true));
   useEffect(() => {
