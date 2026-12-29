@@ -1,0 +1,7 @@
+/* The sentence set apart (MarginWhy.jsx) */
+.seva-margin-why .seva-margin-why__river {
+  max-width: 17em;
+  margin-top: calc(var(--section-item-gap) + 4px);
+  color: var(--clay-600);
+  text-wrap: balance;
+}

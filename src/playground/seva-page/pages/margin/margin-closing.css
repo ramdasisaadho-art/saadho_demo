@@ -1,0 +1,26 @@
+/* The last words (MarginClosing.jsx) */
+.seva-margin-closing__emblem {
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--section-title-gap);
+  color: var(--clay-600);
+}
+
+.seva-margin-closing__line {
+  max-width: var(--seva-text);
+  margin-block: var(--section-title-gap) var(--section-item-gap);
+}
+
+@media (min-width: 1100px) {
+  .seva-margin-closing {
+    display: grid;
+    grid-template-columns: var(--seva-side) minmax(0, 1fr);
+    column-gap: var(--seva-gap);
+  }
+
+  /* On the text's side of the margin */
+  .seva-margin-closing__emblem {
+    justify-self: end;
+    margin-top: -10px;
+  }
+}

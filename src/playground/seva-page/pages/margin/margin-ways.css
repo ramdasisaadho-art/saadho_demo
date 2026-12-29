@@ -1,0 +1,45 @@
+/* The three ways, as entries of a book (MarginWays.jsx), in the words' own letters. Another ground comes after them: a section's whole room */
+.program-section.seva-margin-ways-part {
+  padding-bottom: var(--section-y);
+}
+
+.seva-margin-ways {
+  display: grid;
+  gap: var(--section-item-gap);
+  margin-block: var(--section-item-gap) calc(var(--section-item-gap) + var(--line-gap));
+}
+
+.seva-margin-ways__one > dd {
+  margin: 0;
+}
+
+.seva-margin-ways__word {
+  color: var(--clay-600);
+}
+
+.seva-margin-ways__gloss {
+  color: var(--ink);
+}
+
+.seva-margin-ways__text {
+  margin-top: 2px;
+}
+
+.seva-margin-ways__link {
+  margin-top: 10px;
+}
+
+/* Every word in one column, as wide as the longest */
+@media (min-width: 480px) {
+  .seva-margin-ways {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 34px);
+  }
+
+  .seva-margin-ways__one {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: first baseline;
+  }
+}

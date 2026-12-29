@@ -1,0 +1,37 @@
+/* The page "The wide margin" (Margin.jsx): its reading letters, and the three columns every section of it keeps to.
+     --seva-side     the margin at the left, where the names stand
+     --seva-text     the column of words: 27 of its own letters wide, as the articles' in the serif
+     --seva-gap      between two columns
+     --seva-corners  a picture's in the right margin, which runs out over the page's edge until the window is wider than the page
+     --seva-out      how far it runs out */
+.seva-margin {
+  /* The articles' letters where they are in the serif (components/articles/look/letters-serif.css) */
+  --type-read-size: clamp(1.15rem, 1.15rem + 2.2 * var(--type-grow), 1.3rem);
+  --type-read-lh: 1.65;
+  --type-read-strong-weight: 500;
+  --seva-side: clamp(190px, 16vw, 220px);
+  --seva-gap: clamp(40px, 4.6vw, 60px);
+  --seva-text: calc(27 * var(--type-read-size));
+  --seva-corners: var(--r-md) 0 0 var(--r-md);
+  --seva-out: calc(-1 * var(--gutter));
+}
+
+@media (min-width: 1200px) {
+  .seva-margin {
+    --seva-corners: var(--r-md);
+    --seva-out: 0px;
+  }
+}
+
+/* What is read */
+.seva-margin-read {
+  color: var(--ink-read);
+  font: var(--type-body-weight) var(--type-read-size) / var(--type-read-lh) var(--font-serif);
+  font-variation-settings: var(--serif-axes);
+  font-variant-numeric: oldstyle-nums;
+  overflow-wrap: break-word;
+}
+
+.seva-margin-read > p + p {
+  margin-top: 1.15em;
+}

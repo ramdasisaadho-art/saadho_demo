@@ -1,0 +1,207 @@
+/* The index beside the roles (RoleIndex.jsx) */
+.seva-margin-index__box {
+  overflow: auto;
+}
+
+.seva-margin-index__all {
+  position: relative;
+}
+
+.seva-margin-index a {
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+/* (dark enough on the sand to be read) */
+.seva-margin-index__department {
+  color: color-mix(in srgb, var(--ink-2) 62%, var(--ink-3));
+}
+
+.seva-margin-index__count {
+  margin-left: 0.3em;
+}
+
+/* ---------- The dot ----------
+   A drop of clay, and after it the trace it leaves, which comes to rest in it */
+.seva-margin-index__dot {
+  position: absolute;
+  top: -4px;
+  left: -20px;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.seva-margin-index__dot.is-lit {
+  opacity: 1;
+}
+
+.seva-margin-index__dot::before,
+.seva-margin-index__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--clay-600);
+  translate: var(--dot-x, 0) var(--dot-y, 0);
+  transition: translate calc(var(--dur-draw) * var(--motion)) var(--ease);
+}
+
+.seva-margin-index__dot::after {
+  opacity: 0.32;
+  scale: 0.8;
+  transition-duration: calc(var(--dur-unfold) * var(--motion));
+}
+
+.seva-margin-index__dot[data-still]::before,
+.seva-margin-index__dot[data-still]::after {
+  transition: none;
+}
+
+/* ---------- One line, under the header ----------
+   Its ground goes up behind the header, and thins out under it, so that what is read goes by under both */
+@media (max-width: 999px) {
+  .seva-margin-index {
+    position: sticky;
+    z-index: var(--z-page-bar);
+    top: 0;
+    display: flex;
+    align-items: center;
+    margin: calc(-1 * var(--nav-h)) calc(-1 * var(--gutter)) var(--section-item-gap);
+    padding-top: var(--nav-h);
+    background: var(--paper-2);
+  }
+
+  .seva-margin-index::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 20px;
+    background: linear-gradient(var(--paper-2), transparent);
+    pointer-events: none;
+  }
+
+  .seva-margin-index__box {
+    flex: 1;
+    min-width: 0;
+    padding-inline: var(--gutter) 28px;
+    /* It is cut off softly: there is more */
+    mask-image: linear-gradient(90deg, transparent, #000 18px calc(100% - 44px), transparent calc(100% - 6px));
+  }
+
+  .seva-margin-index__all {
+    width: max-content;
+  }
+
+  .seva-margin-index__departments {
+    display: flex;
+    gap: 24px;
+  }
+
+  .seva-margin-index__department {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    /* Where the dot stands */
+    padding-left: 16px;
+    font: var(--font-body-s);
+    letter-spacing: var(--type-body-s-track);
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .seva-margin-index__department[aria-current] {
+    color: var(--clay-600);
+  }
+
+  .seva-margin-index__names {
+    display: none;
+  }
+
+  .seva-margin-index__dot {
+    top: -4px;
+    left: 0;
+  }
+
+  .seva-margin-index__shown {
+    flex: none;
+    padding-inline: 4px var(--gutter);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  .seva-margin-index__shown.is-there {
+    opacity: 1;
+  }
+}
+
+/* ---------- Beside the roles ---------- */
+@media (min-width: 1000px) {
+  .seva-margin-index {
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+    align-self: start;
+    /* The dot stands outside the names' edge */
+    margin-left: -24px;
+  }
+
+  .seva-margin-index__box {
+    max-height: calc(100svh - var(--nav-h) - 64px);
+    padding-left: 24px;
+    overscroll-behavior: contain;
+  }
+
+  .seva-margin-index__departments {
+    display: grid;
+    gap: 18px;
+  }
+
+  .seva-margin-index__department {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .seva-margin-index__department[aria-current] {
+    color: var(--ink);
+  }
+
+  .seva-margin-index__names {
+    margin-top: 6px;
+  }
+
+  .seva-margin-index__name {
+    display: block;
+    padding-block: 4px;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .seva-margin-index__name[aria-current] {
+    color: var(--clay-600);
+  }
+
+  .seva-margin-index__shown {
+    display: none;
+  }
+
+  /* As others are to come, those that are there go first */
+  .seva-margin-index[data-turns] :is(.seva-margin-index__names, .seva-margin-index__dot) {
+    opacity: 0;
+    transition: opacity var(--dur-quick) var(--ease-tone);
+  }
+}
+
+@media (scripting: enabled) {
+  .seva-margin-index__names.is-away {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .seva-margin-index a:hover {
+    color: var(--clay-600);
+  }
+}

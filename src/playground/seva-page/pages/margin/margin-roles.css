@@ -1,0 +1,69 @@
+/* The open roles (MarginRoles.jsx), in the page's three columns: the index, what one will do, and what is asked */
+.seva-margin-roles {
+  /* How far under the header a role comes that one has asked for; on a narrow screen the index's line is there too */
+  --seva-under: 24px;
+}
+
+.seva-margin-roles__head {
+  max-width: var(--seva-text);
+  /* (the index's line has the header's height over it: role-index.css) */
+  margin-bottom: max(var(--section-head-gap), var(--nav-h));
+}
+
+.seva-margin-roles__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.seva-margin-roles__intro {
+  margin-top: var(--section-title-gap);
+}
+
+/* A department's roles, or a few of them, go by light before others come */
+.seva-margin-roles__list {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.seva-margin-roles__list[data-turns] {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.seva-margin-group__stroke {
+  margin-block: calc(var(--section-head-gap) + 8px);
+}
+
+.seva-margin-group__name {
+  scroll-margin-top: var(--seva-under);
+  margin-bottom: var(--section-flow-gap);
+  color: var(--clay-600);
+}
+
+/* Without script all of them are told */
+@media (scripting: enabled) {
+  .seva-margin-group.is-away {
+    display: none;
+  }
+}
+
+@media (max-width: 999px) {
+  .seva-margin-roles {
+    --seva-under: calc(var(--tap) + 28px);
+  }
+}
+
+@media (min-width: 1000px) {
+  .seva-margin-roles__columns {
+    display: grid;
+    grid-template-columns: var(--seva-side) minmax(0, 1fr);
+    column-gap: var(--seva-gap);
+  }
+
+  .seva-margin-roles__told {
+    grid-column: 2;
+  }
+
+  .seva-margin-roles__head {
+    margin-left: calc(var(--seva-side) + var(--seva-gap));
+  }
+}

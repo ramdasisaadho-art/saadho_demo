@@ -1,0 +1,9 @@
+/* A paragraph with a large first letter (StartsLarge.jsx), which stands on this paragraph's own lines */
+.seva-margin-starts {
+  --type-body-lh: var(--type-read-lh);
+  display: flow-root;
+}
+
+.seva-margin-starts__plain {
+  font-size: 0;
+}

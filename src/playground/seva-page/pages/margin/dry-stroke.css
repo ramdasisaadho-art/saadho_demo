@@ -1,0 +1,7 @@
+/* A dry stroke between two parts, in the middle of the words' column (DryStroke.jsx) */
+.seva-margin-stroke {
+  display: grid;
+  place-items: center;
+  min-height: 20px;
+  max-width: var(--seva-text);
+}
