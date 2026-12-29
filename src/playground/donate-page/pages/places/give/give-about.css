@@ -64,6 +64,10 @@
   color: var(--clay-500);
 }
 
+.give-about__failure {
+  margin-top: var(--line-gap);
+}
+
 .give-about__pause {
   margin-top: var(--form-part-gap);
 }

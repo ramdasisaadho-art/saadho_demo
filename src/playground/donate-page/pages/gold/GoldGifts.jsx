@@ -2,9 +2,9 @@ import { Quote } from '#components/Quote.jsx';
 import './gold-gifts.css';
 
 /**
- * The inner power of Dāna, down the dark side of the photograph: its name and Gurudev's words, then the four gifts, each coming to light as one
- * reaches it, and staying lit.
- * children: the photograph beside the last of them
+ * The inner power of Dāna, down the dark side of the photograph: its name and Gurudev's words, then the four gifts, one at a time, while the stone
+ * stays in sight beside them (on a phone over them).
+ * children: the photograph of the stone
  */
 export function GoldGifts({ words, children }) {
   return (

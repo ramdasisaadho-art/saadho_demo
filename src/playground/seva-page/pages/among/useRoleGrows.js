@@ -11,17 +11,58 @@ const radius = (el) => getComputedStyle(el).borderRadius;
 const cutTo = (box, other, round) =>
   `inset(${other.top - box.top}px ${box.right - other.right}px ${box.bottom - other.bottom}px ${other.left - box.left}px round ${round})`;
 
-/** Moves the sheet's name to where the card's stands, and makes it as large as that. */
-const asOn = (name, title, place) => {
-  const now = boxOf(name);
+/** How light it is at this moment; nothing where it isn't drawn. */
+const lightOf = (el) => (el.checkVisibility({ visibilityProperty: true }) ? Number(getComputedStyle(el).opacity) : 0);
+
+/** What one sees of a sheet that is cut: its box, less the cut. */
+function seenOf(sheet) {
+  const { top, right, bottom, left } = boxOf(sheet);
+  const cut = getComputedStyle(sheet).clipPath.match(/^inset\((.+?)(?: round .+)?\)$/)?.[1].split(' ').map(parseFloat) ?? [0];
+  const [t, r = t, b = t, l = r] = cut;
+  return { top: top + t, right: right - r, bottom: bottom - b, left: left + l };
+}
+
+/** Where the sheet's name is and how large: { left, top, scale }, of what it is once the sheet is open. */
+const nameSeen = (name) => ({ left: boxOf(name).left, top: boxOf(name).top, scale: boxOf(name).width / name.offsetWidth });
+/** …and where it would lie just over the name on the card. */
+const nameOn = (name, title) => {
   const size = (el) => parseFloat(getComputedStyle(el).fontSize);
-  return `translate(${place.left - now.left}px, ${place.top - now.top}px) scale(${size(title) / size(name)})`;
+  return { left: boxOf(title).left, top: boxOf(title).top, scale: size(title) / size(name) };
 };
+/** Takes the name there from where it is laid. */
+const takenTo = (laid, { left, top, scale }) => `translate(${left - laid.left}px, ${top - laid.top}px) scale(${scale})`;
+
+/** All of a role that moves, and how it is seen now: whatever comes next goes on from there. */
+function look(field) {
+  const card = field.querySelector('[data-card]');
+  const sheet = field.querySelector('[data-sheet]');
+  const name = sheet.querySelector('[data-name]');
+  const parts = [...sheet.querySelectorAll('[data-part]')];
+  // Either it is a card, or there is a sheet to be seen, whole or on its way
+  const isCard = !sheet.checkVisibility();
+  return {
+    card,
+    sheet,
+    name,
+    title: card.querySelector('[data-title]'),
+    parts,
+    was: {
+      card: boxOf(card),
+      cardLight: lightOf(card),
+      sheet: isCard ? boxOf(card) : seenOf(sheet),
+      height: sheet.offsetHeight,
+      round: isCard ? 'var(--r-md)' : radius(sheet),
+      name: isCard ? nameOn(name, card.querySelector('[data-title]')) : nameSeen(name),
+      nameLight: lightOf(name),
+      partLights: parts.map(lightOf),
+    },
+  };
+}
 
 /**
  * A card of the wall grows into its role's sheet, and the sheet goes back into the card. The sheet lies as it will lie, and is cut to the card: it
  * opens from there to its edges, and the role's name goes along, from where it stood on the card; the other words come and go by light. The rest of the
- * row, and all under it, makes room.
+ * row, and all under it, makes room. A press in the midst of it turns it round from where it is; one that is on its way back meanwhile goes on.
  *
  * list: a ref to the wall. Its fields are <li>; one with a role has data-role, its card data-card, the name on it data-title; its sheet data-sheet, the name
  *       there data-name, and what else is in it data-part;
@@ -30,87 +71,77 @@ const asOn = (name, title, place) => {
  * Returns turn(from, to, { byKeys }): keys, or null. data-folds is on a field as long as its sheet is on the way back (among-roles.css)
  */
 export function useRoleGrows(list, change) {
-  const running = useRef([]);
-  const play = (el, frames, how) => running.current.push(el.animate(frames, how));
+  // Of each field, what is under way in it
+  const running = useRef(new Map());
   const fieldOf = (key) => key && list.current.querySelector(`[data-role="${CSS.escape(key)}"]`);
+  const play = (field, el, frames, how) => {
+    const one = el.animate(frames, how);
+    running.current.get(field).push(one);
+    return one;
+  };
+  /** Ends what is under way in it, and lets both lie again as they are laid. */
+  const settle = (field) => {
+    running.current.get(field)?.forEach((one) => one.cancel());
+    running.current.set(field, []);
+    field.removeAttribute('data-folds');
+    field.querySelector('[data-card]')?.removeAttribute('style');
+    field.querySelector('[data-sheet]').removeAttribute('style');
+  };
 
   return (from, to, { byKeys = false } = {}) => {
     const opens = fieldOf(to);
     const closes = fieldOf(from);
-    // Another press goes on from what there is: nothing is left halfway
-    running.current.splice(0).forEach((one) => one.cancel());
-    list.current.querySelectorAll('[data-folds]').forEach((el) => el.removeAttribute('data-folds'));
-
-    const card = opens?.querySelector('[data-card]');
-    const cardWas = card && boxOf(card);
-    const titleWas = card && boxOf(card.querySelector('[data-title]'));
-    const sheet = closes?.querySelector('[data-sheet]');
-    const sheetWas = sheet && boxOf(sheet);
-    const nameWas = sheet && boxOf(sheet.querySelector('[data-name]'));
-    // Both lie in their fields again as they are laid there
-    closes?.querySelector('[data-card]').removeAttribute('style');
-    opens?.querySelector('[data-sheet]').removeAttribute('style');
+    const opening = opens && look(opens);
+    const closing = closes && look(closes);
     const things = [...list.current.children, ...under(list.current), ...over(list.current)].filter((el) => el !== opens && el !== closes && !('instead' in el.dataset));
-    const instead = () => (opens ? [...list.current.querySelectorAll('[data-instead]')].map((el) => [el, cardWas]) : []);
-    glide(things, () => flushSync(() => change(to)), { keeps: opens ?? closes, comes: instead, lasts: LASTS });
+    const instead = () => (opens ? [...list.current.querySelectorAll('[data-instead]')].map((el) => [el, opening.was.card]) : []);
+    const turn = () => {
+      [opens, closes].forEach((field) => field && settle(field));
+      flushSync(() => change(to));
+    };
+    glide(things, turn, { keeps: opens ?? closes, comes: instead, lasts: LASTS });
 
-    if (opens) opens.querySelector('[data-name]').focus({ preventScroll: true });
-    else closes?.querySelector('[data-card]').focus({ preventScroll: true, focusVisible: byKeys });
+    if (opens) opening.name.focus({ preventScroll: true });
+    else closing?.card.focus({ preventScroll: true, focusVisible: byKeys });
 
     const how = howItGoes(LASTS);
     const tone = { easing: token('--ease-tone'), fill: 'backwards' };
     if (prefersReducedMotion()) {
-      [opens?.querySelector('[data-sheet]'), closes?.querySelector('[data-card]')].forEach((el) => el && play(el, { opacity: [0, 1] }, { ...tone, duration: ms('--dur-slow') }));
+      if (opens) play(opens, opening.sheet, { opacity: [0, 1] }, { ...tone, duration: ms('--dur-slow') });
+      if (closes) play(closes, closing.card, { opacity: [0, 1] }, { ...tone, duration: ms('--dur-slow') });
     } else {
-      if (opens) grows(opens, cardWas, titleWas, { how, tone });
-      if (closes) folds(closes, sheetWas, nameWas, { how, tone });
+      if (opens) grows(opens, opening, { how, tone });
+      if (closes) folds(closes, closing, { how, tone });
     }
     if (opens) bringIn(opens);
   };
 
-  function grows(field, cardWas, titleWas, { how, tone }) {
-    const card = field.querySelector('[data-card]');
-    const sheet = field.querySelector('[data-sheet]');
-    const box = boxOf(sheet);
-    play(sheet, { clipPath: [cutTo(box, cardWas, 'var(--r-md)'), `inset(0px round ${radius(sheet)})`] }, how);
-    for (const part of sheet.querySelectorAll('[data-part]')) play(part, { opacity: [0, 1] }, { ...tone, duration: ms('--dur-slow'), delay: how.duration * 0.2 });
-    const name = sheet.querySelector('[data-name]');
-    play(name, { transform: [asOn(name, field.querySelector('[data-title]'), titleWas), 'none'] }, how);
-    play(name, { opacity: [0, 1] }, { ...tone, duration: ms('--dur-quick') });
+  function grows(field, { card, sheet, name, parts, was }, { how, tone }) {
+    play(field, sheet, { clipPath: [cutTo(boxOf(sheet), was.sheet, was.round), `inset(0px round ${radius(sheet)})`] }, how);
+    parts.forEach((part, i) => play(field, part, { opacity: [was.partLights[i], 1] }, { ...tone, duration: ms('--dur-slow'), delay: how.duration * 0.2 }));
+    play(field, name, { transform: [takenTo(boxOf(name), was.name), 'none'] }, how);
+    play(field, name, { opacity: [was.nameLight, 1] }, { ...tone, duration: ms('--dur-quick') });
     // The card's own words, where they were
     const { left, top } = boxOf(field);
-    Object.assign(card.style, { left: `${cardWas.left - left}px`, top: `${cardWas.top - top}px`, width: `${cardWas.width}px`, height: `${cardWas.height}px` });
-    play(card, { opacity: [1, 0], visibility: ['visible', 'visible'] }, { ...tone, duration: ms('--dur-quick') });
+    Object.assign(card.style, { left: `${was.card.left - left}px`, top: `${was.card.top - top}px`, width: `${was.card.width}px`, height: `${was.card.height}px` });
+    play(field, card, { opacity: [was.cardLight, 0], visibility: ['visible', 'visible'] }, { ...tone, duration: ms('--dur-quick') });
   }
 
-  function folds(field, sheetWas, nameWas, { how, tone }) {
-    const card = field.querySelector('[data-card]');
-    const sheet = field.querySelector('[data-sheet]');
+  function folds(field, { card, sheet, name, title, parts, was }, { how, tone }) {
     const home = boxOf(card);
     const wall = boxOf(list.current);
     field.setAttribute('data-folds', '');
-    Object.assign(sheet.style, { left: `${wall.left - home.left}px`, width: `${wall.width}px`, height: `${sheetWas.height}px` });
+    // It keeps its size, and lies with its top on the card's
+    Object.assign(sheet.style, { left: `${wall.left - home.left}px`, width: `${wall.width}px`, height: `${was.height}px` });
     const box = boxOf(sheet);
-    const by = sheetWas.top - box.top;
-    const one = sheet.animate(
-      { clipPath: [`inset(0px round ${radius(sheet)})`, cutTo(box, home, 'var(--r-md)')], transform: [`translateY(${by}px)`, 'none'] },
-      { ...how, fill: 'forwards' },
-    );
-    running.current.push(one);
-    for (const part of sheet.querySelectorAll('[data-part]')) play(part, { opacity: [1, 0] }, { ...tone, duration: ms('--dur-quick'), fill: 'both' });
+    const back = play(field, sheet, { clipPath: [cutTo(box, was.sheet, was.round), cutTo(box, home, 'var(--r-md)')] }, { ...how, fill: 'both' });
+    parts.forEach((part, i) => play(field, part, { opacity: [was.partLights[i], 0] }, { ...tone, duration: ms('--dur-quick'), fill: 'both' }));
     // The name goes back to its place on the card, whose words take over from it
-    const name = sheet.querySelector('[data-name]');
-    const title = card.querySelector('[data-title]');
     const last = { ...tone, duration: ms('--dur-quick'), delay: how.duration * 0.62 };
-    play(name, { transform: [`translate(${nameWas.left - boxOf(name).left}px, ${nameWas.top - boxOf(name).top - by}px)`, asOn(name, title, boxOf(title))] }, { ...how, fill: 'both' });
-    play(name, { opacity: [1, 0] }, { ...last, fill: 'both' });
-    play(card, { opacity: [0, 1] }, last);
-    one.finished.then(
-      () => {
-        field.removeAttribute('data-folds');
-        running.current.splice(0).forEach((each) => each.cancel());
-      },
-      () => {},
-    );
+    const laid = boxOf(name);
+    play(field, name, { transform: [takenTo(laid, was.name), takenTo(laid, nameOn(name, title))] }, { ...how, fill: 'both' });
+    play(field, name, { opacity: [was.nameLight, 0] }, { ...last, fill: 'both' });
+    play(field, card, { opacity: [was.cardLight, 1] }, last);
+    back.finished.then(() => settle(field), () => {});
   }
 }

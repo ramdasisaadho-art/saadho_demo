@@ -94,7 +94,7 @@
 
 .among-role__head {
   grid-column: 2 / 4;
-  padding: 26px var(--tap) 0 0;
+  padding: 18px var(--tap) 0 0;
 }
 
 /* The keyboard is brought here to read on: there is nothing to press */
@@ -109,12 +109,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 18px;
-  margin-top: 12px;
+  margin-top: 10px;
   color: var(--ink-2);
 }
 
 .among-role__intro {
-  margin-block: var(--section-flow-gap) 30px;
+  margin-block: 20px 24px;
   color: var(--ink);
 }
 
@@ -124,7 +124,7 @@
 
 .among-role__points {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin-top: var(--section-text-gap);
   color: var(--ink-2);
 }

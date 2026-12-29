@@ -90,7 +90,8 @@
   align-content: center;
   min-height: 100dvh;
   margin-left: var(--places-photo);
-  padding: 56px clamp(40px, 6vw, 96px) 40px;
+  /* (beside it there is room for the ×, which stays as this scrolls) */
+  padding: 40px clamp(72px, 6.6vw, 96px);
   animation: comes-lit var(--dur-slow) var(--ease-tone) 120ms backwards;
 }
 
@@ -149,6 +150,20 @@
   }
 }
 
+/* A low window: the same words, a little closer */
+@media (min-width: 861px) and (max-height: 820px) {
+  .places-give {
+    --form-part-gap: 18px;
+    --form-row-gap: 12px;
+    --section-title-gap: 16px;
+    --section-text-gap: 12px;
+  }
+
+  .places-give__form {
+    padding-block: 24px;
+  }
+}
+
 /* ---------- Going back ---------- */
 .places-give[data-leaving] :is(.places-give__panel, .places-give__close) {
   opacity: 0;
@@ -162,11 +177,19 @@
 
 /* ---------- One under another ---------- */
 @media (max-width: 860px) {
+  /* It goes up as one scrolls, but for a strip that stays: the × stands on it, and never on what is under it */
+  .places-give__all {
+    --places-strip: 68px;
+    scroll-padding-top: calc(var(--places-strip) + 12px);
+  }
+
   .places-give__large {
-    position: relative;
-    inset: auto;
+    --places-high: clamp(176px, 27svh, 260px);
+    position: sticky;
+    inset: calc(var(--places-strip) - var(--places-high)) auto auto;
+    z-index: 1;
     width: 100%;
-    height: clamp(176px, 27svh, 260px);
+    height: var(--places-high);
   }
 
   .places-give__form {
