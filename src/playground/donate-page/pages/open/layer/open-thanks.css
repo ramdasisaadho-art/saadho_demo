@@ -1,0 +1,56 @@
+/* The thanks (OpenThanks.jsx) */
+.dana-open-thanks {
+  --here: var(--at);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--bark);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    visibility 0s var(--dur-slow);
+}
+
+.dana-open-thanks[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.dana-open-thanks__words {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 120px var(--page-pad) max(36px, env(safe-area-inset-bottom));
+  background: linear-gradient(to top, color-mix(in srgb, var(--bark) 92%, transparent), color-mix(in srgb, var(--bark) 78%, transparent) 55%, transparent);
+  color: var(--on-dark);
+  outline-color: var(--ochre);
+}
+
+.dana-open-thanks__words > h2 {
+  outline: none;
+  text-wrap: balance;
+}
+
+.dana-open-thanks__words > p {
+  max-width: 28em;
+  text-wrap: pretty;
+}
+
+.dana-open-thanks__given {
+  color: var(--ochre);
+}
+
+.dana-open-thanks .btn {
+  color: var(--on-dark);
+}
+
+@media (min-width: 861px) {
+  .dana-open-thanks {
+    --here: var(--at-wide);
+  }
+}

@@ -1,0 +1,38 @@
+/* What opens after an answer (OpenFold.jsx) */
+.dana-open-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-fold);
+}
+
+.dana-open-fold[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
+    visibility 0s;
+}
+
+.dana-open-fold__in {
+  min-height: 0;
+  overflow: clip;
+}
+
+/* (a field's line and the keyboard's ring reach a little past it) */
+.dana-open-fold[data-open] > .dana-open-fold__in {
+  overflow-clip-margin: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dana-open-fold,
+  .dana-open-fold[data-open] {
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

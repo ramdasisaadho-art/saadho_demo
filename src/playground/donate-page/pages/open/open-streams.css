@@ -1,0 +1,42 @@
+/* Where an offering flows (OpenStreams.jsx) */
+.dana-open-streams__head {
+  max-width: 40rem;
+  margin-bottom: var(--section-item-gap);
+}
+
+.dana-open-streams {
+  display: grid;
+  gap: 6px;
+  margin-inline: calc(8px - var(--gutter));
+}
+
+.dana-open-streams__photo {
+  height: clamp(250px, 72vw, 420px);
+}
+
+.dana-open-stream {
+  display: grid;
+  gap: var(--section-text-gap);
+}
+
+.dana-open-stream dd {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@media (min-width: 861px) {
+  .dana-open-streams__head {
+    margin-bottom: var(--section-head-gap);
+  }
+
+  .dana-open-streams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-inline: calc(14px - var(--gutter));
+  }
+
+  .dana-open-streams__photo {
+    height: clamp(380px, 40vw, 540px);
+  }
+}

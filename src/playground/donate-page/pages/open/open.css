@@ -1,0 +1,16 @@
+/* Photographs that open: the page (Open.jsx) */
+.dana-open {
+  overflow-x: clip;
+}
+
+/* Without the campaign the night follows the extra grain, which has no room of its own under it */
+.page-part:has(> .container > .dana-open-grain) + .page-part > .dana-open-nitya {
+  margin-top: var(--section-y);
+}
+
+/* The phone's bar has its room at the page's foot */
+@media (max-width: 1023px) {
+  .dana-open {
+    padding-bottom: 76px;
+  }
+}

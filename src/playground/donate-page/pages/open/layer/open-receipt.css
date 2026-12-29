@@ -1,0 +1,30 @@
+/* The 80G receipt (OpenReceipt.jsx) */
+.dana-open-receipt__fields {
+  display: grid;
+  gap: var(--form-row-gap);
+  padding-top: var(--section-text-gap);
+}
+
+/* It grows with what is written, on the same line */
+.dana-open-receipt__address {
+  width: 100%;
+  min-height: 42px;
+  max-height: 6lh;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}
+
+.dana-open-receipt__says {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.dana-open-receipt__says[data-wrong],
+.dana-open-receipt__says > [data-wrong] {
+  color: var(--clay-500);
+}

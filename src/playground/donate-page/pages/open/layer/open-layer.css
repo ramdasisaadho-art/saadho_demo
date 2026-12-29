@@ -1,0 +1,100 @@
+/* What opens (OpenLayer.jsx): on a phone it is the whole window, on a laptop a large sheet over the page. How it grows: fly.js */
+.dana-open-layer {
+  --corner: 0px;
+  --page-pad: var(--gutter);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--ink);
+}
+
+.dana-open-layer::backdrop {
+  background: none;
+}
+
+.dana-open-layer__air {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--mist) 78%, transparent);
+}
+
+/* The paper reaches past its own box as far as it is cut: what it grows out of may lie outside it */
+.dana-open-layer__card {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--corner);
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 100vmax var(--paper-sheet);
+  clip-path: inset(0px 0px 0px 0px round var(--corner));
+}
+
+.dana-open-layer__flight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dana-open-layer__scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* What one is brought to lies clear of the × */
+  scroll-padding-block: 72px 24px;
+  outline: none;
+}
+
+.dana-open-layer__close {
+  --pen: 18px;
+  position: absolute;
+  z-index: 2;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper-sheet) 82%, transparent);
+  backdrop-filter: var(--frost-filter);
+  box-shadow: 0 0 0 1px var(--edge-soft);
+  color: var(--clay-600);
+}
+
+.dana-open-layer__close:focus-visible {
+  border-radius: 50%;
+}
+
+@media (min-width: 861px) and (min-height: 521px) {
+  .dana-open-layer {
+    --corner: var(--r-lg);
+    --page-pad: 48px;
+  }
+
+  .dana-open-layer__card {
+    inset: 0;
+    width: min(1080px, 100% - 64px);
+    height: min(700px, 100% - 48px);
+    margin: auto;
+  }
+
+  /* The sheet's shadow comes with the mist: the paper itself is cut */
+  .dana-open-layer__air::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: min(1080px, 100% - 64px);
+    height: min(700px, 100% - 48px);
+    margin: auto;
+    border-radius: var(--corner);
+    box-shadow: var(--shadow-lg);
+  }
+}

@@ -1,0 +1,89 @@
+/* Giving as a daily practice (OpenNitya.jsx) */
+.dana-open-nitya {
+  /* The photograph's own night, at its upper edge */
+  --sky: color-mix(in srgb, var(--night-painted) 60%, var(--valley-night));
+  --here: var(--at);
+}
+
+.dana-open-nitya__night {
+  --section-ink: var(--on-dark);
+  --section-accent: var(--ochre);
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+  color: var(--on-dark);
+}
+
+.dana-open-nitya__words {
+  position: relative;
+  padding: 56px var(--gutter) 0;
+}
+
+.dana-open-nitya__head {
+  margin-bottom: var(--section-title-gap);
+}
+
+/* It stands under the words, and its sky runs on up behind them */
+.dana-open-nitya__photo {
+  position: absolute;
+  inset: auto 0 0;
+  height: max(520px, 133vw);
+  mask-image: linear-gradient(transparent, black 34%);
+}
+
+.dana-open-nitya__night::after {
+  content: '';
+  display: block;
+  /* (their heads stay under the words, however wide the photograph is) */
+  height: max(372px, 101vw);
+}
+
+.dana-open-nitya__paper {
+  display: grid;
+  gap: var(--section-flow-gap);
+  padding: var(--section-item-gap) var(--gutter) 0;
+}
+
+.dana-open-nitya__paper > p {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* A laptop: the night fills the width, the words in it at the left, and the walk at the right */
+@media (min-width: 861px) {
+  .dana-open-nitya {
+    --here: var(--at-wide);
+  }
+
+  .dana-open-nitya__night {
+    display: grid;
+    align-items: center;
+    min-height: min(88svh, 760px);
+  }
+
+  .dana-open-nitya__night::after {
+    content: none;
+  }
+
+  .dana-open-nitya__words {
+    max-width: calc(max(0px, (100vw - var(--container)) / 2) + 34rem);
+    padding: 0 0 0 max(var(--gutter), (100vw - var(--container)) / 2);
+  }
+
+  .dana-open-nitya__photo {
+    inset: 0 0 0 40%;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, black 38%);
+  }
+
+  .dana-open-nitya__paper {
+    grid-template-columns: minmax(0, var(--measure)) auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-top: var(--section-head-gap);
+  }
+}
