@@ -1,0 +1,4 @@
+/* The page of the folded letter (Fold.jsx). Each section has its own sheet */
+.fold {
+  overflow-x: clip;
+}

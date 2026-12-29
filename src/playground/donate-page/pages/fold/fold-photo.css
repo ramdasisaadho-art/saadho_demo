@@ -1,0 +1,19 @@
+/* A photograph in its frame (FoldPhoto.jsx) */
+:where(.fold-photo) {
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.fold-photo__img {
+  object-position: var(--fold-at-narrow);
+  transform: scale(var(--fold-near-narrow));
+  transform-origin: var(--fold-at-narrow);
+}
+
+@media (min-width: 900px) {
+  .fold-photo__img {
+    object-position: var(--fold-at);
+    transform: scale(var(--fold-near));
+    transform-origin: var(--fold-at);
+  }
+}

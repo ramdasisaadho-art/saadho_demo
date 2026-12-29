@@ -1,0 +1,63 @@
+/* The four gifts on their folded sheet (FoldPower.jsx) */
+.fold-power__head {
+  max-width: 640px;
+  margin-bottom: var(--section-head-gap);
+}
+
+.fold-power__title {
+  margin-bottom: var(--section-flow-gap);
+}
+
+.fold-power__intro {
+  margin-top: var(--section-flow-gap);
+}
+
+.fold-power__gift {
+  padding: 30px 28px 34px;
+}
+
+.fold-power__hindi {
+  margin-bottom: 10px;
+  color: var(--clay-500);
+  font: var(--type-hindi-weight) 36px / var(--type-hindi-line-lh) var(--font-devanagari);
+}
+
+.fold-power__text {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+@media (min-width: 900px) {
+  .fold-power__sheet {
+    /* How far a panel's far edge lies under its near one, as the sheet stands half open */
+    --fold-lean-by: 2deg;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-block: 10px;
+  }
+
+  .fold-power__gift {
+    padding: 40px 24px 48px 28px;
+  }
+
+  .fold-power__gift .fold-panel__paper {
+    clip-path: none;
+    transform: skewY(var(--fold-lean-by));
+  }
+
+  .fold-power__gift:nth-child(even) .fold-panel__paper {
+    transform: skewY(calc(-1 * var(--fold-lean-by)));
+  }
+
+  .fold-power__hindi {
+    font-size: 40px;
+  }
+
+  /* Names of one line and of two: the words under them begin together */
+  .fold-power__gift {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    align-content: start;
+  }
+}

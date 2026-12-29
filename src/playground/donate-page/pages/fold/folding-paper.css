@@ -1,0 +1,97 @@
+/* The paper that folds (FoldingPaper.jsx), which sets its measures: --x, --y, --w, --h of the open sheet, its leaves' widths, the part that stays */
+.folding-paper {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  pointer-events: none;
+  perspective: 2400px;
+}
+
+.folding-paper__paper {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+}
+
+.folding-paper__cast {
+  position: absolute;
+  inset: 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.folding-paper__all {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.folding-paper__all[hidden] {
+  display: none;
+}
+
+.folding-paper__one,
+.folding-paper__two,
+.folding-paper__three,
+.folding-paper__middle,
+.folding-paper__foot,
+.folding-paper__head {
+  position: absolute;
+  background: var(--paper-sheet);
+  transform-style: preserve-3d;
+}
+
+/* The shade that passes over a part as it turns */
+.folding-paper__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pigment-umber) 8%, transparent), color-mix(in srgb, var(--pigment-umber) 20%, transparent));
+  opacity: 0;
+}
+
+.folding-paper__one {
+  inset: 0 auto 0 0;
+  width: var(--one);
+}
+
+.folding-paper__two {
+  inset: 0 auto 0 var(--one);
+  width: var(--two);
+  transform-origin: 0 50%;
+}
+
+.folding-paper__three {
+  inset: 0 auto 0 100%;
+  width: var(--three);
+  transform-origin: 0 50%;
+}
+
+.folding-paper__middle {
+  inset: calc(var(--middle) * 0.62) auto auto 0;
+  width: var(--one);
+  height: var(--middle);
+}
+
+.folding-paper__foot {
+  inset: calc(var(--middle) * 1.62) auto 0 0;
+  width: var(--one);
+  transform-origin: 50% 0;
+}
+
+.folding-paper__head {
+  inset: 0 auto auto 0;
+  width: var(--one);
+  height: calc(var(--middle) * 0.62);
+  transform-origin: 50% 100%;
+}

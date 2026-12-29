@@ -1,0 +1,65 @@
+/* Folded paper (FoldPaper.jsx). Its shadow is a box under all of it, a little narrower than the panels, whose edges lean */
+.fold-paper {
+  --fold-shade: color-mix(in srgb, var(--pigment-umber) 9%, transparent);
+  --fold-light: rgba(255, 255, 255, 0.85);
+  --fold-lean: 5px;
+  position: relative;
+  isolation: isolate;
+}
+
+.fold-paper::before {
+  content: '';
+  position: absolute;
+  inset: 4px 6px;
+  z-index: -1;
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+}
+
+.fold-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The light after the crease over it, the shade before the crease under it */
+.fold-panel__paper {
+  position: absolute;
+  /* (a little under the next, or what lies behind shows between them where a screen rounds) */
+  inset: 0 0 -0.5px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--fold-way, to bottom), var(--fold-light), transparent min(9%, 28px)),
+    linear-gradient(var(--fold-way, to bottom), transparent max(40%, 100% - 110px), var(--fold-shade)),
+    var(--paper-sheet);
+}
+
+/* The sheet's own ends are no creases */
+.fold-panel:first-child .fold-panel__paper {
+  --fold-light: transparent;
+}
+
+.fold-panel:last-child .fold-panel__paper {
+  --fold-shade: transparent;
+}
+
+.fold-panel--out .fold-panel__paper {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--fold-lean)) 100%, var(--fold-lean) 100%);
+}
+
+.fold-panel--in .fold-panel__paper {
+  clip-path: polygon(var(--fold-lean) 0, calc(100% - var(--fold-lean)) 0, 100% 100%, 0 100%);
+}
+
+.fold-panel--dim .fold-panel__paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--paper-3) 15%, transparent);
+}
+
+@media (min-width: 900px) {
+  .fold-paper--across {
+    --fold-way: to right;
+  }
+}

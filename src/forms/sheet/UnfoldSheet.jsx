@@ -37,7 +37,7 @@ export function UnfoldSheet({
   ), []);
   useUnfoldSheet(parts, controllerRef, { ...motion, wide });
   return (
-    <dialog className={cx('hp', list && 'hp--list', !paper && 'hp--no-paper')} data-wide={wide || undefined} id={id} ref={parts.dialog} aria-labelledby={labelledBy}>
+    <dialog className={cx('hp', list && 'hp--list')} data-wide={wide || undefined} data-paper={paper ? undefined : 'gone'} id={id} ref={parts.dialog} aria-labelledby={labelledBy}>
       <div className="hp__air" ref={parts.air} aria-hidden="true" />
       <div className="hp__lift" ref={parts.lift}>
         <div className="hp__shadow" ref={parts.shadow} />

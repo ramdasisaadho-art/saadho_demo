@@ -1,0 +1,71 @@
+/* The letter on the page (FoldLetter.jsx). Its room is the open form's too (fold-form.css), so that what is on it stays where it is as it opens */
+.fold-letter {
+  --fold-pad: 24px;
+}
+
+.fold-letter__head {
+  padding: 22px var(--fold-pad) 14px;
+}
+
+.fold-letter__call {
+  padding: 18px var(--fold-pad) 22px;
+}
+
+.fold-letter__button {
+  width: 100%;
+  padding-inline: 12px;
+}
+
+.fold-letter__notes {
+  display: grid;
+  margin-top: 12px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.fold-letter__note {
+  grid-area: 1 / 1;
+  text-wrap: balance;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.fold-letter__note.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* On a phone it is still closed */
+@media (max-width: 899px) {
+  .fold-letter :is(.fold-letter__choice, .fold-letter__notes, .fold-gift__sanskrit) {
+    display: none;
+  }
+
+  /* …so its last panel follows on its first */
+  .fold-letter__call .fold-panel__paper {
+    clip-path: polygon(var(--fold-lean) 0, calc(100% - var(--fold-lean)) 0, 100% 100%, 0 100%);
+  }
+}
+
+@media (min-width: 900px) {
+  .fold-letter {
+    --fold-pad: 36px;
+  }
+
+  .fold-letter__head {
+    padding-top: 28px;
+    padding-bottom: 16px;
+  }
+
+  .fold-letter__choice {
+    padding: 20px var(--fold-pad) 26px;
+  }
+
+  .fold-letter__call {
+    padding: 20px var(--fold-pad) 24px;
+  }
+}

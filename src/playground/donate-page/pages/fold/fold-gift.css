@@ -1,0 +1,194 @@
+/* The gift, on the letter and in the open form (FoldGift.jsx): the same in both, to the pixel, so that it can go along from one to the other */
+
+.fold-gift__head {
+  text-align: center;
+}
+
+.fold-gift__sanskrit {
+  color: var(--clay-500);
+  font: var(--type-hindi-weight) var(--type-highlight-size) / var(--type-hindi-line-lh) var(--font-devanagari);
+}
+
+.fold-gift__name {
+  color: var(--ink);
+}
+
+/* ---------- Words to choose one of ---------- */
+
+.fold-words {
+  display: flex;
+  justify-content: space-between;
+}
+
+.fold-words__one {
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--tap);
+  padding-bottom: 8px;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.fold-words__one[aria-pressed='true'] {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .fold-words__one:hover {
+    color: var(--clay-600);
+  }
+}
+
+.fold-words__word {
+  position: relative;
+}
+
+/* The line is drawn from the left under the word pressed, and goes by light under the other */
+.fold-words .ink-line {
+  top: calc(100% + 1px);
+  clip-path: inset(-6px 100% -6px 0);
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    clip-path 0s var(--dur);
+}
+
+.fold-words [aria-pressed='true'] .ink-line {
+  clip-path: inset(-6px 0);
+  opacity: 1;
+  transition: clip-path var(--dur-draw) var(--ease-calm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-words .ink-line,
+  .fold-words [aria-pressed='true'] .ink-line {
+    clip-path: none;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}
+
+.fold-gift__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 10px;
+}
+
+.fold-gift__tabs .fold-words__one {
+  justify-content: center;
+  text-wrap: balance;
+}
+
+/* ---------- What it goes to, and how much ---------- */
+
+.fold-gift__cause {
+  position: relative;
+  /* Room for the quiet line under it */
+  padding-bottom: 34px;
+}
+
+.fold-gift__once {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 9px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.fold-gift__once.is-said {
+  opacity: 1;
+}
+
+.fold-gift__label {
+  display: grid;
+  color: var(--ink-2);
+}
+
+.fold-gift__label > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.fold-gift__fault {
+  color: var(--clay-500);
+  opacity: 0;
+}
+
+.fold-gift__label.is-wrong > :first-child {
+  opacity: 0;
+}
+
+.fold-gift__label.is-wrong > .fold-gift__fault {
+  opacity: 1;
+}
+
+.fold-gift__amounts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: var(--line-gap);
+}
+
+.fold-gift__amount {
+  min-height: 46px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+@media (hover: hover) {
+  .fold-gift__amount:hover {
+    border-color: var(--ochre);
+  }
+}
+
+.fold-gift__amount[aria-pressed='true'] {
+  border-color: var(--ochre);
+  background: var(--ochre-soft);
+}
+
+.fold-gift__amount:active {
+  transform: scale(calc(1 - 0.025 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.fold-gift__own {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  margin-top: 4px;
+}
+
+.fold-gift__own input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  appearance: none;
+}
+
+.fold-gift__own input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.fold-gift__length {
+  margin-top: var(--section-title-gap);
+}
+
+.fold-gift__note {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}

@@ -113,7 +113,8 @@
   background: var(--paper-sheet);
 }
 
-/* Its paper and its shadow gone by light (`paper={false}`) */
+/* Its paper and its shadow gone by light (`paper={false}`). Said by an attribute: a class that changes while it is open would have React write
+   them all anew, without those the script puts there */
 .hp__window,
 .hp__shadow {
   transition:
@@ -121,11 +122,11 @@
     box-shadow var(--dur-slow) var(--ease-tone);
 }
 
-.hp--no-paper .hp__window {
+.hp[data-paper='gone'] .hp__window {
   background-color: transparent;
 }
 
-.hp--no-paper .hp__shadow {
+.hp[data-paper='gone'] .hp__shadow {
   box-shadow: none;
 }
 
