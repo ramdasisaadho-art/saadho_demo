@@ -27,9 +27,19 @@ const over = (el, was) => {
 };
 
 /**
+ * STOPGAP: the sheet says "no paper" by a class, and React then writes all of them anew, without those its script has put there (the mist over the
+ * page goes with them). They are put back in the same moment. Once UnfoldSheet.jsx says it by an attribute, as `data-wide`, this is only flushSync.
+ */
+function flushKept(dialog, edit) {
+  const kept = [...dialog.classList].filter((name) => name !== 'hp--no-paper');
+  flushSync(edit);
+  dialog.classList.add(...kept);
+}
+
+/**
  * The letter, opened: the site's sheet with creases on it. With room, three leaves beside each other: the gift, who gives, the receipt; and one
  * foot under all of them. On a phone two steps. Sent, a plain paper takes its place, folds and is sealed (FoldingPaper.jsx), and the thanks
- * stand under it with no paper of their own.
+ * come under it.
  * refs: where the letter's parts lie on the page (FoldLetter.jsx), which go along;  controllerRef: open({ button, from, corner })
  */
 export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onStateChange, onClosed }) {
@@ -45,6 +55,8 @@ export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onS
   // 'form'; then, as the paper folds over it, 'folding'; 'laid' as the letter lies there; 'sealed'
   const [stage, setStage] = useState('form');
   const isThanks = stage !== 'form';
+  // While the letter is folded there is no other paper; sealed, it comes back by light with the thanks, to be read on
+  const isBare = stage === 'folding' || stage === 'laid';
   const { summary, step } = gift;
   const showsGift = inLeaves || step === 'gift';
   const showsDetails = inLeaves || step === 'details';
@@ -104,7 +116,7 @@ export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onS
       await folding.current.lay(sheet.seen, columns);
       if (!isOpen()) return;
     }
-    await sheet.change(() => flushSync(() => setStage(isStill ? 'sealed' : 'folding')), { leaving: isStill ? sheet.lines : [] });
+    await sheet.change(() => flushKept(sheet.dialog, () => setStage(isStill ? 'sealed' : 'folding')), { leaving: isStill ? sheet.lines : [] });
     if (!isOpen()) return;
     thanksTitle.current.focus({ preventScroll: true });
     if (isStill) {
@@ -114,19 +126,22 @@ export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onS
     if (!(await folding.current.fold(rectOf(sealed.current))) || !isOpen()) return;
     setStage('laid');
     await folding.current.go();
-    if (isOpen()) setStage('sealed');
+    if (isOpen()) flushKept(sheet.dialog, () => setStage('sealed'));
   }
 
   /** Another offering: the seal goes, and the paper unfolds to an empty letter. */
   async function again() {
     const sheet = controllerRef.current;
     const isStill = prefersReducedMotion();
-    const from = rectOf(sealed.current);
-    if (!isStill) setStage('laid');
-    await sheet.change(() => flushSync(() => {
-      gift.again();
-      setStage('form');
-    }), { leaving: isStill ? [sealed.current.parentElement] : [] });
+    const thanks = sealed.current.parentElement;
+    let from;
+    await sheet.change(() => {
+      from = rectOf(sealed.current);
+      flushSync(() => {
+        gift.again();
+        setStage('form');
+      });
+    }, { leaving: isStill ? [thanks] : [...thanks.children].filter((el) => el !== sealed.current) });
     if (!isOpen()) return;
     sheet.scroll.querySelector('[data-first]')?.focus({ preventScroll: true });
     if (!isStill) folding.current.unfold(from, sheet.sheet, inLeaves ? [...creases.current.children].map((leaf) => leaf.offsetWidth) : [sheet.sheet.w]);
@@ -142,7 +157,7 @@ export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onS
     if (isThanks) gift.again();
     else gift.close();
     setStage('form');
-    onClosed();
+    onClosed(isThanks);
   }
 
   return (
@@ -154,7 +169,7 @@ export function FoldForm({ words, giving, gift, slides, refs, controllerRef, onS
         closeLabel={form.close}
         formId={`${ID}-form`}
         wide
-        paper={!isThanks}
+        paper={!isBare}
         ground={
           <div className={cx('fold-form__creases', isThanks && 'is-gone', !inLeaves && 'fold-form__creases--one')} ref={creases} aria-hidden="true">
             <span />

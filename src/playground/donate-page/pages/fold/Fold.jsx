@@ -86,7 +86,10 @@ export default function Fold({ words, giving }) {
           refs={refs}
           controllerRef={sheet}
           onStateChange={(state) => setOpened(state === 'opening' || state === 'open' ? from.current : null)}
-          onClosed={() => from.current === 'letter' && comesUp(refs.letter.current)}
+          // The words go back to the letter with the paper; after the thanks it comes back empty, and they come up on it
+          onClosed={(isAfterThanks) => {
+            if (isAfterThanks && from.current === 'letter') [refs.head, refs.choice, refs.button].forEach((ref) => ref.current && comesUp(ref.current));
+          }}
         />,
         document.body,
       )}

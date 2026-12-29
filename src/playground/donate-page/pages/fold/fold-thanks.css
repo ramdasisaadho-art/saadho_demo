@@ -1,20 +1,10 @@
-/* The thanks (FoldThanks.jsx). There is no paper under them: they stand on a light of their own, which goes out into the mist */
+/* The thanks (FoldThanks.jsx) */
 .fold-thanks {
-  position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 24px 0 28px;
   text-align: center;
-}
-
-.fold-thanks::before {
-  content: '';
-  position: absolute;
-  inset: 20% -40px -20px;
-  z-index: -1;
-  background: radial-gradient(closest-side, var(--paper) 45%, color-mix(in srgb, var(--paper) 70%, transparent) 72%, transparent);
 }
 
 .fold-thanks__letter.is-awaited {
@@ -41,16 +31,11 @@
 }
 
 /* The words wait until the letter is sealed */
-.fold-thanks::before,
 .fold-thanks > :not(.fold-thanks__letter) {
   opacity: 0;
-}
-
-.fold-thanks > :not(.fold-thanks__letter) {
   translate: 0 calc(10px * var(--motion));
 }
 
-.fold-thanks.is-said::before,
 .fold-thanks.is-said > :not(.fold-thanks__letter) {
   opacity: 1;
   translate: 0 0;
