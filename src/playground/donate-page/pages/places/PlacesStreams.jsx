@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Photo } from '#components/Photo.jsx';
 import { cx } from '#lib/cx.js';
 import { Section } from '#sections/parts/Section.jsx';
@@ -16,6 +16,7 @@ const middleOf = (text) => text.split(/(?<=\.) /).slice(1, -1).join(' ');
  * words: words.streams;  annadanam: words.extra.annadanam
  */
 export function PlacesStreams({ words, annadanam }) {
+  const id = useId();
   const [open, setOpen] = useState('0 0');
   return (
     <Section id="streams" column={false} className="places-streams">
@@ -33,12 +34,12 @@ export function PlacesStreams({ words, annadanam }) {
               const opens = () => setOpen(key);
               return (
                 <li key={title} className={cx('places-stream', open === key && 'is-open')} style={{ '--wide': wide }}>
-                  <button type="button" className="places-stream__press" aria-expanded={open === key} onClick={opens} onFocus={opens} onPointerEnter={(e) => e.pointerType === 'mouse' && opens()}>
+                  <button type="button" className="places-stream__press" aria-pressed={open === key} aria-labelledby={`${id}-${g}-${i}`} aria-describedby={`${id}-${g}-${i}-says`} onClick={opens} onFocus={opens} onPointerEnter={(e) => e.pointerType === 'mouse' && opens()}>
                     <span className="places-stream__photo">
                       <Photo photo={photo} />
-                      <span className="places-stream__text t-body">{text}</span>
+                      <span className="places-stream__text t-body" id={`${id}-${g}-${i}-says`}>{text}</span>
                     </span>
-                    <span className="places-stream__title t-heading">{title}</span>
+                    <span className="places-stream__title t-heading" id={`${id}-${g}-${i}`}>{title}</span>
                   </button>
                 </li>
               );
