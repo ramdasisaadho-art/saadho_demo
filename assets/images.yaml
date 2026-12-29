@@ -199,6 +199,34 @@ seva-beyond-cities:
   alt: 'Four volunteers carrying a large bag along a stony path into dry grass'
   position: '50% 50%'
 
+# “Why seva”, tried in the playground (playground/seva-why): the four below, and article-ocean
+seva-embrace:
+  file: photos/seva/seva-embrace.jpg
+  alt: 'Three friends in one close embrace under the trees, one of them smiling, her eyes lowered'
+  position: '50% 20%'
+  positionNarrow: '48% 20%'
+
+# From above, nearly square (1248 × 1280 px)
+seva-circle:
+  file: photos/seva/seva-circle.jpg
+  alt: 'People seated close round a small fire, seen from above, all their hands reaching towards it with an offering'
+  position: '50% 62%'
+  positionNarrow: '52% 50%'
+
+# Upright, 1500 × 2000 px. The same walk as seva-moment-wa0056, from the front
+seva-night-walk:
+  file: photos/seva/seva-night-walk.jpg
+  alt: 'Five people walking towards us along a river bank at night, folded blankets in their arms'
+  position: '50% 80%'
+  positionNarrow: '50% 100%'
+
+# 1549 × 1033 px. In its lower corners are the backs of two heads, out of focus
+seva-serving:
+  file: photos/seva/seva-serving.jpg
+  alt: 'Two hands serving dal from steel pots onto a plate of leaves, on a white woven cloth between seated people'
+  position: '50% 0%'
+  positionNarrow: '52% 0%'
+
 seva-moment-8551:
   file: photos/seva/moment-8551.jpg
   alt: 'Four volunteers in “Saadho Seva” jackets walking towards a camp of tents'
