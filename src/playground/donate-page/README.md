@@ -4,6 +4,10 @@ Each design is a whole page for `/donate` ("Dāna: A Sacred Offering"). It is a 
 design: what two would share is in `given/`, or in the site. `plain` lists everything bare and gives through a bare form, to show that the ground holds;
 it is deleted once the designs are here.
 
+The five to build are `fold`, `sankalp`, `doors` (`archive/docs/donate-design/giving/DIRECTIONS.md`) and `dawn`, `walk` (`…/telling/DIRECTIONS.md`): each has its
+folder with an empty page (`export const theme = 'dusk'; export default function Fold() { return <main />; }`), and its name and note already in `piece.jsx`.
+Read "For all of them" in its file and your own design; `reply` is not built. Replace the empty page, and keep the name and the note true to what you made.
+
 ## Adding one
 
 1. `pages/<name>/<Name>.jsx`, its component as the default export (`pages/soft-leaf/SoftLeaf.jsx`), and beside it its CSS, which it
@@ -30,6 +34,22 @@ Taking one out: delete the folder and those two entries. (The loader of pages is
 | `giving` | what one can give to and how much: `given/giving.js`. Hand it to `useGift` |
 
 and, imported from `given/`: `useGift` (below), `rupees(n)` (`11000` → `₹11,000`) and `MIN_AMOUNT`.
+
+**Pieces that every design uses, made once** (`given/`, each with its own CSS; a design takes them as they are and doesn't make its own):
+
+| | |
+| --- | --- |
+| `DanaBar` | the phone's bar "Dāna · 80G": `<DanaBar bar={words.bar} onGift={press} after={firstButtonRef} last={lastButtonRef} open={isOpen} />`. A strip of glass that stands on the site's bottom bar (its coin rises into the gap between the words and the button), and at the very foot where there is none, as here. Only up to 1023 px. Without `after` it is always there; with it (a ref to the page's first button) it rises once that has gone out of sight. It goes while `open` (a form is open) and while `last` (a ref, or a list of refs, to the page's last button) is in sight. Leave room for it at the page's foot yourself |
+| `SwipeButton` | "Swipe →" as a button with the brush's arrow: `<SwipeButton label={words.hero.hint} onClick={next} />`, `--tap` high |
+| `Facts` | the line of facts, the dot always at the end of the fact before it, a range of dates never broken: `<Facts facts={slide.facts} className="t-body-s" />`; `whole` keeps each fact whole |
+| `WinterCap`, `WinterSocks` | the two drawings for "Woollen caps" and "Woollen socks", in the colour of the text with a little gold: `<WinterCap className="…" />`. Drafts. There is no usable photograph of either |
+
+**The sheet and the person's fields.** The form opens on the site's `UnfoldSheet`; give the first field `data-first`. Two small props were added there (nothing changes for the other forms):
+`ground` is what lies on the paper from edge to edge under the head, the body and the foot (the creases of `fold`, the photograph of `doors`): `<UnfoldSheet ground={<Creases />} …>`; and
+what the sheet opens out of may be larger than a button (a letter, a door): `open({ button: element })`, the element naming its own corner in px, `data-hp-corner="16"`, with `tabIndex={-1}`, handing the
+focus on to its button when `onStateChange('closing')`. What goes along from it to the sheet is `travel`, as the Seva page's `RoleSheet.jsx` has it. The sheet's width is set on its `id`, from 861 up only:
+`@media (min-width: 861px) { #fold-form { --hp-width: 1050px; } }`. `PersonControl` (`src/forms/fields`) is one of the person's details by its key, which `PersonFields` itself uses:
+`<PersonControl id={id} field="email" content={words.form.person} {...gift.details} />` sets one where a design likes, with `--form-row-gap` set outside the site's sheet.
 
 **The campaign.** Winter Seva runs for one season. In the state `no-winter` (`?state=no-winter`) `words` has no `winter` section and no slide for it, and
 `giving` no cause for it: show the section and the slide only where `words.winter` is there. Try both.
@@ -80,6 +100,10 @@ number: not in code, not in words, not in a picture.
 - An item's `title` is its first words; the Hindi of the four effects of Dāna is `hindi` (the document sets it in brackets before the full stop). A quotation is
   `{ text, name }`: `<Quote marks …>` sets the marks.
 - The extra lines on Annadanam are `words.extra.annadanam`: the document says only that they are to be used somewhere.
+- Small words that are **drafts** as well: `hero.label` (what the row of slides is called, read out only), `fires.five` (`[{ name, word, emblem }]`: the five fires, `word` as the document's
+  sentence has it, `emblem` for `<Emblem>`), `form.cause.onceOnly`, `form.sentence` (`once`, `monthly`, `wish`, `person`, `receipt`: a gift told as a sentence, `{amount}`, `{cause}`, … for what was chosen) and each
+  cause's `within` in `giving.js` (its name inside a sentence). `form.edit` and `form.close` are the site's own words. `prayer.pause` ("Before you give, pause for a moment.") and `prayer.wish` are cut
+  out of `prayer.text` by code, so they are never written twice.
 - The small words of giving, from `words.form.button` on, are **drafts**, as are the one-time amounts, the lengths of the monthly offering other than a year,
   which causes may be monthly, the name of the general offering, and where "Know More" leads (`/winter-seva`).
 - Mind the lengths: a long slide, a short one; the winter section may be missing; three or four slides; both tabs; a person in India and one outside it.
@@ -89,7 +113,26 @@ number: not in code, not in words, not in a picture.
 - There is no header here: leave `--nav-h` free at the top.
 - The rules of the site hold: words in `given/`, type by role classes, tokens, `.page-part`, motion by tokens and `--motion`, keyboard and `aria-*` (AGENTS.md, 1 to 7).
 - Class names begin with the design's name. Only its own CSS is loaded where it is shown, but all of them are with `version=all`.
-- The gallery of the five fires is a picture to be made of seekers' moments; there are no donate photographs yet, and the Seva pictures (`assets/images.yaml`) aren't this page's.
+- The gallery of the five fires is of seekers' moments: use what `assets/images.yaml` has (the Seva page's pictures too, `seva-field` and the rest of its README's table).
+- **Photographs with the faces of children are not for this page** until the owner has said so, and none of them may be copied or named here. Mind the crops of the pictures below.
+
+## The pictures
+
+By name in `assets/images.yaml`, as the Seva page's are (`<Photo>`, `photoNamed`). `position` there is a first guess; each design says its own crop (`object-position`).
+
+| Name | Shows |
+| --- | --- |
+| `ashram-hall` | the hall's eight-sided slate roof among trees, from above (the directions of `dawn`, `walk` call it `ashram-roof`) |
+| `ashram-courtyard` | a small shrine in red cloth, marigold garlands under the slate roof (`ashram-shrine` in `dawn`, `walk`) |
+| `garden-satsang` | Gurudev smiling in a wooden chair under trees, seekers close by (`satsang-garden` in `walk`, `dawn`) |
+| `gurudev-folded-hands` | Gurudev standing in the garden with folded hands, eyes lowered |
+| `pouring` | Gurudev pouring at the abhishekam in golden light, a copper kalash beside him |
+| `glimpse-offering` | a hand letting an offering fall like golden dust: now the larger file, 1707 × 2560 |
+| `seva-walkers` | four volunteers in "Saadho Seva" jackets walking towards a camp of tents (cut from `seva-moment-8551`, without the small child far behind) |
+| `seva-shawl-round` | a shawl laid round an old woman: a square of `seva-winter-drive` for a round window (its lower left corner has a little of a child's hair, which a circle cuts off) |
+| `dawn-clouds` | peach and gold light through watercolour clouds, 2172 × 724, a painting for `dawn`'s first sky (`paintingNamed`, no alt text) |
+
+The others the directions name are there already (`seva-beyond-cities`, `seva-winter-drive`, `seva-meal`, `seva-moment-8551`, `seva-moment-ghat-shawl`, `seva-tree`, `seva-cloth`, `satsang-hero`, `receiving`, `glimpse-seekers`, `flow-*`).
 
 ## Seeing it
 

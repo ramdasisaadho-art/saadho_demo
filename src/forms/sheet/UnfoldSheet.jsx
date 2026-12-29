@@ -15,6 +15,8 @@ import './unfold-sheet.css';
  * wide:     it lies across the page, in its middle under the header, and not on its button: for a sheet that
  *           holds columns. On a narrow screen it stands at the foot as every other.
  *           'column': as wide as the page's own column, and no mist: the page stays as it is around it
+ * ground:   what lies on the paper from edge to edge, under all that is put on it (creases, a photograph): drawn behind the head, `position: absolute;
+ *           inset: 0`, `aria-hidden`, with no clicks of its own
  * busy, error: the form is on its way, or couldn't be sent
  * controllerRef: given the sheet's controls (UnfoldMotion): open(anchor), close(), change(edit)…
  * The rest is its motion:
@@ -25,7 +27,7 @@ import './unfold-sheet.css';
  *                   given another width, before its height is measured
  */
 export function UnfoldSheet({
-  id, labelledBy, heading, when, closeLabel, formId, list, wide, busy, error, onSubmit, footer, children, controllerRef, ...motion
+  id, labelledBy, heading, when, closeLabel, formId, list, wide, ground, busy, error, onSubmit, footer, children, controllerRef, ...motion
 }) {
   const parts = useMemo(() => Object.fromEntries(
     ['dialog', 'air', 'lift', 'shadow', 'window', 'card', 'head', 'closeButton', 'scroll', 'bodyContent', 'foot']
@@ -39,6 +41,7 @@ export function UnfoldSheet({
         <div className="hp__shadow" ref={parts.shadow} />
         <div className="hp__window" ref={parts.window}>
           <div className="hp__card" ref={parts.card}>
+            {ground && <div className="hp__ground" aria-hidden="true">{ground}</div>}
             <div className="hp__head" ref={parts.head}>
               <span className="hp__grip" aria-hidden="true" />
               <button

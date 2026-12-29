@@ -1,4 +1,5 @@
 import { parse } from 'yaml';
+import intentWords from '/content/forms/mahashivratri-intent.yaml?raw';
 import sharedWords from '/content/forms/shared.yaml?raw';
 
 /*
@@ -7,13 +8,13 @@ import sharedWords from '/content/forms/shared.yaml?raw';
   used somewhere") are not words of the page. One slip of the document is mended: "Loosens the grip of the mind (मुक्ति)." stood twice.
 
     meta        title, description: for the head of the page
-    hero        hint, note, slides [{ key, title, line, … , buttons }]
+    hero        label, hint, note, slides [{ key, title, line, … , buttons }]
     dana        sanskrit, eyebrow, heading, quote, intro, items [{ title, hindi, text }]
     streams     eyebrow, heading, intro, groups [{ title, items [{ title, text }] }]
     winter      pill, heading, text, cards, facts, buttons        (the campaign: only while it runs, see below)
     nitya       eyebrow, heading, quote, text, button
-    fires       heading, text                                     (its picture is a gallery of seekers' moments: ashram seva, Annadanam, satsangs, sangha gatherings)
-    prayer      heading, text, button
+    fires       heading, text, five                               (its picture is a gallery of seekers' moments: ashram seva, Annadanam, satsangs, sangha gatherings)
+    prayer      heading, text, button, pause, wish                (`pause` and `wish` are cut out of `text` by code, below)
     bar         label, line, button                               (the bar at the bottom of a phone)
     form        heading, tabs, note, and the small words of giving (below)
     extra       annadanam                                         (the document's "extra lines": to be used somewhere, the owner says where)
@@ -29,12 +30,18 @@ import sharedWords from '/content/forms/shared.yaml?raw';
   THE CAMPAIGN. Winter Seva runs for one season. While it doesn't, `wordsOf(false)` has no `winter` section, no slide for it, and `givingOf(false)` no
   cause for it: a page asks `words.winter`, and shows its section and its slide only if it is there. Both are to be tried (the state `no-winter`).
 
-  DRAFTS. The small words of giving, from `form.button` on, are not in the document: they were written here, in its voice, to try the pages with, and
+  DRAFTS. `hero.label`, `fires.five` and the small words of giving, from `form.button` on (`form.edit` and `form.close` are the site's own), are not in the document: they were written here, in its voice, to try the pages with, and
   are for the owner to change (the reason beside the number for the receipt, and the sentences of the monthly offering, are the old forms'). So is
   where "Know More" leads, and the name of the general offering (giving.js).
 */
 
-const { fields: person, sending, failure } = parse(sharedWords);
+const { fields: person, sending, failure, close } = parse(sharedWords);
+const { edit } = parse(intentWords);
+
+// The prayer is the document's one paragraph. The first sentence stands alone over the last button of a form (`pause`), and the last words
+// of its second finish the sentence of a gift (`wish`): both are cut out of it, never written again
+const PRAYER = 'Before you give, pause for a moment. Offer it with a quiet wish for the well-being of whoever it reaches. Given this way, your offering becomes a prayer.';
+const WISH = PRAYER.match(/with a quiet wish[^.]*/)[0];
 
 /** The whole of it, while the campaign runs. A page is given `wordsOf(winter)`: the same, or without the campaign. */
 export const words = {
@@ -44,6 +51,8 @@ export const words = {
   },
 
   hero: {
+    // DRAFT: what the row of slides is called, read out only
+    label: 'What you can give to',
     hint: 'Swipe →',
     // Below the slides
     note: '80G tax exemption for donors in India',
@@ -149,11 +158,23 @@ export const words = {
   fires: {
     heading: 'Igniting the Five Fires: Glimpses of the Sangha',
     text: 'Gurudev teaches that a seeker\'s journey grows strongest when five fires burn together: Ishta, Guru, sadhana, sangha and seva. Your offering helps keep these fires alive.',
+    // DRAFT: the five, by name, with the site's emblem for each (<Emblem name=…>). `word` is as the sentence above has it
+    five: [
+      { name: 'Ishta', word: 'Ishta', emblem: 'isht' },
+      { name: 'Guru', word: 'Guru', emblem: 'guru' },
+      { name: 'Sadhana', word: 'sadhana', emblem: 'sadhana' },
+      { name: 'Sangha', word: 'sangha', emblem: 'sangha' },
+      { name: 'Seva', word: 'seva', emblem: 'seva' },
+    ],
   },
 
   prayer: {
     heading: 'Let Your Offering Become a Prayer',
-    text: 'Before you give, pause for a moment. Offer it with a quiet wish for the well-being of whoever it reaches. Given this way, your offering becomes a prayer.',
+    text: PRAYER,
+    // "Before you give, pause for a moment."
+    pause: PRAYER.slice(0, PRAYER.indexOf('.') + 1),
+    // "with a quiet wish for the well-being of whoever it reaches"
+    wish: WISH,
     button: { label: 'Offer Dāna', gift: { cause: 'general', monthly: false } },
   },
 
@@ -176,7 +197,11 @@ export const words = {
     button: 'Offer Dāna',
     // The steps of the giving (useGift's `steps`), for a design that goes through them one at a time
     steps: { gift: 'Your offering', details: 'About you' },
-    cause: { label: 'Your offering goes to' },
+    cause: {
+      label: 'Your offering goes to',
+      // A cause that is given once only, said where one turns to the monthly tab with it: the cause then becomes the general one
+      onceOnly: 'Saadho Winter Seva is a one-time offering.',
+    },
     amount: {
       label: 'Your offering',
       own: 'Or an amount of your own',
@@ -204,6 +229,18 @@ export const words = {
     errors: { amount: { missing: 'Please choose an amount, or write your own', least: 'An offering may begin at ₹1' } },
     continue: 'Continue',
     back: 'Back',
+    // The gift as one line, folded, with the way back to it (the Form of Intent's own word, and the site's own for every form)
+    edit,
+    close,
+    // A gift told as a sentence ({amount}, {cause}, {duration}, {name}, … are what was chosen or written; a cause stands as its `within`, giving.js).
+    // `once` and `monthly` end with a full stop: to finish it with the wish, take that away and add `, ${prayer.wish}.`. `person` and `receipt` are lines of the letter
+    sentence: {
+      once: 'I offer {amount} for {cause}.',
+      monthly: 'Each month I offer {amount} for {cause}, for {duration}.',
+      wish: WISH,
+      person: ['My name is {name} and I live in {city}, {country}.', 'Write to me at {email} or on WhatsApp {phone}.'],
+      receipt: ['My PAN or Aadhaar number is {taxId},', 'and my address is {address}.'],
+    },
     // What the form says as it works; the site's own words for every form (content/forms/shared.yaml)
     sending,
     failure,

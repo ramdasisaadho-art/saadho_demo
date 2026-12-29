@@ -1,0 +1,64 @@
+/* A round of light (DawnRound.jsx). What is watched stays where it is; what is in it rises */
+.dawn-round {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.dawn-round__sun {
+  position: relative;
+  display: block;
+  height: 100%;
+  opacity: 0;
+  translate: 0 calc(40px * var(--motion));
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone),
+    translate var(--dur-settle) var(--ease);
+}
+
+.dawn-round.is-up .dawn-round__sun {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.dawn-round__light {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 70px 10px color-mix(in srgb, var(--ochre) 24%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-settle) var(--ease-tone) 300ms;
+}
+
+.dawn-round.is-up .dawn-round__light {
+  opacity: 1;
+}
+
+.dawn-round__window {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 50%;
+  overflow: clip;
+  /* Until its photograph is there, and while it is away: only light */
+  background: color-mix(in srgb, var(--ochre-soft) 60%, var(--surface));
+}
+
+.dawn-round__window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--dawn-ring);
+  border-radius: 50%;
+}
+
+.dawn-round__window[data-away] .photo {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .dawn-round__sun,
+  .dawn-round__light {
+    opacity: 1;
+    translate: none;
+  }
+}

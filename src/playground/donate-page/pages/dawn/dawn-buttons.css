@@ -1,0 +1,18 @@
+.dawn-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 28px;
+}
+
+.dawn-buttons__more {
+  align-items: center;
+  min-height: var(--tap);
+}
+
+@media (max-width: 539px) {
+  .dawn-buttons {
+    flex-direction: column;
+  }
+}
