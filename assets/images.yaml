@@ -222,6 +222,29 @@ seva-winter-drive:
   alt: 'A young person laying a grey shawl round the shoulders of an old woman, in a camp of tents'
   position: '50% 40%'
 
+# The second round of the Seva page: beside the Seva ones above
+ashram-courtyard:
+  file: photos/ashram-courtyard.jpg
+  alt: 'A small shrine hung with marigolds in the ashram’s courtyard, before a round hall with a slate roof'
+  position: '50% 62%'
+
+gurudev-folded-hands:
+  file: photos/gurudev-folded-hands.jpg
+  alt: 'Gurudev in a wool shawl under a green tree, his hands folded and his eyes lowered'
+  position: '42% 50%'
+
+# The lower part of seva-moment-ghat-shawl, without the green sheet above (900 × 1060 px)
+seva-ghat-close:
+  file: photos/seva/seva-ghat-close.jpg
+  alt: 'At night on the steps of a ghat, a man with a long beard bends down to a man sitting there'
+  position: '50% 50%'
+
+# A cut of seva-winter-drive, small (610 × 745 px): at most 320 px wide on a page
+seva-shawl:
+  file: photos/seva/seva-shawl.jpg
+  alt: 'A young person laying a grey shawl round the shoulders of an old woman'
+  position: '50% 50%'
+
 # ---------- Photographs of the articles (the library) ----------
 
 article-pitru-paksha:

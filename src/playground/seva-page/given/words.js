@@ -5,7 +5,7 @@
     meta        title, description: for the head of the page
     hero        eyebrow, heading, line, button
     why         heading, text
-    transforms  eyebrow, heading, intro, items [{ title, text }], video
+    transforms  eyebrow, heading, intro, items [{ title, at, text }], playFrom, video
     sadhana     eyebrow, heading, text
     ways        eyebrow, heading, intro, items [{ title, gloss, text, link? }], button
     roles       eyebrow, heading, intro, filters, card, where, detail   (the roles themselves: roles.js)
@@ -38,13 +38,17 @@ export const words = {
     heading: 'How seva transforms you',
     intro: 'Gurudev describes several ways seva transforms the one who serves:',
     items: [
-      { title: 'A purifying heart', text: 'When you act with no motive and ask for nothing, your mind and heart begin to purify.' },
-      { title: 'The ego dissolves', text: 'Almost everything we do is for our own gain. Seva is the only thing you do where the focus is not on I, me, myself. And slowly, it dissolves the ego, the sense of "I".' },
-      { title: 'A sangha of friends', text: 'Seva creates sangha. A sangha forms when a sacred tribe of seekers on the path, hold each other’s hand and contribute to the collective well-being and awakening of all.' },
-      { title: 'The joy of giving', text: 'A rose does not share its fragrance out of duty. Fragrance is its nature, and it simply overflows. In seva, your giving begins to flow in the same way, from a full heart. Giving like this fills you with joy.' },
-      { title: 'Freedom from the karmic loop', text: '"Every desire creates a karmic loop", says Gurudev. In seva, you act without wanting anything back, not even praise or recognition. This is nishkama karma, desireless action. When action is free of desire, the entanglement behind it falls away.' },
-      { title: 'Come closer to your Guru', text: 'Through seva, you become part of the work your Guru is doing for the world. You begin to feel close to your sadhana, your Guru and the Divine.' },
+      { title: 'A purifying heart', at: '5:49', text: 'When you act with no motive and ask for nothing, your mind and heart begin to purify.' },
+      { title: 'The ego dissolves', at: '9:16', text: 'Almost everything we do is for our own gain. Seva is the only thing you do where the focus is not on I, me, myself. And slowly, it dissolves the ego, the sense of "I".' },
+      { title: 'A sangha of friends', at: '11:30', text: 'Seva creates sangha. A sangha forms when a sacred tribe of seekers on the path, hold each other’s hand and contribute to the collective well-being and awakening of all.' },
+      { title: 'The joy of giving', at: '13:50', text: 'A rose does not share its fragrance out of duty. Fragrance is its nature, and it simply overflows. In seva, your giving begins to flow in the same way, from a full heart. Giving like this fills you with joy.' },
+      { title: 'Freedom from the karmic loop', at: '17:28', text: '"Every desire creates a karmic loop", says Gurudev. In seva, you act without wanting anything back, not even praise or recognition. This is nishkama karma, desireless action. When action is free of desire, the entanglement behind it falls away.' },
+      { title: 'Come closer to your Guru', at: '8:02', text: 'Through seva, you become part of the work your Guru is doing for the world. You begin to feel close to your sadhana, your Guru and the Divine.' },
     ],
+    // `at` of an item: the second of the video where Gurudev begins to speak of that point ('m:ss'), a DRAFT. Found by listening to the talk's
+    // transcript (content/transcripts); the transcript's lines have no finer time than their beginning, so four are a few seconds into a line.
+    // `playFrom`: read aloud by the button that plays the video from there, a DRAFT ({time} is the item's `at`)
+    playFrom: 'Play from {time}',
     // A talk of the site (content/talks): Video.jsx draws its film, `href` leads to its page
     video: { watch: 'Watch', title: 'How seva transforms the seeker', talk: 'how-seva-transforms-the-seeker', href: '/talks/how-seva-transforms-the-seeker' },
   },
@@ -76,12 +80,14 @@ export const words = {
     card: { stipend: 'With stipend', free: 'Offered freely', button: 'Read More and Apply' },
     // Under the list of roles. All DRAFTS, from the directions (archive/docs/seva-design): `more` and `shown` for a list that shows its first nine
     // (`<MoreFoot words={words.roles} …/>`); `department` for a department's other roles ({department} is its name)
+    // Which department is Tan (through the body) and which Man (through heart and skills): DRAFTS, after the document's own words for each
+    ways: { tan: ['Ashram Hospitality', 'Programs & Retreats'], man: ['Marketing & Communications', 'Talks & Translation', 'Technology'] },
     list: { more: 'Show more roles', shown: '{n} of {all}', department: 'All of {department}' },
     // Where a role is done (roles.js, `where`)
     where: { ashram: 'Ashram', city: 'City', home: 'From home' },
     // A role opened, in its order: its `intro`, its `does` under `role`, its `requirements`, then the button to the form.
-    // "The role" is the document's; `requirements` is the owner's word where the document says "Experience"; `apply` and `close` are DRAFTS
-    detail: { role: 'The role', requirements: 'Requirements', apply: 'Apply', close: 'Close' },
+    // "The role" is the document's; `requirements` is the owner's word where the document says "Experience"; `apply`, `close`, `before` and `next` are DRAFTS (`before` and `next` are only read aloud)
+    detail: { role: 'The role', requirements: 'Requirements', apply: 'Apply', close: 'Close', before: 'Previous role', next: 'Next role' },
   },
 
   closing: {

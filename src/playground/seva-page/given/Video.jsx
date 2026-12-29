@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { parse } from 'yaml';
 import talkWords from '/content/talks/how-seva-transforms-the-seeker.yaml?raw';
 import tints from '#assets/talks/tints.json';
@@ -20,16 +21,21 @@ export const TALK = { ...told, id: ID, seconds: lengthToSeconds(length), tint: t
  *   <div style={{ maxWidth: '40rem' }}><Video /></div>
  *
  * Its words, and the address of its page, are words.transforms.video.
+ *
+ * filmRef: a ref that is given the film itself, for a page that plays it from a second of its own: `filmRef.current.play(second)`. Left out, it is as above.
  */
-export default function Video() {
+export default function Video({ filmRef }) {
   return (
     <TalksContext.Provider value={CONTEXT}>
-      <Played />
+      <Played filmRef={filmRef} />
     </TalksContext.Provider>
   );
 }
 
-function Played() {
-  const film = useTalkFilm(TALK);
-  return <Film {...film} AtEnd={null} />;
+function Played({ filmRef }) {
+  const props = useTalkFilm(TALK);
+  useEffect(() => {
+    if (filmRef) filmRef.current = props.film;
+  });
+  return <Film {...props} AtEnd={null} />;
 }
