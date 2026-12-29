@@ -25,6 +25,7 @@ import './look/letters-serif.css';
 import './look/margin.css';
 import './look/headings-margin.css';
 import './look/quoted-terms.css';
+import './article-comes.css';
 import { Bullets, Numbers } from './look/Lists.jsx';
 import pageComes from '#components/arrive/pageComes.js?raw';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
@@ -82,9 +83,14 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
 </SiteLayout>
 
 <script>
+  import { arrives, arrivesPainted } from '#components/arrive/arrives.js';
   import { litWhenLoaded } from '#components/arrive/litWhenLoaded.js';
   import { watchTheWayOver } from '#components/talks/wayOver.js';
 
   watchTheWayOver();
   document.querySelectorAll('.article-text .photo').forEach((photo) => litWhenLoaded(photo as HTMLImageElement));
+  // As one scrolls down to them: the parts' names and photos come, and at the words, which stay still, the lists' marks and the colour under a term
+  // are painted (article-comes.css). What is in a quotation comes with that
+  document.querySelectorAll('.article-text > * > .article-name, .article-text > figure').forEach(arrives);
+  document.querySelectorAll('.article-text li, .article-text > :is(p, ul, ol) .quoted-term').forEach(arrivesPainted);
 </script>

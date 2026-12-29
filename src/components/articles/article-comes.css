@@ -1,0 +1,62 @@
+/*
+  How an article's text is painted as one scrolls down to it (ArticlePage.astro; components/arrive/arrives.js): a little ahead of the reader. The
+  running text stays still. What waits says data-below, and script alone says so. The quotations, the strokes between the parts and behind bold
+  words have their own (ink/painted.css, look/BetweenPlace.jsx, brushed/).
+*/
+
+/* A part's name comes just after the stroke over it, from a little lower */
+.article-name {
+  --arrive-rise: 8px;
+}
+
+/* ---------- What stands before a line of a list ----------
+   A leaf opens from its stem; a figure comes up by its light, and then the brush goes along under it */
+.article-text li::before,
+.article-text li::after {
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    scale var(--dur-bloom) var(--ease-calm),
+    rotate var(--dur-bloom) var(--ease-calm),
+    clip-path var(--dur-bloom) var(--ease-calm) var(--dur-go);
+}
+
+[data-article-bullets] .article-text ul[data-part='bullets'] > li::before,
+[data-article-bullets] .article-text ul[data-part='bullets'] > li::after {
+  transform-origin: 15% 85%;
+}
+
+[data-article-numbers='folio'] .article-text ol > li::after {
+  clip-path: inset(0);
+}
+
+/* ---------- A little colour under a term ----------
+   It soaks in from the middle, as a drop does: quickly, then ever slower */
+[data-article-terms='honey'] .quoted-term > span {
+  transition: background-size var(--dur-settle) var(--ease);
+}
+
+@media screen {
+  .article-text li[data-below='paint']::before,
+  .article-text li[data-below='paint']::after {
+    opacity: 0;
+    transition: none;
+  }
+
+  [data-article-bullets] .article-text ul[data-part='bullets'] > li[data-below='paint']::before,
+  [data-article-bullets] .article-text ul[data-part='bullets'] > li[data-below='paint']::after {
+    scale: calc(1 - 0.5 * var(--motion));
+    rotate: calc(-24deg * var(--motion));
+  }
+
+  /* The brush's stroke is there from its first moment, as much of it as is drawn */
+  [data-article-numbers='folio'] .article-text ol > li[data-below='paint']::after {
+    clip-path: inset(0 calc(100% * var(--motion)) 0 0);
+    opacity: var(--motion);
+  }
+
+  /* Reduced motion: it is there */
+  [data-article-terms='honey'] .quoted-term[data-below='paint'] > span {
+    background-size: calc(100% * (1 - var(--motion))) calc(0.55em * (1 - var(--motion)));
+    transition: none;
+  }
+}

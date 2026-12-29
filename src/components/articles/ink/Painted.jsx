@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
-import { useHydrated, useInView } from '#lib/hooks.js';
+import { useArrival, useHydrated } from '#lib/hooks.js';
 import { letterBoxes } from '#lib/letterBoxes.js';
 import '#components/quotation.css';
 import './painted.css';
@@ -39,16 +39,17 @@ function useSaid(figure) {
 
 /**
  * A quotation with strokes of ink round it or under it: what the designs of ?quote= have in common. Its words are set as every quotation's
- * (components/quotation.css) and come up by light as the ink does, once one arrives there.
+ * (components/quotation.css) and come up by light as the ink does, once one arrives there; who leaps there finds it painted.
  * strokes: the ink (Ink.jsx), or (isHere) => ink that has to know when one has come;  size: the role of its words;  the rest: as a design is given it (ArticleQuote.astro)
  */
 export function Painted({ name, strokes, size = 't-statement-m', className, children }) {
   const figure = useRef(null);
-  const isHere = useInView(figure);
+  // (As soon as its words are near, for one who scrolls fast)
+  const { arrived: isHere, mark } = useArrival(figure, 0.1);
   const isSaid = useSaid(figure);
   useSaysWidth(figure);
   return (
-    <figure ref={figure} className={cx('quotation painted', isSaid && 'painted--said', isHere && 'is-here', className)}>
+    <figure ref={figure} className={cx('quotation painted', isSaid && 'painted--said', isHere && 'is-here', className)} data-arrived={mark}>
       {typeof strokes === 'function' ? strokes(isHere) : strokes}
       <blockquote className={cx('quotation__says painted__says', size)}>{children}</blockquote>
       {name && <figcaption className="quotation__by painted__by t-label">{name}</figcaption>}

@@ -33,7 +33,8 @@
 
 .painted.is-here > :is(.painted__says, .painted__by) {
   opacity: 1;
-  transition: opacity var(--dur-bloom) var(--ease-tone) var(--says-at, 300ms);
+  /* (sooner than the ink: they are what one came for) */
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--says-at, 300ms);
 }
 
 .painted.is-here > .painted__by {
