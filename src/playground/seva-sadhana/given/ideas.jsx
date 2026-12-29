@@ -19,6 +19,6 @@ function Placed({ alone, children }) {
 export const IDEAS = Object.fromEntries(
   Object.entries({
     now: () => <SceneSheet {...SECTION} earlier="Previous" later="Next" />,
-    ...pageVersions(FILES, { order: ['glass', 'inside', 'shadows', 'brow'], given: () => SECTION }),
+    ...pageVersions(FILES, { order: ['glass', 'inside', 'shadows'], given: () => SECTION }),
   }).map(([name, draw]) => [name, ({ alone }) => <Placed alone={alone}>{draw({})}</Placed>]),
 );

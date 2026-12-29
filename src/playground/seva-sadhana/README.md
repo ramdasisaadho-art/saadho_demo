@@ -21,9 +21,8 @@ It draws the `<section id={id} aria-labelledby={headingId(id)}>` and no `.page-p
 | `photoOf(name, { position, positionNarrow })` | `given/section.js`: any photograph of `assets/photos/seva`, by its name in `assets/images.yaml` |
 | `patternsOf(steps[1])` | `given/patternsOf.js`: the second paragraph as `{ lead, patterns }`, its words and marks untouched |
 
-New for these ideas: `sadhana-embrace`, `sadhana-still`, `sadhana-serving`, `sadhana-night-walk`, `sadhana-tilak`. In `assets/marks/seva-sadhana/`, as masks (imported with
-`?url`, for `mask-image`): `still.webp` is the one who sits in `sadhana-still`, and `night-shadows.webp` the shadows on the ground of `sadhana-night-walk`. Each is
-the shape of its photograph: give it the photograph's own box, and the same `object-fit` by `mask-size` and `mask-position`.
+New for these ideas: `sadhana-embrace`, `sadhana-still`, `sadhana-night-walk`. `assets/marks/seva-sadhana/still.webp` is the shape of the one who sits in `sadhana-still`, as
+large as the photograph: `ideas/inside/pictures/make.py` cuts its pictures by it.
 
 ## Seeing it
 
