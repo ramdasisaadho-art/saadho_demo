@@ -8,6 +8,8 @@
 }
 
 .passing-transforms__one {
+  /* How far down the screen the words begin */
+  --passing-words-top: 34svh;
   /* (never too low for the longest words) */
   height: max(80svh, 32rem);
 }
@@ -16,7 +18,7 @@
   --section-ink: var(--cream-light);
   --section-ink-2: var(--on-dark);
   position: absolute;
-  top: 34svh;
+  top: var(--passing-words-top);
   left: var(--passing-edge);
   width: min(23rem, 38vw);
   pointer-events: auto;
@@ -101,6 +103,47 @@
 @media (480px <= width <= 820px) {
   .passing-transforms__one {
     --passing-words-h: 14rem;
+  }
+}
+
+/* Never two texts to be read at once. As a photograph's upper edge goes up over the words, those before go line by line from the foot, their name
+   last; only when the edge is over the place of the name do the new ones come, all together, by light */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .passing-transforms__one .passing-window__mist {
+      mask-image: linear-gradient(#000 calc(100% - var(--passing-mist)), transparent calc(100% - 8px));
+    }
+
+    .passing-transforms__words {
+      animation: comes-lit linear both;
+      animation-timeline: --passing-window;
+      /* (how far the edge is from the window's top, counted from there upwards) */
+      animation-range: exit-crossing calc(8px - var(--passing-words-top)) exit-crossing calc(84px - var(--passing-words-top));
+    }
+  }
+}
+
+/* A browser that can't do that: the words lie on their photograph and go with it, as in reduced motion */
+@supports not (animation-timeline: view()) {
+  .passing-transforms__one .passing-window__way {
+    inset: 0;
+  }
+
+  .passing-transforms__one .passing-window__screen {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .passing-transforms__one .passing-window__mist {
+    mask-image: none;
+  }
+
+  @media (width <= 820px) {
+    .passing-transforms__one {
+      --passing-words-top: calc(100% - var(--passing-words-h));
+      height: calc(var(--passing-words-h) + min(56svh, 110vw));
+    }
   }
 }
 

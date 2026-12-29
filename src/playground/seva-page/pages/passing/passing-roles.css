@@ -6,6 +6,7 @@
 
 /* From edge to edge of the window: a role that opens takes all of it */
 .passing-roles__list {
+  position: relative;
   display: flex;
   flex-direction: column;
   margin-top: var(--section-flow-gap);

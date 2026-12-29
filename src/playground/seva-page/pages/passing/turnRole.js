@@ -60,8 +60,10 @@ export function turnRole(list, { opens, closes }, change) {
   // Meanwhile the browser is not to hold the page by one of those that glide
   play(document.documentElement, { overflowAnchor: ['none', 'none'] }, way);
 
-  // It is drawn open until it is a line again, and takes no more room than that
+  // It is drawn open until it is a line again, and takes no more room than that. Meanwhile a copy of the line comes back over it
   const lineOf = closing && { name: nameIn(closing), high: closing.offsetHeight };
+  const glides = lineOf?.name.isALine && wasIn.name.isALine;
+  const back = closing && copyOf(closing, glides);
   if (closing) {
     closing.setAttribute('data-folds', '');
     closing.style.marginBottom = `${lineOf.high - closing.offsetHeight}px`;
@@ -74,6 +76,7 @@ export function turnRole(list, { opens, closes }, change) {
     const inSight = Math.min(now, was) < window.innerHeight && Math.max(now, was) + height > 0;
     const cut = (high) => `inset(0 0 ${height - high}px 0)`;
     const clipPath = el === opening ? [cut(line.high), cut(height)] : el === closing ? [cut(wasIn.high), cut(lineOf.high)] : null;
+    if (el === closing) play(back, { transform: [`translateY(${by}px)`, 'none'] }, way);
     if (inSight && (clipPath || Math.abs(by) > 0.5)) play(el, { transform: [`translateY(${by}px)`, 'none'], ...(clipPath && { clipPath }) }, way);
   }
 
@@ -86,9 +89,11 @@ export function turnRole(list, { opens, closes }, change) {
   }
   if (closing) {
     const { el } = lineOf.name;
-    if (lineOf.name.isALine && wasIn.name.isALine) play(el, { transform: ['none', from(lineOf.name, wasIn.name)] }, way);
+    if (glides) play(el, { transform: ['none', from(lineOf.name, wasIn.name)] }, way);
     else play(el, goes, quick);
-    partsOf(closing, 'plate').forEach((one) => play(one, goes, { ...light, duration: way.duration }));
+    partsOf(closing, 'plate').forEach((one) => play(one, goes, { ...light, duration: ms('--dur-fold') }));
+    // (a name that glides needs its place free until it is nearly there; one that doesn't is back before the photograph is gone)
+    play(back, comes, { ...light, duration: way.duration * 0.5, delay: way.duration * (glides ? 0.45 : 0.12) });
     [...partsOf(closing, 'light'), ...partsOf(closing, 'paper')].forEach((one) => play(one, goes, quick));
   }
 
@@ -96,15 +101,22 @@ export function turnRole(list, { opens, closes }, change) {
     going.delete(list);
     all.forEach((one) => one.cancel());
     if (!closing) return;
+    back.remove();
     closing.removeAttribute('data-folds');
     closing.style.marginBottom = '';
   };
   going.set(list, ends);
-  // Once it is a line again, what else stands on the line comes back to it
-  Promise.all(all.map((one) => one.finished)).then(() => {
-    ends();
-    if (!closing) return;
-    partsOf(closing, 'light').forEach((el) => el.animate(comes, { ...quick, fill: 'none' }));
-    if (!lineOf.name.isALine || !wasIn.name.isALine) lineOf.name.el.animate(comes, { ...quick, fill: 'none' });
-  }, () => {});
+  Promise.all(all.map((one) => one.finished)).then(ends, () => {});
+}
+
+/** The line of a role that is closed, as a picture of it over the list, for the eye alone. withoutName: its name is on its own way there. */
+function copyOf(row, withoutName) {
+  const copy = row.cloneNode(true);
+  copy.classList.add('passing-role--back');
+  copy.inert = true;
+  for (const el of [copy, ...copy.querySelectorAll('[id]')]) el.removeAttribute('id');
+  copy.style.top = `${row.offsetTop}px`;
+  if (withoutName) partsOf(copy, 'name')[0].style.visibility = 'hidden';
+  row.parentElement.append(copy);
+  return copy;
 }

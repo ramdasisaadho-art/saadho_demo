@@ -6,6 +6,14 @@
   scroll-margin-top: var(--nav-h);
 }
 
+/* The line that comes back while its role still closes behind it (turnRole.js) */
+.passing-role--back {
+  position: absolute;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+}
+
 /* ---------- A line ---------- */
 .passing-role__line {
   display: grid;
@@ -360,5 +368,10 @@ button.passing-role__press:focus-visible::after {
 @media (scripting: none) {
   .passing-role__paper {
     display: block;
+  }
+
+  .passing-role__sign,
+  .passing-role__close {
+    display: none;
   }
 }
