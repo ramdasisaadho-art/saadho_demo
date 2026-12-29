@@ -50,7 +50,7 @@ export default function Among({ words, roles }) {
           title={transforms.heading}
           intro={transforms.intro}
           items={transforms.items.map(({ title, text }, i) => ({ title, text, person: { photo: photoOf({ ...PEOPLE[i], name: PEOPLE[i].photo }), ...placed(PEOPLE[i]) } }))}
-          video={{ ...FILM, label: transforms.video.watch, title: transforms.video.title, href: transforms.video.href }}
+          video={{ film: FILM, label: transforms.video.watch, title: transforms.video.title, href: transforms.video.href }}
         />
       </div>
       <div className="page-part">
