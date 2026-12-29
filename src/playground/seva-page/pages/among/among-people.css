@@ -1,0 +1,328 @@
+/* How seva transforms you (AmongPeople.jsx) */
+
+/* ---------- The six, side by side ----------
+   Nothing is measured: all is in shares of the row's width. Each person's scene lies at its open place, in its open size; until it is
+   open it is moved, brought nearer and cut to the narrow window its person has in the row. So opening is one movement: the window
+   opens, and one steps back from the person, who stays where they were. */
+.among-row {
+  container-type: inline-size;
+}
+
+.among-people {
+  --n: 6;
+  --gap: 14px;
+  --wide: 63cqw;
+  /* The free third beside it, for its words */
+  --beside: 44px;
+  --high: calc(var(--wide) / 1.5);
+  --own: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n));
+  --opens: var(--dur-bloom);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+/* Three lines of the row's own: the windows, the words of an open one (where it fills its row), the names */
+.among-person {
+  --col: 0;
+  --step: calc(var(--col) * (var(--own) + var(--gap)));
+  /* Where its scene begins, once open, from its own place */
+  --from: calc(var(--side) * (100cqw - var(--wide)) - var(--step));
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template: subgrid / minmax(0, 1fr);
+}
+
+.among-person::before {
+  content: '';
+  height: var(--high);
+}
+
+.among-person:nth-child(6n + 2) { --col: 1; }
+.among-person:nth-child(6n + 3) { --col: 2; }
+.among-person:nth-child(6n + 4) { --col: 3; }
+.among-person:nth-child(6n + 5) { --col: 4; }
+.among-person:nth-child(6n) { --col: 5; }
+
+.among-person__scene {
+  --z: var(--close);
+  /* What is cut away at its left, and over it */
+  --cut-x: calc(var(--x) * var(--wide) - var(--own) / (2 * var(--z)));
+  --cut-y: calc(var(--y) * var(--high) - var(--high) / (2 * var(--z)));
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: var(--from);
+  width: var(--wide);
+  height: var(--high);
+  overflow: hidden;
+  background: var(--paper-3);
+  transform-origin: 0 0;
+  transform: translate(calc(-1 * var(--z) * var(--cut-x) - var(--from)), calc(-1 * var(--z) * var(--cut-y))) scale(var(--z));
+  clip-path: inset(
+    var(--cut-y) calc(var(--wide) - var(--cut-x) - var(--own) / var(--z)) calc(var(--high) - var(--cut-y) - var(--high) / var(--z)) var(--cut-x)
+    round calc(var(--r-md) / var(--z))
+  );
+  /* As it closes it stays over the others until it is back */
+  transition:
+    transform var(--opens) var(--ease-unfold),
+    clip-path var(--opens) var(--ease-unfold),
+    opacity var(--dur-slow) var(--ease-tone),
+    z-index 0s var(--opens);
+}
+
+.among-person__scene--wide > .photo {
+  width: 116%;
+  max-width: none;
+  margin-left: -16%;
+}
+
+.is-open > .among-person__scene {
+  z-index: 3;
+  transform: none;
+  clip-path: inset(0px 0px 0px 0px round var(--r-md));
+  transition-delay: 0s;
+}
+
+/* ---------- Its name, which is the button; the photograph is part of it ---------- */
+.among-person__name {
+  grid-row: 3;
+}
+
+.among-person__button {
+  display: grid;
+  width: 100%;
+  min-height: var(--tap);
+  align-items: start;
+  padding: 14px 6px 0 2px;
+  color: var(--section-ink);
+  text-align: left;
+  outline: none;
+}
+
+.among-person__button > * {
+  grid-area: 1 / 1;
+}
+
+.among-person__button::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: var(--r-md);
+}
+
+.is-open .among-person__button::before {
+  z-index: 4;
+  inset: 0 auto auto var(--from);
+  width: var(--wide);
+  height: var(--high);
+}
+
+.among-person__button:focus-visible::before {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.among-person__title {
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease-tone), opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.4);
+}
+
+.among-person__title .icon {
+  display: inline-block;
+  color: var(--section-accent);
+}
+
+@media (hover: hover) {
+  .among-person__button:hover .among-person__title {
+    color: var(--section-accent);
+  }
+}
+
+.is-open .among-person__title {
+  opacity: 0;
+  transition: opacity var(--dur-go) var(--ease-tone);
+}
+
+/* Open, its name stands large beside the scene; here is the way back */
+.among-person__close {
+  --pen: 18px;
+  margin-top: 5px;
+  color: var(--section-accent);
+  opacity: 0;
+  transition: opacity var(--dur-go) var(--ease-tone);
+}
+
+.is-open .among-person__close {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.45);
+}
+
+/* ---------- What it says ---------- */
+.among-person__said {
+  position: absolute;
+  top: 0;
+  left: calc((1 - var(--side)) * (var(--wide) + var(--beside)) - var(--step));
+  display: grid;
+  align-content: center;
+  gap: var(--section-text-gap);
+  width: calc(100cqw - var(--wide) - var(--beside));
+  height: var(--high);
+  color: var(--section-ink-2);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s var(--dur-go);
+}
+
+.among-person__large {
+  color: var(--section-ink);
+}
+
+.is-open > .among-person__said {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--opens) * 0.45);
+}
+
+@media (min-width: 1000px) {
+  /* The others make room by their light */
+  .among-people[data-open] > .among-person:not(.is-open) > .among-person__scene {
+    opacity: 0;
+  }
+
+  .among-people[data-open] > .among-person:not(.is-open) .among-person__button::before {
+    inset: auto 0 0;
+    height: calc(100% - var(--high));
+  }
+}
+
+/* ---------- Two or three in a row: a scene fills it ----------
+   Its words come under it, and under those the names of the row, each at its place, so that any of the six can always be pressed. */
+@media (width < 1000px) {
+  .among-people {
+    --wide: 100cqw;
+    --n: 3;
+  }
+
+  .among-person {
+    --side: 0 !important;
+    padding-bottom: var(--section-flow-gap);
+  }
+
+  .among-person:nth-child(3n + 1) { --col: 0; }
+  .among-person:nth-child(3n + 2) { --col: 1; }
+  .among-person:nth-child(3n) { --col: 2; }
+
+  .among-person__scene {
+    --z: calc(var(--close) * 1.18);
+  }
+
+  .among-person__button::before {
+    bottom: var(--section-flow-gap);
+  }
+
+  .among-person__said {
+    left: calc(-1 * var(--step));
+    width: 100cqw;
+    height: auto;
+    align-content: start;
+    gap: 10px;
+    padding: 18px 2px 8px;
+  }
+
+  .is-open > .among-person__said {
+    position: relative;
+    grid-row: 2;
+  }
+}
+
+@media (width < 1000px) and (width > 700px) {
+  .is-in-its-3:not(.is-open) > .among-person__scene {
+    opacity: 0;
+    transition-delay: calc(var(--opens) * 0.7);
+    transition-duration: 0s;
+  }
+
+  .is-in-its-3:not(.is-open) .among-person__button::before {
+    inset: auto 0 0;
+    height: calc(var(--tap) + var(--section-flow-gap));
+  }
+}
+
+@media (width <= 700px) {
+  .among-people {
+    --n: 2;
+  }
+
+  .among-person:nth-child(odd) { --col: 0; }
+  .among-person:nth-child(even) { --col: 1; }
+
+  .is-in-its-2:not(.is-open) > .among-person__scene {
+    opacity: 0;
+    transition-delay: calc(var(--opens) * 0.7);
+    transition-duration: 0s;
+  }
+
+  .is-in-its-2:not(.is-open) .among-person__button::before {
+    inset: auto 0 0;
+    height: calc(var(--tap) + var(--section-flow-gap));
+  }
+}
+
+/* Reduced motion: the scene is there at once, and comes up by its light */
+@media (prefers-reduced-motion: reduce) {
+  .among-people {
+    --opens: 0s;
+  }
+
+  .is-open > .among-person__scene {
+    animation: among-scene-lit var(--dur-slow) var(--ease-tone);
+  }
+}
+
+@keyframes among-scene-lit {
+  from { opacity: 0; }
+}
+
+/* ---------- The video ---------- */
+.among-film {
+  max-width: 47rem;
+  margin: calc(var(--section-head-gap) * 1.3) auto 0;
+}
+
+.among-film__video {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+
+.among-film__watch {
+  margin-top: var(--section-title-gap);
+}
+
+/* Without script each says its words under its name */
+@media (scripting: none) {
+  .among-people {
+    --n: 2;
+    --wide: 100cqw;
+  }
+
+  .among-person__said {
+    position: static;
+    grid-row: 2;
+    width: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .among-person__name {
+    display: none;
+  }
+}

@@ -1,4 +1,18 @@
+/* One of many: what its sections share */
 .among {
-  min-height: 100svh;
-  padding: calc(var(--nav-h) + var(--section-y)) var(--gutter) var(--section-y);
+  overflow-x: clip;
+}
+
+/* A part on sand that grows or shortens: what is under it glides there a moment later, and must neither show the sand through itself nor
+   leave a gap. So the sand goes on under it, and each part after such a one has a ground of its own (--among-over) */
+.among-ground {
+  box-shadow: 0 60vh 0 var(--paper-2);
+}
+
+.among > .page-part {
+  position: relative;
+}
+
+.among-over {
+  background: var(--paper);
 }
