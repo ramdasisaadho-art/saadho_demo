@@ -30,8 +30,17 @@ const drawn = (load) => ({ list = 'roles' }) => (
   </Suspense>
 );
 
+/** The order they are shown in: these, then any other, and `plain` last. */
+const ORDER = ['field', 'river', 'brush'];
+const rank = (name) => (name === 'plain' ? ORDER.length + 1 : ORDER.includes(name) ? ORDER.indexOf(name) : ORDER.length);
+
 /** The pages there are, as a piece's versions: { plain: draw }. */
-export const PAGES = Object.fromEntries(Object.entries(FILES).filter(([path]) => isPage(path)).map(([path, load]) => [path.split('/').at(-2), drawn(load)]));
+export const PAGES = Object.fromEntries(
+  Object.entries(FILES)
+    .filter(([path]) => isPage(path))
+    .map(([path, load]) => [path.split('/').at(-2), drawn(load)])
+    .sort(([a], [b]) => rank(a) - rank(b)),
+);
 
 /** A page given what README.md says, in the colours and with the marks it names (the site's own where it names none). */
 function Wrapped({ load, roles }) {

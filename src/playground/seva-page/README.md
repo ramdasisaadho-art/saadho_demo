@@ -44,8 +44,33 @@ Beside these, from `given/` and the site:
 - Of the roles, only the Digital Media Lead is the document's (its `intro` is a draft, and whether it has a stipend isn't said: no tag).
   The other eight and the repeats of `many` are **samples** (`sample: true`), made to try the page with. A role of unknown stipend has
   no `stipend`: a design shows neither tag.
+- `roles.list` (`more`, `shown`, `department`) and `roles.detail.close` are the small words of the directions, all **drafts**:
+  `<MoreFoot words={words.roles} … />` takes them as they are.
 - The form's questions (`given/apply.js`) are drafts. Its answers go nowhere: `send.js` pretends, as for every form here.
 - Mind the lengths: one title is very long, one very short; requirements run from 1 to 8; `many` is 40 roles in five departments.
+
+## The pictures
+
+In `assets/images.yaml`, used by name (`<Photo name="seva-field" />`, `photoNamed`, `paintingNamed`). `position` is the crop of the first design to
+use a picture; a design that crops it otherwise says so in its own CSS (`object-position`).
+
+| Name | Shows |
+| --- | --- |
+| `seva-field` | three friends in green wheat |
+| `seva-cloth` | two women painting a cloth |
+| `seva-hands` | the hands painting: a small cut (700 × 525 px) of `seva-cloth` |
+| `seva-tree` | a man tying a thread round a tree |
+| `seva-garden` | Gurudev in the garden, a woman bowing at the left |
+| `seva-meal` | a meal, seated on the ground |
+| `seva-spring`, `seva-river`, `seva-sea` | the three watercolours: translucent, 1400 px, they lie on the page with no blend mode |
+
+The photographs are in `assets/photos/seva/`, the paintings in `assets/paintings/`.
+
+**The brush's stroke masks** (only `By hand` needs them) are in `assets/marks/seva-strokes/` (`hero-wide-1` to `-4`, `hero-narrow-1` to `-4`,
+`way-1` to `-3`, `clay-wide`, `clay-narrow`). The images pipeline doesn't take that folder, which is right: a mask is sent as it is. Import them as URLs:
+
+    const STROKES = import.meta.glob('/assets/marks/seva-strokes/*.webp', { query: '?url', import: 'default', eager: true });
+    const stroke = (name) => STROKES[`/assets/marks/seva-strokes/${name}.webp`];   // url(${stroke('hero-wide-1')}) in a mask-image
 
 ## What to mind
 
