@@ -1,0 +1,93 @@
+/* The tall photograph, and the night it lies in (GoldFall.jsx). The photograph is 1707 px wide, and drawn hardly larger than the window */
+.dana-gold-fall {
+  /* The black of both photographs */
+  --dana-gold-night: color-mix(in srgb, var(--shade) 30%, black);
+  /* Its width, and how much of it lies outside the window: at the left a bright cloth, at the top the dark over the hand */
+  --dana-gold-w: max(107vw, 132svh);
+  --dana-gold-h: calc(var(--dana-gold-w) * 2560 / 1707);
+  --dana-gold-left: calc(100vw - var(--dana-gold-w));
+  --dana-gold-cut: calc(var(--dana-gold-h) * 0.05);
+  --dana-gold-side: max(var(--gutter), (100vw - var(--container)) / 2);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--dana-gold-night);
+  color: var(--on-dark);
+}
+
+.dana-gold-fall__scene {
+  position: absolute;
+  z-index: -2;
+  top: calc(-1 * var(--dana-gold-cut));
+  left: var(--dana-gold-left);
+  width: var(--dana-gold-w);
+  height: var(--dana-gold-h);
+}
+
+.dana-gold-fall__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes dana-gold-stays {
+  to {
+    transform: translateY(var(--dana-gold-stays));
+  }
+}
+
+/* The words' side of it, in its own shade */
+.dana-gold-fall__scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--dana-gold-night) 3%, transparent 12%),
+    linear-gradient(90deg, color-mix(in srgb, var(--dana-gold-night) 88%, transparent) 6%, color-mix(in srgb, var(--dana-gold-night) 70%, transparent) 30%, transparent 52%);
+}
+
+/* Where the gold has landed: the stone, coming out of the dark on every side */
+.dana-gold-fall__stone {
+  display: block;
+  object-fit: cover;
+  filter: var(--photo-unlit);
+  transition: filter var(--dur-settle) var(--ease-tone);
+}
+
+.dana-gold-fall__stone.is-lit {
+  filter: none;
+}
+
+@media (scripting: none) {
+  .dana-gold-fall__stone {
+    filter: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .dana-gold-fall {
+    --dana-gold-w: max(206vw, 112svh);
+    --dana-gold-left: calc((100vw - var(--dana-gold-w)) * 0.66);
+    --dana-gold-cut: calc(var(--dana-gold-h) * 0.11);
+  }
+
+  /* The words lie over the gold there. As they go, the photograph stays behind them and goes more slowly, so that the gold has a screen of its own */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .dana-gold-fall {
+        --dana-gold-stays: 64svh;
+      }
+
+      .dana-gold-fall__scene {
+        animation: dana-gold-stays linear both;
+        animation-timeline: scroll();
+        animation-range: 0 92svh;
+      }
+    }
+  }
+
+  /* The dark comes from below */
+  .dana-gold-fall__scene::after {
+    background: linear-gradient(0deg, var(--dana-gold-night) 3%, transparent 12%);
+  }
+}

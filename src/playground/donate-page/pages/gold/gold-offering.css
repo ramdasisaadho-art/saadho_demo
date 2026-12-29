@@ -1,0 +1,29 @@
+/* The form's first step (GoldOffering.jsx) */
+.dana-gold-offering__tabs {
+  --tabs-gap: var(--form-part-gap);
+}
+
+.dana-gold-offering__part {
+  margin-top: var(--form-part-gap);
+}
+
+.dana-gold-offering__own {
+  margin-top: var(--section-text-gap);
+}
+
+.dana-gold-offering__rupee {
+  flex: none;
+  margin-right: 8px;
+  color: var(--ink-2);
+}
+
+.dana-gold-offering__fault {
+  margin-top: var(--line-gap);
+  color: var(--clay-500);
+  animation: comes-lit var(--dur) var(--ease-tone) backwards;
+}
+
+.dana-gold-offering__note {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}

@@ -1,0 +1,98 @@
+/* The five fires (GoldFires.jsx) */
+.dana-gold-fires {
+  padding-block: calc(var(--section-y) * 0.75);
+  background: var(--night-painted);
+  color: var(--on-dark);
+}
+
+.dana-gold-fires__all {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dana-gold-fires__head {
+  grid-column: span 5;
+  align-self: center;
+  padding-right: 24px;
+}
+
+.dana-gold-fires__head h2 {
+  text-wrap: balance;
+}
+
+.dana-gold-fires__text {
+  margin-top: var(--section-title-gap);
+  color: var(--on-dark-2);
+  text-wrap: pretty;
+}
+
+.dana-gold-fire {
+  position: relative;
+  grid-column: span 4;
+  height: clamp(210px, 34svh, 320px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--bark-2);
+}
+
+.dana-gold-fire:nth-of-type(-n + 2) {
+  height: clamp(280px, 46svh, 430px);
+}
+
+.dana-gold-fire:nth-of-type(1) {
+  grid-column: span 3;
+}
+
+.dana-gold-fire .photo {
+  display: block;
+  filter: var(--photo-unlit);
+  transition: filter var(--dur-bloom) var(--ease-tone) calc(var(--dana-gold-i) * 260ms);
+}
+
+.is-lit > .dana-gold-fire .photo {
+  filter: none;
+}
+
+@media (scripting: none) {
+  .dana-gold-fire .photo {
+    filter: none;
+  }
+}
+
+.dana-gold-fire figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 56px 18px 14px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 78%, transparent));
+}
+
+@media (max-width: 760px) {
+  .dana-gold-fires__all {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dana-gold-fires__head {
+    grid-column: 1 / -1;
+    margin-bottom: 22px;
+    padding: 0;
+  }
+
+  /* Two, one, two */
+  .dana-gold-fire,
+  .dana-gold-fire:nth-of-type(-n + 2) {
+    grid-column: span 1;
+    height: 60vw;
+  }
+
+  .dana-gold-fire:nth-of-type(3) {
+    grid-column: 1 / -1;
+    height: 64vw;
+  }
+
+  .dana-gold-fire figcaption {
+    padding: 48px 14px 12px;
+  }
+}

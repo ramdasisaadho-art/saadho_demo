@@ -1,0 +1,121 @@
+/* Winter Seva (GoldWinter.jsx) */
+.dana-gold-winter {
+  position: relative;
+  height: max(100svh, 600px);
+  overflow: hidden;
+  background: var(--paper-3);
+  color: var(--on-dark);
+}
+
+.dana-gold-winter .photo {
+  display: block;
+}
+
+/* The words' side, in shade: never as far as the child's face */
+.dana-gold-winter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--shade) 78%, transparent), color-mix(in srgb, var(--shade) 52%, transparent) 26%, transparent 46%),
+    linear-gradient(0deg, color-mix(in srgb, var(--shade) 46%, transparent), transparent 46%);
+}
+
+.dana-gold-winter__words {
+  position: absolute;
+  z-index: 1;
+  left: max(var(--gutter), (100vw - var(--container)) / 2);
+  bottom: clamp(40px, 8svh, 80px);
+  max-width: min(336px, 31vw);
+}
+
+.dana-gold-winter__pill {
+  color: var(--ochre-soft);
+}
+
+.dana-gold-winter__title {
+  margin-top: var(--section-eyebrow-gap);
+  text-wrap: balance;
+}
+
+.dana-gold-winter__facts {
+  margin-top: var(--section-title-gap);
+}
+
+.dana-gold-winter__buttons {
+  margin-top: var(--section-flow-gap);
+}
+
+/* On paper under it: what it is, and what is given */
+.dana-gold-warmth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px 270px;
+  align-items: start;
+  gap: 24px;
+  padding-top: var(--section-band-y);
+}
+
+.dana-gold-warmth__text {
+  max-width: 27em;
+  padding-right: 24px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.dana-gold-warmth__card {
+  margin: 0;
+}
+
+.dana-gold-warmth__photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--paper-3);
+}
+
+.dana-gold-warmth__photo .photo {
+  display: block;
+}
+
+.dana-gold-warmth__card figcaption {
+  margin-top: 12px;
+}
+
+@media (max-width: 960px) {
+  .dana-gold-warmth {
+    grid-template-columns: repeat(2, minmax(0, 270px));
+  }
+
+  .dana-gold-warmth__text {
+    grid-column: 1 / -1;
+    margin-bottom: 12px;
+    padding-right: 0;
+  }
+}
+
+/* A phone: the face above, the words at the foot */
+@media (max-width: 760px) {
+  .dana-gold-winter {
+    height: max(100svh, 660px);
+    background: var(--shade);
+  }
+
+  .dana-gold-winter .photo {
+    height: 78%;
+    object-position: 41% 0;
+  }
+
+  .dana-gold-winter::after {
+    background: linear-gradient(0deg, var(--shade) 24%, color-mix(in srgb, var(--shade) 70%, transparent) 42%, transparent 62%);
+  }
+
+  .dana-gold-winter__words {
+    right: var(--gutter);
+    bottom: 32px;
+    max-width: none;
+  }
+
+  .dana-gold-warmth {
+    gap: 16px;
+  }
+}

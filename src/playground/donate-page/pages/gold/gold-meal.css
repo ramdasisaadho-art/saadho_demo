@@ -1,0 +1,31 @@
+/* The little extra grain (GoldMeal.jsx). Its photograph is small, 387 × 272 px, and stays so */
+.dana-gold-meal {
+  display: grid;
+  grid-template-columns: 387px minmax(0, 24em);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 6vw, 88px);
+  padding-block: var(--section-y);
+}
+
+.dana-gold-meal__photo {
+  aspect-ratio: 387 / 272;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--paper-3);
+}
+
+.dana-gold-meal__photo .photo {
+  display: block;
+}
+
+.dana-gold-meal__text {
+  text-wrap: pretty;
+}
+
+@media (max-width: 860px) {
+  .dana-gold-meal {
+    grid-template-columns: minmax(0, 387px);
+    justify-content: start;
+  }
+}

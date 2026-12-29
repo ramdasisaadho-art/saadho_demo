@@ -1,0 +1,89 @@
+/* The giving on the site's sheet (GoldForm.jsx). The sheet itself is forms/sheet: here is how wide it is, and the room it leaves for the photograph */
+#dana-gold-form {
+  /* The photograph is on it from the first moment, so it opens a little flatter, and its lines come sooner */
+  --hp-bow: 0.5;
+  --hp-rise-at: 340ms;
+}
+
+/* Over the night of the first screen the mist round the sheet is night too: a light one would lie on it as fog */
+.dana-gold-form-at-night {
+  --mist: var(--shade);
+}
+
+@media (min-width: 861px) {
+  #dana-gold-form {
+    --hp-width: 1020px;
+    --hp-pad: 44px;
+    --dana-gold-photo: calc(var(--hp-w) * 0.37);
+    --hp-beside: var(--dana-gold-photo);
+  }
+
+  /* So that the sheet, and the photograph with it, is nearly as tall for the thanks as for the rest */
+  .dana-gold-form__body {
+    min-height: min(400px, 100svh - 330px);
+  }
+}
+
+#dana-gold-form:has(.dana-gold-stage.is-done) {
+  --hp-signs: var(--on-dark);
+  --hp-beside: 0px;
+}
+
+/* On a phone the hand is a band across the top, where there is room for it, and the signs lie on it */
+@media (max-width: 860px) and (min-height: 700px) {
+  #dana-gold-form {
+    --hp-over: 128px;
+    --hp-signs: var(--on-dark);
+  }
+}
+
+.dana-gold-form__body {
+  outline: none;
+}
+
+.dana-gold-form__foot {
+  display: grid;
+}
+
+.dana-gold-form__pause {
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.dana-gold-form__failure {
+  margin-bottom: var(--line-gap);
+  color: var(--clay-500);
+}
+
+.dana-gold-form__note {
+  margin-top: 14px;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* The thanks, at the photograph's foot */
+.dana-gold-form__body--done {
+  display: flex;
+  align-items: flex-end;
+  min-height: min(500px, 100svh - 200px);
+}
+
+.dana-gold-thanks {
+  max-width: 420px;
+  color: var(--on-dark);
+}
+
+.dana-gold-thanks__title {
+  outline: none;
+  text-wrap: balance;
+}
+
+.dana-gold-thanks__text {
+  margin-top: var(--section-text-gap);
+  text-wrap: pretty;
+}
+
+.dana-gold-thanks__given {
+  margin: var(--section-text-gap) 0 var(--section-title-gap);
+  color: var(--ochre);
+}

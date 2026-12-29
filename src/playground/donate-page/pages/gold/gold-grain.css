@@ -1,0 +1,29 @@
+/* The falling dust (GoldGrain.jsx). Its place is that of the grain in the photograph, 1707 × 2560: 680 × 1100 px from 760, 660 */
+.dana-gold-grain {
+  position: absolute;
+  left: calc(100% * 760 / 1707);
+  top: calc(100% * 660 / 2560);
+  width: calc(100% * 680 / 1707);
+  height: calc(100% * 1100 / 2560);
+  overflow: hidden;
+  /* Where it may be seen, however far a speck has gone: under the fingers, and never over the serpent */
+  mask: url('./grain-shape.webp') 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.dana-gold-grain__sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  /* A little above the fingers, where all its lines come from */
+  transform-origin: 41% -14%;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .dana-gold-grain {
+    display: none;
+  }
+}

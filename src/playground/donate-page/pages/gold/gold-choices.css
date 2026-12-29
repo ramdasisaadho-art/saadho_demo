@@ -1,0 +1,52 @@
+/* A few short answers in a row (GoldChoices.jsx) */
+.dana-gold-choices__label {
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+
+.dana-gold-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  animation: comes-lit var(--dur-slow) var(--ease-tone) backwards;
+}
+
+.dana-gold-choices__one {
+  min-height: var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+.dana-gold-choices--large > .dana-gold-choices__one {
+  min-height: 52px;
+}
+
+@media (hover: hover) {
+  .dana-gold-choices__one:hover {
+    border-color: var(--ochre);
+  }
+}
+
+.dana-gold-choices__one:active {
+  transform: scale(calc(1 - 0.03 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.dana-gold-choices__one[aria-pressed='true'] {
+  border-color: var(--ochre);
+  background: color-mix(in srgb, var(--ochre) 38%, var(--surface));
+}
+
+@media (max-width: 440px) {
+  .dana-gold-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}

@@ -1,0 +1,138 @@
+/* The two streams (GoldStreams.jsx): six halves of a window. First, how they lie as rows of two */
+.dana-gold-streams__window {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.dana-gold-stream {
+  position: relative;
+  grid-row: calc(var(--dana-gold-at) + 1);
+  height: max(100svh, 560px);
+  overflow: hidden;
+}
+
+.dana-gold-stream--up {
+  grid-column: 1;
+}
+
+.dana-gold-stream--down {
+  grid-column: 2;
+}
+
+.dana-gold-stream .photo {
+  display: block;
+}
+
+.dana-gold-streams__head {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--nav-h) clamp(var(--gutter), 6vw, 96px) 0;
+  background: var(--paper);
+}
+
+.dana-gold-streams__eyebrow {
+  color: var(--clay-600);
+}
+
+.dana-gold-streams__title {
+  margin-top: var(--section-eyebrow-gap);
+}
+
+.dana-gold-streams__intro {
+  max-width: 25em;
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* The words at the photograph's foot, on its own shade */
+.dana-gold-stream__words {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 150px clamp(var(--gutter), 6vw, 96px) 44px;
+  color: var(--on-dark);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 62%, transparent) 50%, color-mix(in srgb, var(--shade) 84%, transparent));
+}
+
+.dana-gold-stream__group {
+  margin-bottom: 10px;
+  color: var(--ochre-soft);
+}
+
+.dana-gold-stream__text {
+  max-width: 25em;
+  margin-top: var(--line-gap);
+  color: color-mix(in srgb, var(--on-dark) 90%, transparent);
+  text-wrap: pretty;
+}
+
+/* With the scroll: one window, which stays while its halves go by one another */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dana-gold-streams {
+      height: max(300svh, 1680px);
+      view-timeline: --dana-gold-streams block;
+    }
+
+    .dana-gold-streams__window {
+      position: sticky;
+      top: 0;
+      height: max(100svh, 560px);
+      overflow: clip;
+    }
+
+    .dana-gold-stream {
+      --dana-gold-way: 1;
+      grid-row: 1;
+      height: 100%;
+      animation: dana-gold-pass linear both;
+      animation-timeline: --dana-gold-streams;
+      animation-range: contain;
+      will-change: transform;
+    }
+
+    .dana-gold-stream--down {
+      --dana-gold-way: -1;
+    }
+  }
+}
+
+/* One pair, a rest, the next: slowly off and slowly in, as far as one scrolls */
+@keyframes dana-gold-pass {
+  0%,
+  7% {
+    transform: translateY(calc(var(--dana-gold-at) * var(--dana-gold-way) * 100%));
+    animation-timing-function: var(--ease-tone);
+  }
+
+  44%,
+  56% {
+    transform: translateY(calc((var(--dana-gold-at) - 1) * var(--dana-gold-way) * 100%));
+    animation-timing-function: var(--ease-tone);
+  }
+
+  93%,
+  100% {
+    transform: translateY(calc((var(--dana-gold-at) - 2) * var(--dana-gold-way) * 100%));
+  }
+}
+
+@media (max-width: 760px) {
+  .dana-gold-streams__window {
+    display: block;
+  }
+
+  .dana-gold-stream {
+    height: 112vw;
+  }
+
+  .dana-gold-streams__head {
+    height: auto;
+    padding: var(--section-y) var(--gutter) var(--section-head-gap);
+  }
+
+  .dana-gold-stream__words {
+    padding: 120px var(--gutter) 28px;
+  }
+}
