@@ -1,0 +1,187 @@
+/* The two streams (PlacesStreams.jsx) */
+.places-streams {
+  --places-high: clamp(220px, 37svh, 340px);
+  /* How far a row drifts while it goes through the window */
+  --places-drift: calc(6vw * var(--motion));
+  overflow: clip;
+}
+
+.places-streams__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--section-title-gap) 6vw;
+  margin-bottom: var(--section-head-gap);
+}
+
+.places-streams__head .section-head {
+  margin-bottom: 0;
+}
+
+.places-streams__intro {
+  color: var(--ink-2);
+}
+
+.places-streams__group {
+  view-timeline: --places-row block;
+}
+
+.places-streams__group + .places-streams__group {
+  margin-top: var(--section-head-gap);
+}
+
+.places-streams__name {
+  margin-bottom: var(--section-text-gap);
+  color: var(--clay-600);
+}
+
+/* From edge to edge of the window; --places-edge: from there to the page's column */
+.places-streams__row {
+  --places-edge: calc(50vw - 50%);
+  display: flex;
+  margin-inline: calc(50% - 50vw);
+  align-items: flex-start;
+  gap: clamp(12px, 1.4vw, 20px);
+}
+
+.places-stream {
+  flex: var(--wide) 1 0;
+  min-width: 0;
+}
+
+/* The one comes in from the right until it stands under its name, the other out of the left edge */
+.places-streams__group--on .places-streams__row {
+  padding-left: var(--places-edge);
+}
+
+.places-streams__group--back .places-streams__row {
+  padding-right: var(--places-edge);
+}
+
+.places-streams__group--back .places-streams__name {
+  margin-left: 12vw;
+}
+
+/* (what is said at the window's edge keeps clear of it all the way) */
+.places-streams__group--back .places-stream:first-child :is(.places-stream__text, .places-stream__title) {
+  padding-left: calc(var(--places-drift) + var(--gutter));
+}
+
+@supports (animation-timeline: view()) {
+  .places-streams__row {
+    animation: linear both;
+    animation-timeline: --places-row;
+  }
+
+  .places-streams__group--on .places-streams__row {
+    animation-name: places-drift-on;
+  }
+
+  .places-streams__group--back .places-streams__row {
+    animation-name: places-drift-back;
+  }
+}
+
+@keyframes places-drift-on {
+  from {
+    translate: var(--places-drift) 0;
+  }
+}
+
+@keyframes places-drift-back {
+  from {
+    translate: calc(-1 * var(--places-drift)) 0;
+  }
+}
+
+.places-stream__press {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.places-stream__photo {
+  position: relative;
+  display: block;
+  height: var(--places-high);
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--paper-3);
+}
+
+/* Its words come up in the dusk that falls over its foot */
+.places-stream__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--card-pad);
+  background: linear-gradient(color-mix(in srgb, var(--shade) 8%, transparent), color-mix(in srgb, var(--shade) 80%, transparent) 78%);
+  color: var(--cream-light);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.places-stream.is-open .places-stream__text {
+  opacity: 1;
+}
+
+.places-stream__title {
+  display: block;
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--ink);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.places-stream.is-open .places-stream__title {
+  color: var(--clay-600);
+}
+
+/* The place without a photograph */
+.places-stream--said {
+  --wide: 1;
+  align-self: center;
+  padding-left: clamp(8px, 1.6vw, 28px);
+  color: var(--clay-600);
+}
+
+/* A phone: each row is swiped */
+@media (max-width: 860px) {
+  .places-streams__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .places-streams__group .places-streams__row.places-streams__row {
+    padding-inline: var(--gutter);
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    animation: none;
+  }
+
+  .places-streams__group--back .places-streams__name {
+    margin-left: 0;
+  }
+
+  .places-streams__group--back .places-stream:first-child .places-stream__text {
+    padding-left: var(--card-pad);
+  }
+
+  .places-streams__group--back .places-stream:first-child .places-stream__title {
+    padding-left: 0;
+  }
+
+  .places-stream {
+    flex: none;
+    width: min(calc(56vw * var(--wide)), 420px);
+    scroll-snap-align: start;
+  }
+
+  .places-stream--said {
+    width: 68vw;
+    max-width: 340px;
+    align-self: flex-start;
+  }
+}

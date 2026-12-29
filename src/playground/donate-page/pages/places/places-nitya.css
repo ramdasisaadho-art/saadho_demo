@@ -1,0 +1,47 @@
+/* The monthly offering (PlacesNitya.jsx) */
+.places-nitya__all {
+  display: grid;
+  grid-template: 'first photo' 1fr 'text photo' auto / minmax(0, 1fr) minmax(0, 0.58fr);
+  gap: var(--section-head-gap) 8vw;
+}
+
+.places-nitya__photo {
+  grid-area: photo;
+  height: clamp(480px, 78svh, 680px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--night-deep);
+}
+
+.places-nitya__first {
+  grid-area: first;
+  --quote-name: var(--ink-3);
+}
+
+.places-nitya .section-head {
+  margin-bottom: var(--section-flow-gap);
+}
+
+.places-nitya .places-buttons {
+  margin-top: var(--cta-gap-above);
+}
+
+.places-nitya__text {
+  grid-area: text;
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .places-nitya__all {
+    grid-template: 'photo' 'first' 'text' / minmax(0, 1fr);
+    gap: var(--section-item-gap);
+  }
+
+  .places-nitya__photo {
+    width: 78%;
+    height: auto;
+    aspect-ratio: 0.8;
+  }
+}

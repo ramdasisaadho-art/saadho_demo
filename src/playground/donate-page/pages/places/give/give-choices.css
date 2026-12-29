@@ -1,0 +1,59 @@
+/* A few short answers in a row (GiveChoices.jsx) */
+.give-choices {
+  animation: comes-lit var(--dur-slow) var(--ease-tone) backwards;
+}
+
+.give-choices__label {
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+
+.give-choices__all {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.give-choices__one {
+  min-height: var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+.give-choices__all--large > .give-choices__one {
+  min-height: 52px;
+}
+
+@media (hover: hover) {
+  .give-choices__one:hover {
+    border-color: var(--clay-500);
+  }
+}
+
+.give-choices__one:active {
+  transform: scale(calc(1 - 0.03 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+/* The chosen one is lit in the gold of the lamps */
+.give-choices__one[aria-pressed='true'] {
+  border-color: var(--ochre);
+  background: color-mix(in srgb, var(--ochre) 42%, var(--paper-sheet));
+}
+
+@media (max-width: 440px) {
+  .give-choices__all {
+    gap: 8px;
+  }
+
+  .give-choices__all--large {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

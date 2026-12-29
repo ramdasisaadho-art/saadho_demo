@@ -1,0 +1,69 @@
+/* The five fires (PlacesFires.jsx) */
+.places-fires {
+  background: var(--night-painted);
+  overflow-x: clip;
+}
+
+.places-fires__row {
+  --places-high: clamp(236px, min(52svh, 44vw), 460px);
+  display: flex;
+  gap: clamp(12px, 1.8vw, 28px);
+  margin-inline: calc(50% - 50vw);
+  padding-inline: var(--centre-start, var(--gutter)) var(--centre-end, var(--gutter));
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.places-fires__one {
+  flex: none;
+  height: min(var(--places-high), 84vw / var(--shape));
+  align-self: center;
+  aspect-ratio: var(--shape);
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  cursor: pointer;
+  filter: var(--photo-unlit);
+  transition: filter var(--dur-bloom) var(--ease-tone);
+}
+
+.places-fires__one.is-lit {
+  filter: none;
+  cursor: default;
+}
+
+.places-fires__one .photo {
+  display: block;
+}
+
+.places-fires__names {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0px, 1.4vw, 20px);
+  margin-top: var(--section-title-gap);
+}
+
+.places-fires__name {
+  min-height: var(--tap);
+  padding-inline: 9px;
+  color: var(--section-ink-2);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.places-fires__name.is-lit {
+  color: var(--ochre);
+}
+
+@media (hover: hover) {
+  .places-fires__name:not(.is-lit):hover {
+    color: var(--section-ink);
+  }
+}
+
+@media (max-width: 400px) {
+  .places-fires__name {
+    padding-inline: 6px;
+  }
+}
