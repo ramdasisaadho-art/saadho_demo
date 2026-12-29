@@ -1,0 +1,18 @@
+/* Seva is sadhana (BesideSadhana.jsx) */
+.seva-beside-sadhana__head {
+  margin-bottom: var(--section-title-gap);
+}
+
+.seva-beside-sadhana__text {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+.seva-beside-sadhana__his {
+  color: var(--clay-600);
+  font-family: var(--font-italic);
+  font-style: italic;
+  /* (its letters are smaller than the text's; the lines stay as far apart) */
+  font-size: var(--type-highlight-size);
+  line-height: 1;
+}

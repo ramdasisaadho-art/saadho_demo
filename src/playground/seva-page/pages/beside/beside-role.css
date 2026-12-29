@@ -1,0 +1,82 @@
+/* A role, whole (BesideRole.jsx) */
+.seva-beside-role__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  margin-bottom: 12px;
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* (what holds the arrow turned round: hovered, it moves by itself) */
+.seva-beside-role__back .icon-arrow {
+  scale: -1 1;
+}
+
+@media (hover: hover) {
+  .seva-beside-role__back:hover {
+    color: var(--clay-700);
+  }
+}
+
+.seva-beside-role__department {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.seva-beside-role__name {
+  width: fit-content;
+  /* The keyboard is brought here to read on: there is nothing to press */
+  outline: none;
+  text-wrap: balance;
+}
+
+.seva-beside-role__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.seva-beside-role__intro {
+  max-width: 27em;
+  margin-top: var(--section-flow-gap);
+  text-wrap: pretty;
+}
+
+.seva-beside-role__part {
+  margin: var(--section-item-gap) 0 12px;
+}
+
+.seva-beside-role__count {
+  margin-left: 4px;
+  color: var(--ink-3);
+}
+
+.seva-beside-role__points {
+  display: grid;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.seva-beside-role__points > li {
+  position: relative;
+  max-width: 32em;
+  padding-left: 22px;
+  text-wrap: pretty;
+}
+
+.seva-beside-role__dot {
+  position: absolute;
+  top: calc(0.5lh - 3px);
+  left: 2px;
+  width: 6px;
+  color: var(--clay-600);
+}
+
+.seva-beside-role__apply {
+  display: flex;
+  margin-top: var(--section-item-gap);
+}

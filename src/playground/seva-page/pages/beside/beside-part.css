@@ -1,0 +1,62 @@
+/* A part of the page (BesidePart.jsx) */
+.seva-beside-part {
+  position: relative;
+}
+
+/* ---------- With no room for a pane ---------- */
+.seva-beside-part__photo {
+  --melts: clamp(56px, 16vw, 110px);
+  position: sticky;
+  top: 0;
+  aspect-ratio: var(--shape, 5 / 4);
+  width: 100%;
+  max-height: var(--highest, 64svh);
+  background: var(--paper-3);
+}
+
+.seva-beside-part__words {
+  position: relative;
+  /* Over its picture, which stays */
+  z-index: 1;
+  padding: 12px var(--gutter) var(--section-y);
+  background: var(--paper);
+}
+
+/* The paper has no edge: it begins in the picture's foot */
+.seva-beside-part__photo + .seva-beside-part__words::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: clamp(56px, 16vw, 110px);
+  background: linear-gradient(
+    to top,
+    var(--paper),
+    color-mix(in srgb, var(--paper) 74%, transparent) 30%,
+    color-mix(in srgb, var(--paper) 26%, transparent) 66%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* ---------- Beside the pane ---------- */
+@media (min-width: 821px) and (scripting: enabled) {
+  .seva-beside-part__photo {
+    display: none;
+  }
+
+  .seva-beside-part {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+  }
+
+  .seva-beside-part__words {
+    max-width: calc(720px + var(--beside-gap) + var(--gutter));
+    padding: calc(var(--nav-h) + var(--section-item-gap)) var(--gutter) var(--section-y) var(--beside-gap);
+    background: none;
+  }
+
+  .seva-beside-part__photo + .seva-beside-part__words::before {
+    display: none;
+  }
+}

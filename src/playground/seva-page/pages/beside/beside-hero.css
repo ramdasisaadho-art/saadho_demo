@@ -1,0 +1,40 @@
+/* The first screen (BesideHero.jsx) */
+.seva-beside-hero {
+  --shape: 4 / 5;
+  /* The page's name and its button are on the first screen too, over the bottom bar */
+  --highest: 46svh;
+}
+
+.seva-beside-hero__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.seva-beside-hero__name {
+  max-width: 6.6em;
+}
+
+.seva-beside-hero__line {
+  max-width: 23em;
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.seva-beside-hero__call {
+  display: flex;
+  margin-top: var(--cta-gap-above);
+}
+
+/* On a phone the header is read on paper here, as it is beside the pane's first picture */
+.seva-beside-hero .seva-beside-part__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--nav-h) * 2.4);
+  background: linear-gradient(
+    color-mix(in srgb, var(--paper) 90%, transparent) 22%,
+    color-mix(in srgb, var(--paper) 58%, transparent) 50%,
+    color-mix(in srgb, var(--paper) 20%, transparent) 76%,
+    transparent
+  );
+}

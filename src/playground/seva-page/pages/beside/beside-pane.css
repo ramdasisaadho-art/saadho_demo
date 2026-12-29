@@ -1,0 +1,68 @@
+/* The pane beside the words (BesidePane.jsx) */
+.seva-beside-pane {
+  display: none;
+}
+
+@media (min-width: 821px) and (scripting: enabled) {
+  .seva-beside-pane {
+    display: block;
+    position: relative;
+  }
+}
+
+.seva-beside-pane__stays {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper-3);
+}
+
+.seva-beside-pane__layer {
+  /* One reads while it turns: slower than anything one has pressed */
+  --turns: calc(2 * var(--dur-bloom)) var(--ease-tone);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.seva-beside-pane__layer[data-light] {
+  visibility: visible;
+  transition: opacity var(--turns);
+}
+
+.seva-beside-pane__layer[data-light='on'] {
+  opacity: 1;
+}
+
+/* At the top of the page the header is read on paper; it goes with the first picture, and by then the header has its glass */
+.seva-beside-pane__layer[data-layer='hero']::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--nav-h) * 2.6);
+  background: linear-gradient(
+    color-mix(in srgb, var(--paper) 92%, transparent) 26%,
+    color-mix(in srgb, var(--paper) 62%, transparent) 50%,
+    color-mix(in srgb, var(--paper) 22%, transparent) 76%,
+    transparent
+  );
+}
+
+/* Where the pane ends its last picture melts into the paper, on which the page goes on */
+.seva-beside-pane::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 26vh;
+  background: linear-gradient(
+    to top,
+    var(--paper),
+    color-mix(in srgb, var(--paper) 78%, transparent) 26%,
+    color-mix(in srgb, var(--paper) 30%, transparent) 62%,
+    transparent
+  );
+  pointer-events: none;
+}
