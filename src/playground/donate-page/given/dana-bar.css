@@ -1,0 +1,74 @@
+/* The bar of a phone (DanaBar.jsx). It stands on the site's bottom bar: --tabbar-room is that bar's foot with the coin's reach over its edge, and
+   the reach is taken off, as the coin stands in the gap between the words and the button. With no bar (the playground, a phone on its side)
+   it is at the very foot. */
+.dana-bar {
+  --dana-bar-foot: max(0px, calc(var(--tabbar-room, 0px) - var(--tabbar-reach, 0px)));
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--dana-bar-foot);
+  z-index: calc(var(--z-tabbar) - 1);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px 18px 20px;
+  background: color-mix(in srgb, var(--glass-milky) 78%, transparent);
+  backdrop-filter: var(--glass-milky-filter);
+  box-shadow: 0 -1px 0 var(--edge-soft);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(100% * var(--motion));
+  transition:
+    translate var(--dur-fold) var(--ease-fold),
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s linear var(--dur-fold);
+}
+
+.dana-bar.is-shown {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    translate var(--dur-unfold) var(--ease-unfold),
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s;
+}
+
+/* Only where the site has its bottom bar: up to 1023 px, or the header's compact layout (useNavLayout) */
+@media (max-width: 1023px) {
+  :root:not([data-nav-layout='full']) .dana-bar {
+    display: flex;
+  }
+}
+
+:root[data-nav-layout='compact'] .dana-bar {
+  display: flex;
+}
+
+.dana-bar__words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dana-bar__label {
+  color: var(--clay-600);
+}
+
+.dana-bar__line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dana-bar .btn {
+  flex: none;
+}
+
+/* Below 375 px the coin would touch the button */
+@media (max-width: 374px) {
+  .dana-bar {
+    padding-inline: 14px 12px;
+    gap: 8px;
+  }
+}
