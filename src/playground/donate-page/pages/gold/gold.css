@@ -1,4 +1,4 @@
-.gold {
-  min-height: 100svh;
-  padding: calc(var(--nav-h) + var(--section-y)) var(--gutter) var(--section-y);
+/* What the page itself needs (Gold.jsx): each section has a sheet of its own */
+.dana-gold {
+  overflow-x: clip;
 }

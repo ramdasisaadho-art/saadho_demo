@@ -1,0 +1,7 @@
+/* The buttons of a slide or a section (GoldButtons.jsx) */
+.dana-gold-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 30px;
+}

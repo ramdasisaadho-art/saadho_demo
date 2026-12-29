@@ -1,0 +1,86 @@
+/* The photograph on the form's paper (GoldStage.jsx). --hp-h is the paper's height, which the sheet's script writes */
+.dana-gold-stage {
+  --dana-gold-night: color-mix(in srgb, var(--shade) 30%, black);
+  position: absolute;
+  inset: 0;
+}
+
+.dana-gold-stage > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: var(--dana-gold-night);
+}
+
+.dana-gold-stage img {
+  position: absolute;
+  max-width: none;
+}
+
+.dana-gold-stage__hand {
+  width: var(--dana-gold-photo);
+  height: 100%;
+}
+
+/* (its width in the frame, and the hand's place there) */
+.dana-gold-stage__hand > img {
+  width: 224%;
+  left: -88%;
+  top: -46px;
+}
+
+/* (its night goes on under the photograph, for the paper folding back downwards) */
+.dana-gold-stage__light {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms var(--ease-tone),
+    visibility 0s linear 700ms;
+}
+
+.is-done > .dana-gold-stage__light {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 700ms var(--ease-tone);
+}
+
+.dana-gold-stage__light > img {
+  width: 100%;
+  height: var(--hp-h);
+  object-fit: cover;
+  object-position: 50% 84%;
+}
+
+/* The words' side in shade */
+.dana-gold-stage__light::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hp-h);
+  background: linear-gradient(80deg, var(--dana-gold-night), color-mix(in srgb, var(--dana-gold-night) 76%, transparent) 36%, transparent 62%);
+}
+
+@media (max-width: 860px) {
+  .dana-gold-stage__hand {
+    width: 100%;
+    height: var(--hp-over, 0px);
+  }
+
+  .dana-gold-stage__hand > img {
+    width: 150%;
+    left: -42%;
+    top: calc(var(--hp-w) * -0.32);
+  }
+
+  .dana-gold-stage__light > img {
+    height: calc(var(--hp-h) * 0.72);
+    object-position: 66% 74%;
+  }
+
+  .dana-gold-stage__light::after {
+    background: linear-gradient(0deg, var(--dana-gold-night) 30%, color-mix(in srgb, var(--dana-gold-night) 74%, transparent) 46%, transparent 66%);
+  }
+}

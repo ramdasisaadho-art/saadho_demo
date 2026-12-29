@@ -1,0 +1,67 @@
+/* Nitya Dāna (GoldNitya.jsx) */
+.dana-gold-nitya {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(40px, 6vw, 88px);
+  padding: var(--section-y) 0 var(--section-y) max(var(--gutter), (100vw - var(--container)) / 2);
+}
+
+.dana-gold-nitya__eyebrow {
+  color: var(--clay-600);
+}
+
+.dana-gold-nitya__title {
+  margin-top: var(--section-eyebrow-gap);
+  text-wrap: balance;
+}
+
+.dana-gold-nitya__quote {
+  margin-top: var(--section-item-gap);
+  color: var(--ink-2);
+}
+
+.dana-gold-nitya__button {
+  margin-top: var(--section-item-gap);
+}
+
+.dana-gold-nitya__photo {
+  height: min(52vw, 640px);
+  overflow: hidden;
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+  background: var(--paper-3);
+}
+
+.dana-gold-nitya__photo .photo {
+  display: block;
+}
+
+.dana-gold-nitya__text {
+  grid-column: 2;
+  max-width: var(--measure);
+  margin-top: var(--section-flow-gap);
+  padding-right: var(--gutter);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .dana-gold-nitya {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--section-y) var(--gutter) 0;
+  }
+
+  .dana-gold-nitya__photo {
+    order: -1;
+    height: 84vw;
+    margin: 0 calc(-1 * var(--gutter)) 36px;
+    border-radius: 0;
+  }
+
+  .dana-gold-nitya__text {
+    margin-top: var(--section-item-gap);
+    padding: 0 0 var(--section-y);
+  }
+}
