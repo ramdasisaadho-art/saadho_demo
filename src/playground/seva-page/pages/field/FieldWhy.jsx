@@ -11,14 +11,14 @@ const lastApart = (text) => {
   return [text.slice(0, at), text.slice(at + 1)];
 };
 
-/** Why seva: a photograph of it being done, beside the words. */
+/** Why seva: a shawl laid round someone's shoulders, beside the words. */
 export function FieldWhy({ heading, text }) {
   const [words, last] = lastApart(text);
   return (
     <Section id="why" column={false}>
       <div className="field-why">
         <div className="field-why__plate">
-          <BloomPhoto className="field-why__photo" photo={{ ...photoOf('seva-cloth'), focus: '42% 48%' }} sizes="(min-width: 800px) 52vw, 92vw" inView />
+          <BloomPhoto className="field-why__photo" photo={{ ...photoOf('seva-winter-drive'), focus: '36% 28%' }} sizes="(min-width: 800px) 64vw, 113vw" inView />
         </div>
         <div>
           <SectionHead id="why" className="field-why__head" title={heading} />

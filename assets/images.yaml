@@ -194,6 +194,34 @@ seva-meal:
   alt: 'A row of people seated on the ground, eating a simple meal from steel plates under the trees'
   position: '50% 62%'
 
+seva-beyond-cities:
+  file: photos/seva/beyond-cities.webp
+  alt: 'Four volunteers carrying a large bag along a stony path into dry grass'
+  position: '50% 50%'
+
+seva-moment-8551:
+  file: photos/seva/moment-8551.jpg
+  alt: 'Four volunteers in “Saadho Seva” jackets walking towards a camp of tents'
+  position: '45% 55%'
+
+# Upright
+seva-moment-wa0056:
+  file: photos/seva/moment-wa0056.jpg
+  alt: 'Five people carrying folded blankets along the river bank at night'
+  position: '50% 45%'
+
+# Upright
+seva-moment-ghat-shawl:
+  file: photos/seva/moment-ghat-shawl.webp
+  alt: 'At night on the steps of a ghat, a man with a long beard bends down to a man sitting there'
+  position: '40% 45%'
+
+# Cut at the left of the original (150 px of 1080), so that a child standing there is not in it: 930 × 1080 px
+seva-winter-drive:
+  file: photos/seva/hero-winter-drive-1.jpg
+  alt: 'A young person laying a grey shawl round the shoulders of an old woman, in a camp of tents'
+  position: '50% 40%'
+
 # ---------- Photographs of the articles (the library) ----------
 
 article-pitru-paksha:
