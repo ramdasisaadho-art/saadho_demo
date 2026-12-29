@@ -1,0 +1,5 @@
+/* Every pressed word is --tap high, however small it looks (MoreLink is a quiet line) */
+.swipe-button {
+  align-items: center;
+  min-height: var(--tap);
+}
