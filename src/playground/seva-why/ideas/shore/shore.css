@@ -1,0 +1,171 @@
+/*
+  Down to the sea (Shore.jsx). Three rows: the sky with the paragraph, the sea, the ground with the last sentence. The scene lies under all three and
+  shares their lines, so the photograph can hang from the line between the sea and the ground.
+  Its lengths are shares of its own height, --tall: the sun stands at 0.21 of it, the horizon at 0.4, the feet at 0.735.
+*/
+.shore {
+  --zoom: 1.15;        /* how wide the photograph is, of the page */
+  --aside: -10.4cqw;   /* and where its left edge lies */
+  --tall: calc(var(--zoom) * 133.3cqw);
+  --sky: 0.13;         /* where the paragraph ends */
+  --feet: 0.745;       /* where the ground begins */
+  --foot: 15%;         /* how much of its foot goes over into the rock that lies nearer */
+  --edge: max(var(--gutter), (100cqw - var(--container)) / 2);  /* the page's margin (base.css, .container) */
+  --ground: color-mix(in srgb, var(--shade) 97%, var(--clay-300));
+  container-type: inline-size;
+}
+
+.shore,
+.shore__scene {
+  display: grid;
+  grid-template: auto auto auto / minmax(0, 1fr);
+}
+
+/* What of the photograph's sky reaches higher than the paper here is cut, softly */
+.shore__scene {
+  grid-area: 1 / 1 / 4 / 2;
+  grid-template-rows: subgrid;
+  overflow: clip;
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 4rem, #000 8rem);
+}
+
+.shore__sea {
+  grid-area: 2 / 1;
+  position: relative;
+  height: calc(var(--tall) * (var(--feet) - var(--sky)));
+}
+
+.shore__picture {
+  position: absolute;
+  top: calc(var(--tall) * var(--sky) * -1);
+  left: var(--aside);
+  width: calc(var(--zoom) * 100cqw);
+  height: var(--tall);
+}
+
+/* The sky comes out of the paper: none of it at first, then more and more, and slower again, so that it begins nowhere. Its foot goes into the ground */
+.shore__photo {
+  mask-image:
+    linear-gradient(transparent, rgb(0 0 0 / 0.03) 5%, rgb(0 0 0 / 0.11) 10%, rgb(0 0 0 / 0.28) 16%, rgb(0 0 0 / 0.5) 22%, rgb(0 0 0 / 0.72) 28%, rgb(0 0 0 / 0.89) 33%, rgb(0 0 0 / 0.97) 37%, #000 40%),
+    linear-gradient(to top, transparent, #000 var(--foot));
+  mask-composite: intersect;
+}
+
+/* The hazy sun, without the green ring the camera gave it */
+.shore__sun {
+  position: absolute;
+  top: 21%;
+  left: 21%;
+  width: 24%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, var(--cream-light) 11%, color-mix(in srgb, var(--cream-light) 72%, transparent) 20%, color-mix(in srgb, var(--cream-light) 26%, transparent) 44%, transparent);
+}
+
+/* ---------- The light on the water ---------- */
+/* The piece of the photograph its pictures are of (light/make.mjs, PIECE) */
+.shore__light {
+  position: absolute;
+  top: calc(820 / 2133 * 100%);
+  left: 0;
+  width: calc(1120 / 1600 * 100%);
+  height: calc(1060 / 2133 * 100%);
+}
+
+.shore__light i {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+}
+
+.shore__light i:not(.shore__calm) {
+  opacity: 0.4;
+}
+
+/* One picture after another, the whole round in --round: as one goes, the next is there. From the first moment each is where it would be.
+   Reduced motion: the light lies still, as it does without script and out of sight */
+@media (prefers-reduced-motion: no-preference) {
+  .shore__sea.is-near .shore__light i:not(.shore__calm) {
+    opacity: 0;
+    animation: shore-glint var(--round) calc((var(--turn) - 1) * var(--round)) infinite linear;
+    will-change: opacity, transform;
+  }
+}
+
+.shore__swell { --round: 5.6s; }
+.shore__spark { --round: 2.9s; }
+
+/* A wave lifts the glint to the sun and lets it go, a little nearer to us */
+@keyframes shore-glint {
+  0% { opacity: 0; transform: translateY(-1.5px); animation-timing-function: ease-in-out; }
+  24% { opacity: 1; animation-timing-function: ease-in-out; }
+  52%, 100% { opacity: 0; transform: translateY(1.5px); }
+}
+
+/* ---------- The words ---------- */
+.shore__ground,
+.shore__shade {
+  grid-area: 3 / 1;
+}
+
+/* On a phone the last sentence is longer than the rock in the photograph: there it goes on, nearer to us, so larger */
+.shore__ground {
+  position: relative;
+  overflow: clip;
+  background: var(--ground);
+}
+
+.shore__near {
+  position: absolute;
+  right: -6cqw;
+  bottom: 0;
+  width: 210cqw;
+  max-width: none;
+  height: auto;
+}
+
+/* Over the photograph's foot, from a little above the words on */
+.shore__shade {
+  position: relative;
+  margin-top: -5rem;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 40%, transparent) 6rem, color-mix(in srgb, var(--ground) 54%, transparent) 60%, color-mix(in srgb, var(--ground) 74%, transparent));
+}
+
+.shore__two,
+.shore__last {
+  position: relative;
+}
+
+.shore__two {
+  grid-area: 1 / 1;
+  padding: var(--section-item-gap) var(--gutter) 0;
+}
+
+.shore__last {
+  grid-area: 3 / 1;
+  padding: var(--section-flow-gap) var(--edge) var(--section-band-y);
+  color: var(--cream-light);
+}
+
+/* Wide enough for the whole photograph */
+@media (width >= 700px) {
+  .shore {
+    --zoom: 1;
+    --aside: 0px;
+    --sky: 0.2;
+    --foot: 4%;
+  }
+
+  .shore__two {
+    width: min(100%, 24em + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-top: var(--section-y);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .shore__last {
+    padding-block: var(--section-band-y) var(--section-y);
+    padding-right: calc(100cqw - var(--edge) - 13em);
+  }
+}
