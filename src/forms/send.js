@@ -18,6 +18,12 @@
            before true, false, or null where it was left unanswered. A date of birth is personal: over https only,
            and in no address, log or analytics
 
+  donate answers { cause, monthly, amount, months?, name, email, phone, city, country, receipt? }
+           → nothing; only that it was received
+           amount whole rupees; months only for a monthly offering; receipt only of someone in India: false, or { taxId, address } (a PAN or an
+           Aadhaar number, tidied, and the address). The prototype takes no payment: a real one would answer with where to pay. The tax number is
+           private, as a date of birth is: over https only, and in no address, log or analytics
+
   phone is "+91 98765 43210" and country two letters, "IN". A response that isn't ok must be thrown:
   fetch() doesn't by itself.
 */
@@ -47,6 +53,8 @@ const SENDS = {
   'mahashivratri-intent': pretend(),
   // The Seva page's application, for any of its roles (playground/seva-page/given/apply.js)
   'seva-apply': pretend(),
+  // The Donate page's gift (playground/donate-page/given/useGift.js). No payment is taken here
+  donate: pretend(),
 };
 
 /** Whether it is said here where a form goes (formNamed asks, as the site builds). */

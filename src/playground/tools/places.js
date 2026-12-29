@@ -69,6 +69,17 @@ export const PAGES = {
       page: { name: 'The whole page', about: 'Volunteering: why seva, how it transforms, and the open roles with their form.', at: '#main' },
     },
   },
+  donate: {
+    name: 'Donate',
+    // Until the page is on the site its map shows the piece, alone (a map has no frame in it then). It becomes '/donate' once it is there,
+    // and `says` goes
+    address: '/playground/donate-page?version=plain&tools=0',
+    says: 'Not on the site yet: seen here, in its piece',
+    isAt: /^\/(donate|playground\/donate-page)/,
+    parts: {
+      page: { name: 'The whole page', about: 'Giving: what Dāna is, where an offering flows, Winter Seva while it runs, and the form that gives.', at: '#main' },
+    },
+  },
   satsang: {
     name: 'Satsang',
     address: '/satsang',
