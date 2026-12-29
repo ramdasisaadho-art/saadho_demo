@@ -1,0 +1,75 @@
+.dawn-amounts {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: clamp(8px, 2.4vw, 20px);
+  max-width: calc(var(--count) * 128px + (var(--count) - 1) * 20px);
+  margin-inline: auto;
+}
+
+.dawn-amounts__one {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--dawn-ring),
+    0 6px 24px -8px color-mix(in srgb, var(--ochre) 30%, transparent);
+  color: var(--ink);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* The light within, and the light it gives */
+.dawn-amounts__one::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(var(--surface), color-mix(in srgb, var(--ochre-soft) 80%, var(--surface)) 58%, color-mix(in srgb, var(--ochre) 48%, var(--ochre-soft)));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ochre) 70%, transparent),
+    0 0 34px 4px color-mix(in srgb, var(--ochre) 34%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.dawn-amounts__one[aria-pressed='true'] {
+  color: var(--clay-700);
+}
+
+.dawn-amounts__one[aria-pressed='true']::before {
+  opacity: 1;
+  transition-duration: var(--dur);
+}
+
+@media (hover: hover) {
+  .dawn-amounts__one:not([aria-pressed='true']):hover::before {
+    opacity: 0.4;
+  }
+}
+
+.dawn-amounts__one:active {
+  scale: calc(1 - 0.03 * var(--motion));
+}
+
+.dawn-amounts__one:focus-visible {
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+@media (max-width: 599px) {
+  .dawn-amounts {
+    --type-heading-size: var(--type-statement-s-size);
+  }
+}
+
+/* ₹21,000 just fits its disc */
+@media (max-width: 374px) {
+  .dawn-amounts {
+    --type-heading-size: var(--type-body-s-size);
+  }
+}

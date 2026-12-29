@@ -1,0 +1,13 @@
+/* The widest light of the page, about the round */
+.dawn-prayer {
+  background: radial-gradient(closest-side, var(--surface) 30%, color-mix(in srgb, var(--surface) 50%, transparent) 60%, transparent) 50% 0 / min(1000px, 200vw) 760px no-repeat;
+}
+
+.dawn-prayer__round {
+  width: min(380px, 78vw);
+  margin-inline: auto;
+}
+
+.dawn-prayer__head {
+  margin-block: var(--section-head-gap) var(--cta-gap-above);
+}

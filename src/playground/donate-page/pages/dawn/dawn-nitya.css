@@ -1,0 +1,17 @@
+.dawn-nitya {
+  text-align: center;
+}
+
+.dawn-nitya__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.dawn-nitya__months {
+  margin: var(--section-head-gap) auto;
+}
+
+.dawn-nitya__text {
+  margin-bottom: var(--cta-gap-above);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}

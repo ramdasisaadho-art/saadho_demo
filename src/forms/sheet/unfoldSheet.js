@@ -88,6 +88,8 @@ function holdUnder() {
  * parts: the sheet's elements (UnfoldSheet.jsx).
  * open(anchor): where it unfolds from:
  *   button        what was pressed: the paper comes from its shape and goes back to it, and so does focus
+ *   from?         what the paper comes from instead, larger than the button (a card, a photograph): it is out of sight meanwhile
+ *   corner?       how round that is, in px; else the paper begins as round as a pill
  *   column?       on a wide screen, the words it stands over, from their left edge; else it stands
  *                 centred on the button
  *   label?, line? the words and the line of a text button, for a panel whose `travel` takes them along
@@ -152,7 +154,7 @@ export class UnfoldMotion {
     this.lift.getAnimations().forEach((animation) => animation.cancel());
     const opener = this.anchor?.button;
     if (opener) {
-      delete opener.dataset.hpFrom;
+      delete this.source.dataset.hpFrom;
       opener.classList.remove('hp-landed');
     }
     this.dialog.classList.remove('is-on');
@@ -196,11 +198,11 @@ export class UnfoldMotion {
     } else if (this.isWide() && !this.stacked.matches) {
       // It begins at its button as far as there is room, under the header, or as much higher as it needs
       const roof = free.y + parseFloat(css.getPropertyValue('--nav-h')) + 8;
-      y = y < roof ? Math.max(y, free.y + top) : clamp(rectOf(this.anchor.button).y, roof, y);
+      y = y < roof ? Math.max(y, free.y + top) : clamp(rectOf(this.source).y, roof, y);
     } else if (!this.stacked.matches) {
       // Over the words the button closes, its own button as near as it can be to the one you pressed
-      const { button, column } = this.anchor;
-      const from = rectOf(button);
+      const { column } = this.anchor;
+      const from = rectOf(this.source);
       x = clamp(column ? rectOf(column).x : from.x + (from.w - w) / 2, edge('Left'), screenW - w - edge('Right'));
       const under = parseFloat(css.getPropertyValue('--nav-h')) + 8;
       const roof = free.y + (!typing && h <= free.h - under - bottom ? under : top);
@@ -350,12 +352,15 @@ export class UnfoldMotion {
 
   /* ---------------------------------------------- opening and closing */
 
-  /** The button's own shape, where the paper comes from and goes back to. Something larger than a button (a letter, a door) names its
-      own corner, in px: data-hp-corner="16"; the others are pills */
+  /** What the paper comes from: the button, or something larger. */
+  get source() {
+    return this.anchor.from ?? this.anchor.button;
+  }
+
+  /** Its own shape, where the paper comes from and goes back to. */
   get origin() {
-    const { button } = this.anchor;
-    const r = rectOf(button);
-    return { ...r, r: this.isBare() ? 4 : 'hpCorner' in button.dataset ? Number(button.dataset.hpCorner) : r.h / 2 };
+    const r = rectOf(this.source);
+    return { ...r, r: this.anchor.corner ?? (this.isBare() ? 4 : r.h / 2) };
   }
 
   /** Over the page, which is held still and out of reach. */
@@ -372,11 +377,10 @@ export class UnfoldMotion {
    * moves on it moves on.
    */
   leave() {
-    const { dialog, scroll } = this;
-    const { button } = this.anchor;
+    const { dialog, scroll, source } = this;
     const { scrollTop } = scroll;
     // Still unseen, for the paper is on its way to it, but there to be pressed
-    if ('hpFrom' in button.dataset) button.dataset.hpFrom = 'leaving';
+    if ('hpFrom' in source.dataset) source.dataset.hpFrom = 'leaving';
     dialog.classList.add('is-leaving');
     dialog.close();
     dialog.inert = true;
@@ -385,19 +389,18 @@ export class UnfoldMotion {
     scroll.scrollTop = scrollTop;
     this.letGo();
     this.letGo = null;
-    button.focus({ preventScroll: true });
+    this.anchor.button.focus({ preventScroll: true });
   }
 
   /** …and back over the page, if it is opened again before it has gone. */
   comeBack(anchor) {
-    const { dialog, scroll } = this;
+    const { dialog, scroll, source } = this;
     const { scrollTop } = scroll;
-    const { button } = this.anchor;
-    if (anchor && anchor.button !== button) {
+    if (anchor && anchor.button !== this.anchor.button) {
       // From another button: it is that one it goes back to
-      delete button.dataset.hpFrom;
+      delete source.dataset.hpFrom;
       this.anchor = anchor;
-    } else if ('hpFrom' in button.dataset) button.dataset.hpFrom = '';
+    } else if ('hpFrom' in source.dataset) source.dataset.hpFrom = '';
     const byKeys = this.anchor.button.matches(':focus-visible');
     dialog.popover = null;
     dialog.inert = false;
@@ -422,7 +425,7 @@ export class UnfoldMotion {
       glides: it turned round, so it goes there softly, and to its own place when it opens. */
   follow(glides) {
     const { lift, home } = this;
-    const now = rectOf(this.anchor.button);
+    const now = rectOf(this.source);
     const isGoing = this.state === 'closing' && now.w;
     const to = isGoing ? `${now.x - home.x}px ${now.y - home.y}px` : '0px 0px';
     const from = glides && getComputedStyle(lift).translate;
@@ -479,7 +482,7 @@ export class UnfoldMotion {
     ];
     if (this.isBare()) parts.push(this.body(0, 160, false));
     // The button's own pill (or words) is now the sheet's
-    button.dataset.hpFrom = '';
+    this.source.dataset.hpFrom = '';
     this.play(parts, this.opened);
   }
 
@@ -569,7 +572,7 @@ export class UnfoldMotion {
     this.cancelDeparture();
     this.settle();
     const { button } = this.anchor;
-    delete button.dataset.hpFrom;
+    delete this.source.dataset.hpFrom;
     // (leave() has given the keyboard back already, and one may have gone on since)
     if (this.state !== 'closing') button.focus({ preventScroll: true });
     if (!still()) {
@@ -715,13 +718,15 @@ export class UnfoldMotion {
 
   pulling() {
     let start = null;
-    const { head, lift } = this;
-    this.listen(head, 'pointerdown', (e) => {
+    const { head, ground, lift } = this;
+    // By its head, and by a photograph that lies across its top
+    const hold = (type, act) => [head, ground].forEach((part) => this.listen(part, type, act));
+    hold('pointerdown', (e) => {
       if (still() || e.pointerType === 'mouse' || !this.stacked.matches || this.state !== 'open' || e.target.closest('button, textarea, input, a')) return;
       start = { id: e.pointerId, y: e.clientY, t: e.timeStamp };
-      head.setPointerCapture(e.pointerId);
+      e.currentTarget.setPointerCapture(e.pointerId);
     });
-    this.listen(head, 'pointermove', (e) => {
+    hold('pointermove', (e) => {
       if (start?.id !== e.pointerId) return;
       const d = e.clientY - start.y;
       this.pulled = d > 0 ? d : d * 0.12; // upwards it only gives a little
@@ -744,7 +749,7 @@ export class UnfoldMotion {
       lift.style.transform = '';
       this.pulled = 0;
     };
-    this.listen(head, 'pointerup', letGo);
-    this.listen(head, 'pointercancel', letGo);
+    hold('pointerup', letGo);
+    hold('pointercancel', letGo);
   }
 }
