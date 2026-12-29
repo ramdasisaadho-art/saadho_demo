@@ -57,11 +57,13 @@
 
 @media (max-width: 899px) {
   .sankalp-fires__moments {
+    grid-template-rows: auto repeat(2, clamp(170px, 34vw, 320px)) auto;
     gap: 10px;
   }
 
   .sankalp-fires__moments > :is(:nth-child(1), :nth-child(6)) {
     grid-column: span 12;
+    aspect-ratio: 2;
   }
 
   .sankalp-fires__moments > :is(:nth-child(2), :nth-child(5)) {

@@ -17,22 +17,22 @@ const photo = (name, at, near = 1, low = [at, near]) => {
 
 /** By the slides' keys (words.hero.slides). */
 export const SLIDES = {
-  winter: photo('seva-winter-drive', '78% 18%', 1.2, ['60% 26%', 1.06]),
-  annadanam: photo('seva-meal', '60% 60%', 1, ['0% 60%', 1.35]),
-  ashram: photo('ashram-courtyard', '46% 60%', 1, ['46% 66%', 1.1]),
-  monthly: photo('pouring', '52% 40%', 1, ['56% 34%']),
+  winter: photo('seva-winter-drive', '78% 18%', 1.2, ['50% 20%']),
+  annadanam: photo('seva-meal', '60% 60%', 1, ['0% 40%', 1.32]),
+  ashram: photo('ashram-courtyard', '46% 60%', 1, ['46% 80%', 1.1]),
+  monthly: photo('pouring', '52% 40%', 1, ['56% 20%']),
 };
 
 export const STREAMS = photo('ashram-hall', '50% 40%');
-export const WINTER = photo('seva-moment-ghat-shawl', '50% 52%', 1.32);
+export const WINTER = photo('seva-moment-ghat-shawl', '50% 52%', 1.32, ['50% 36%', 1.2]);
 export const NITYA = photo('glimpse-offering', '50% 60%');
 
 /** Seekers' moments: ashram seva, satsangs, sangha gatherings. */
 export const FIRES = [
   photo('seva-cloth', '35% 60%'),
-  photo('flow-awakening', '40% 60%', 1.06),
+  photo('flow-awakening', '40% 30%', 1.08),
   photo('seva-field', '50% 48%'),
   photo('flow-celebration', '50% 40%', 1.08),
   photo('glimpse-seekers', '38% 40%'),
-  photo('flow-kirtan', '50% 40%'),
+  photo('flow-kirtan', '50% 14%'),
 ];

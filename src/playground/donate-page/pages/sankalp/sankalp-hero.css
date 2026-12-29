@@ -133,7 +133,8 @@
 
 @media (max-width: 899px) {
   .sankalp-hero {
-    --plate-h: clamp(104px, 100svh - 560px, 232px);
+    /* (never lower than the two faces of the first photograph need) */
+    --plate-h: max(39vw, min(100svh - 560px, 232px));
     padding-top: var(--nav-h);
   }
 
@@ -168,5 +169,13 @@
 @media (max-width: 479px) and (max-height: 720px) {
   .sankalp-hero__verse {
     display: none;
+  }
+
+  .sankalp-hero {
+    --section-title-gap: 12px;
+  }
+
+  .sankalp-hero__offer {
+    margin-top: 10px;
   }
 }

@@ -63,6 +63,7 @@
   }
 
   .sankalp-winter__plate {
+    height: max(370px, 62vw);
     margin-inline: calc(-1 * var(--gutter));
   }
 
