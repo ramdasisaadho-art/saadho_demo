@@ -1,0 +1,83 @@
+/* How seva transforms you (WalkTransforms.jsx) */
+.walk-transforms {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+.walk-transforms__head {
+  margin-bottom: 0;
+}
+
+.walk-transforms__watch {
+  margin-top: var(--section-text-gap);
+}
+
+.walk-steps {
+  display: grid;
+  gap: var(--section-head-gap);
+  margin-top: var(--section-head-gap);
+}
+
+/* One column: the steps keep to their sides by the room they leave */
+.walk-steps__step:nth-child(odd) {
+  margin-right: 14%;
+}
+
+.walk-steps__step:nth-child(even) {
+  margin-left: 14%;
+}
+
+/* Close under their names: six of them */
+.walk-steps .walk-steps__words {
+  margin-top: var(--line-gap);
+}
+
+@media (width < 821px) {
+  /* From edge to edge */
+  .walk-transforms__video > :first-child {
+    width: auto;
+    margin-inline: calc(-1 * var(--walk-edge));
+    border-radius: 0;
+  }
+}
+
+@media (width >= 821px) {
+  .walk-transforms,
+  .walk-steps {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(20px, 2.8vw, 32px);
+  }
+
+  .walk-transforms {
+    align-items: end;
+  }
+
+  .walk-transforms__head {
+    grid-column: 1 / span 5;
+    /* Level with the video's foot, over the line under it */
+    padding-bottom: calc(var(--section-text-gap) + var(--type-meta-size) * var(--type-meta-lh));
+  }
+
+  .walk-transforms__video {
+    grid-column: 6 / span 7;
+  }
+
+  .walk-steps {
+    --stride: 88px;
+    row-gap: var(--section-head-gap);
+    margin-top: calc(var(--section-head-gap) * 1.25);
+    padding-bottom: var(--stride);
+  }
+
+  .walk-steps__step:nth-child(odd) {
+    grid-column: 1 / span 5;
+    margin-right: 0;
+  }
+
+  .walk-steps__step:nth-child(even) {
+    position: relative;
+    top: var(--stride);
+    grid-column: 7 / span 5;
+    margin-left: 0;
+  }
+}

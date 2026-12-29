@@ -1,0 +1,146 @@
+/* A role to be read (RoleOpen.jsx) */
+.walk-role {
+  --over: 40px;
+}
+
+.walk-role:not([data-on]) {
+  display: none;
+}
+
+.walk-role__place {
+  width: 100vw;
+  height: 62.5vw;
+  max-height: 420px;
+  margin-inline: calc(-1 * var(--walk-edge));
+  background: var(--paper-3);
+}
+
+/* Its paper is a layer of its own, which comes and goes by light while the role's name stands on it */
+.walk-role__sheet {
+  position: relative;
+  isolation: isolate;
+  margin: calc(-1 * var(--over)) calc(-1 * var(--walk-edge)) 0;
+  padding: var(--section-item-gap) var(--gutter) var(--section-head-gap);
+}
+
+.walk-role__sheet::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  /* As wide as the window it has no foot of its own: it thins out into the page */
+  background: linear-gradient(to top, transparent, var(--paper-sheet) 140px);
+}
+
+.walk-role__department {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.walk-role__name {
+  max-width: 22em;
+  transform-origin: 0 0;
+  text-wrap: balance;
+}
+
+/* It is given the focus only for the keyboard to go on from */
+.walk-role__name:focus-visible {
+  outline: none;
+}
+
+.walk-role__intro {
+  max-width: 30em;
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.walk-role__parts {
+  display: grid;
+  gap: var(--section-item-gap);
+  margin-top: var(--section-head-gap);
+}
+
+.walk-role__count {
+  color: var(--ink-3);
+}
+
+.walk-role__points {
+  display: grid;
+  gap: 10px;
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.walk-role__points > li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.walk-role__points > li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clay-600);
+}
+
+.walk-role__box {
+  display: grid;
+  justify-items: start;
+  align-self: start;
+  gap: var(--line-gap);
+  padding: var(--card-pad);
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+
+.walk-role__apply {
+  display: grid;
+  justify-self: stretch;
+  margin-top: var(--section-text-gap);
+}
+
+@media (width >= 821px) {
+  .walk-role {
+    --over: 112px;
+  }
+
+  .walk-role__place {
+    height: clamp(240px, 34vw, 420px);
+  }
+
+  .walk-role__sheet {
+    max-width: 1050px;
+    margin-inline: auto;
+    padding: clamp(40px, 5vw, 64px);
+  }
+
+  .walk-role__sheet::before {
+    border-radius: var(--r-lg);
+    background: var(--paper-sheet);
+    box-shadow: var(--shadow-md);
+  }
+
+  .walk-role__parts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 13.5rem;
+    gap: clamp(28px, 4vw, 48px);
+  }
+}
+
+/* The only role there is, on the foot of the volunteers' photograph */
+.walk-role--alone {
+  --over: clamp(40px, 17vw, 190px);
+}
+
+@media (scripting: none) {
+  .walk-role:not([data-on]) {
+    display: block;
+    margin-top: var(--section-head-gap);
+  }
+}

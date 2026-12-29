@@ -1,0 +1,23 @@
+/* A photograph that becomes the paper (PaperPhoto.jsx). A mask and not a veil of paper, so that the paper's grain runs on under it */
+:where(.walk-paper-photo) {
+  position: relative;
+}
+
+.walk-paper-photo {
+  overflow: hidden;
+  mask-composite: intersect;
+}
+
+.walk-paper-photo > img {
+  /* So that the sky is as light as the paper, once that is laid over it */
+  filter: brightness(1.07) saturate(1.04);
+}
+
+.walk-paper-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}

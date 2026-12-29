@@ -1,0 +1,29 @@
+/* The open roles (WalkRoles.jsx): the list, or one role in its place. What is leaving (data-leaves) lies where it was seen, over what has come */
+.walk-roles {
+  position: relative;
+}
+
+.walk-roles__one {
+  /* Close under the header: the section's own room is for its head */
+  margin-top: calc(var(--section-flow-gap) - var(--section-y));
+}
+
+.walk-roles[data-open] > .walk-roles__all:not([data-leaves]),
+.walk-roles:not([data-open]) > .walk-roles__one:not([data-leaves]) {
+  display: none;
+}
+
+.walk-roles > [data-leaves] {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+/* Without script every role follows the list, in full, and a row leads down to its own */
+@media (scripting: none) {
+  .walk-roles:not([data-open]) > .walk-roles__one:not([data-leaves]) {
+    display: block;
+    margin-top: var(--section-head-gap);
+  }
+}

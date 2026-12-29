@@ -1,0 +1,117 @@
+/* The page's opening (WalkHero.jsx) */
+.walk-hero {
+  --hero-high: min(100svh, 860px, 76vw);
+  /* The photograph begins behind the words, and is whole once they have ended */
+  --hero-frame: 0 70%;
+  --hero-from: 12%;
+  --hero-whole: calc(var(--walk-edge) + min(37.5rem, 55vw));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: var(--hero-high);
+  padding-block: calc(var(--nav-h) + var(--section-flow-gap)) var(--section-head-gap);
+  color: var(--ink);
+}
+
+.walk-hero__scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 var(--hero-from);
+  /* It thins out as mist does, slowly at both ends: towards the words, up to the sky the header stands in, and at the ground.
+     (--in: from its edge to where it is whole) */
+  --in: calc(var(--hero-whole) - var(--hero-from));
+  mask-image:
+    linear-gradient(90deg, transparent, rgb(0 0 0 / 0.03) calc(var(--in) * 0.12), rgb(0 0 0 / 0.1) calc(var(--in) * 0.3), rgb(0 0 0 / 0.22) calc(var(--in) * 0.46), rgb(0 0 0 / 0.42) calc(var(--in) * 0.62), rgb(0 0 0 / 0.68) calc(var(--in) * 0.76), rgb(0 0 0 / 0.9) calc(var(--in) * 0.9), #000 var(--in)),
+    linear-gradient(transparent 4%, rgb(0 0 0 / 0.08) 9%, rgb(0 0 0 / 0.3) 15%, rgb(0 0 0 / 0.62) 22%, rgb(0 0 0 / 0.9) 29%, #000 34%),
+    linear-gradient(0deg, transparent, rgb(0 0 0 / 0.08) 4%, rgb(0 0 0 / 0.3) 9%, rgb(0 0 0 / 0.62) 14%, rgb(0 0 0 / 0.9) 20%, #000 24%);
+}
+
+/* ---------- The mist ----------
+   A sheet of paper over the photograph, two and a half times as high, whose lower part is thin: it rises, and the ground comes out first.
+   The second has soft heaps in it and goes a little later, so that no straight line is seen to rise */
+.walk-hero__mist {
+  --mist-takes: 1.6s;
+  position: absolute;
+  z-index: 1;
+  inset: auto -30% -90%;
+  height: 250%;
+  background: linear-gradient(to top, transparent, color-mix(in srgb, var(--paper) 14%, transparent) 9%, color-mix(in srgb, var(--paper) 46%, transparent) 20%, color-mix(in srgb, var(--paper) 82%, transparent) 30%, var(--paper) 38%);
+  pointer-events: none;
+}
+
+.walk-hero__mist--last {
+  background:
+    radial-gradient(34% 12% at 24% 74%, var(--paper), transparent),
+    radial-gradient(30% 10% at 52% 78%, var(--paper), transparent),
+    radial-gradient(36% 13% at 80% 72%, var(--paper), transparent),
+    linear-gradient(to top, transparent 24%, color-mix(in srgb, var(--paper) 60%, transparent) 40%, var(--paper) 52%);
+}
+
+.walk-hero[data-lifts] .walk-hero__mist {
+  transform: translateY(calc(-64% * var(--motion)));
+  opacity: 0;
+  transition:
+    transform var(--mist-takes) var(--ease-calm),
+    opacity calc(var(--mist-takes) * 0.6) var(--ease-tone) calc(var(--mist-takes) * 0.4 * var(--motion));
+}
+
+.walk-hero[data-lifts] .walk-hero__mist--last {
+  transform: translate(calc(5% * var(--motion)), calc(-60% * var(--motion)));
+  transition-duration: calc(var(--mist-takes) * 1.12), calc(var(--mist-takes) * 0.7);
+}
+
+@media (scripting: none) {
+  .walk-hero__mist {
+    display: none;
+  }
+}
+
+/* ---------- The words ---------- */
+.walk-hero__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.walk-hero__title {
+  max-width: 6.6em;
+}
+
+.walk-hero__line {
+  max-width: min(21em, 40vw);
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.walk-hero__cta {
+  margin-top: var(--section-item-gap);
+}
+
+/* One column: the words, then the photograph from edge to edge, which begins to dawn behind the button already */
+@media (width < 821px) {
+  .walk-hero {
+    --hero-frame: 56% 100%;
+    display: block;
+    min-height: 0;
+    padding-block: calc(var(--nav-h) + var(--section-item-gap)) 0;
+  }
+
+  .walk-hero__line {
+    max-width: 24em;
+  }
+
+  .walk-hero__container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .walk-hero__scene {
+    position: relative;
+    inset: auto;
+    height: min(120vw, 640px);
+    margin-top: -40px;
+    mask-image:
+      linear-gradient(transparent, rgb(0 0 0 / 0.06) 7%, rgb(0 0 0 / 0.24) 15%, rgb(0 0 0 / 0.55) 24%, rgb(0 0 0 / 0.86) 33%, #000 40%),
+      linear-gradient(0deg, transparent, rgb(0 0 0 / 0.08) 3%, rgb(0 0 0 / 0.3) 7%, rgb(0 0 0 / 0.62) 11%, rgb(0 0 0 / 0.9) 16%, #000 20%);
+  }
+}

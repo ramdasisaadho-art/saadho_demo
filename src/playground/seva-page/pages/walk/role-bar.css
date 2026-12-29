@@ -1,0 +1,42 @@
+/* Over a role that is read (RoleBar.jsx) */
+.walk-role-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.walk-role-bar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease);
+}
+
+.walk-role-bar__back > svg {
+  transform: scaleX(-1);
+}
+
+.walk-role-bar__steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* The arrow's edge on the page's, not its button's */
+  margin-right: -12px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .walk-role-bar__back:hover {
+    color: var(--clay-700);
+  }
+}
+
+@media (scripting: none) {
+  .walk-role-bar {
+    display: none;
+  }
+}

@@ -1,0 +1,46 @@
+/* The departments (RoleFilter.jsx) */
+.walk-role-filter {
+  /* (stroked-word.css) */
+  --word-gap: 24px;
+  position: relative;
+  display: flex;
+  justify-content: safe center;
+  margin: var(--section-flow-gap) calc(-1 * var(--walk-edge)) 0;
+  padding-inline: calc(var(--walk-edge) - var(--word-gap) / 2);
+  overflow-x: auto;
+  color: var(--ink-2);
+}
+
+.walk-role-filter__word {
+  position: relative;
+  min-height: var(--tap);
+  padding-inline: calc(var(--word-gap) / 2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+/* Its box is cut off at its edges, as every box that slides: the keyboard's ring lies within */
+.walk-role-filter__word:focus-visible {
+  outline-offset: -4px;
+}
+
+.walk-role-filter__count {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-on > .walk-role-filter__word {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .walk-role-filter__word:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (scripting: none) {
+  .walk-role-filter {
+    display: none;
+  }
+}

@@ -1,0 +1,54 @@
+/* Seva is sadhana (WalkSadhana.jsx) */
+.walk-sadhana {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.walk-sadhana__head {
+  margin-bottom: var(--section-flow-gap);
+}
+
+.walk-sadhana__text {
+  color: var(--section-ink-2);
+}
+
+/* Gurudev's words, in the voice of what is spoken. A little larger, for the serif's letters are lower */
+.walk-sadhana__said {
+  color: var(--section-accent);
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: var(--type-highlight-size);
+  line-height: 1;
+  /* The last of its letters leans into the room after it */
+  margin-right: 0.15em;
+}
+
+.walk-sadhana__plate {
+  width: 80vw;
+  margin-right: calc(-1 * var(--walk-edge));
+  justify-self: end;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+  background: var(--paper-3);
+}
+
+@media (width >= 821px) {
+  .walk-sadhana {
+    /* The photograph has 900 px: no wider than it bears */
+    --wide: min(43vw, 720px);
+    grid-template-columns: minmax(0, 1fr) calc(var(--wide) - var(--walk-edge));
+    gap: clamp(48px, 7vw, 96px);
+    align-items: center;
+  }
+
+  .walk-sadhana__plate {
+    grid-area: 1 / 2;
+    width: var(--wide);
+  }
+
+  .walk-sadhana__words {
+    grid-area: 1 / 1;
+    max-width: var(--measure);
+  }
+}
