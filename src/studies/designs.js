@@ -21,9 +21,9 @@ import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouche
 import { BetweenDryAlternating } from './article/BetweenAlternating.jsx';
 import { BetweenPair } from './article/BetweenPair.jsx';
 import { BetweenRound } from './article/BetweenRound.jsx';
-import { PetalEnd } from './article/folio/FolioEnd.jsx';
+import { PetalEnd } from './article/folio/PetalEnd.jsx';
 import { QuoteFolio, QuotePetal } from './article/folio/QuoteFolio.jsx';
-import { StartPetal } from './article/folio/StartFolio.jsx';
+import { StartPetal } from './article/folio/StartPetal.jsx';
 import { QuoteMist, QuoteIndigo } from './article/paint/QuotePainting.jsx';
 import { TitleMarks } from './article/marked/TitleMarks.jsx';
 import { Underlined } from './article/underline/Underlined.jsx';

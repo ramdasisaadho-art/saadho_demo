@@ -1,4 +1,4 @@
-/* What both heads have is with the one the site has: components/articles/look/head-folio.css */
+/* What it shares with Folio’s head is with the one the site has: components/articles/look/head-folio.css */
 
 /* Petal. The same hand as the navigation lotus, above the subject. The low
    arch leaves the top of a portrait intact and its foot returns to the paper. */
@@ -20,6 +20,6 @@
 [data-article-head='petal'] .article-head__photo {
   width: var(--photo-w);
   margin: var(--section-item-gap) 0 calc(-1 * var(--section-flow-gap));
-  border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+  border-radius: 50% 50% 0 0 / 7% 7% 0 0;
   mask-image: linear-gradient(var(--ink) 66%, color-mix(in srgb, var(--ink) 88%, transparent) 76%, transparent 99%);
 }

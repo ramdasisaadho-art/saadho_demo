@@ -1,5 +1,8 @@
-/* The light fades into the paper before reaching the edges of the page. */
+/* The light fades into the paper before reaching the edges of the page, and
+   begins below what stands over it. */
 .colophon--petal {
+  --glow: 44px;
+  margin-top: calc(var(--section-head-gap) + var(--glow));
   justify-items: center;
   row-gap: var(--section-flow-gap);
   text-align: center;
@@ -13,7 +16,7 @@
   --bar-icon-w: 60px;
   --sunlight: color-mix(in srgb, var(--pigment-gold) 21%, transparent);
   color: var(--clay-500);
-  border-image: radial-gradient(ellipse closest-side, var(--sunlight), transparent) fill 0 / 0 / 44px min(30vw, 150px);
+  border-image: radial-gradient(ellipse closest-side, var(--sunlight), transparent) fill 0 / 0 / var(--glow) min(30vw, 150px);
 }
 
 .colophon__sun {

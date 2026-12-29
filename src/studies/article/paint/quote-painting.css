@@ -1,43 +1,67 @@
 /* What all of them have is with the one the site has: components/articles/look/quote-painting.css */
 
-/* Morning mist. The glow is behind the peaks, with a space for the
-   attribution above it. Both sides disappear into the page. */
+/* Morning mist. Under the words there is a little sky, where the sun comes
+   up; the peaks stand below it. Both sides disappear into the page. */
 .quote-painting--mist {
   --ridge: clamp(82px, 14vw, 142px);
-  padding-block: 66px var(--ridge);
+  --sun: clamp(30px, 5vw, 50px);
+  --sky: calc(var(--sun) + var(--section-title-gap));
+  padding-block: 66px calc(var(--sky) + var(--ridge));
   color: var(--ink);
+}
+
+/* No single word is left on the last line, above the sun */
+.quote-painting--mist > .painted__says,
+.quote-painting--mist > .painted__says p {
+  text-wrap: pretty;
 }
 
 .quote-painting__dawn {
   position: absolute;
+  z-index: -1;
   pointer-events: none;
   inset: auto calc(-1 * var(--bleed)) 0;
-  height: var(--ridge);
-  background: radial-gradient(ellipse 49% 60% at 50% 53%, var(--valley-late), transparent);
+  height: calc(var(--sky) + var(--ridge));
+  background: radial-gradient(ellipse 49% 50% at 50% 50%, var(--valley-late), transparent);
 }
 
+/* Two thirds of it stand over the ridge */
 .quote-painting__sun {
   position: absolute;
-  width: clamp(28px, 5vw, 52px);
+  width: var(--sun);
   left: 50%;
-  top: 34%;
+  top: calc(var(--sky) + .02 * var(--ridge));
   translate: -50% -50%;
-  color: var(--pigment-ember);
+  color: color-mix(in srgb, var(--pigment-ember) 62%, var(--pigment-gold));
   filter: drop-shadow(0 0 16px var(--pigment-gold));
 }
 
 .quote-painting__dawn::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: var(--sky) 0 0;
   background: url('../../../../assets/paintings/valley/day-peaks.avif') center / auto 100% no-repeat;
   mask-image: radial-gradient(ellipse 50% 50%, var(--ink) 44%, transparent 100%);
+}
+
+/* It rises once one has come to the words */
+.painted:not(.painted--said) > .quote-painting__dawn > .quote-painting__sun {
+  opacity: 0;
+  translate: -50% calc(-50% + var(--motion) * .8 * var(--sun));
+}
+
+.painted.is-here > .quote-painting__dawn > .quote-painting__sun {
+  opacity: 1;
+  translate: -50% -50%;
+  transition: translate calc(2 * var(--dur-settle)) var(--ease-calm) var(--dur-fold), opacity var(--dur-settle) var(--ease-tone) var(--dur-fold);
 }
 
 /* Evening blue. Keep all the white type within the wet part of the brush. */
 .quote-painting--indigo {
   --says-at: var(--dur-fold);
-  padding: 94px clamp(26px, 4vw, 44px) 68px;
+  --side: clamp(26px, 4vw, 44px);
+  /* Where the brush can't reach far into the margin, the words end before its hairs part */
+  padding: 94px max(var(--side), min(11%, 72px - var(--bleed))) 72px var(--side);
   color: var(--on-dark);
 }
 
