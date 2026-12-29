@@ -2,7 +2,7 @@ import { Ink } from '#components/ink/Ink.jsx';
 import { Painted } from '#components/articles/ink/Painted.jsx';
 import './quote-night.css';
 
-const sweep = (width, height) => ({
+export const sweep = (width, height) => ({
   line: (s) => [width * s, height * (0.5 + 0.018 * Math.sin(s * 5 + 0.6))],
   length: width,
   breadth: (s) => height * (0.92 - 0.05 * s + 0.03 * Math.sin(s * 11)),

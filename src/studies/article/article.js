@@ -21,17 +21,17 @@ const DRAWN = {
   between: { room: { Between: nothing }, dry: { Between: BetweenDry } },
 };
 
-// Until a list treatment is picked, the site's lists follow the typography.
-const lists = { bullets: 'plain', numbers: 'plain' };
-export const PLAIN = { ...SITE_PLAIN, ...lists };
-export const SHEETED = [...SITE_SHEETS, ...Object.keys(lists)];
+// In the page's own design the text sets the look of these smaller parts.
+const inlineParts = { terms: 'plain', bullets: 'plain', numbers: 'plain' };
+export const PLAIN = { ...SITE_PLAIN, ...inlineParts };
+export const SHEETED = [...SITE_SHEETS, ...Object.keys(inlineParts)];
 
-/** The parts of an article's page that can be exchanged, including the study's list markers. */
+/** The parts of an article that can be exchanged, including those only in the study. */
 export const article = {
   name: 'Article',
   parts: {
     ...Object.fromEntries(PARTS.map((part) => [part, Object.fromEntries(designsOf(part).map((name) => [name, DRAWN[part]?.[name] ?? {}]))])),
-    ...Object.fromEntries(Object.entries(lists).map(([part, name]) => [part, { [name]: {} }])),
+    ...Object.fromEntries(Object.entries(inlineParts).map(([part, name]) => [part, { [name]: {} }])),
   },
 };
 

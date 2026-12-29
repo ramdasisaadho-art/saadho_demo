@@ -82,6 +82,7 @@ export const PARTS = {
       bullets: { name: 'Bullet points', about: 'The mark beside each item in a list.' },
       numbers: { name: 'Numbered lists', about: 'The figures beside a sequence of steps or names.' },
       quote: { name: 'Quotations' },
+      terms: { name: 'Words in single quotes', about: 'Short words and phrases in single quotation marks, in the text and in large quotations.' },
       bold: { name: 'Bold words' },
       underline: { name: 'Underline', about: 'Under words the text has in slanted letters, and under links. Many articles have none.' },
     },

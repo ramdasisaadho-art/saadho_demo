@@ -25,6 +25,7 @@ import { BetweenWash } from './article/BetweenWash.jsx';
 import { FolioEnd, PetalEnd } from './article/folio/FolioEnd.jsx';
 import { QuoteFolio, QuotePetal } from './article/folio/QuoteFolio.jsx';
 import { StartFolio, StartPetal } from './article/folio/StartFolio.jsx';
+import { QuoteMist, QuoteSaffron, QuoteIndigo } from './article/paint/QuotePainting.jsx';
 import { TitleMarks } from './article/marked/TitleMarks.jsx';
 import { BoldLined, Underlined } from './article/underline/Underlined.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
@@ -332,6 +333,12 @@ export const STUDIES = {
       folio: { Quote: QuoteFolio },
       // The words centred below a pair of clay quotation marks between two gold strokes
       petal: { Quote: QuotePetal },
+      // A sun in watercolour rises over the mountains below the words
+      mist: { Quote: QuoteMist },
+      // An ochre stroke drawn from left to right, with the clay quotation marks in the margin
+      saffron: { Quote: QuoteSaffron },
+      // The words in cream on indigo, with touches of gold at the edges of the brush
+      indigo: { Quote: QuoteIndigo },
       // One solid white stroke, as the character for “one” is written: heavy at both ends, slender between them
       waist: { Quote: QuoteWaist },
       // One solid white stroke that begins as thin as the brush’s tip, swells under the words and leaves in a sharp, lifted point
@@ -362,6 +369,14 @@ export const STUDIES = {
       clay: { Quote: QuoteClay },
       // It begins in the margin and goes over the text’s edge: large, in clay, with nothing drawn
       margin: { Quote: QuoteMargin },
+    },
+    terms: {
+      // Clay letters between two ochre marks
+      clay: {},
+      // A little saffron under the word, as if still wet
+      honey: {},
+      // The word in deep violet between clay marks
+      violet: {},
     },
     // What is leant on in the running text: { Bold }
     bold: {

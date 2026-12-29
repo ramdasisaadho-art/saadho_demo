@@ -14,6 +14,24 @@
 const READY_SETS = {
   '/articles/': [
     {
+      name: 'mist',
+      title: 'Morning mist',
+      about: 'A mountain watercolour under each quotation. Short quoted phrases in clay, bold words underlined with the brush and a lotus at the end.',
+      asks: 'head=petal&start=petal&quote=mist&terms=clay&bold=brush-line&underline=none&bullets=folio&numbers=folio&end=petal&letters=serif&headings=centred&between=mountains',
+    },
+    {
+      name: 'saffron',
+      title: 'Saffron',
+      about: 'A broad ochre brush behind the quotations, a touch of the same colour under quoted words and a fine clay line under bold words.',
+      asks: 'head=folio&start=folio&quote=saffron&terms=honey&bold=brush-line&underline=none&bullets=folio&numbers=folio&end=folio&letters=serif&headings=line&between=wash',
+    },
+    {
+      name: 'indigo',
+      title: 'Indigo',
+      about: 'Quotations in cream on a sweep of evening blue. A quieter violet for short quoted phrases and brush lines under bold words.',
+      asks: 'head=petal&start=folio&quote=indigo&terms=violet&bold=brush-line&underline=none&bullets=petal&numbers=folio&end=petal&letters=serif&headings=centred&between=moon',
+    },
+    {
       name: 'folio',
       title: 'Folio',
       about: 'A book opening with a portrait beside the title. Small leaves, gold under the figures and a clay seal by the last words.',

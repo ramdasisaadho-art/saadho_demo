@@ -1,0 +1,122 @@
+/* Let the picture reach into a wide margin, keeping room for headings
+   that have already taken one side. Give the words the whole phone. */
+.quote-painting {
+  --quotation-side: center;
+  --says-at: var(--dur-quick);
+  --bleed: clamp(12px, 9vw - 34px, 84px);
+  margin-inline: clamp(-56px, calc((100% - 100vw + var(--aside, 0px)) / 2 + var(--gutter)), 0px);
+  text-align: center;
+}
+
+.quote-painting > .quote-painting__mark {
+  position: absolute;
+  margin: 0;
+  top: 0;
+  scale: .72;
+}
+
+.quote-painting > figcaption {
+  color: var(--clay-600);
+}
+
+/* Morning mist. The glow is behind the peaks, with a space for the
+   attribution above it. Both sides disappear into the page. */
+.quote-painting--mist {
+  --ridge: clamp(82px, 14vw, 142px);
+  padding-block: 66px var(--ridge);
+  color: var(--ink);
+}
+
+.quote-painting__dawn {
+  position: absolute;
+  pointer-events: none;
+  inset: auto calc(-1 * var(--bleed)) 0;
+  height: var(--ridge);
+  background: radial-gradient(ellipse 49% 60% at 50% 53%, var(--valley-late), transparent);
+}
+
+.quote-painting__sun {
+  position: absolute;
+  width: clamp(28px, 5vw, 52px);
+  left: 50%;
+  top: 34%;
+  translate: -50% -50%;
+  color: var(--pigment-ember);
+  filter: drop-shadow(0 0 16px var(--pigment-gold));
+}
+
+.quote-painting__dawn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../../../../assets/paintings/valley/day-peaks.avif') center / auto 100% no-repeat;
+  mask-image: radial-gradient(ellipse 50% 50%, var(--ink) 44%, transparent 100%);
+}
+
+/* Saffron. The first pair of brush marks sits just above the stroke. */
+.quote-painting--saffron {
+  --quotation-side: start;
+  text-align: start;
+  padding: 68px clamp(16px, 4vw, 56px) 62px clamp(10px, 3vw, 32px);
+}
+
+.quote-painting--saffron > .quote-painting__mark {
+  margin-inline-start: -12px;
+  scale: .92;
+}
+
+.quote-painting__ochre {
+  --ink-body: .17;
+  --ink-wet: .12;
+  --ink-gold-light: .32;
+  --ink-takes: var(--dur-settle);
+  color: var(--pigment-gold);
+  inset: 0 calc(-1 * var(--bleed)) 0 calc(-.78 * var(--bleed));
+}
+
+.quote-painting__tail {
+  --ink-body: .38;
+  --ink-wet: .15;
+  --ink-takes: var(--dur-bloom);
+  --ink-at: var(--dur-release);
+  color: var(--clay-500);
+  inset: auto 34% 24px 5%;
+  height: 12px;
+}
+
+/* Evening blue. Keep all the white type within the wet part of the brush. */
+.quote-painting--indigo {
+  --says-at: var(--dur-fold);
+  padding: 94px clamp(26px, 4vw, 44px) 68px;
+  color: var(--on-dark);
+}
+
+.quote-painting--indigo > figcaption {
+  color: var(--pigment-ash);
+}
+
+.quote-painting__moon {
+  position: absolute;
+  top: 42px;
+  --ochre: var(--pigment-gold);
+  --ink-3: var(--pigment-ash);
+}
+
+.quote-painting__blue {
+  --ink-body: .99;
+  --ink-wet: .95;
+  --ink-gold-light: .7;
+  --ink-thin: color-mix(in srgb, var(--valley-violet) 32%, transparent);
+  --ink-takes: var(--dur-bloom);
+  color: color-mix(in srgb, var(--valley-night) 72%, var(--valley-violet));
+  inset: 0 calc(-1 * var(--bleed)) 0 max(-40px, -.8 * var(--bleed));
+}
+
+.quote-painting__edge {
+  --ink-body: .58;
+  --ink-wet: .28;
+  --ink-takes: var(--dur-settle);
+  color: var(--pigment-gold);
+  inset: 12px 59% auto 4%;
+  height: 9px;
+}
