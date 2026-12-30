@@ -1,0 +1,155 @@
+/* The words of the first screen (EaseLeavesFirst.jsx) */
+.ease-leaves-first {
+  position: relative;
+  z-index: 3;
+  grid-area: 1 / 1;
+  height: var(--high);
+  color: var(--on-dark);
+  pointer-events: none;
+}
+
+/* On one line at the foot, over the names: the page's name at the left, the button at the right; the way on under it, beside the names */
+.ease-leaves-first__words {
+  position: absolute;
+  inset: 0;
+  height: var(--high);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: end;
+  align-items: end;
+  padding-inline: var(--margin-first);
+  padding-bottom: calc(var(--names-foot) + var(--names-h) + clamp(24px, 4svh, 40px));
+}
+
+.ease-leaves-first__words:not([inert]) :is(a, button) {
+  pointer-events: auto;
+}
+
+.ease-leaves-first__title {
+  --type-display-size: clamp(3.5rem, min(6.4vw, 10.4svh), 6rem);
+  --type-display-lh: 1.05;
+  margin-left: -0.04em;
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) both;
+}
+
+.ease-leaves-first__second {
+  margin-top: 10px;
+  color: var(--pigment-gold);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.3s both;
+}
+
+.ease-leaves-first__call {
+  display: grid;
+  justify-items: end;
+  gap: var(--section-eyebrow-gap);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.55s both;
+}
+
+.ease-leaves-first__note {
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+}
+
+.ease-leaves-first__onward {
+  position: absolute;
+  right: calc(var(--margin-first) - 10px);
+  bottom: calc(var(--names-foot) + 6px);
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) 1.5s both;
+}
+
+/* Narrow: on the last leaf, in its shade, over the phone's bar */
+@media (width < 1000px) {
+  .ease-leaves-first__words {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-bottom: calc(var(--bar) + 10px);
+  }
+
+  .ease-leaves-first__name {
+    grid-column: 1 / -1;
+  }
+
+  /* (the last name belongs to its leaf, not to the title: a hair of gold between them, as over the names of a wide window) */
+  .ease-leaves-first__name::before {
+    content: '';
+    display: block;
+    height: 0.5px;
+    margin-bottom: 16px;
+    background: color-mix(in srgb, var(--pigment-gold) 46%, transparent);
+  }
+
+  .ease-leaves-first__title {
+    --type-display-size: min((100cqw - 2 * var(--gutter)) / 8.1, 4rem);
+    white-space: nowrap;
+  }
+
+  .ease-leaves-first__second {
+    margin-top: 2px;
+  }
+
+  .ease-leaves-first__call {
+    justify-items: start;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .ease-leaves-first__onward {
+    position: static;
+    align-self: start;
+    margin: 18px -14px 0 0;
+  }
+}
+
+/* ---------- On the stage ----------
+   They go up and away with the page, and by their light, before the leaves have left the place where they are. The dark ends for the header with them */
+@media (scripting: enabled) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (width < 1000px) and (height >= 600px) {
+  .ease-leaves-first {
+    align-self: start;
+    height: calc(0.7 * var(--in));
+  }
+
+  .ease-leaves-first__words {
+    transition:
+      opacity var(--dur-slow) var(--ease-tone),
+      visibility 0s var(--dur-slow);
+  }
+
+  [data-in] .ease-leaves-first__words {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ease-leaves-first__words,
+      [data-in] .ease-leaves-first__words {
+        opacity: 1;
+        visibility: visible;
+        transition: none;
+        animation: ease-leaves-words-go linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 13svh;
+      }
+    }
+
+    /* Reduced motion: they stay where they are, as the leaves do, until all of it changes by its light */
+    @media (prefers-reduced-motion: reduce) {
+      .ease-leaves-first__words {
+        animation: ease-leaves-words-stay linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 calc(0.5 * var(--in));
+      }
+    }
+  }
+}
+
+@keyframes ease-leaves-words-go {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes ease-leaves-words-stay {
+  to {
+    translate: 0 calc(0.5 * var(--in));
+  }
+}

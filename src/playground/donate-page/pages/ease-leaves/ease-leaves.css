@@ -1,0 +1,133 @@
+/*
+  The top of the Donate page (EaseLeaves.jsx): how it is laid out, and what goes along with the scrolling.
+
+  First, for any window and with no script: the first screen, the causes one under the other, and what follows. Then, where the window has the room for it, the
+  stage: the screen stays in the window (ease-leaves-screen.css), and the way down past it is laid out in stretches (--in, --step, --opening).
+*/
+.ease-leaves {
+  /* The first screen's height; the page's margin at each side, and the column between */
+  --high: max(100svh, 600px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --column: calc(100cqw - 2 * var(--margin));
+  /* (on the first screen, which goes from edge to edge, never more than a part of a leaf) */
+  --margin-first: max(var(--gutter), min(var(--margin), 100cqw / var(--n) / 3));
+
+  /* The screen beside the words: where it stands in the window, and how large */
+  --screen-w: calc(0.65 * var(--column));
+  --screen-h: min(100svh - var(--nav-h) - 52px, 1.12 * var(--screen-w));
+  --screen-x: calc(var(--margin) + var(--column) - var(--screen-w));
+  --screen-y: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--screen-h)) / 2);
+
+  /* Along the row its leaves stand in: one of the first screen, an open one, a narrow one, and one of all side by side */
+  --row: var(--screen-w);
+  --first: calc(100cqw / var(--n));
+  --narrow: clamp(50px, 4.1cqw, 60px);
+  --open: calc(var(--row) - (var(--n) - 1) * var(--narrow));
+  --beside: calc(var(--row) / var(--n));
+
+  /* The names at the foot of the first screen */
+  --names-foot: clamp(20px, 3.8svh, 36px);
+  --names-h: 78px;
+
+  /* The way down: as the leaves draw together (they have, a little before its end), for each cause, as the screen opens */
+  --in: 44svh;
+  --drawn: calc(0.84 * var(--in));
+  --step: 46svh;
+  --opening: 54svh;
+  --opens-at: calc(var(--in) + var(--n) * var(--step));
+
+  /* How a leaf slides, and what goes with it */
+  --slides: var(--dur-bloom) var(--ease-calm);
+  container-type: inline-size;
+}
+
+/* Narrow: the leaves lie one over the other, over the words */
+@media (width < 1000px) {
+  .ease-leaves {
+    --high: max(100svh, 600px);
+    /* What the words need at the foot of the first screen, and under the screen; and the phone's bar, which isn't in the playground */
+    --bar: max(var(--tabbar-room-top, 0px), var(--tabbar-h) + 14px);
+    --first-words: 212px;
+    --words: 252px;
+    --screen-w: var(--column);
+    --screen-x: var(--margin);
+    --screen-y: calc(var(--nav-h) + 6px);
+    --screen-h: min(100svh - var(--screen-y) - var(--words) - var(--bar), 1.2 * var(--screen-w));
+    --row: var(--screen-h);
+    --first: calc((var(--high) - var(--first-words) - var(--bar)) / var(--n));
+    --narrow: var(--tap);
+  }
+}
+
+@media (width < 380px) {
+  .ease-leaves {
+    --words: 294px;
+  }
+}
+
+@media (600px <= width < 1000px) {
+  .ease-leaves {
+    --words: 214px;
+  }
+}
+
+.ease-leaves__whole {
+  position: relative;
+  display: grid;
+  grid-template: auto auto / minmax(0, 1fr);
+}
+
+.ease-leaves__way {
+  display: none;
+}
+
+.ease-leaves__sanskrit {
+  padding: var(--section-y) var(--margin) calc(1.4 * var(--section-y));
+  color: var(--clay-600);
+  text-align: center;
+}
+
+/* ---------- The stage ---------- (as STAGED, EaseLeaves.jsx) */
+@media (scripting: enabled) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (width < 1000px) and (height >= 600px) {
+  .ease-leaves__whole {
+    grid-template: auto / minmax(0, 1fr);
+  }
+
+  .ease-leaves__whole > * {
+    grid-area: 1 / 1;
+  }
+
+  .ease-leaves__way {
+    display: block;
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+
+  .ease-leaves__stretch {
+    position: absolute;
+    top: calc(var(--in) + var(--i) * var(--step));
+    width: 1px;
+    height: var(--step);
+  }
+
+  .ease-leaves__stretch:first-child {
+    top: 0;
+    height: calc(var(--in) / 2);
+  }
+
+  .ease-leaves__stretch:nth-child(2) {
+    top: calc(var(--in) / 2);
+    height: calc(var(--in) / 2 + var(--step));
+  }
+
+  .ease-leaves__stretch:nth-last-child(2) {
+    height: var(--opening);
+  }
+
+  .ease-leaves__stretch:last-child {
+    top: calc(var(--opens-at) + var(--opening));
+    bottom: 0;
+    height: auto;
+  }
+}

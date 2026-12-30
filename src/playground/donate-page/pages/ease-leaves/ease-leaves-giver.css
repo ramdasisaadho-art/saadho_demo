@@ -1,0 +1,171 @@
+/* What giving does in the one who gives (EaseLeavesGiver.jsx). First, for any window: the picture, and the thoughts beside it, or under it */
+.ease-leaves-giver {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--screen-w);
+  padding: var(--section-y) var(--margin) 0;
+  outline: none;
+}
+
+.ease-leaves-giver__photo {
+  position: sticky;
+  top: var(--screen-y);
+  grid-area: 1 / 2 / 4 / 3;
+  height: var(--screen-h);
+  border-radius: var(--r-md);
+  object-position: 46% 62%;
+}
+
+.ease-leaves-thought {
+  grid-column: 1;
+  display: grid;
+  align-content: center;
+  min-height: 62svh;
+  padding-right: clamp(36px, 4.4cqw, 60px);
+}
+
+.ease-leaves-giver__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.ease-leaves-giver__title {
+  text-wrap: balance;
+}
+
+.ease-leaves-giver__quote {
+  --quote-name: var(--clay-600);
+  margin-top: var(--section-head-gap);
+  color: var(--ink-2);
+}
+
+.ease-leaves-giver__intro {
+  --type-statement-l-size: clamp(1.5rem, 1.5rem + 10 * var(--type-grow), 2.125rem);
+  --type-statement-l-lh: 1.36;
+  text-wrap: pretty;
+}
+
+@media (width < 1000px) {
+  .ease-leaves-giver {
+    display: block;
+  }
+
+  .ease-leaves-giver__photo {
+    position: static;
+    height: auto;
+    aspect-ratio: 1.1;
+  }
+
+  .ease-leaves-thought {
+    display: block;
+    align-content: normal;
+    min-height: 0;
+    padding: var(--section-head-gap) 0 0;
+  }
+
+  .ease-leaves-giver__quote {
+    margin-top: var(--section-item-gap);
+  }
+}
+
+/* ---------- On the stage: the picture is there already (ease-leaves-screen.css) ---------- */
+@media (scripting: enabled) and (width >= 1000px) and (height >= 540px) {
+  .ease-leaves-giver {
+    display: block;
+    width: calc(var(--screen-x) - clamp(36px, 4.4cqw, 60px));
+    /* The title stands right under its label, which was the way on until now (ease-leaves-causes.css) */
+    margin-top: calc(-1 * (100svh - var(--screen-y) - var(--screen-h)) + var(--section-eyebrow-gap));
+    padding: 0 0 0 var(--margin);
+  }
+
+  .ease-leaves-giver__photo {
+    display: none;
+  }
+
+  .ease-leaves-giver__eyebrow {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .ease-leaves-thought {
+    padding: 0;
+  }
+
+  .ease-leaves-thought:first-of-type {
+    align-content: start;
+    min-height: 64svh;
+  }
+
+  /* They stand still beside the picture for a while, so that one can go through them, and the two leave together */
+  .ease-leaves-thought--gifts {
+    align-content: start;
+    min-height: calc(var(--screen-h) + 34svh);
+    margin-bottom: calc(100svh - var(--screen-y) - var(--screen-h));
+  }
+
+  .ease-leaves-thought--gifts > .ease-leaves-gifts {
+    position: sticky;
+    top: var(--screen-y);
+    display: grid;
+    align-content: center;
+    min-height: var(--screen-h);
+  }
+}
+
+@media (scripting: enabled) and (width < 1000px) and (height >= 600px) {
+  .ease-leaves-giver {
+    --under: calc(var(--screen-y) + var(--screen-h) + 24px);
+    --room: calc(100svh - var(--under));
+    padding-top: 0;
+  }
+
+  .ease-leaves-giver__photo {
+    display: none;
+  }
+
+  .ease-leaves-thought {
+    padding-top: 0;
+  }
+}
+
+/* One thought at a time: each comes by its light, and is gone before it leaves the window, or goes behind the picture */
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (width >= 1000px) and (height >= 540px) {
+    .ease-leaves-thought > div {
+      animation: ease-leaves-comes linear both, ease-leaves-goes linear forwards;
+      animation-timeline: view(block var(--nav-h) 0px);
+      animation-range: entry 5% entry 90%, exit -50px exit 120px;
+    }
+
+    .ease-leaves-thought:first-of-type > div {
+      animation-name: none, ease-leaves-goes;
+    }
+
+    .ease-leaves-thought--gifts > div {
+      animation-name: ease-leaves-comes;
+    }
+
+    .ease-leaves-thought:has(:focus-visible) > div {
+      animation-name: none;
+    }
+  }
+
+  @media (scripting: enabled) and (width < 1000px) and (height >= 600px) {
+    /* Each of the first two comes to rest right under the picture, and goes by its light where it stands, before the next one comes: none goes behind it */
+    .ease-leaves-thought:not(.ease-leaves-thought--gifts) {
+      view-timeline: --ease-leaves-thought block;
+      view-timeline-inset: var(--under) 0px;
+      min-height: calc(var(--room) + 280px);
+    }
+
+    .ease-leaves-thought:not(.ease-leaves-thought--gifts) > div {
+      position: sticky;
+      top: var(--under);
+      animation: ease-leaves-comes linear both, ease-leaves-goes linear forwards;
+      animation-timeline: --ease-leaves-thought;
+      animation-range: entry 0px entry 200px, cover calc(100% - var(--room) - 60px) cover calc(100% - var(--room) + 50px);
+    }
+  }
+}
