@@ -1,0 +1,26 @@
+/* Figures that turn over (HandsFigure.jsx) */
+.hands-figure {
+  display: flex;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.hands-figure__place {
+  height: 1lh;
+  overflow: clip;
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+.hands-figure__wheel {
+  display: grid;
+  transform: translateY(calc(-1lh * var(--digit)));
+  transition:
+    transform calc(var(--dur-bloom) * var(--motion)) var(--ease) calc(28ms * var(--place) * var(--motion)),
+    opacity var(--dur) var(--ease-tone);
+}
+
+@starting-style {
+  .hands-figure__wheel {
+    opacity: 0;
+    transform: translateY(calc(-1lh * var(--digit) + 1lh * var(--motion)));
+  }
+}

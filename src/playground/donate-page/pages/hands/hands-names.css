@@ -1,0 +1,41 @@
+/* The names of what one can give to (HandsNames.jsx) */
+.hands-names {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hands-names__one {
+  min-height: var(--tap);
+  padding: 4px 0 9px;
+  color: var(--ink-3);
+  text-align: left;
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.hands-names__one.is-on {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .hands-names__one:hover {
+    color: var(--ink);
+  }
+}
+
+.hands-names__mark {
+  position: absolute;
+  left: 0;
+  top: -7px;
+  width: 100px;
+  height: 5px;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.hands-names--goes > .hands-names__mark {
+  transition: transform calc(var(--dur-bloom) * var(--motion)) var(--ease);
+}

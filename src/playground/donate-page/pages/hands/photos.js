@@ -42,4 +42,9 @@ export const WORLDS = {
   winter: { photo: photo('seva-moment-8520'), comes: [0.735, 0.535, 0.65, 0.56], goes: [0.462, 0.785, 0.575, 0.705] },
   ashram: { photo: photo('seva-cloth'), comes: [0.632, 0.648, 0.715, 0.6] },
   monthly: { photo: photo('pouring'), comes: [0.525, 0.595, 0.665, 0.625], low: 0.845 },
+  // Hands that thank
+  thanks: { photo: photo('sangha-greeting'), comes: [0.386, 0.595, 0.362, 0.492] },
 };
+
+/** The five fires: many hands in one fire, and who they are. */
+export const CIRCLE = photo('seva-circle');

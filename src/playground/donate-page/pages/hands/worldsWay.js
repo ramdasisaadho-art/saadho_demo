@@ -38,9 +38,10 @@ const arrow = (length, angle) => [length * Math.cos(angle), length * Math.sin(an
 /**
  * Where both photographs lie, t of the way from one to the other (0 to 1).
  * from, to: { at: { left, top, width }, ratio, hand: [x, y, x, y] }
+ * near:     all of it so much nearer, round the hand
  * Returns { from: { o, m }, to: { o, m }, hand: { c, d } }: hand is the arrow in the window
  */
-export function onTheWay(from, to, t) {
+export function onTheWay(from, to, t, near = 1) {
   const [a, b] = [handIn(from.hand, from.ratio), handIn(to.hand, to.ratio)];
   const [A, B] = [handAt(a, from.at), handAt(b, to.at)];
   // The shorter way round
@@ -48,7 +49,7 @@ export function onTheWay(from, to, t) {
   turn = Math.atan2(Math.sin(turn), Math.cos(turn));
   const turns = within(turn, -TURNS_AT_MOST * Math.PI, TURNS_AT_MOST * Math.PI);
   const c = [mix(A.c[0], B.c[0], t), mix(A.c[1], B.c[1], t)];
-  const length = size(A.d) * (size(B.d) / size(A.d)) ** t;
+  const length = near * size(A.d) * (size(B.d) / size(A.d)) ** t;
   const lay = (hand, angle) => {
     const m = over(arrow(length, angle), hand.d);
     return { o: less(c, times(m, hand.c)), m };

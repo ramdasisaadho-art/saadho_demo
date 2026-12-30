@@ -69,43 +69,20 @@
   color: var(--ink);
 }
 
-/* ---------- The names ---------- */
+.hands-first__name > :last-child {
+  display: inline-block;
+}
+
 .hands-first__names {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
   margin-top: 8px;
 }
 
-.hands-first__to {
-  min-height: var(--tap);
-  padding: 4px 0 9px;
-  color: var(--ink-3);
-  text-align: left;
-  text-wrap: balance;
-  transition: color var(--dur) var(--ease-tone);
-}
-
-.hands-first__to.is-on {
-  color: var(--ink);
-}
-
-/* One stroke of the brush, which goes from name to name */
-.hands-first__mark {
-  position: absolute;
-  left: 0;
-  top: -7px;
-  width: 100px;
-  height: 5px;
-  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
-  transform-origin: 0 0;
-  pointer-events: none;
-}
 
 /* ---------- The button: one place, and the words on it go as their world goes ---------- */
 .hands-first__gives {
   display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
   justify-items: start;
   margin-top: 10px;
 }
@@ -120,10 +97,12 @@
   visibility: hidden;
 }
 
+.hands-first__hint {
+  grid-area: 1 / 2;
+  color: var(--ink-3);
+}
+
 .hands-first__foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
   margin-top: 8px;
   color: var(--ink-3);
 }
@@ -197,11 +176,16 @@
     color: var(--clay-600);
   }
 
+  .hands-first__names > .hands-names__one {
+    font: var(--type-heading-weight) var(--type-heading-size) / var(--type-heading-lh) var(--font-serif);
+    letter-spacing: var(--type-heading-track);
+  }
+
   .hands-first__names {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-    margin-top: 36px;
+    margin-top: 34px;
   }
 
   .hands-first__gives {
