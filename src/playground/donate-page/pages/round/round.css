@@ -1,0 +1,45 @@
+/*
+  The top of the Donate page, `round` (Round.jsx): a ring of the brush. On a laptop it is as large as the page: the first screen is its upper half, the section after
+  it the lower one, and the ring lies from the middle of the chosen photograph to the middle of the giver's, whatever stands between them. On a phone, and
+  on a tablet held upright, each of the two has a ring of its own.
+*/
+.round {
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --section-accent: var(--clay-600);
+  /* The chosen photograph, the others on the ring, and the giver's */
+  --large: min(66vw, 38svh, 420px);
+  --bead: calc(var(--ring-w) * 0.205);
+  --giver: min(62vw, 340px);
+  /* A phone's ring: the photograph with some room round it */
+  --ring-w: calc(var(--large) * 1.2);
+  padding-bottom: var(--section-y);
+  overflow-x: clip;
+}
+
+.round__ring {
+  display: none;
+}
+
+@media (width >= 1024px) {
+  .round {
+    /* What stands under the photograph has its room first */
+    --large: clamp(230px, 100svh - var(--nav-h) - 400px, 440px);
+    --bead: clamp(108px, 10.4vw, 156px);
+    --giver: clamp(230px, 21vw, 310px);
+    --top: calc(var(--nav-h) + 12px + var(--large) / 2);
+    /* As wide as it is high, where the window is wide enough: down to the giver it is a screen, the words of the section and half a photograph */
+    --ring-w: min(100svh + 350px + var(--giver) / 2 - var(--top), 100vw - 2 * var(--gutter) - var(--bead));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(100svh, auto) auto auto auto;
+  }
+
+  .round__ring {
+    display: block;
+  }
+
+  .round__ring-small {
+    display: none;
+  }
+}
