@@ -60,16 +60,18 @@
   transform: rotate(calc(180deg * var(--motion)));
 }
 
-.wall-gift__press > .brush-line {
-  --near: 0.4;
+/* The brush's line lies faint under each, and is drawn over as one is near it, or as it is open */
+.wall-gift__under {
+  --near: 1;
+  opacity: 0.4;
 }
 
-.wall-gift[data-open] .brush-line {
+.wall-gift[data-open] .wall-gift__press {
   --near: 1;
 }
 
 @media (hover: hover) {
-  .wall-gift__press:hover > .brush-line {
+  .wall-gift__press:hover {
     --near: 1;
   }
 

@@ -12,7 +12,7 @@ import './wall-gifts.css';
  */
 export function WallGifts({ dana }) {
   const id = useId();
-  const { whole, open, choose } = useOpensInPlace({ first: -1 });
+  const { whole, open, choose } = useOpensInPlace();
   return (
     <section className="page-part wall-gifts" aria-labelledby="wall-dana-title">
       <div className="container">
@@ -29,6 +29,7 @@ export function WallGifts({ dana }) {
                       <span className="wall-gift__hindi t-title" lang="hi">{hindi}</span>
                       <span className="wall-gift__name t-heading">{title}</span>
                       <PenIcon name="down" />
+                      <span className="wall-gift__under"><BrushLine /></span>
                       <BrushLine />
                     </button>
                   </h3>

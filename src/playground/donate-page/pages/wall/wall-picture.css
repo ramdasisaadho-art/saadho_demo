@@ -71,25 +71,11 @@
 /* ---------- On a phone ---------- */
 @media (width < 760px) {
   .wall-picture {
-    --thins: 560px;
     height: 100%;
+    /* A soft light on it where the page's name stands, and its foot thinned out to the paper */
     background:
-      linear-gradient(
-        to top,
-        #fef2dc 0,
-        #fdf0d7 calc(0.083 * var(--thins)),
-        #f9e9c9 calc(0.167 * var(--thins)),
-        #f3dfb5 calc(0.25 * var(--thins)),
-        #ecd49f calc(0.333 * var(--thins)),
-        #e4c88a calc(0.417 * var(--thins)),
-        #ddbb76 calc(0.5 * var(--thins)),
-        #d5b065 calc(0.583 * var(--thins)),
-        #cea558 calc(0.667 * var(--thins)),
-        #c89d4d calc(0.75 * var(--thins)),
-        #c49646 calc(0.833 * var(--thins)),
-        #c19241 calc(0.917 * var(--thins)),
-        var(--wall) var(--thins)
-      );
+      radial-gradient(120% 420px at 72% 620px, var(--wall-lit), transparent),
+      linear-gradient(to top, var(--wall-thins));
   }
 
   .wall-picture__stays {
