@@ -1,0 +1,82 @@
+/* A part of the page (Part.jsx). On a phone the photograph with its word, and under them what it says; on a laptop that stands in the free corner */
+.across-part {
+  --edge: round(28cqi, 1px);
+  --margin: 16px;
+  --wide: calc(100cqi - 2 * var(--margin) - 13cqi);
+  --tallest: 40cqi;
+  --word-block: 0 24px;
+  grid-template-rows: clamp(340px, 114cqi, 62svh) auto;
+}
+
+.across-part--high {
+  --shade-from: to bottom;
+  --word-at: start;
+  --word-block: 28px 0;
+}
+
+.across-part__says {
+  grid-area: 2 / all;
+  padding: var(--section-flow-gap) var(--gutter) 0;
+}
+
+.across-part__label {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.across-part__name {
+  color: var(--clay-600);
+}
+
+.across-part__says > .t-body {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.across-part__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: var(--cta-gap-above);
+}
+
+@container across (min-width: 900px) {
+  .across-part {
+    /* The site's column begins here */
+    --column: max(var(--gutter), (100cqi - var(--container)) / 2);
+    --edge: round(43cqi, 1px);
+    --margin: calc(var(--column) * 0.62);
+    --wide: 53cqi;
+    --tallest: min(27cqi, 44svh);
+    --by: 16cqi;
+    --word-block: 0;
+    --shade-until: 92%;
+    --rows: 1 / -1;
+    --word-row: 2;
+    grid-template-rows: minmax(15cqi, 1fr) auto auto;
+    min-height: min(84svh, 58cqi);
+  }
+
+  .across-part__says {
+    grid-area: 3 / paper;
+    padding: 44px 56px 44px var(--column);
+  }
+
+  [data-side='left'] > .across-part__says {
+    padding-inline: 56px var(--column);
+  }
+
+  .across-part--high-wide {
+    --shade-from: to bottom;
+    --shade-until: 70%;
+    --word-at: start;
+    --word-row: 1;
+    --word-block: 60px 0;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .across-part--high-wide > .across-part__says {
+    grid-area: 2 / paper;
+  }
+}

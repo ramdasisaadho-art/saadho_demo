@@ -1,0 +1,40 @@
+/* The person and the receipt (AboutYou.jsx) */
+.across-about__back {
+  min-height: var(--tap);
+  color: var(--clay-600);
+}
+
+.across-giving__form > .across-about__back {
+  margin-top: 0;
+}
+
+.across-about__details {
+  display: grid;
+  gap: var(--section-title-gap);
+  margin-top: var(--section-title-gap);
+}
+
+.across-about__address {
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}
+
+.across-about__note {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}
+
+.btn + .across-about__missing + .across-about__note {
+  margin-top: var(--cta-gap-below);
+}
+
+.across-about__note[data-wrong],
+.across-about__missing {
+  color: var(--clay-500);
+}

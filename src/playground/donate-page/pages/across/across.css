@@ -1,0 +1,26 @@
+/* The page (Across.jsx): cream from end to end, the photographs by turns from the right and the left */
+.across {
+  --section-accent: var(--clay-600);
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  container: across / inline-size;
+  overflow-x: clip;
+  padding-bottom: calc(var(--section-y) + var(--tabbar-room, 0px));
+}
+
+.across > * + *,
+.across-streams > * + .across-part {
+  margin-top: var(--section-y);
+}
+
+.across-streams > .container + .across-part {
+  margin-top: 0;
+}
+
+.across__ganga {
+  max-width: 1080px;
+}
+
+.across > .across__ganga {
+  margin-top: var(--section-y-half);
+}
