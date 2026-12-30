@@ -1,0 +1,358 @@
+/* The first screen (EaseSecondFirst.jsx) */
+.ease-second-first {
+  --dark: var(--shade);
+  position: relative;
+  z-index: 2;
+  height: var(--high);
+  color: var(--on-dark);
+}
+
+/* All that is seen behind the words. Nothing in it is pressed: the names' buttons lie over the leaves (EaseSecondCauses.jsx) */
+.ease-second-first__stage,
+.ease-second-first__words {
+  position: absolute;
+  inset: 0;
+}
+
+.ease-second-first__stage {
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.ease-second-first__ground {
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+}
+
+.ease-second-first__screen {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--leaves-h);
+  /* (a leaf that has left to the side makes the page no wider) */
+  overflow: clip;
+}
+
+/* ---------- The shade of the family's first screens: behind the words, at the foot under the names and at the head ---------- */
+.ease-second-first__shade,
+.ease-second-first__picture::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--dark) var(--side, 62%), transparent), color-mix(in srgb, var(--dark) calc(0.8 * var(--side, 62%)), transparent) 26%, transparent 56%),
+    linear-gradient(0deg, color-mix(in srgb, var(--dark) 94%, transparent), color-mix(in srgb, var(--dark) 80%, transparent) 13%, color-mix(in srgb, var(--dark) 40%, transparent) 34%, transparent 58%),
+    linear-gradient(color-mix(in srgb, var(--dark) 52%, transparent), color-mix(in srgb, var(--dark) 18%, transparent) 12%, transparent 24%);
+}
+
+/* ---------- The whole photograph of the one chosen: its leaf opens to it ---------- */
+.ease-second-first__picture {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: var(--leaves-h);
+  overflow: hidden;
+  background: var(--dark);
+  clip-path: inset(0px calc(100cqw - (var(--i) + 1) * var(--leaf-w)) 0px calc(var(--i) * var(--leaf-w)));
+  opacity: 0;
+  transition:
+    clip-path var(--dur-slow) var(--ease-calm),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+.ease-second-first__picture[data-on] {
+  z-index: 5;
+  clip-path: inset(0px 0px 0px 0px);
+  opacity: 1;
+  transition:
+    clip-path var(--dur-bloom) var(--ease-calm),
+    opacity var(--dur) var(--ease-tone);
+}
+
+.ease-second-first__picture::after {
+  content: '';
+}
+
+.ease-second-first__photo {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  max-width: none;
+  height: var(--h);
+}
+
+.ease-second-first__whole {
+  display: none;
+}
+
+/* Reduced motion: the whole photograph is there at once, and comes by its light alone */
+@media (prefers-reduced-motion: reduce) {
+  .ease-second-first__picture,
+  .ease-second-first__picture[data-on] {
+    clip-path: none;
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  .ease-second-first__picture:not([data-on]) .ease-second-first__photo {
+    transition: transform 0s var(--dur-slow);
+  }
+
+  .ease-second-first__picture[data-on] .ease-second-first__photo {
+    transition: none;
+  }
+}
+
+/* ---------- The words: one column, low ---------- */
+.ease-second-first__in {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  height: 100%;
+  padding-top: calc(var(--nav-h) + 24px);
+  padding-bottom: var(--names-h);
+  pointer-events: none;
+}
+
+.ease-second-first__in > * {
+  flex: none;
+}
+
+.ease-second-first__in :is(a, button) {
+  pointer-events: auto;
+}
+
+.ease-second-first__title {
+  --type-display-size: var(--name-size);
+  --type-display-lh: 1.02;
+  margin-left: -0.04em;
+}
+
+.ease-second-first__title > span {
+  display: block;
+  width: fit-content;
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) both;
+}
+
+.ease-second-first__title > span + span {
+  animation-delay: 0.12s;
+}
+
+.ease-second-first__second {
+  margin-top: 16px;
+  color: var(--pigment-gold);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.3s both;
+}
+
+/* What is said of the one chosen unfolds, and the title gives it room */
+.ease-second-first__told {
+  width: min(26rem, 32.5cqw);
+}
+
+.ease-second-told {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+.ease-second-told[data-on] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+.ease-second-told > div {
+  overflow: hidden;
+  color: color-mix(in srgb, var(--on-dark) 88%, transparent);
+}
+
+.ease-second-told > div > :first-child {
+  padding-top: 14px;
+}
+
+.ease-second-told .t-lede + * {
+  margin-top: var(--line-gap);
+}
+
+.ease-second-first__calls {
+  display: grid;
+  margin-top: var(--cta-gap-above);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.55s both;
+}
+
+.ease-second-calls {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.ease-second-calls[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.ease-second-calls > * {
+  flex: none;
+}
+
+.ease-second-first__note {
+  margin-top: var(--section-eyebrow-gap);
+  margin-bottom: clamp(14px, 3svh, 36px);
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.65s both;
+}
+
+/* ---------- Narrow: the leaves over the words, which stand on the dark ground. Their names are the first of the words, and lie on the leaves' feet ---------- */
+@media (width < 1000px) {
+  .ease-second-first__shade,
+  .ease-second-first__picture::after {
+    inset: 0 0 auto;
+    height: var(--leaves-h);
+    background:
+      linear-gradient(0deg, color-mix(in srgb, var(--dark) 70%, transparent), transparent 30%),
+      linear-gradient(color-mix(in srgb, var(--dark) 45%, transparent), transparent 18%);
+  }
+
+  /* The whole photograph is the leaf's own: it is where it stands in its leaf, and comes to the middle as the leaf opens */
+  .ease-second-first__picture > .ease-second-first__photo {
+    display: none;
+  }
+
+  .ease-second-first__whole {
+    display: block;
+  }
+
+  .ease-second-first__whole > .ease-second-first__photo {
+    --w: calc(var(--r) * var(--s) * var(--leaves-h));
+    --x: calc((var(--i) + 0.5) * var(--leaf-w) - var(--cx) * var(--w));
+    --y: calc(var(--ty) * var(--leaves-h));
+    --h: calc(var(--s) * var(--leaves-h));
+    transition: transform var(--dur-slow) var(--ease-calm);
+  }
+
+  .ease-second-first__picture[data-on] > .ease-second-first__whole > .ease-second-first__photo {
+    transform: translateX(calc(clamp(100cqw - var(--w), 50cqw - var(--mid) * var(--w), 0px) - var(--x)));
+    transition-duration: var(--dur-bloom);
+  }
+
+  .ease-second-first__words {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+  }
+
+  .ease-second-first__in {
+    height: auto;
+    padding-top: 0;
+    /* The phone's bar, which isn't in the playground */
+    padding-bottom: max(var(--tabbar-room-top, 0px), var(--tabbar-h) + 16px);
+    background: var(--dark);
+  }
+
+  /* On one line */
+  .ease-second-first__title > span {
+    display: inline-block;
+  }
+
+  .ease-second-first__second {
+    max-height: 3em;
+    margin-top: 6px;
+    transition:
+      max-height var(--unfold),
+      margin-top var(--unfold),
+      opacity var(--dur) var(--ease-tone);
+  }
+
+  /* What is said of the one chosen takes its place */
+  .ease-second-first[data-chosen] .ease-second-first__second {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    animation: none;
+  }
+
+  .ease-second-first__told {
+    width: min(30rem, 100%);
+  }
+
+  .ease-second-told .t-lede {
+    --type-lede-size: 1rem;
+    --type-lede-lh: 1.45;
+  }
+
+  .ease-second-first__calls {
+    margin-top: var(--section-title-gap);
+  }
+
+  .ease-second-calls {
+    flex-wrap: wrap;
+    gap: 6px 24px;
+  }
+
+  .ease-second-calls:not([data-on]) {
+    height: 0;
+  }
+
+  .ease-second-first__note {
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+}
+
+/* With no script none can be chosen: all that is said of them stands there to read, under the leaves */
+@media (scripting: none) {
+  .ease-second-first {
+    height: auto;
+    min-height: var(--high);
+  }
+
+  .ease-second-first__words {
+    position: relative;
+    min-height: var(--high);
+  }
+
+  .ease-second-first__in {
+    height: auto;
+    min-height: var(--high);
+  }
+
+  .ease-second-told {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .ease-second-first__calls {
+    gap: 12px;
+  }
+
+  .ease-second-calls:not([data-on]) {
+    grid-area: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (width < 1000px) {
+    .ease-second-first__words {
+      padding-top: calc(var(--leaves-h) - 150px);
+    }
+
+    .ease-second-first__in {
+      min-height: 0;
+    }
+  }
+}

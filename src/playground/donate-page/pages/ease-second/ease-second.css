@@ -1,0 +1,307 @@
+/* The top of the Donate page: the first screen, what follows it, and the way from one to the other (EaseSecond.jsx) */
+.ease-second {
+  /* The first screen's height, the page's margin at each side, and the column between */
+  --high: max(100svh, 600px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --column: calc(100cqw - 2 * var(--margin));
+  --name-size: clamp(3.75rem, min(6.4vw, 8.6svh), 6.25rem);
+
+  /* The leaves: as high as the first screen, --n of them from edge to edge; and their names at their feet */
+  --leaves-h: var(--high);
+  --leaf-w: calc(100cqw / var(--n));
+  --names-h: clamp(86px, 12.5svh, 118px);
+  --names-foot: clamp(22px, 3.6svh, 34px);
+  --names-in: 28px;
+
+  /* The picture behind them: its place in the window, and its size. A leaf drawn in is one of --n slats of it */
+  --picture-w: min(0.585 * var(--column), 800px);
+  --picture-h: min(0.96 * var(--picture-w), 100svh - var(--nav-h) - 72px);
+  --picture-x: calc(var(--margin) + var(--column) - var(--picture-w));
+  --picture-y: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--picture-h)) / 2);
+  --slat: calc(var(--picture-w) / var(--n));
+  /* Where, from the window's top, a thought is to be gone, and how far before and after its own edge comes there */
+  --thoughts-end: var(--nav-h);
+  --goes-from: -50px;
+  --goes-to: 120px;
+  container-type: inline-size;
+}
+
+@media (width < 1000px) {
+  .ease-second {
+    --high: max(100svh, 700px);
+    /* The page's name on one line */
+    --name-size: min((100cqw - 2 * var(--gutter)) / 8.25, 4rem);
+    /* The room the words take under the leaves */
+    --words: 284px;
+    --leaves-h: calc(var(--high) - var(--words));
+    --picture-w: var(--column);
+    --picture-h: min(0.8 * var(--picture-w), 36svh);
+    --picture-x: var(--margin);
+    --picture-y: calc(var(--nav-h) + 8px);
+    --thoughts-end: calc(var(--picture-y) + var(--picture-h));
+  }
+}
+
+/* ---------- The screen opens ----------
+   The first screen stays in the window while its words go up and away, and its dark ground goes by light: under it is the paper of what follows. The leaves
+   draw together, each to a slat, until they are one screen in the place of the picture. Then it opens from its middle: the inner leaves go under the outer
+   ones, which leave to both sides, and behind them is the picture, a shawl laid round two people. Whatever one gave to, this is what it comes to. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) {
+    .ease-second {
+      --words-gone: 11svh;
+      --ground-gone: 8svh;
+      --drawn-in: 42svh;
+      --opens-from: 40svh;
+      --is-open: 88svh;
+      /* So long the first screen stays in the window */
+      --stays: 90svh;
+    }
+
+    .ease-second-first__stage {
+      animation: ease-second-stays linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--stays);
+    }
+
+    .ease-second-first__ground {
+      animation: ease-second-goes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--ground-gone);
+    }
+
+    .ease-second-first__screen {
+      animation: ease-second-draws-in linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--drawn-in);
+    }
+
+    .ease-second-leaf__in {
+      animation: ease-second-to-a-slat linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--drawn-in);
+    }
+
+    .ease-second-leaf__view {
+      animation: ease-second-keeps-whole linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--drawn-in);
+    }
+
+    .ease-second-leaf {
+      --to-side: -1;
+      animation: ease-second-leaves linear both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--opens-from) var(--is-open);
+    }
+
+    .ease-second-leaf[data-side='right'] {
+      --to-side: 1;
+    }
+
+    .ease-second-leaf[data-inner] {
+      animation-name: ease-second-goes-under;
+    }
+
+    .ease-second-first__words,
+    .ease-second-first__shade,
+    .ease-second-first__picture {
+      animation: ease-second-words-go linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--words-gone);
+    }
+
+    .ease-second-first__shade,
+    .ease-second-first__picture {
+      animation-name: ease-second-goes;
+    }
+
+    /* What the keyboard is at stays to be seen */
+    .ease-second-first:has(:focus-visible) :is(.ease-second-first__words, .ease-second-first__shade, .ease-second-first__picture, .ease-second-first__ground) {
+      animation-name: none;
+    }
+
+    .ease-second-giver {
+      margin-top: calc(-1 * var(--high));
+    }
+
+    .ease-second-giver__beside {
+      padding-top: 0;
+    }
+
+    .ease-second-giver__says {
+      padding-top: var(--high);
+    }
+
+    /* The picture comes a little nearer as the screen opens on it */
+    .ease-second-giver__photo {
+      animation: ease-second-arrives linear both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--opens-from) var(--is-open);
+    }
+
+    /* One thought at a time: each comes by its light, and is gone before it leaves the window, or goes behind the picture */
+    .ease-second-thought > div {
+      animation: ease-second-comes linear both, ease-second-goes linear forwards;
+      animation-timeline: view(block var(--thoughts-end) 0px);
+      animation-range: entry 5% entry 90%, exit var(--goes-from) exit var(--goes-to);
+    }
+
+    /* The gifts leave with the picture */
+    .ease-second-thought--gifts > div {
+      animation-name: ease-second-comes;
+    }
+
+    .ease-second-thought:has(:focus-visible) > div {
+      animation-name: none;
+    }
+
+    @media (width < 1000px) {
+      .ease-second {
+        --words-gone: 12svh;
+        --ground-gone: 16svh;
+        --drawn-in: 28svh;
+        --opens-from: 26svh;
+        --is-open: 62svh;
+        --stays: 64svh;
+      }
+
+      .ease-second-giver__beside {
+        --picture-from: var(--picture-y);
+      }
+
+      .ease-second-giver__picture {
+        position: sticky;
+        top: var(--picture-y);
+      }
+
+      .ease-second-giver__says > .ease-second-thought {
+        padding-top: 26px;
+      }
+
+      .ease-second-giver__says > .ease-second-thought:nth-child(1) {
+        min-height: 620px;
+        margin-top: var(--high);
+      }
+
+      .ease-second-giver__says > .ease-second-thought:nth-child(2) {
+        min-height: 560px;
+      }
+
+      /* Each of the first two comes to rest right under the picture, and goes by its light where it stands, before the next one comes: none goes behind it */
+      .ease-second-thought:nth-child(-n + 2) {
+        view-timeline: --ease-second-thought block;
+        view-timeline-inset: var(--thoughts-end) 0px;
+      }
+
+      .ease-second-thought:nth-child(-n + 2) > div {
+        position: sticky;
+        top: calc(var(--thoughts-end) + 26px);
+        animation-timeline: --ease-second-thought;
+        animation-range: entry 0px entry 200px, cover calc(100% - 420px) cover calc(100% - 320px);
+      }
+    }
+  }
+}
+
+/* It goes down as far as the page goes up, and so stands still; then it is not there at all */
+@keyframes ease-second-stays {
+  to {
+    transform: translateY(var(--stays));
+    visibility: hidden;
+  }
+}
+
+/* (the three that draw a leaf in go by one curve, slowly at first, so that the words have gone before an edge comes to them) */
+@keyframes ease-second-draws-in {
+  from {
+    clip-path: inset(0px 0px 0px 0px round 0px);
+    animation-timing-function: var(--ease-tone);
+  }
+
+  to {
+    clip-path: inset(var(--picture-y) calc(100cqw - var(--picture-x) - var(--picture-w)) calc(var(--leaves-h) - var(--picture-y) - var(--picture-h)) var(--picture-x) round var(--r-md));
+  }
+}
+
+/* A leaf goes to its place in the picture and is cut to a slat of it: what stands in its middle stays there. (Half a pixel over its neighbour, so that no seam shows) */
+@keyframes ease-second-to-a-slat {
+  from {
+    clip-path: inset(0px 0px 0px 0px);
+    animation-timing-function: var(--ease-tone);
+  }
+
+  to {
+    clip-path: inset(0px calc((var(--leaf-w) - var(--slat)) / 2 - 1.5px));
+    transform: translateX(calc(var(--picture-x) + (var(--i) + 0.5) * (var(--slat) - var(--leaf-w))));
+  }
+}
+
+@keyframes ease-second-keeps-whole {
+  from {
+    animation-timing-function: var(--ease-tone);
+  }
+
+  to {
+    transform: translateX(calc(var(--nudge, 0) * var(--leaf-w)));
+  }
+}
+
+/* An outer leaf waits for its neighbour, and leaves to its side */
+@keyframes ease-second-leaves {
+  48% {
+    transform: none;
+    animation-timing-function: var(--ease-calm);
+  }
+
+  to {
+    transform: translateX(calc(var(--to-side) * (var(--slat) + 1px)));
+  }
+}
+
+/* An inner leaf goes under its neighbour, and leaves with it */
+@keyframes ease-second-goes-under {
+  from {
+    animation-timing-function: var(--ease-calm);
+  }
+
+  45%,
+  48% {
+    transform: translateX(calc(var(--to-side) * var(--slat)));
+    animation-timing-function: var(--ease-calm);
+  }
+
+  to {
+    transform: translateX(calc(var(--to-side) * (2 * var(--slat) + 1px)));
+  }
+}
+
+@keyframes ease-second-arrives {
+  from {
+    transform: scale(1.07);
+  }
+}
+
+/* Once they are gone they can't be pressed either */
+@keyframes ease-second-words-go {
+  98% {
+    pointer-events: auto;
+  }
+
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes ease-second-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ease-second-goes {
+  to {
+    opacity: 0;
+  }
+}
