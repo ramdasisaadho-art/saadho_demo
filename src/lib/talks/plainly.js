@@ -52,6 +52,7 @@ const YAML_SLIPS = [
   [/Nested mappings are not allowed/, 'a text has a colon followed by a space (": ") in it, which starts another field. Put the whole text in quotes, like title: "Why: it is so"'],
   [/Missing closing "?quote/i, 'a quote was opened and not closed. Close it at the end of the text'],
   [/Implicit map keys need to be followed by map values|Block (sequence|collection) entries must/, 'a line is not written as "field: words". Each line is a field name, a colon, a space, then its words'],
+  [/Implicit keys need to be on a single line/, 'a line starts at the edge without a field name. If it belongs to the words over it, start it with two spaces, as they do'],
   [/Flow sequence in block collection must be sufficiently indented|Unexpected flow-seq-end|Flow sequence/, 'a list in square brackets is not closed or not set out right: [one, two]'],
   [/Map keys must be unique/, 'a field is written twice. Keep one'],
 ];

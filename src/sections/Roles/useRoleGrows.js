@@ -32,12 +32,15 @@ const nameOn = (name, title) => {
 /** Takes the name there from where it is laid. */
 const takenTo = (laid, { left, top, scale }) => `translate(${left - laid.left}px, ${top - laid.top}px) scale(${scale})`;
 
+/** What is in a sheet beside the name. */
+const partsOf = (sheet) => [...sheet.querySelectorAll('[data-part]')];
+
 /** All of a role that moves, and how it is seen now: whatever comes next goes on from there. */
 function look(field) {
   const card = field.querySelector('[data-card]');
   const sheet = field.querySelector('[data-sheet]');
   const name = sheet.querySelector('[data-name]');
-  const parts = [...sheet.querySelectorAll('[data-part]')];
+  const parts = partsOf(sheet);
   // Either it is a card, or there is a sheet to be seen, whole or on its way
   const isCard = !sheet.checkVisibility();
   return {
@@ -45,16 +48,16 @@ function look(field) {
     sheet,
     name,
     title: card.querySelector('[data-title]'),
-    parts,
     was: {
       card: boxOf(card),
       cardLight: lightOf(card),
       sheet: isCard ? boxOf(card) : seenOf(sheet),
-      height: sheet.offsetHeight,
+      laid: boxOf(sheet),
       round: isCard ? 'var(--r-md)' : radius(sheet),
       name: isCard ? nameOn(name, card.querySelector('[data-title]')) : nameSeen(name),
       nameLight: lightOf(name),
-      partLights: parts.map(lightOf),
+      nameEnds: boxOf(name).bottom,
+      parts: new Map(parts.map((part) => [part, { light: lightOf(part), top: boxOf(part).top }])),
     },
   };
 }
@@ -116,9 +119,10 @@ export function useRoleGrows(list, change) {
     if (opens) bringIn(opens);
   };
 
-  function grows(field, { card, sheet, name, parts, was }, { how, tone }) {
+  function grows(field, { card, sheet, name, was }, { how, tone }) {
     play(field, sheet, { clipPath: [cutTo(boxOf(sheet), was.sheet, was.round), `inset(0px round ${radius(sheet)})`] }, how);
-    parts.forEach((part, i) => play(field, part, { opacity: [was.partLights[i], 1] }, { ...tone, duration: ms('--dur-slow'), delay: how.duration * 0.2 }));
+    // (Its foot is new)
+    partsOf(sheet).forEach((part) => play(field, part, { opacity: [was.parts.get(part)?.light ?? 0, 1] }, { ...tone, duration: ms('--dur-slow'), delay: how.duration * 0.2 }));
     play(field, name, { transform: [takenTo(boxOf(name), was.name), 'none'] }, how);
     play(field, name, { opacity: [was.nameLight, 1] }, { ...tone, duration: ms('--dur-quick') });
     // The card's own words, where they were
@@ -127,21 +131,42 @@ export function useRoleGrows(list, change) {
     play(field, card, { opacity: [was.cardLight, 0], visibility: ['visible', 'visible'] }, { ...tone, duration: ms('--dur-quick') });
   }
 
-  function folds(field, { card, sheet, name, title, parts, was }, { how, tone }) {
+  function folds(field, { card, sheet, name, title, was }, { how, tone }) {
     const home = boxOf(card);
     const wall = boxOf(list.current);
+    const quick = { ...tone, duration: ms('--dur-quick') };
+    // Its card is under all one sees of it, and another opens there: it has no way of its own to it
+    const isParted = home.top > was.sheet.bottom;
     field.setAttribute('data-folds', '');
-    // It keeps its size, and lies with its top on the card's
-    Object.assign(sheet.style, { left: `${wall.left - home.left}px`, width: `${wall.width}px`, height: `${was.height}px` });
+    // It lies where it was, and as far as its card is
+    const top = Math.min(was.laid.top, home.top);
+    const end = isParted ? was.laid.bottom : Math.max(was.laid.bottom, home.bottom);
+    Object.assign(sheet.style, { left: `${wall.left - home.left}px`, top: `${top - home.top}px`, width: `${wall.width}px`, height: `${end - top}px` });
     const box = boxOf(sheet);
-    const back = play(field, sheet, { clipPath: [cutTo(box, was.sheet, was.round), cutTo(box, home, 'var(--r-md)')] }, { ...how, fill: 'both' });
-    parts.forEach((part, i) => play(field, part, { opacity: [was.partLights[i], 0] }, { ...tone, duration: ms('--dur-quick'), fill: 'both' }));
-    // The name goes back to its place on the card, whose words take over from it
-    const last = { ...tone, duration: ms('--dur-quick'), delay: how.duration * 0.62 };
+    const seen = cutTo(box, was.sheet, was.round);
+    // Its words go where one sees them, wherever in a long one that is
+    partsOf(sheet).forEach((part) => {
+      const { light, top: at } = was.parts.get(part);
+      const stays = `translateY(${at - boxOf(part).top}px)`;
+      play(field, part, { opacity: [light, 0], transform: [stays, stays] }, { ...quick, fill: 'both' });
+    });
     const laid = boxOf(name);
+    if (isParted) {
+      play(field, sheet, { opacity: [1, 0], clipPath: [seen, seen] }, { ...quick, fill: 'both' });
+      play(field, name, { transform: [takenTo(laid, was.name), takenTo(laid, was.name)] }, { ...quick, fill: 'both' });
+      card.style.background = 'var(--surface)';
+      settled(field, play(field, card, { opacity: [was.cardLight, 1] }, { ...tone, duration: ms('--dur-slow') }));
+      return;
+    }
+    settled(field, play(field, sheet, { clipPath: [seen, cutTo(box, home, 'var(--r-md)')] }, { ...how, fill: 'both' }));
+    // The name goes back to its place on the card, whose words take over from it; from far over the window it doesn't come flying
+    const last = { ...quick, delay: how.duration * 0.62 };
     play(field, name, { transform: [takenTo(laid, was.name), takenTo(laid, nameOn(name, title))] }, { ...how, fill: 'both' });
-    play(field, name, { opacity: [was.nameLight, 0] }, { ...last, fill: 'both' });
+    play(field, name, { opacity: [was.nameEnds > 0 ? was.nameLight : 0, 0] }, { ...last, fill: 'both' });
     play(field, card, { opacity: [was.cardLight, 1] }, last);
-    back.finished.then(() => settle(field), () => {});
+  }
+  /** It is a card again once that is over. */
+  function settled(field, { finished }) {
+    finished.then(() => settle(field), () => {});
   }
 }

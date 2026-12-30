@@ -1,0 +1,71 @@
+/* The foot of an open role (RoleFoot.jsx). How far it lies over the end of the requirements is the role's to say (open-role.css, --foot-over) */
+.role-foot {
+  /* From the words over it, which fade under it there */
+  --foot-fade: var(--section-flow-gap);
+  /* What the sheet has at its sides, for the paper under the foot to reach over */
+  --foot-side: 0px;
+  /* Over the phone's bar and the circle on it, whose light may touch the paper */
+  --foot-up: max(0px, calc(var(--tabbar-room, 0px) - 18px));
+  position: sticky;
+  z-index: 1;
+  bottom: var(--foot-up);
+  display: flex;
+  align-items: center;
+  gap: var(--section-item-gap);
+  padding-block: var(--foot-fade) var(--foot-end);
+  /* The paper beside the button is only looked at */
+  pointer-events: none;
+}
+
+/* Paper, down to the window's end; the sheet cuts it off at its own */
+.role-foot::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--foot-side)) calc(-1 * var(--foot-up) - 1px);
+  background: linear-gradient(transparent, var(--surface) var(--foot-fade));
+}
+
+.role-foot > * {
+  pointer-events: auto;
+}
+
+.role-foot__way {
+  --pen: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.role-foot__way.is-ahead {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.role-foot__count {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width <= 700px) {
+  .role-foot {
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+/* No room for more than the word */
+@media (width < 380px) {
+  .role-foot__count {
+    display: none;
+  }
+}

@@ -1,0 +1,50 @@
+/* The strip under the way out (RoleStrip.jsx): only where that would lie over the words */
+.role-strip {
+  /* From its edge down, the words fade */
+  --strip-fade: 18px;
+  /* What the sheet has at its sides, and what the way out takes */
+  --strip-side: 0px;
+  --strip-out: var(--tap);
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.role-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--strip-fade));
+  background: linear-gradient(var(--surface) calc(100% - var(--strip-fade)), transparent);
+}
+
+.role-strip__name {
+  position: relative;
+  padding: 0 var(--strip-out) 0 var(--strip-side);
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role-strip::before,
+.role-strip__name {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.role-strip.is-on::before,
+.role-strip.is-on > .role-strip__name {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (width < 1000px) {
+  .role-strip {
+    display: grid;
+    align-items: center;
+  }
+}

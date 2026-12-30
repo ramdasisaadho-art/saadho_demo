@@ -1,7 +1,11 @@
 /* The open roles (RolesLeaf.jsx): the list and the leaf beside each other from 1000, below that one in the other's place.
    .roles-leaf[data-open]      the leaf is on show, where only one of the two can be
-   .roles-leaf > [data-leaves] it gives way to the other, over which it lies until it has gone (useLeafInPlace) */
+   .roles-leaf__column > [data-leaves] it gives way to the other, over which it lies until it has gone (useLeafInPlace) */
 .roles-leaf {
+  /* Where the leaf stands on the screen, and what is beside it: under the header, and over the foot */
+  --leaf-top: calc(var(--nav-h) + var(--leaf-air));
+  --leaf-foot: calc(var(--tabbar-room, 0px) + var(--leaf-air));
+  --leaf-air: 12px;
   position: relative;
 }
 
@@ -19,14 +23,27 @@
 
 @media (width >= 1000px) {
   .roles-leaf {
+    --leaf-air: 20px;
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     column-gap: 32px;
-    align-items: start;
+  }
+
+  /* What is in a column goes along with the page as far as there is more of it to see, and then stands in sight (useColumnsInSight) */
+  .roles-leaf__column {
+    position: relative;
+    /* The browser is not to hold the page by what stands still on it */
+    overflow-anchor: none;
+  }
+
+  .roles-leaf__column > :last-child {
+    position: sticky;
+    top: min(var(--leaf-top), 100svh - max(var(--leaf-foot), var(--column-rest, 0px)) - var(--column-h, 0px));
+    bottom: calc(100svh - var(--leaf-top) - var(--column-h, 100svh));
   }
 
   /* The leaf's top is level with the first card's */
-  .roles-leaf:not(.roles-leaf--one) > .roles-leaf-paper {
+  .roles-leaf:not(.roles-leaf--one) > .roles-leaf__column:last-child {
     margin-top: calc(var(--tap) + 8px);
   }
 
@@ -34,44 +51,39 @@
     column-gap: clamp(40px, 5vw, 72px);
   }
 
-  .roles-leaf--one > .roles-leaf__head {
+  .roles-leaf--one .roles-leaf__head {
     margin-top: 12px;
   }
 }
 
+@media (width >= 1000px) and (height < 800px) {
+  .roles-leaf {
+    --leaf-air: 10px;
+  }
+}
+
 @media (width < 1000px) {
+  .roles-leaf__column {
+    display: contents;
+  }
+
+  .roles-leaf__above {
+    display: none;
+  }
+
   .roles-leaf[data-open]:not(.roles-leaf--one) {
     min-height: calc(100svh - var(--nav-h));
   }
 
-  .roles-leaf:not([data-open]) > .roles-leaf-paper:not([data-leaves]),
-  .roles-leaf[data-open] > .roles-leaf__side:not([data-leaves]) {
+  .roles-leaf:not([data-open]) .roles-leaf-paper:not([data-leaves]),
+  .roles-leaf[data-open] .roles-leaf__side:not([data-leaves]) {
     display: none;
   }
 
-  .roles-leaf > [data-leaves] {
+  .roles-leaf__column > [data-leaves] {
     position: absolute;
     inset: 0 0 auto;
     z-index: 1;
     pointer-events: none;
-  }
-}
-
-/* A role on a phone fills the screen, and Apply stands at its foot */
-@media (width < 560px) {
-  .roles-leaf[data-open]:not(.roles-leaf--one) > .roles-leaf-paper {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100svh - var(--nav-h) - 24px - var(--tabbar-h) - env(safe-area-inset-bottom) - 26px);
-  }
-
-  .roles-leaf[data-open]:not(.roles-leaf--one) .roles-leaf-paper__line {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .roles-leaf[data-open]:not(.roles-leaf--one) .roles-leaf-paper__apply {
-    margin-top: auto;
   }
 }

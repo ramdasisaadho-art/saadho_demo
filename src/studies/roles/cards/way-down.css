@@ -1,21 +1,32 @@
+/* The two it says by turns lie on each other, and the one goes by light as the other comes. The room is the longer one's, so that nothing beside it moves */
 .roles-cards-down {
   --pen: 16px;
+  display: inline-grid;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--clay-600);
+}
+
+.roles-cards-down__word {
+  grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: var(--tap);
-  color: var(--clay-600);
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility var(--dur);
+}
+
+.roles-cards-down.is-there > :first-child,
+.roles-cards-down:not(.is-there) > :last-child {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .roles-cards-down__count {
   color: var(--ink-3);
 }
 
-.roles-cards-down__sign {
-  opacity: 0;
-  transition: opacity var(--dur) var(--ease-tone);
-}
-
-.roles-cards-down.is-below .roles-cards-down__sign {
-  opacity: 1;
+.roles-cards-down__up {
+  rotate: 180deg;
 }

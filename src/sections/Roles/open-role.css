@@ -74,32 +74,54 @@
 
 /* ---------- The sheet ---------- */
 .open-role__sheet {
+  /* The room at its edges, and at the sides of its words */
+  --sheet-edge: 14px;
+  --sheet-side: clamp(28px, 3.6vw, 44px);
+  --sheet-gap: clamp(28px, 4vw, 48px);
+  /* Under the last of them */
+  --sheet-end: 26px;
+  /* Where a long one is as it opens, and where what stays in sight of it stays: under the header */
+  --sheet-top: calc(var(--nav-h) + 12px);
+  /* What the role is, and what it asks for, side by side; and how wide the second is */
+  --sheet-lists: minmax(0, 1fr) minmax(0, 1.16fr);
+  --sheet-second: calc((100% - var(--sheet-gap)) * 1.16 / 2.16);
   position: relative;
   display: grid;
-  grid-template: auto 1fr / minmax(0, 1.06fr) minmax(0, 1fr) minmax(0, 1.16fr);
-  column-gap: clamp(28px, 4vw, 48px);
-  padding: 14px clamp(28px, 3.6vw, 44px) 14px 14px;
+  grid-template-columns: minmax(0, 1.06fr) var(--sheet-lists);
+  column-gap: var(--sheet-gap);
+  padding: var(--sheet-edge) var(--sheet-side) var(--sheet-edge) var(--sheet-edge);
   border-radius: var(--r-lg);
   background: var(--surface);
+  overflow: clip;
 }
 
-/* As high as the words beside it, whatever its own shape */
+/* As high as the words beside it, whatever its own shape; beside more of them than the window holds, as high as that, and it stays there */
 .open-role__place {
-  grid-row: 1 / 3;
-  min-height: 100%;
+  position: sticky;
+  top: calc(var(--sheet-top) + var(--sheet-edge));
+  min-height: min(100%, 100svh - var(--sheet-top) - 2 * var(--sheet-edge), 52rem);
   height: 0;
   overflow: hidden;
   border-radius: var(--r-md);
 }
 
-.open-role__head {
+.open-role__words {
   grid-column: 2 / 4;
+  display: flex;
+  flex-direction: column;
+}
+
+.open-role__head {
   padding: 18px var(--tap) 0 0;
 }
 
 /* The keyboard is brought here to read on: there is nothing to press */
-.open-role__head > h3 {
+.open-role__head > h3,
+.open-role__part-name {
   outline: none;
+}
+
+.open-role__head > h3 {
   /* It goes to the card's from here (useRoleGrows.js) */
   transform-origin: 0 0;
 }
@@ -118,20 +140,38 @@
   color: var(--ink);
 }
 
-.open-role__part {
-  padding-bottom: 26px;
+.open-role__about {
+  max-width: var(--measure);
+  margin-bottom: var(--section-item-gap);
+}
+
+.open-role__parts {
+  display: grid;
+  gap: var(--section-item-gap) var(--sheet-gap);
+}
+
+.open-role__parts--beside {
+  grid-template-columns: var(--sheet-lists);
 }
 
 .open-role__points {
-  display: grid;
-  gap: 8px;
+  --between: 12px;
+  columns: 2;
+  column-gap: var(--sheet-gap);
   margin-top: var(--section-text-gap);
+  margin-bottom: calc(-1 * var(--between));
   color: var(--ink-2);
+}
+
+.open-role__parts--beside .open-role__points {
+  --between: 8px;
+  columns: auto;
 }
 
 .open-role__points > li {
   position: relative;
-  padding-left: 20px;
+  break-inside: avoid;
+  padding: 0 0 var(--between) 20px;
   text-wrap: pretty;
 }
 
@@ -146,44 +186,112 @@
   background: var(--clay-600);
 }
 
-.open-role__apply {
-  display: flex;
-  margin-top: var(--section-flow-gap);
+/* Its foot (role-foot.css). Without script there is none */
+.open-role__sheet .role-foot {
+  --foot-end: var(--sheet-end);
+}
+
+.open-role__parts:last-child {
+  padding-bottom: var(--sheet-end);
+}
+
+/* Where all of it is short, the foot lies under the requirements, beside the end of what the role is */
+@media (width > 700px) {
+  .open-role__sheet--short {
+    /* The button, and the room over it */
+    --foot-over: calc(var(--section-flow-gap) + 48px);
+  }
+
+  .open-role__sheet--short .open-role__parts {
+    padding-bottom: var(--sheet-end);
+  }
+
+  .open-role__sheet--short .open-role__part:last-child {
+    padding-bottom: var(--foot-over);
+  }
+
+  .open-role__sheet--short .role-foot {
+    align-self: end;
+    width: var(--sheet-second);
+    margin-top: calc(-1 * (var(--foot-over) + var(--sheet-end)));
+  }
+}
+
+/* The way out: in the corner, and from there on it goes along under the header, where the words are narrow on a strip of paper (role-strip.css) */
+.open-role__out {
+  /* From the sheet's corner, and from the header */
+  --out-edge: 12px;
+  --out-room: 4px;
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--out-edge) - var(--out-room)) 0;
+  pointer-events: none;
+}
+
+.open-role__bar {
+  position: sticky;
+  top: var(--nav-h);
+  padding: var(--out-room) var(--out-edge);
 }
 
 .open-role__close {
   --pen: 18px;
-  position: absolute;
-  top: 12px;
-  right: 12px;
+  position: relative;
   display: grid;
   place-items: center;
   width: var(--tap);
   height: var(--tap);
+  margin-left: auto;
+  background: radial-gradient(closest-side, var(--surface) 75%, transparent);
   color: var(--clay-600);
+  pointer-events: auto;
 }
 
 @media (width < 1000px) {
   .open-role__sheet {
-    grid-template: auto auto 1fr / repeat(2, minmax(0, 1fr));
-    padding: 14px 14px 0;
+    --sheet-side: 26px;
+    --sheet-lists: repeat(2, minmax(0, 1fr));
+    --sheet-second: calc((100% - var(--sheet-gap)) / 2);
+    display: flex;
+    flex-direction: column;
+    padding: var(--sheet-edge) var(--sheet-side) 0;
+  }
+
+  .open-role__words {
+    display: contents;
   }
 
   /* The name first, as on the card: so it stays where it was pressed */
   .open-role__head {
-    grid-area: 1 / 1 / 2 / 3;
-    padding: 12px var(--tap) 0 12px;
+    order: -1;
+    padding: 12px calc(var(--tap) - 12px) 0 0;
   }
 
   .open-role__place {
-    grid-area: 2 / 1 / 3 / 3;
+    position: static;
+    flex: none;
     height: clamp(210px, 34vw, 300px);
     min-height: 0;
-    margin-bottom: 26px;
+    margin: 0 calc(var(--sheet-edge) - var(--sheet-side)) var(--sheet-end);
   }
 
-  .open-role__part {
-    padding-inline: 12px;
+  .open-role__sheet .role-foot {
+    --foot-side: var(--sheet-side);
+  }
+
+  /* As the sheet goes up, the strip goes with its end */
+  .open-role__out {
+    bottom: 0;
+  }
+
+  .open-role__sheet .role-strip {
+    --strip-side: var(--sheet-side);
+    --strip-out: calc(var(--out-edge) + var(--tap));
+  }
+
+  /* One is brought to it: clear of the strip, and of where the words fade under that */
+  .open-role__part-name {
+    scroll-margin-top: calc(var(--tap) + 14px);
   }
 }
 
@@ -221,26 +329,27 @@
   }
 
   .open-role__sheet {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 10px 0;
+    --sheet-edge: 10px;
+    --sheet-side: 18px;
   }
 
   .open-role__head {
-    order: -1;
-    padding: 8px 32px 0 8px;
+    padding: 8px 24px 0 0;
   }
 
   .open-role__intro {
     margin-bottom: 22px;
   }
 
-  .open-role__part {
-    padding-inline: 8px;
+  .open-role__parts--beside {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .open-role__close {
-    top: 6px;
-    right: 6px;
+  .open-role__points {
+    columns: auto;
+  }
+
+  .open-role__out {
+    --out-edge: 6px;
   }
 }
