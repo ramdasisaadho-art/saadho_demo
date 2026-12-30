@@ -1,0 +1,249 @@
+/* What is said of each thing one can give to (EaseLeavesCauses.jsx). First, for any window: one under the other, each beside its photograph */
+.ease-leaves-causes {
+  padding: var(--section-y) var(--margin) 0;
+}
+
+.ease-leaves-causes__page,
+.ease-leaves-causes__onward {
+  display: none;
+}
+
+.ease-leaves-causes__one {
+  display: grid;
+  gap: var(--section-y-half);
+}
+
+.ease-leaves-cause {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: var(--section-head-gap);
+}
+
+.ease-leaves-cause__photo {
+  grid-area: 1 / 1 / 5 / 2;
+  height: auto;
+  aspect-ratio: 1.3;
+  border-radius: var(--r-md);
+  filter: var(--light);
+}
+
+.ease-leaves-cause > :not(.ease-leaves-cause__photo) {
+  grid-column: 2;
+}
+
+.ease-leaves-cause__title {
+  align-self: end;
+}
+
+.ease-leaves-cause__title > span:not(:only-child) {
+  display: block;
+}
+
+.ease-leaves-cause__words {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.ease-leaves-cause__words > * + * {
+  margin-top: var(--line-gap);
+}
+
+.ease-leaves-cause__calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+  margin-top: var(--cta-gap-above);
+}
+
+@media (width < 760px) {
+  .ease-leaves-cause {
+    display: block;
+  }
+
+  .ease-leaves-cause__title {
+    margin-top: var(--section-flow-gap);
+  }
+}
+
+/* ---------- On the stage: in one place beside the screen, one at a time ---------- */
+@media (scripting: enabled) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (width < 1000px) and (height >= 600px) {
+  .ease-leaves-causes {
+    height: calc(var(--opens-at) + 100svh);
+    padding: 0;
+  }
+
+  .ease-leaves-causes__stay {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  .ease-leaves-causes__says {
+    position: absolute;
+    top: calc(var(--nav-h) + 0.19 * (100svh - var(--nav-h)));
+    left: var(--margin);
+    width: calc(var(--screen-x) - var(--margin) - clamp(36px, 4.4cqw, 60px));
+  }
+
+  .ease-leaves-causes__page {
+    display: block;
+    margin-bottom: var(--section-eyebrow-gap);
+    color: var(--clay-600);
+  }
+
+  /* (as large as "a Monthly Offering" has room for on one line) */
+  .ease-leaves-causes__one {
+    display: block;
+    container-type: inline-size;
+    position: relative;
+  }
+
+  .ease-leaves-cause__title {
+    --type-title-size: min(2.625rem, 11.2cqi);
+  }
+
+  .ease-leaves-cause {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-quick) var(--ease-tone),
+      visibility 0s var(--dur-quick);
+  }
+
+  /* What stood there gives way first, and it comes as its leaf opens */
+  .ease-leaves-cause[data-on] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--dur-unfold) var(--ease-tone) var(--dur-draw);
+  }
+
+  .ease-leaves-cause__photo {
+    display: none;
+  }
+
+  .ease-leaves-causes__onward {
+    display: inline-flex;
+    position: absolute;
+    bottom: calc(100svh - var(--screen-y) - var(--screen-h));
+    left: var(--margin);
+    align-items: end;
+  }
+
+  .ease-leaves-causes__onward > .icon {
+    margin-bottom: 1px;
+  }
+
+  /* As it comes up with the page, over the title, it is a label and leads nowhere */
+  .ease-leaves-causes__onward[data-past] > .icon {
+    opacity: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* The last of them goes by its light on its way up, as the next title comes */
+    .ease-leaves-causes__says {
+      animation: ease-leaves-goes linear forwards;
+      animation-timeline: scroll(root block);
+      animation-range: calc(var(--opens-at) + 16svh) calc(var(--opens-at) + 40svh);
+    }
+
+    /* The words are under the screen, on the paper, and are there as it is drawn aside */
+    @media (prefers-reduced-motion: no-preference) {
+      .ease-leaves-causes__stay {
+        animation: ease-leaves-comes linear both;
+        animation-timeline: scroll(root block);
+        animation-range: calc(0.42 * var(--in)) calc(0.9 * var(--in));
+      }
+    }
+  }
+}
+
+@keyframes ease-leaves-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (scripting: enabled) and (width < 1000px) and (height >= 600px) {
+  .ease-leaves-causes__says {
+    top: calc(var(--screen-y) + var(--screen-h) + 18px);
+    bottom: calc(var(--bar) + 6px);
+    width: var(--column);
+  }
+
+  .ease-leaves-causes__page {
+    display: none;
+  }
+
+  .ease-leaves-causes__one {
+    height: 100%;
+  }
+
+  .ease-leaves-cause {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .ease-leaves-cause__title {
+    --type-title-size: clamp(1.6rem, 8.2cqi, 2rem);
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .ease-leaves-cause__words {
+    --type-lede-size: 1rem;
+    --type-lede-lh: 1.45;
+    margin-top: 8px;
+  }
+
+  .ease-leaves-cause__words > * + * {
+    margin-top: 4px;
+  }
+
+  /* The button always at one place, beside the arrow; a second one over it */
+  .ease-leaves-cause__calls {
+    flex-wrap: wrap-reverse;
+    gap: 6px 20px;
+    margin-top: auto;
+    padding-right: calc(var(--tap) + 12px);
+  }
+
+  .ease-leaves-causes__onward {
+    right: calc(var(--margin) - 14px);
+    bottom: calc(var(--bar) + 8px);
+    left: auto;
+    justify-content: center;
+    align-items: center;
+    width: var(--tap);
+  }
+
+  .ease-leaves-causes__onward > .icon {
+    width: 24px;
+    height: 16px;
+    margin: 0;
+  }
+
+  .ease-leaves-causes__onward > .ease-leaves-onward__name {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* …and they go before they come under the screen */
+  @supports (animation-timeline: scroll()) {
+    .ease-leaves-causes__says,
+    .ease-leaves-causes__onward {
+      animation: ease-leaves-goes linear forwards;
+      animation-timeline: scroll(root block);
+      animation-range: var(--opens-at) calc(var(--opens-at) + 13svh);
+    }
+  }
+}

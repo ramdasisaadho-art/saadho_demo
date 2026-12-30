@@ -1,0 +1,47 @@
+/* The way past what one can give to (EaseLeavesOnward.jsx) */
+.ease-leaves-onward {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.ease-leaves-onward > .icon {
+  rotate: 90deg;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .ease-leaves-onward:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* Only the arrow, on the photographs */
+.ease-leaves-onward--sign {
+  justify-content: center;
+  width: var(--tap);
+  color: var(--on-dark);
+}
+
+.ease-leaves-onward--sign > .icon {
+  width: 24px;
+  height: 16px;
+}
+
+.ease-leaves-onward--sign > .ease-leaves-onward__name {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .ease-leaves-onward--sign:hover {
+    color: var(--pigment-gold);
+  }
+}
