@@ -20,7 +20,6 @@
   position: relative;
   height: 100svh;
   min-height: 560px;
-  overflow: clip;
   isolation: isolate;
 }
 
@@ -99,6 +98,11 @@
   gap: 6px 8px;
 }
 
+/* (an odd one has the row to itself) */
+.near-first__names > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .near-first__give {
   min-height: var(--tap);
   color: var(--ink);
@@ -131,8 +135,14 @@
   color: var(--ink-2);
 }
 
+/* What he says: under the first screen, where nothing moves; beside him, once he has stepped out (below) */
+.near-first {
+  --beside: calc(var(--name-at) + 0.98 * var(--name-size));
+  padding-bottom: 190px;
+}
+
 .near-first__says {
-  top: calc(var(--name-at) + 0.98 * var(--name-size));
+  top: calc(max(100svh, 560px) + 14px);
   right: var(--gutter);
 }
 
@@ -141,11 +151,13 @@
   .near-first {
     --bar: 84px;
     --side: max(var(--gutter), (100vw - var(--container)) / 2);
-    --name-size: min(21.5vw, 37svh);
+    /* (no longer than up to his forehead, once he has stepped out) */
+    --name-size: min(21.5vw, 37svh, (100vw - var(--side) - 0.435 * var(--wide)) / 2.6);
     --name-at: calc(var(--bar) + 14svh);
     --wide: min(92vw, 152svh);
     --top: calc(100svh - var(--high));
     --small: 0.76;
+    --beside: calc(var(--name-at) + 0.86 * var(--name-size) + 66px);
   }
 
   .near-first__garden {
@@ -208,7 +220,6 @@
   }
 
   .near-first__says {
-    top: calc(var(--name-at) + 0.86 * var(--name-size) + 66px);
     right: auto;
     max-width: 18em;
   }
@@ -222,6 +233,7 @@
     .near-first {
       --goes: cubic-bezier(0.36, 0.06, 0.4, 1);
       height: 182svh;
+      padding-bottom: 0;
       view-timeline: --near-first block;
       view-timeline-inset: 0px;
     }
@@ -229,12 +241,20 @@
     .near-first__stage {
       position: sticky;
       top: 0;
+      overflow: clip;
+    }
+
+    .near-first__says {
+      top: var(--beside);
+      /* (on a laptop it lies over the names, still unseen) */
+      pointer-events: none;
     }
 
     .near-first__bloom,
     .near-first__leaves,
     .near-first__he,
     .near-first__veil,
+    .near-first__light,
     .near-first__gives,
     .near-first__says,
     .near-first__name > .near-first__rest {
@@ -268,6 +288,11 @@
     .near-first__veil {
       animation-name: near-first-goes;
       animation-range: contain 14% contain 60%;
+    }
+
+    .near-first__light {
+      animation-name: near-first-goes;
+      animation-range: contain 60% contain 92%;
     }
 
     .near-first__says {

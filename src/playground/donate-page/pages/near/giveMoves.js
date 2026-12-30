@@ -132,6 +132,7 @@ export function giveMoves(dialog, cuts, onPage) {
       const down = getComputedStyle(sheet).transform;
       all().forEach(still);
       const over = { fill: 'both' };
+      const moves = [];
       if (prefersReducedMotion()) await run(dialog, { opacity: [1, 0] }, ms('--dur'), { easing: '--ease-tone' }).finished;
       else {
         leave(to);
@@ -139,20 +140,21 @@ export function giveMoves(dialog, cuts, onPage) {
         const deep = window.innerHeight - top + 30;
         const begins = now === 'none' ? 'none' : now;
         const ends = to ? written(placed(cause, to.getBoundingClientRect())) : isDone ? begins : `translateY(${Math.max(deep, place(cause).height)}px) ${begins}`;
-        const moves = [
+        moves.push(
           run(ground, { opacity: [1, 0] }, GOES * 0.8, { delay: GOES * 0.2, easing: '--ease-tone', ...over }),
           run(el, { transform: [begins, ends], ...(!to && isDone && { opacity: [1, 0] }) }, GOES, over),
-        ];
+        );
         if (isDone) {
           moves.push(run(el, { '--near-world': [1, 0] }, GOES * 0.8, { easing: '--ease-tone', ...over }));
-          for (const line of dialog.querySelectorAll('[data-comes]')) run(line, { opacity: [1, 0] }, GOES * 0.4, { easing: '--ease-tone', ...over });
+          for (const line of dialog.querySelectorAll('[data-comes]')) moves.push(run(line, { opacity: [1, 0] }, GOES * 0.4, { easing: '--ease-tone', ...over }));
         } else moves.push(run(sheet, { transform: [down, `translateY(${deep}px)`] }, GOES * 0.9, { easing: '--ease-fold', ...over }));
         await Promise.allSettled(moves.map((move) => move.finished));
       }
       leave(null);
-      dialog.close();
-      dialog.getAnimations().forEach((a) => a.cancel());
+      // (what was held at its end is let go while the dialog is still open: once it is closed, Chrome no longer tells of it, and the thanks would stay unseen the next time)
+      [...moves, ...dialog.getAnimations()].forEach((move) => move.cancel());
       all().forEach(still);
+      dialog.close();
       letGo?.();
       letGo = null;
     },

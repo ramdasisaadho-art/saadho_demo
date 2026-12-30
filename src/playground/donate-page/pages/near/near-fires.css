@@ -54,6 +54,8 @@
 }
 
 .near-fires__next {
+  /* (clear of the phone's bar, when it is come to by keyboard) */
+  scroll-margin-bottom: 100px;
   margin: 10px var(--gutter) 0;
 }
 

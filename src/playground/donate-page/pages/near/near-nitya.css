@@ -104,7 +104,9 @@
 
   .near-nitya__words {
     padding-top: 13vw;
-    padding-left: max(58vw, calc((100vw - var(--container)) / 2 + 0.52 * var(--container)));
+    max-width: none;
+    margin: 0;
+    padding-inline: 58vw var(--gutter);
   }
 }
 

@@ -68,9 +68,9 @@
 .near-give [data-key='winter'] {
   --wide: calc(66 * var(--u));
   --seen: calc(40 * var(--u));
-  --world: calc(128 * var(--u));
+  --world: 128vw;
   --mid: 0.47;
-  --foot: calc(85.4 * var(--u));
+  --foot: 85.4vw;
 }
 
 .near-give__place[data-key='winter'] {
@@ -80,17 +80,17 @@
 .near-give [data-key='annadanam'] {
   --wide: calc(55 * var(--u));
   --seen: calc(41 * var(--u));
-  --world: calc(96 * var(--u));
+  --world: 100vw;
   --mid: 0.5;
-  --foot: calc(96 * var(--u));
+  --foot: 100vw;
 }
 
 .near-give [data-key='ashram'] {
   --wide: calc(47 * var(--u));
   --seen: calc(41 * var(--u));
-  --world: calc(100 * var(--u));
+  --world: 100vw;
   --mid: 0.5;
-  --foot: calc(100 * var(--u));
+  --foot: 100vw;
 }
 
 .near-give__place:is([data-key='annadanam'], [data-key='ashram']) {
@@ -101,9 +101,9 @@
 .near-give [data-key='general'] {
   --wide: calc(80 * var(--u));
   --seen: calc(43 * var(--u));
-  --world: calc(106 * var(--u));
+  --world: 106vw;
   --mid: 0.48;
-  --foot: calc(70.7 * var(--u));
+  --foot: 70.7vw;
 }
 
 .near-give__place[data-key='general'] {
@@ -125,6 +125,24 @@
 
 .near-give[data-view='done'] .near-group {
   --near-world: 1;
+}
+
+/* A short phone: a square photograph leaves room for the words by melting too */
+@media (max-width: 860px) and (max-height: 600px) {
+  .near-give [data-key='annadanam'],
+  .near-give [data-key='ashram'] {
+    --foot: 84vw;
+  }
+
+  .near-give .near-group[data-key='annadanam'] {
+    --near-melts: calc((1 - var(--near-world)) * 30%);
+    mask-image: linear-gradient(#000 calc(70% + var(--near-melts)), transparent calc(90% + var(--near-melts)));
+    mask-repeat: no-repeat;
+  }
+
+  .near-give .near-group[data-key='ashram'] {
+    mask-image: linear-gradient(#000 calc(46% + var(--near-melts)), transparent calc(60% + var(--near-melts)));
+  }
 }
 
 /* ---------- The sheet ---------- */
