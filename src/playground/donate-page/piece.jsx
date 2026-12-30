@@ -6,6 +6,7 @@ export default {
   tab: 'The whole page',
   names: {
     meal: 'Hands that serve',
+    inside: 'In every gift there is somebody',
     warm: 'Cold to warm',
     'warm-food': 'Colour on paper: the meal is served',
     'warm-circle': 'Colour on paper: the circle round the fire',
@@ -27,6 +28,7 @@ export default {
   },
   notes: {
     meal: 'The whole page. Hands serve a meal, first pale on our paper, and colour comes out of them; a swipe brings the other things one can give to. Then faces, large, one press or swipe from the next, and at the end a prayer that wakes as the meal did. Give, and see the picture of your cause fill with colour at the thank-you.',
+    inside: 'The whole page. You go through what is given and find who is in it: into a blanket, and two people embrace; the ashram’s roof opens, and under it they sit round the fire. Scroll slowly on a phone, then press one of the four names and give: the people are in the figures of your amount, and at the thank-you you go in to them.',
     warm: 'Two people sit in blue winter light. Warmth spreads from the hand that lays the shawl. Touch the picture with a finger, and scroll down to see the warmth come back to the one who gives. Only the opening, the inner power and the giving are here.',
     'warm-food': 'Hands serve dal and rice onto a leaf, first as a pale wash on our cream paper. Colour begins at the hands and goes with the food over the leaves; the white cloth is the paper itself. Only the first screen is here, and its button doesn’t open yet; “Hands that serve” is the whole page.',
     'warm-circle': 'People reach into the fire together, first as a pale wash on our cream paper. Colour goes out of the fire, along their arms and into every face, and the room comes last. Only the first screen is here, and its button doesn’t open yet.',
