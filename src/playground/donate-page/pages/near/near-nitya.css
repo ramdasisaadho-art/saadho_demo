@@ -1,0 +1,132 @@
+/* The monthly offering (NearNitya.jsx) */
+.near-nitya {
+  /* The photograph's width, and where its left edge is; what is over his head is left out */
+  --wide: 122vw;
+  --left: -12vw;
+  --high: calc(var(--wide) / 1.5);
+  --over: calc(0.085 * var(--high));
+  /* The mouth of his vessel */
+  --mouth-x: calc(var(--left) + 0.7 * var(--wide));
+  --mouth-y: calc(0.79 * var(--high) - var(--over));
+  position: relative;
+  padding-bottom: var(--section-y);
+  overflow-x: clip;
+}
+
+.near-nitya__he {
+  position: absolute;
+  left: var(--left);
+  top: calc(-1 * var(--over));
+  width: var(--wide);
+  aspect-ratio: 1.5;
+}
+
+.near-nitya__he .near-cut {
+  mask-image: linear-gradient(#000 84%, transparent 98%);
+  mask-repeat: no-repeat;
+  clip-path: inset(0 0 1%);
+}
+
+.near-nitya__river {
+  --river: 58vw;
+  position: absolute;
+  left: calc(var(--mouth-x) - 0.42 * var(--river));
+  top: var(--mouth-y);
+  bottom: 30px;
+  width: var(--river);
+  overflow: clip;
+}
+
+.near-nitya__river img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+/* Where the river hasn't come yet: our paper, which goes down before it */
+.near-nitya__yet {
+  position: absolute;
+  inset: -120px 0 0;
+  background: linear-gradient(transparent, var(--paper) 120px);
+  transform: translateY(calc(100% + 1px));
+}
+
+.near-nitya__words {
+  position: relative;
+  padding-top: calc(var(--high) - var(--over) + 14px);
+}
+
+.near-nitya__words > * {
+  max-width: 60vw;
+}
+
+.near-nitya__eyebrow {
+  color: var(--clay-600);
+  white-space: nowrap;
+}
+
+.near-nitya__heading {
+  margin-top: 10px;
+}
+
+.near-nitya .near-nitya__quote {
+  max-width: 66vw;
+  margin-top: var(--section-text-gap);
+}
+
+.near-nitya__text {
+  margin-top: var(--section-text-gap);
+}
+
+.near-nitya .near-buttons {
+  margin-top: 26px;
+}
+
+@media (min-width: 600px) {
+  .near-nitya__words > *,
+  .near-nitya .near-nitya__quote {
+    max-width: min(60vw, 26em);
+  }
+}
+
+@media (min-width: 861px) {
+  .near-nitya {
+    --wide: 62vw;
+    --left: -4vw;
+    min-height: 55vw;
+  }
+
+  .near-nitya__river {
+    --river: 19vw;
+    bottom: -5vw;
+  }
+
+  .near-nitya__words {
+    padding-top: 13vw;
+    max-width: none;
+    margin: 0;
+    padding-inline: 58vw var(--gutter);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .near-nitya__river {
+      view-timeline: --near-river block;
+      view-timeline-inset: 0px;
+    }
+
+    .near-nitya__yet {
+      animation: near-nitya-flows linear both;
+      animation-timeline: --near-river;
+      animation-range: entry-crossing 12% entry-crossing 128%;
+    }
+  }
+}
+
+@keyframes near-nitya-flows {
+  from {
+    transform: none;
+  }
+}

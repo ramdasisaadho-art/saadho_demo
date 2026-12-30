@@ -1,0 +1,293 @@
+/* Winter Seva (NearWinter.jsx) */
+.near-winter {
+  --bar: 64px;
+  /* The photograph as it lies here: its width, where its left edge is, and where its top (the heads stand at 46.6 % of its height) */
+  --wide: min(100vw, 63svh);
+  --left: calc((100vw - var(--wide)) / 2);
+  --heads: calc(var(--bar) + 23.5svh);
+  --high: calc(var(--wide) / 0.75);
+  --top: calc(var(--heads) - 0.466 * var(--high));
+  /* The night's lower edge: just under their feet, as they are when one comes to them */
+  --edge: calc(var(--top) + 0.905 * var(--high));
+  /* They come from here: what is far away, at the height of their eyes */
+  --from-x: 0.6;
+  --from-y: 0.48;
+  --near: 1.37;
+  position: relative;
+  margin-top: var(--section-y-half);
+}
+
+.near-winter__stage {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  /* (their shadows go on below it) */
+  overflow: clip visible;
+}
+
+.near-winter__night {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--edge);
+  overflow: hidden;
+  background: #16181a;
+}
+
+.near-winter__scene {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--wide);
+  height: var(--high);
+}
+
+.near-winter__ground {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  max-width: none;
+  height: 95%;
+}
+
+/* A tall tablet: as wide as the window */
+@media (max-width: 860px) and (min-height: 760px) {
+  .near-winter {
+    --wide: min(100vw, 75svh);
+  }
+}
+
+/* Where the window is wider than the photograph, it goes out into the night on both sides */
+@media (max-width: 860px) and (max-height: 759px) and (min-aspect-ratio: 63/100), (max-width: 860px) and (min-aspect-ratio: 76/100) {
+  .near-winter__ground {
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-repeat: no-repeat;
+  }
+}
+
+/* The sky, dark enough for the words */
+.near-winter__dark {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--heads) + 20px);
+  background: linear-gradient(color-mix(in srgb, var(--night-deep) 82%, transparent), color-mix(in srgb, var(--night-deep) 66%, transparent) 62%, transparent);
+}
+
+.near-winter__sky {
+  position: absolute;
+  inset: calc(var(--bar) + 16px) 0 auto;
+  color: var(--cream-light);
+}
+
+.near-winter__pill {
+  color: var(--pigment-gold);
+}
+
+.near-winter__title {
+  max-width: 12em;
+  margin-top: 10px;
+  text-wrap: balance;
+}
+
+/* What of them falls on the paper falls there only */
+.near-winter__paper {
+  position: absolute;
+  inset: var(--edge) 0 0;
+  clip-path: inset(0 0 -40svh);
+}
+
+.near-winter__scene--shadow {
+  top: calc(var(--top) - var(--edge));
+}
+
+.near-winter__scene {
+  transform-origin: calc(var(--from-x) * 100%) calc(var(--from-y) * 100%);
+}
+
+/* ---------- Under them ---------- */
+.near-winter__low {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--section-flow-gap);
+}
+
+/* Two photographs, one a little lower than the other */
+.near-winter__cards {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: start;
+  gap: 14px;
+  margin-block: 40px 0;
+  padding-bottom: var(--section-y);
+  list-style: none;
+}
+
+.near-winter__card + .near-winter__card {
+  margin-top: 44px;
+}
+
+.near-winter__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.8;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+
+.near-winter__says {
+  margin-top: 10px;
+}
+
+@media (min-width: 861px) {
+  .near-winter {
+    --bar: 84px;
+    --wide: min(50vw, 84svh);
+    --left: calc(100vw - var(--wide));
+    --heads: calc(var(--bar) + 15svh);
+    --from-x: 0.7;
+    --near: 1.45;
+  }
+
+  .near-winter__ground {
+    left: -125%;
+    top: 15%;
+    width: 225%;
+    height: 80%;
+  }
+
+  .near-winter__sky {
+    top: calc(var(--bar) + 5svh);
+  }
+
+  .near-winter__title {
+    max-width: 9em;
+  }
+
+  .near-winter__dark {
+    display: none;
+  }
+
+  /* On the paper beside them, which it comes up on as they arrive */
+  .near-winter__low {
+    margin-top: calc(var(--edge) - 100svh + 44px);
+  }
+
+  .near-winter__text {
+    max-width: 27em;
+  }
+
+  .near-winter__facts {
+    max-width: 20em;
+  }
+
+  .near-winter__cards {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 3vw;
+    margin-top: 110px;
+  }
+
+  .near-winter__card img {
+    aspect-ratio: 1.36;
+  }
+
+  .near-winter__card + .near-winter__card {
+    margin-top: 130px;
+  }
+
+  .near-winter__card + .near-winter__card img {
+    aspect-ratio: 0.92;
+  }
+}
+
+/* ---------- They come ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    /* The second photograph is a little behind the first, and comes up to its place */
+    .near-winter__card + .near-winter__card {
+      animation: near-winter-follows linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 560px) {
+    .near-winter__way {
+      height: 166svh;
+      view-timeline: --near-winter block;
+      view-timeline-inset: 0px;
+    }
+
+    .near-winter__stage {
+      position: sticky;
+      top: 0;
+    }
+
+    .near-winter__one,
+    .near-winter__scene--ground,
+    .near-winter__scene--shadow {
+      --pace: cubic-bezier(0.3, 0.2, 0.5, 1);
+      animation: near-winter-comes var(--pace) both;
+      animation-timeline: --near-winter;
+      animation-range: contain 0% contain 96%;
+    }
+
+    .near-winter__scene--ground {
+      --near: 1.08;
+    }
+
+    .near-winter__scene--shadow {
+      animation-name: near-winter-comes, near-winter-lies;
+    }
+
+    .near-winter__one {
+      animation-name: near-winter-comes, near-winter-steps;
+    }
+
+    .near-winter__one:nth-child(2n) {
+      --lift: -0.7%;
+    }
+
+    /* Those behind come a little slower */
+    .near-winter__one:nth-child(-n + 2) {
+      --near: 1.27;
+    }
+  }
+}
+
+@keyframes near-winter-comes {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(var(--near));
+  }
+}
+
+/* …step by step: each goes up and down a very little, not all at once */
+@keyframes near-winter-steps {
+  0%, 25%, 50%, 75%, 100% {
+    translate: 0 0;
+  }
+
+  12.5%, 37.5%, 62.5%, 87.5% {
+    translate: 0 var(--lift, 0.7%);
+  }
+}
+
+@keyframes near-winter-lies {
+  from {
+    opacity: 0;
+  }
+
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes near-winter-follows {
+  from {
+    transform: translateY(70px);
+  }
+}

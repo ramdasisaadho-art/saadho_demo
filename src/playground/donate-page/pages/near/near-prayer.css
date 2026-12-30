@@ -1,0 +1,101 @@
+/* The end (NearPrayer.jsx) */
+.near-prayer {
+  padding-bottom: var(--section-y);
+}
+
+/* The photograph up to where the garden ends */
+.near-prayer__picture {
+  --near-world: 1;
+  --wide: 158vw;
+  position: relative;
+  height: calc(var(--wide) / 1.1845 * 0.87);
+  overflow: clip;
+}
+
+.near-prayer__whole {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--wide);
+  aspect-ratio: 1.1845;
+}
+
+.near-prayer__garden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  mask-image: radial-gradient(farthest-corner at 29% 62%, #000 calc(var(--near-world) * 142% - 42%), transparent calc(var(--near-world) * 142%));
+  mask-repeat: no-repeat;
+}
+
+/* On the bare paper his robe ends softly */
+.near-prayer__picture::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 22%;
+  background: linear-gradient(to top, var(--paper) 6%, transparent);
+  opacity: calc(1 - var(--near-world));
+}
+
+.near-prayer__words {
+  padding: 30px var(--gutter) 0;
+}
+
+.near-prayer__heading {
+  max-width: 11em;
+  text-wrap: balance;
+}
+
+.near-prayer__text {
+  max-width: 26em;
+  margin-top: var(--section-text-gap);
+  text-wrap: pretty;
+}
+
+.near-prayer .near-buttons {
+  margin-top: 26px;
+}
+
+@media (scripting: enabled) {
+  .near-prayer__picture {
+    transition: --near-world 2.4s 0.25s var(--ease-calm);
+  }
+
+  .near-prayer__picture:not(.is-come) {
+    --near-world: 0;
+  }
+
+  .near-prayer__picture[data-arrived='still'] {
+    transition: none;
+  }
+}
+
+/* Reduced motion: the garden comes by its light, all at once */
+@media (prefers-reduced-motion: reduce) {
+  .near-prayer__garden {
+    mask-image: none;
+    mask-repeat: no-repeat;
+    opacity: var(--near-world);
+  }
+}
+
+@media (min-width: 861px) {
+  .near-prayer {
+    display: grid;
+    grid-template-columns: 44vw minmax(0, 1fr);
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  .near-prayer__picture {
+    --wide: 72vw;
+    height: min(calc(var(--wide) / 1.1845 * 0.87), 100svh);
+  }
+
+  .near-prayer__words {
+    padding: 0 var(--gutter) 0 8vw;
+  }
+}

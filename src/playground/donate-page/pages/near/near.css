@@ -1,0 +1,11 @@
+/* They step out onto the paper (Near.jsx) */
+.near {
+  overflow-x: clip;
+}
+
+/* Room under the end for the phone's bar */
+@media (max-width: 1023px) {
+  .near {
+    padding-bottom: 84px;
+  }
+}

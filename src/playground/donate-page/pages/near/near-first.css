@@ -1,0 +1,344 @@
+/* The first screen (NearFirst.jsx) */
+.near-first {
+  /* The header and the phone's bottom bar, which aren't in the playground */
+  --bar: 64px;
+  --foot: 62px;
+  /* The word: its size, and where the head of its capital stands */
+  --name-size: min(33vw, 23svh);
+  --name-at: calc(var(--bar) + 1.7svh);
+  /* The photograph, from its right edge, which is the window's (he is cut there): how wide on the first screen, and where its top lies. So much of the word
+     is over his head that it can be read at once; its middle comes free as he goes down */
+  --wide: min(148vw, 92svh);
+  --high: calc(var(--wide) / 1.5);
+  --top: calc(var(--name-at) + 0.42 * var(--name-size));
+  /* …and once he has stepped out: how large he still is, and how far down he goes, to the window's foot */
+  --small: 0.83;
+  --down: calc(100svh - 14px - var(--top) - var(--small) * var(--high));
+}
+
+.near-first__stage {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  isolation: isolate;
+}
+
+/* ---------- The garden ---------- */
+.near-first__garden {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(#000 46%, transparent 72%);
+  mask-repeat: no-repeat;
+}
+
+.near-first__garden > img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: 76%;
+  object-fit: cover;
+  object-position: 34% 30%;
+}
+
+/* ---------- The word, behind him ---------- */
+.near-first__word {
+  --type-display-size: var(--name-size);
+  --type-display-lh: 1;
+  position: absolute;
+  left: calc(var(--gutter) - 0.04em);
+  /* (the line's own room over a capital is taken back) */
+  top: calc(var(--name-at) - 0.19 * var(--name-size));
+  color: var(--clay-600);
+  white-space: nowrap;
+  /* It comes up from behind him */
+  animation: near-first-rises 1.3s var(--ease) both;
+}
+
+/* ---------- He ---------- */
+.near-first__he {
+  position: absolute;
+  right: 0;
+  top: var(--top);
+  width: var(--wide);
+  height: var(--high);
+  transform-origin: 100% 0;
+  mask-image: linear-gradient(#000 86%, transparent 99%);
+  mask-repeat: no-repeat;
+}
+
+/* ---------- What stands under him ---------- */
+.near-first__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--paper) calc(var(--foot) + 150px), color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--foot) + 178px), transparent calc(var(--foot) + 250px));
+}
+
+.near-first__rest,
+.near-first__gives,
+.near-first__says {
+  position: absolute;
+  left: var(--gutter);
+}
+
+.near-first__rest {
+  z-index: 1;
+  bottom: calc(var(--foot) + 152px);
+  color: var(--clay-600);
+}
+
+.near-first__gives {
+  right: var(--gutter);
+  bottom: calc(var(--foot) + 8px);
+}
+
+.near-first__names {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 6px 8px;
+}
+
+/* (an odd one has the row to itself) */
+.near-first__names > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.near-first__give {
+  min-height: var(--tap);
+  color: var(--ink);
+  text-align: left;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* Its first words, then the last with the arrow */
+.near-first__give > span {
+  display: block;
+}
+
+.near-first__end {
+  white-space: nowrap;
+}
+
+.near-first__give .icon-arrow {
+  display: inline-block;
+  margin-left: 6px;
+}
+
+@media (hover: hover) {
+  .near-first__give:hover {
+    color: var(--clay-600);
+  }
+}
+
+.near-first__note {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+/* What he says: under the first screen, where nothing moves; beside him, once he has stepped out (below) */
+.near-first {
+  --beside: calc(var(--name-at) + 0.98 * var(--name-size));
+  padding-bottom: 190px;
+}
+
+.near-first__says {
+  top: calc(max(100svh, 560px) + 14px);
+  right: var(--gutter);
+}
+
+/* ---------- On a laptop: he at the right, the word and what is under it at the left ---------- */
+@media (min-width: 861px) {
+  .near-first {
+    --bar: 84px;
+    --side: max(var(--gutter), (100vw - var(--container)) / 2);
+    /* (no longer than up to his forehead, once he has stepped out) */
+    --name-size: min(21.5vw, 37svh, (100vw - var(--side) - 0.435 * var(--wide)) / 2.6);
+    --name-at: calc(var(--bar) + 14svh);
+    --wide: min(92vw, 152svh);
+    --top: calc(100svh - var(--high));
+    --small: 0.76;
+    --beside: calc(var(--name-at) + 0.86 * var(--name-size) + 66px);
+  }
+
+  .near-first__garden {
+    mask-image: linear-gradient(#000 84%, transparent);
+    mask-repeat: no-repeat;
+  }
+
+  .near-first__garden > img {
+    height: 100%;
+    object-position: 60% 50%;
+  }
+
+  .near-first__word {
+    left: calc(var(--side) - 0.05em);
+  }
+
+  .near-first__he {
+    mask-image: linear-gradient(#000 88%, transparent);
+    mask-repeat: no-repeat;
+  }
+
+  .near-first__veil {
+    display: none;
+  }
+
+  /* The words at the left stand in the garden's own light */
+  .near-first__light {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, color-mix(in srgb, var(--paper) 88%, transparent), color-mix(in srgb, var(--paper) 66%, transparent) 26%, transparent 48%);
+  }
+
+  .near-first__rest,
+  .near-first__gives,
+  .near-first__says {
+    left: var(--side);
+  }
+
+  .near-first__rest {
+    top: calc(var(--name-at) + 0.86 * var(--name-size));
+    bottom: auto;
+  }
+
+  .near-first__gives {
+    top: calc(var(--name-at) + 0.86 * var(--name-size) + 58px);
+    right: auto;
+    bottom: auto;
+  }
+
+  .near-first__names {
+    display: block;
+  }
+
+  .near-first__give > span {
+    display: inline;
+  }
+
+  .near-first__give {
+    --type-statement-s-size: var(--type-highlight-size);
+  }
+
+  .near-first__says {
+    right: auto;
+    max-width: 18em;
+  }
+}
+
+/* ---------- He steps out ----------
+   The stage stays for less than one screen of scrolling, and all of that something changes: the names go, the garden goes out of focus and then into the
+   paper, he goes down to the right, and what he says comes. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 560px) {
+    .near-first {
+      --goes: cubic-bezier(0.36, 0.06, 0.4, 1);
+      height: 182svh;
+      padding-bottom: 0;
+      view-timeline: --near-first block;
+      view-timeline-inset: 0px;
+    }
+
+    .near-first__stage {
+      position: sticky;
+      top: 0;
+      overflow: clip;
+    }
+
+    .near-first__says {
+      top: var(--beside);
+      /* (on a laptop it lies over the names, still unseen) */
+      pointer-events: none;
+    }
+
+    .near-first__bloom,
+    .near-first__leaves,
+    .near-first__he,
+    .near-first__veil,
+    .near-first__light,
+    .near-first__gives,
+    .near-first__says,
+    .near-first__name > .near-first__rest {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --near-first;
+    }
+
+    .near-first__he {
+      animation-name: near-first-steps-out;
+      animation-timing-function: var(--goes);
+      animation-range: contain 0% contain 92%;
+    }
+
+    .near-first__leaves {
+      animation-name: near-first-melts;
+      animation-range: contain 6% contain 46%;
+    }
+
+    .near-first__bloom {
+      animation-name: near-first-melts;
+      animation-range: contain 34% contain 80%;
+    }
+
+    .near-first__gives,
+    .near-first__name > .near-first__rest {
+      animation-name: near-first-goes;
+      animation-range: contain 2% contain 26%;
+    }
+
+    .near-first__veil {
+      animation-name: near-first-goes;
+      animation-range: contain 14% contain 60%;
+    }
+
+    .near-first__light {
+      animation-name: near-first-goes;
+      animation-range: contain 60% contain 92%;
+    }
+
+    .near-first__says {
+      animation-name: near-first-comes;
+      animation-range: contain 60% contain 97%;
+    }
+  }
+}
+
+/* On a laptop the title is whole all the way */
+@media (min-width: 861px) {
+  .near-first__name > .near-first__rest {
+    animation: none;
+  }
+}
+
+@keyframes near-first-rises {
+  from {
+    opacity: 0;
+    transform: translateY(calc(0.5em * var(--motion)));
+  }
+}
+
+@keyframes near-first-steps-out {
+  to {
+    transform: translateY(var(--down)) scale(var(--small));
+  }
+}
+
+@keyframes near-first-melts {
+  to {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes near-first-goes {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes near-first-comes {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
