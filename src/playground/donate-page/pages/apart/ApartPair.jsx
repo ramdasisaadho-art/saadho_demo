@@ -6,7 +6,7 @@ const SIDES = ['left', 'right'];
 /**
  * One photograph in two halves. Each half is the whole photograph, cut to its side, and both lie in the same place: so when nothing holds them
  * apart any more there is no seam between them. What it stands in says how large it is (--w, --h) and moves the halves: halfClass, each with its side in --from.
- * pairs: [{ key, src, alt, width, height, place }] (pairs.js), one over the other;  now: the key of the one that is seen
+ * pairs: [{ key, src, alt, width, height, place }] (photos.js), one over the other;  now: the key of the one that is seen
  */
 export function ApartPair({ pairs, now, className, halfClass }) {
   return (

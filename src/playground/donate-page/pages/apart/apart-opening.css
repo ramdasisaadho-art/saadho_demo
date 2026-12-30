@@ -12,11 +12,12 @@
   /* A window lower than the stage sees all of it before it stays */
   top: min(0px, 100svh - var(--stage));
   height: var(--stage);
+  padding-top: var(--band);
   overflow: clip;
 }
 
 .apart-opening__pair {
-  margin: var(--band) auto 0;
+  margin-inline: auto;
 }
 
 .apart-opening__words {
@@ -24,14 +25,17 @@
   inset: 0;
   display: grid;
   align-content: center;
-  gap: var(--section-head-gap);
+  /* Over and under the button: more where the window is high */
+  --between: clamp(20px, 4.8svh, 48px);
   width: calc(var(--gap) - 72px);
   margin-inline: auto;
 }
 
-.apart-opening__causes {
-  display: grid;
-  align-items: center;
+.apart-opening__give {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--between);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.7s both;
 }
 
 .apart-opening__note,
@@ -58,10 +62,10 @@
 @media (width < 1000px) {
   .apart-opening__words {
     inset: calc(var(--band) + var(--h)) var(--gutter) var(--tabbar-room-top, 0px);
-    align-content: space-evenly;
-    gap: 12px;
+    --between: 8px;
+    align-content: space-between;
+    padding-block: 26px 18px;
     width: auto;
-    max-width: 30rem;
   }
 
   .apart-opening__note {
@@ -91,6 +95,11 @@
 
 .apart-opening__half {
   animation-name: apart-comes-together;
+}
+
+/* Just before they meet the left one goes on a little under the right one, so that no line of light is ever left between them */
+.apart-opening__half:first-child {
+  animation-name: apart-comes-together, apart-goes-under;
 }
 
 .apart-opening__words {
@@ -123,6 +132,13 @@
   }
 }
 
+@keyframes apart-goes-under {
+  40%,
+  100% {
+    clip-path: inset(0 calc(50% - 12px) 0 0 round var(--r) 0 0 var(--r));
+  }
+}
+
 @keyframes apart-words-go {
   0%,
   3% {
@@ -144,11 +160,11 @@
 
 @keyframes apart-sutra-lit {
   0%,
-  58% {
+  52% {
     opacity: 0;
   }
 
-  76%,
+  70%,
   100% {
     opacity: 1;
   }
@@ -156,7 +172,8 @@
 
 /* Reduced motion: nothing glides. The parted picture goes by light, and comes again whole */
 @media (prefers-reduced-motion: reduce) {
-  .apart-opening__half {
+  .apart-opening__half,
+  .apart-opening__half:first-child {
     animation-name: apart-whole-by-light;
   }
 }

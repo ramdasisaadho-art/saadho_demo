@@ -21,11 +21,11 @@
   .apart {
     --r: var(--r-md);
     --stage: max(100svh, 700px);
-    --way: 105svh;
+    --way: 86svh;
     --band: calc(var(--nav-h) + 8px);
     --gap: 0px;
     --w: min(100vw - 2 * var(--gutter), 700px);
-    --h: min(var(--w) / 1.2, 36svh);
+    --h: min(var(--w) / 1.2, 33svh);
     --sutra: 92px;
     --meets: calc(var(--stage) - var(--band) - var(--h) - var(--sutra));
   }

@@ -10,7 +10,7 @@ export function useSwipes(step) {
   return {
     onTouchStart: (e) => {
       // A row that moves by itself keeps its own finger
-      from.current = e.touches.length === 1 && !e.target.closest('[role="tablist"]') ? e.touches[0] : null;
+      from.current = e.touches.length === 1 && !e.target.closest('[data-swipes-itself]') ? e.touches[0] : null;
     },
     onTouchEnd: (e) => {
       if (!from.current) return;

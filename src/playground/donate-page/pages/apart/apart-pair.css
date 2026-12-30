@@ -5,7 +5,6 @@
   height: var(--h);
 }
 
-/* The left one goes a pixel on under the right one: while they come together no light falls through between them */
 .apart-pair__half {
   position: absolute;
   inset: 0;
@@ -36,7 +35,7 @@
   }
 }
 
-/* As large as it must be to fill both sides of its line, and laid so that the line is the middle (pairs.js) */
+/* As large as it must be to fill both sides of its line, and laid so that the line is the middle (photos.js) */
 .apart-pair__photo {
   --d: max(var(--w) / (2 * var(--across)), var(--h) / (var(--ratio) * var(--down)));
   position: absolute;

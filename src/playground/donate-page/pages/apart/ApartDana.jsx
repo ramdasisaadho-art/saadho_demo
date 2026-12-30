@@ -1,7 +1,9 @@
 import { arrives } from '#components/arrive/arrives.js';
+import { Photo } from '#components/Photo.jsx';
 import { Quote } from '#components/Quote.jsx';
 import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
-import '#sections/parts/section-item.css';
+import { ApartGifts } from './ApartGifts.jsx';
+import { GIVER } from './photos.js';
 import './apart-dana.css';
 
 const ID = 'dana';
@@ -9,26 +11,28 @@ const ID = 'dana';
 /** The first two words, and the rest, which is set in clay as the site's titles have it. */
 const inTwo = (heading) => heading.match(/^(\S+ \S+) (.+)$/).slice(1);
 
-/** What giving does: under the whole picture and its line in Sanskrit (ApartOpening.jsx), the title, Gurudev's sentence, and four gifts, each under its word in Hindi. */
+/**
+ * What giving does. Under the whole picture and its line in Sanskrit (ApartOpening.jsx) the title and Gurudev's sentence, alone; then one half of the
+ * screen is a photograph again, the one who gives, turned inward, and beside her are the four gifts by their names.
+ */
 export function ApartDana({ dana }) {
   const [title, titleEm] = inTwo(dana.heading);
   return (
     <section className="apart-dana" id={ID} aria-labelledby={headingId(ID)}>
-      <div className="container">
+      <div className="apart-dana__says">
         <SectionHead id={ID} eyebrow={dana.eyebrow} title={title} titleEm={titleEm} align="center" className="apart-dana__head" />
-        <div className="apart-dana__quote" ref={arrives}>
+        <div ref={arrives}>
           <Quote quote={dana.quote.text} name={dana.quote.name} size="m" align="center" marks />
         </div>
-        <p className="apart-dana__intro t-lede" ref={arrives}>{dana.intro}</p>
-        <ul className="apart-dana__gifts">
-          {dana.items.map(({ title: name, hindi, text }) => (
-            <li key={name} className="apart-dana__gift" ref={arrives}>
-              <p className="apart-dana__hindi section-item__label" lang="hi">{hindi}</p>
-              <h3 className="section-item__name t-heading">{name}</h3>
-              <p className="section-item__words t-body">{text}</p>
-            </li>
-          ))}
-        </ul>
+      </div>
+      <div className="apart-dana__inward">
+        <div className="apart-dana__photo" ref={arrives}>
+          <Photo photo={GIVER} sizes="(min-width: 1000px) 60vw, 100vw" />
+        </div>
+        <div className="apart-dana__beside" ref={arrives}>
+          <p className="apart-dana__intro t-lede">{dana.intro}</p>
+          <ApartGifts items={dana.items} />
+        </div>
       </div>
     </section>
   );

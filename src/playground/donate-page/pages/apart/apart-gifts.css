@@ -1,0 +1,99 @@
+/* The four gifts by their names (ApartGifts.jsx). --hindi: the column of the words in Hindi */
+.apart-gifts {
+  --hindi: 7.5rem;
+}
+
+.apart-gifts__name {
+  display: grid;
+  grid-template-columns: var(--hindi) minmax(0, 1fr) auto;
+  align-items: baseline;
+  width: 100%;
+  padding: 18px 0;
+  color: var(--ink);
+  text-align: left;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.apart-gifts__hindi {
+  font: var(--type-hindi-weight) var(--type-heading-l-size) / var(--type-hindi-line-lh) var(--font-devanagari);
+  color: var(--clay-600);
+}
+
+.apart-gifts__sign {
+  --pen: 18px;
+  align-self: center;
+  margin-left: 16px;
+  color: var(--clay-600);
+  opacity: 0.6;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform var(--unfold);
+}
+
+@media (hover: hover) {
+  .apart-gifts__name:hover {
+    color: var(--clay-600);
+  }
+
+  .apart-gifts__name:hover .apart-gifts__sign {
+    opacity: 1;
+  }
+}
+
+[data-open] .apart-gifts__sign {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+/* What it says comes by light as its place opens */
+.apart-gifts__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur) var(--ease-tone);
+}
+
+[data-open] > .apart-gifts__fold {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.apart-gifts__in {
+  overflow: hidden;
+}
+
+.apart-gifts__text {
+  padding: 0 34px var(--section-flow-gap) var(--hindi);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* Reduced motion: its place is there at once, and the words come by light */
+@media (prefers-reduced-motion: reduce) {
+  .apart-gifts__fold,
+  [data-open] > .apart-gifts__fold {
+    transition-property: opacity;
+  }
+}
+
+@media (width < 600px) {
+  .apart-gifts {
+    --hindi: 5.75rem;
+  }
+
+  .apart-gifts__text {
+    padding-right: 0;
+  }
+}
+
+@media (scripting: none) {
+  .apart-gifts__fold {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}

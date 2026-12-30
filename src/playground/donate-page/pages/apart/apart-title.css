@@ -1,0 +1,31 @@
+/* The page's own title (ApartTitle.jsx) */
+.apart-title {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.apart-title__name {
+  width: fit-content;
+}
+
+.apart-title__word {
+  /* As the Seva page's, a little smaller: it stands between two photographs */
+  --type-display-size: clamp(4.5rem, 6.8vw, 6.5rem);
+  display: block;
+  line-height: 1;
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) 0.2s both;
+}
+
+.apart-title__rest {
+  display: block;
+  color: var(--clay-600);
+  text-align: right;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.4s both;
+}
+
+.apart-title__second {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.55s both;
+}
