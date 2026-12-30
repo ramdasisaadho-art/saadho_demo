@@ -46,17 +46,19 @@
 
 .near-turns__frame {
   position: relative;
+  /* (no wider than the photograph goes on beside her) */
+  max-width: calc(var(--high) * 1.249);
   height: var(--high);
   overflow: clip;
   border-radius: var(--r-md);
 }
 
-/* The whole photograph, so that she is in the middle of the frame */
+/* The whole photograph, so that she is in the middle of the frame; a little of its foot is below it, for when she rises */
 .near-turns__photo {
   --wide: calc(var(--high) * 1.68);
   position: absolute;
   left: calc(50% - 0.372 * var(--wide));
-  bottom: 0;
+  bottom: -5%;
   width: var(--wide);
   aspect-ratio: 1.5;
 }
@@ -86,12 +88,12 @@
   opacity: 0;
 }
 
-/* On the paper she ends softly */
+/* On the paper she ends softly. It lies over the frame's own edge, or a hairline of her is left there */
 .near-turns__foot {
   position: absolute;
-  inset: auto 0 0;
-  height: 17%;
-  background: linear-gradient(to top, var(--paper), transparent);
+  inset: auto -2px -2px;
+  height: 20%;
+  background: linear-gradient(to top, var(--paper) 10%, transparent);
 }
 
 .near-turns__haze {
@@ -104,7 +106,7 @@
 .near-turns__list {
   display: grid;
   margin: 0;
-  padding: 30px 0 var(--section-y-half);
+  padding: 30px 0 0;
   list-style: none;
 }
 

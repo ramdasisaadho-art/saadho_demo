@@ -24,6 +24,7 @@
   height: 100%;
   opacity: min(1, var(--near-world) * 100);
   mask-image: radial-gradient(farthest-corner at var(--near-world-at, 50%) 66%, #000 calc(var(--near-world) * 190% - 70%), transparent calc(var(--near-world) * 190%));
+  mask-repeat: no-repeat;
 }
 
 /* As on the page: they go out softly where the photograph ends (near-causes.css), at its foot and where someone stands at its side. Once it is round them it has them too, and they are the photograph's again */
@@ -31,7 +32,10 @@
   opacity: calc((1 - var(--near-world)) * 6);
   --side: linear-gradient(#000, #000);
   mask-image: linear-gradient(#000 82%, transparent 97%), var(--side);
+  mask-repeat: no-repeat;
   mask-composite: intersect;
+  /* (its last row of pixels can lie half outside its own mask, a hairline) */
+  clip-path: inset(0 0 1.5%);
 }
 
 .near-group:is([data-key='annadanam'], [data-key='ashram']) {

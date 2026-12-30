@@ -26,7 +26,18 @@
   width: 100%;
   max-width: none;
   height: 100%;
-  mask-image: radial-gradient(farthest-corner at 29% 62%, #000 calc(var(--near-world) * 160% - 60%), transparent calc(var(--near-world) * 160%));
+  mask-image: radial-gradient(farthest-corner at 29% 62%, #000 calc(var(--near-world) * 142% - 42%), transparent calc(var(--near-world) * 142%));
+  mask-repeat: no-repeat;
+}
+
+/* On the bare paper his robe ends softly */
+.near-prayer__picture::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 22%;
+  background: linear-gradient(to top, var(--paper) 6%, transparent);
+  opacity: calc(1 - var(--near-world));
 }
 
 .near-prayer__words {
@@ -66,6 +77,7 @@
 @media (prefers-reduced-motion: reduce) {
   .near-prayer__garden {
     mask-image: none;
+    mask-repeat: no-repeat;
     opacity: var(--near-world);
   }
 }

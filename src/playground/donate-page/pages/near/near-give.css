@@ -120,6 +120,7 @@
 .near-give .near-group[data-key='ashram'] {
   --near-melts: calc((1 - var(--near-world)) * 60%);
   mask-image: linear-gradient(#000 calc(56% + var(--near-melts)), transparent calc(68% + var(--near-melts)));
+  mask-repeat: no-repeat;
 }
 
 .near-give[data-view='done'] .near-group {
@@ -358,6 +359,7 @@
 
   .near-give .near-group[data-key='ashram'] {
     mask-image: none;
+    mask-repeat: no-repeat;
   }
 
   .near-give__thanks {

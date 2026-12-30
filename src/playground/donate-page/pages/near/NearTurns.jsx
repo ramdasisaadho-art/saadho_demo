@@ -26,9 +26,9 @@ export function NearTurns({ words }) {
               <span className="near-turns__shadow" />
               <div className="near-turns__her"><NearCut cut={HER} alt={HER_WORDS} /></div>
             </div>
-            <span className="near-turns__foot" />
             <span className="near-turns__haze" />
           </div>
+          <span className="near-turns__foot" />
         </div>
         <ol className="near-turns__list">
           {items.map(({ title, hindi, text }) => (

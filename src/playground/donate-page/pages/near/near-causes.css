@@ -21,6 +21,8 @@
   height: auto;
   /* (the photograph ends at their knees: there they go out into the paper) */
   mask-image: linear-gradient(#000 82%, transparent 97%);
+  mask-repeat: no-repeat;
+  clip-path: inset(0 0 1.5%);
 }
 
 /* They stand on the paper: the light under their feet goes */

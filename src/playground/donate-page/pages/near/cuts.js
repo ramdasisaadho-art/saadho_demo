@@ -55,6 +55,9 @@ export const HER = cut('her', 1.5, [0.12, 0.165, 0.615, 1], { ground: picture('h
 /* Under the trees: Gurudev in his chair, and a seeker who sits before him, so that he can come forward behind her. */
 export const GARDEN = cut('garden-he', 1.5, [0.3, 0.205, 0.795, 0.86], { front: cut('garden-front', 1.5, [0.69, 0.59, 0.97, 0.86]) });
 
+/* What he pours: the site's painting seva-river, turned round and kept to a stream, which leaves his vessel as a thread and widens. */
+export const RIVER = picture('river');
+
 export const POURING = cut('pouring', 1.5, [0.095, 0.095, 0.722, 1]);
 export const PRAYER = cut('prayer-he', 1.1845, [0.1, 0.205, 0.475, 1]);
 

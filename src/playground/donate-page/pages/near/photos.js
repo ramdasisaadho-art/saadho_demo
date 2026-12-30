@@ -9,7 +9,7 @@ import told from '/assets/images.yaml?raw';
     What Dāna does                 sangha-eyes-closed
     Two streams                    garden-satsang, seva-tree
     Winter Seva                    seva-night-walk, and the two cards seva-kit-caps, seva-moment-8509
-    Nitya Dāna                     pouring, and the painting seva-river
+    Nitya Dāna                     pouring, and the painting seva-river (cuts.js, RIVER)
     The five fires                 flow-kirtan, gurudev-mustard-shawl, flow-awakening, seva-field, seva-winter-drive
     The prayer                     folded-hands-close
 */
@@ -19,7 +19,6 @@ const FILES = import.meta.glob([
   '/assets/photos/seva/{seva-meal,moment-settlement,seva-tree,seva-field,hero-winter-drive-1,kit-caps,moment-8509}.{jpg,webp}',
   '/assets/photos/sangha/{elder-greeting,open-arms,eyes-closed}.jpg',
   '/assets/photos/flow/{kirtan,awakening}.jpg',
-  '/assets/paintings/seva-river.webp',
 ], { eager: true, import: 'default' });
 
 /**
@@ -39,7 +38,6 @@ export const HER_WORDS = altOf('sangha-eyes-closed');
 export const STREAMS = [photo('garden-satsang'), photo('seva-tree', '52% 50%')];
 export const CARDS = [photo('seva-kit-caps', '50% 30%'), photo('seva-moment-8509', '50% 30%')];
 export const POURED = altOf('pouring');
-export const RIVER = FILES['/assets/paintings/seva-river.webp'];
 export const PRAYED = photo('folded-hands-close');
 
 /** The five fires, by their emblem. */
