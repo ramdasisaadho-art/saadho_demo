@@ -1,0 +1,38 @@
+/* Who is in the gift (InsideScene.jsx). What is drawn is always as large as at the thank-you: the frame only uncovers it */
+.inside-scene {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--inside-band);
+  overflow: hidden;
+  transition: height var(--dur-bloom) var(--ease-unfold);
+}
+
+.inside-scene[data-place='whole'] {
+  height: var(--inside-whole);
+}
+
+.inside-scene__band {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--inside-band);
+}
+
+.inside-scene__canvas {
+  --inside-paper: var(--paper-sheet);
+  --inside-tone: var(--clay-500);
+  /* The room for the close button, where the figures end */
+  --inside-close: 62px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--hp-w);
+  height: var(--inside-whole);
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inside-scene {
+    transition: none;
+  }
+}

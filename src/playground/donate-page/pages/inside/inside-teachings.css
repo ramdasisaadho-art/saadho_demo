@@ -1,0 +1,85 @@
+/* Into the framed photograph (InsideTeachings.jsx). It stays nowhere: one goes in as it passes */
+.inside-teachings {
+  display: grid;
+}
+
+.inside-teachings__stage {
+  position: relative;
+  aspect-ratio: 0.86;
+  max-height: 88svh;
+  width: 100%;
+  overflow: clip;
+  background: var(--paper-3);
+  view-timeline: --inside-teachings block;
+}
+
+/* Its box in the photograph (cuts/make.mjs) */
+.inside-teachings__picture {
+  left: 42.305%;
+  top: 16.286%;
+  width: 14.414%;
+  height: 15.817%;
+}
+
+.inside-teachings .inside-layer {
+  transform: translate(var(--x1), var(--y1)) scale(var(--s1));
+}
+
+.inside-teachings .inside-teachings__shelf {
+  visibility: hidden;
+}
+
+.inside-teachings__says {
+  padding: 40px var(--gutter) 0;
+}
+
+.inside-teachings__one {
+  margin-top: 24px;
+}
+
+.inside-teachings__text {
+  margin-top: 6px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@media (min-width: 1000px) {
+  .inside-teachings {
+    --side: max(var(--gutter), (100vw - var(--container)) / 2);
+    grid-template-columns: 1fr 36%;
+    align-items: center;
+    padding-right: var(--side);
+  }
+
+  .inside-teachings__stage {
+    aspect-ratio: auto;
+    height: min(82svh, 720px);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+  }
+
+  .inside-teachings__says {
+    padding: 0 0 0 64px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .inside-teachings :is(.inside-layer, .inside-teachings__picture) {
+      animation-fill-mode: both;
+      animation-timeline: --inside-teachings;
+    }
+
+    .inside-teachings .inside-layer {
+      visibility: visible;
+      animation-name: inside-goes-in;
+      animation-timing-function: var(--grows);
+      animation-range: cover 32% cover 68%;
+    }
+
+    .inside-teachings .inside-teachings__picture {
+      animation-name: inside-goes;
+      animation-timing-function: var(--ease-tone);
+      animation-range: cover 30% cover 45%;
+    }
+  }
+}

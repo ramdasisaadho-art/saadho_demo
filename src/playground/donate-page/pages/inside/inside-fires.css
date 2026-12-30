@@ -1,0 +1,161 @@
+/* The five fires (InsideFires.jsx) */
+.inside-fires.program-section {
+  --inside-dark: color-mix(in oklab, var(--shade), var(--pigment-umber) 16%);
+  background: var(--inside-dark);
+}
+
+.inside-fires__head {
+  max-width: 44rem;
+}
+
+.inside-fires__field {
+  --gap: 8px;
+  position: relative;
+  overflow: clip;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 36px auto 0;
+  padding-inline: 8px;
+  view-timeline: --inside-fires block;
+}
+
+.inside-fires__five {
+  display: grid;
+  grid-template:
+    'isht isht isht isht guru guru' 52vw
+    'sangha sangha sadhana sadhana sadhana sadhana' 60vw
+    'seva seva seva seva seva seva' 52vw / 1fr 1fr 1fr 1fr 1fr 1fr;
+  gap: var(--gap);
+}
+
+.inside-fires__five--names {
+  position: absolute;
+  inset: 0 8px;
+}
+
+.inside-fires__one {
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+
+[data-fire='isht'] { grid-area: isht; }
+[data-fire='guru'] { grid-area: guru; }
+[data-fire='sadhana'] { grid-area: sadhana; }
+[data-fire='sangha'] { grid-area: sangha; }
+[data-fire='seva'] { grid-area: seva; }
+
+/* Its painted edge stays outside */
+[data-fire='isht'] > .photo {
+  scale: 1.08;
+}
+
+.inside-fires__name {
+  display: flex;
+  align-items: flex-end;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: linear-gradient(to top, color-mix(in srgb, var(--shade) 84%, transparent), color-mix(in srgb, var(--shade) 56%, transparent) 18%, transparent 46%);
+  color: var(--cream-light);
+}
+
+/* The dark over them, with the light in it: far larger than they are, so that it moves as a whole and its edge is never seen */
+.inside-fires__light {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 340%;
+  aspect-ratio: 1;
+  margin: -170% 0 0 -170%;
+  background: radial-gradient(closest-side, transparent 9%, color-mix(in srgb, var(--inside-dark) 34%, transparent) 15%, color-mix(in srgb, var(--inside-dark) 80%, transparent) 24%, color-mix(in srgb, var(--inside-dark) 80%, transparent) 100%);
+  pointer-events: none;
+}
+
+@media (min-width: 861px) {
+  .inside-fires__field {
+    --gap: 14px;
+    margin-top: 56px;
+    padding-inline: var(--gutter);
+  }
+
+  .inside-fires__five {
+    grid-template:
+      'isht isht isht isht isht guru guru guru guru sangha sangha sangha' 340px
+      'sadhana sadhana sadhana sadhana seva seva seva seva seva sangha sangha sangha' 340px / 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  }
+
+  .inside-fires__five--names {
+    inset-inline: var(--gutter);
+  }
+
+  .inside-fires__name {
+    padding: 18px 22px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .inside-fires .inside-fires__light {
+      display: block;
+      animation-name: inside-fires-light;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --inside-fires;
+      animation-range: cover 22% cover 60%;
+    }
+  }
+}
+
+/* From the first to the last at the height one looks at, and at last over all of them */
+@keyframes inside-fires-light {
+  from {
+    transform: translate(-5%, -16%) scale(0.5);
+  }
+
+  26% {
+    transform: translate(8%, -15%) scale(0.5);
+  }
+
+  48% {
+    transform: translate(5%, 0) scale(0.65);
+  }
+
+  64% {
+    transform: translate(-6%, 2%) scale(0.75);
+  }
+
+  80% {
+    transform: translate(0, 12%) scale(1.1);
+  }
+
+  to {
+    transform: translate(0, 0) scale(3.6);
+  }
+}
+
+@media (min-width: 861px) {
+  @keyframes inside-fires-light {
+    from {
+      transform: translate(-9%, -4%) scale(0.45);
+    }
+
+    24% {
+      transform: translate(2%, -4%) scale(0.45);
+    }
+
+    44% {
+      transform: translate(10.5%, 0) scale(0.55);
+    }
+
+    62% {
+      transform: translate(1%, 4%) scale(0.6);
+    }
+
+    78% {
+      transform: translate(-8%, 4%) scale(0.8);
+    }
+
+    to {
+      transform: translate(0, 0) scale(3.6);
+    }
+  }
+}
