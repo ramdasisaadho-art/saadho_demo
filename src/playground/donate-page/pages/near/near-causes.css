@@ -43,7 +43,7 @@
 }
 
 .near-cause[data-key='ashram'] {
-  --wide: 58vw;
+  --wide: 61vw;
 }
 
 .near-cause:is([data-key='annadanam'], [data-key='ashram']) .near-cause__people {
@@ -83,58 +83,60 @@
   margin-top: 20px;
 }
 
-/* ---------- A laptop: two columns, one a little lower than the other ---------- */
+/* ---------- A laptop: each has the window's width, its people large and its words right beside them ---------- */
 @media (min-width: 861px) {
   .near-causes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 90px 6vw;
-    align-items: start;
+    gap: 72px;
     padding-block: var(--section-y);
   }
 
+  .near-cause {
+    display: grid;
+    grid-template-columns: var(--wide) minmax(0, 1fr);
+    gap: 4vw;
+    align-items: center;
+  }
+
+  .near-cause__words {
+    margin: 0;
+  }
+
   .near-cause[data-key='winter'] {
-    --wide: 38vw;
+    --wide: min(43vw, 76svh, 0.55 * var(--container));
   }
 
   .near-cause[data-key='annadanam'] {
-    --wide: 35vw;
-    grid-column: 2;
-    margin-top: 11vw;
+    --wide: min(40vw, 64svh);
   }
 
   .near-cause[data-key='ashram'] {
-    --wide: 25vw;
-    grid-column: 2;
+    --wide: min(28.5vw, 48svh);
   }
 
   .near-cause[data-key='monthly'] {
-    --wide: 46vw;
-    grid-area: 2 / 1;
-    margin-top: 9vw;
+    --wide: min(56vw, 98svh);
+    gap: 3vw;
+    margin-left: calc(-1 * var(--side));
   }
 
-  /* (without the campaign they are three) */
-  .near-causes:not(:has([data-key='winter'])) .near-cause[data-key='monthly'] {
-    grid-area: 1 / 1 / 3 / 2;
-    align-self: center;
+  .near-cause[data-key='monthly'] .near-cause__people {
+    margin-left: 0;
   }
 
-  /* Their words stand beside them */
-  .near-cause[data-key='ashram'] {
-    display: grid;
+  /* Whom the photograph ends beside stands at the window's edge, as it does: the words are at the other side, close to them */
+  .near-cause:is([data-key='annadanam'], [data-key='ashram']) {
     grid-template-columns: minmax(0, 1fr) var(--wide);
-    gap: 24px;
-    align-items: end;
     margin-right: calc(-1 * var(--side));
   }
 
-  .near-cause[data-key='ashram'] .near-cause__people {
+  .near-cause:is([data-key='annadanam'], [data-key='ashram']) .near-cause__people {
     order: 1;
     margin-left: 0;
   }
 
-  .near-cause[data-key='ashram'] .near-cause__words {
-    margin: 0 0 9vw;
+  .near-cause:is([data-key='annadanam'], [data-key='ashram']) .near-cause__words {
+    justify-self: end;
+    width: min(100%, 27em);
   }
 }
 

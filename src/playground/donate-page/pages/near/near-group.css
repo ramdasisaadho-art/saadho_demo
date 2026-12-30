@@ -42,8 +42,13 @@
   --near-world-at: 78%;
 }
 
-.near-group:is([data-key='annadanam'], [data-key='ashram']) .near-cut {
+.near-group[data-key='annadanam'] .near-cut {
   --side: linear-gradient(to left, transparent, #000 5%);
+}
+
+/* (his head ends just before it) */
+.near-group[data-key='ashram'] .near-cut {
+  --side: linear-gradient(to left, transparent, #000 2%);
 }
 
 .near-group[data-key='general'] .near-cut {

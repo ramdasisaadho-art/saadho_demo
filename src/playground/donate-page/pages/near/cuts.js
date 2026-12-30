@@ -45,7 +45,7 @@ export const GROUPS = {
   winter: cut('group-winter', 1.5, [0.21, 0.28, 0.716, 1]),
   annadanam: cut('group-annadanam', 1, [0.2, 0.03, 1, 1]),
   // (a hanging drum that hid the man's shoulder is out of it)
-  ashram: cut('group-ashram', 0.667, [0.205, 0.12, 0.96, 1]),
+  ashram: cut('group-ashram', 0.667, [0.205, 0.12, 1, 1]),
   general: cut('group-monthly', 1.5, [0, 0.078, 0.932, 1]),
 };
 

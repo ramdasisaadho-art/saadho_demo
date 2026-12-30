@@ -86,16 +86,20 @@
 }
 
 .near-give [data-key='ashram'] {
-  --wide: calc(47 * var(--u));
+  --wide: calc(49.5 * var(--u));
   --seen: calc(41 * var(--u));
   --world: 100vw;
   --mid: 0.5;
   --foot: 100vw;
 }
 
-.near-give__place:is([data-key='annadanam'], [data-key='ashram']) {
-  /* (the soft edge at their side lies outside the window: near-group.css) */
+/* (the soft edge at their side lies outside the window: near-group.css) */
+.near-give__place[data-key='annadanam'] {
   right: calc(-0.05 * var(--wide));
+}
+
+.near-give__place[data-key='ashram'] {
+  right: calc(-0.01 * var(--wide));
 }
 
 .near-give [data-key='general'] {
@@ -356,12 +360,17 @@
   }
 
   .near-give [data-key='ashram'] {
-    --wide: min(30vw, 46svh);
+    --wide: min(31.5vw, 48.5svh);
     --world: min(38vw, 56svh);
   }
 
   .near-give__place:is([data-key='annadanam'], [data-key='ashram']) {
     right: calc(var(--edge) + var(--sheet) - 20px);
+  }
+
+  /* (his whole head beside the sheet) */
+  .near-give__place[data-key='ashram'] {
+    right: calc(var(--edge) + var(--sheet) - 0.02 * var(--wide));
   }
 
   .near-give [data-key='general'] {
