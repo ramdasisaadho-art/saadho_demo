@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    bloom: 'An offering: flowers laid on a leaf',
     clear: 'The photograph has another side',
     sun: 'The photograph opens into a sun',
     brush: 'One brushstroke gives its paint away',
@@ -42,6 +43,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    bloom: 'A changed copy of “A golden branch”: no branch, and far fewer words. Beside “Donate to Saadho” lies the simplest offering, painted: a leaf with marigolds on it. Scroll slowly: the leaf goes, four of its flowers stay, and they turn out to be the four gifts of giving, each with one word in Hindi. Press a flower: it opens, and only then its name and words come. Back at the top, press one of the four small names: its photograph comes, with its line and its button, and the offering lies before it. On a phone the flowers do not travel: they open as you come to them. Only the first screen and the section after it are here.',
     clear: 'Our light paper lies open like a book: “Donate to Saadho” on the left page, and on the right a gift going from hand to hand. Press one of the four names below: its own photograph is drawn over the first, with its line and its button. Then scroll slowly: the photograph turns over like a page, and on its other side is the one who gives, her eyes closed. Where it lay stand “Dāna transforms the one who gives” and four small names: press one, and only that one is there to read. On a phone the page turns upwards. Only the first screen and the section after it are here.',
     sun: 'People sit round a fire in a large round photograph. Scroll slowly: where the fire is, a small sun rises, takes the photograph’s place and opens until you are inside it. Then it gathers and stands on the paper again, with the four words of giving round it and one short text at a time in its midst; press a word to read its own. On the first screen, press one of the four names beside the photograph and watch it change. Only the first screen and the section after it are here.',
     brush: 'The page’s name, “Donate to Saadho”, lies on one stroke of clay at the foot of a photograph, with the button and four sums right under it. Further down the same brush comes again: over the first gift of giving it is full, over the last it has hardly a breath of paint left. Watch both strokes being laid, choose one of the four things you can give to, and press a gift to read what it says. Only the first screen and the section after it are here.',
