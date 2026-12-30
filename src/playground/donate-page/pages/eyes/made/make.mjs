@@ -3,8 +3,8 @@
 
     within.webp     the woman with closed eyes, by light alone. What the light of the scene (below) leaves dark isn't there at all: the picture is
                     laid on the dark as light is, so that it has no edge, wherever it ends
-    soft-….webp     the four photographs of the first screen as one sees them when the eyes have almost closed: very small, already blurred,
-                    so that the browser only has to enlarge them (nothing is blurred while one scrolls)
+    soft-….webp     the four photographs of the first screen as one sees them when the eyes are closing (1) and when they have almost closed (2):
+                    very small, already blurred, so that the browser only has to enlarge them (nothing is blurred while one scrolls)
 */
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,9 +13,10 @@ import sharp from 'sharp';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PHOTOS = join(HERE, '../../../../../../assets/photos');
 
-const SOFT = { winter: 'seva/moment-8520.jpg', annadanam: 'sangha/food-seva.jpg', ashram: 'ashram-courtyard.jpg', monthly: 'pouring.jpg' };
+const SOFT = { winter: 'seva/winter-packet.jpg', annadanam: 'sangha/food-seva.jpg', ashram: 'ashram-courtyard.jpg', monthly: 'pouring.jpg' };
 for (const [key, file] of Object.entries(SOFT)) {
-  await sharp(join(PHOTOS, file)).resize({ width: 240 }).blur(7).webp({ quality: 82 }).toFile(join(HERE, `soft-${key}.webp`));
+  await sharp(join(PHOTOS, file)).resize({ width: 420 }).blur(4).webp({ quality: 82 }).toFile(join(HERE, `soft-${key}-1.webp`));
+  await sharp(join(PHOTOS, file)).resize({ width: 240 }).blur(9).webp({ quality: 82 }).toFile(join(HERE, `soft-${key}-2.webp`));
 }
 
 // ---------- The woman ----------
@@ -23,7 +24,7 @@ for (const [key, file] of Object.entries(SOFT)) {
 const W = 1549;
 const H = 1033;
 /** The dark she comes out of (--eyes-dark, eyes.css), 0 to 1. A little off does no harm: it only says what counts as no light. */
-const DARK = [0x24, 0x18, 0x10].map((v) => v / 255);
+const DARK = [0x29, 0x1b, 0x11].map((v) => v / 255);
 
 /** Her outline, roughly: hair, face, shawl. */
 const HER = '590,225 680,215 735,235 775,285 795,340 805,420 812,520 815,600 830,660 872,725 895,790 908,880 914,1033 215,1033 245,930 290,840 336,772 380,700 392,630 402,560 408,480 430,410 446,355 474,300 510,260 550,235';
