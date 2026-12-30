@@ -576,6 +576,12 @@ gurudev-wall:
 gurudev-wall-tall:
   file: photos/gurudev-wall-tall.webp
   alt: 'Gurudev sits before an ochre wall in a green shawl, his eyes closed, a microphone in his hand'
+# The branch of the footer's painting by itself, translucent, in its gold and in young leaf. Made with how it grows: playground/donate-page/pages/branch/maps/make.mjs
+dana-branch:
+  file: paintings/dana-branch.webp
+
+dana-branch-spring:
+  file: paintings/dana-branch-spring.webp
 
 # ---------- Icons brushed in gold ----------
 

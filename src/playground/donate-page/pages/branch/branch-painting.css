@@ -1,0 +1,57 @@
+/* The painted branch (BranchPainting.jsx) */
+.branch-painting {
+  pointer-events: none;
+}
+
+.branch-painting--mirrored {
+  scale: -1 1;
+}
+
+/* It turns about its trunk, which is at the left */
+.branch-painting__sways {
+  position: relative;
+  transform-origin: 0 88%;
+}
+
+.branch-painting__whole,
+.branch-painting__grows {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.branch-painting__grows {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  visibility: hidden;
+}
+
+.branch-painting:is([data-state='waits'], [data-state='grows']) .branch-painting__whole {
+  opacity: 0;
+}
+
+.branch-painting[data-state='grows'] .branch-painting__grows {
+  visibility: visible;
+}
+
+.branch-painting[data-state='lit'] .branch-painting__whole {
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+
+/* A light wind, slower than breath, from where it rests and back; only while one sees it */
+@media (prefers-reduced-motion: no-preference) {
+  .branch-painting__sways {
+    animation: branch-sways 7s ease-in-out infinite alternate paused;
+  }
+
+  .branch-painting[data-near] > .branch-painting__sways {
+    animation-play-state: running;
+  }
+}
+
+@keyframes branch-sways {
+  to {
+    rotate: 0.55deg;
+  }
+}

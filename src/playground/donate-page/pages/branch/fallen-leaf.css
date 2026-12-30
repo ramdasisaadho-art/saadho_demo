@@ -1,0 +1,18 @@
+/* The leaf before what is chosen (FallenLeaf.jsx): in the margin, so that words keep their line */
+.fallen-leaf {
+  position: absolute;
+  width: 22px;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  visibility: hidden;
+}
+
+.fallen-leaf[data-here] {
+  visibility: visible;
+}
+
+/* The same leaf, young */
+.fallen-leaf[data-season='spring'] {
+  filter: hue-rotate(38deg) saturate(0.62) brightness(0.92);
+}

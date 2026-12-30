@@ -1,0 +1,258 @@
+/* The first screen (BranchHero.jsx). On a phone the parts stand under one another; from 861 px the words stand under the branch, beside the photograph it
+   reaches into, and the names of the causes at the foot */
+.branch-hero {
+  position: relative;
+  /* How wide the branch is painted, from the screen's edge */
+  --branch-wide: 118vw;
+}
+
+.branch-hero__in {
+  display: grid;
+  padding-top: calc(var(--nav-h) + 84px);
+}
+
+/* ---------- The branch ---------- */
+.branch-hero__branch {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--nav-h) - 16px);
+  left: -20px;
+  width: var(--branch-wide);
+}
+
+/* ---------- The photograph ---------- */
+.branch-hero__photos {
+  position: relative;
+  aspect-ratio: 342 / 300;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+  overflow: hidden;
+  animation: branch-lights var(--dur-settle) var(--ease-tone) 0.15s backwards;
+}
+
+.branch-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: calc(var(--closer) * (1 + 0.025 * var(--motion)));
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone),
+    scale 2.4s var(--ease);
+}
+
+.branch-hero__photo[data-shown] {
+  opacity: 1;
+  scale: var(--closer);
+}
+
+@starting-style {
+  .branch-hero__photo[data-shown] {
+    opacity: 0;
+    scale: calc(var(--closer) * (1 + 0.025 * var(--motion)));
+  }
+}
+
+/* ---------- The words ----------
+   (a leaf that falls goes behind them) */
+.branch-hero__head {
+  position: relative;
+  z-index: 2;
+  order: 1;
+  margin-top: 28px;
+  animation: branch-lights var(--dur-bloom) var(--ease-tone) backwards;
+}
+
+.branch-hero__title {
+  max-width: 5.4em;
+}
+
+.branch-hero__second {
+  margin-top: 12px;
+  color: var(--clay-600);
+}
+
+.branch-hero__said {
+  display: contents;
+}
+
+.branch-hero__one {
+  order: 4;
+  margin-top: var(--section-title-gap);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.branch-hero__one--all {
+  order: 2;
+  margin-top: var(--cta-gap-above);
+  animation: branch-lights var(--dur-bloom) var(--ease-tone) 0.35s backwards;
+}
+
+.branch-hero__note {
+  margin-top: var(--cta-gap-below);
+  color: var(--ink-3);
+}
+
+.branch-hero__line {
+  max-width: 24em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.branch-hero__calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin-top: var(--section-flow-gap);
+}
+
+.branch-hero__calls .more-link {
+  min-height: var(--tap);
+  align-items: center;
+}
+
+/* ---------- What one can give to ---------- */
+.branch-hero__causes {
+  order: 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 20px;
+  margin: 28px 0 0;
+  padding: 14px 0 0;
+  border-top: 0.5px solid var(--line-strong);
+  list-style: none;
+  animation: branch-lights var(--dur-bloom) var(--ease-tone) 0.6s backwards;
+}
+
+.branch-hero__cause {
+  position: relative;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  text-align: left;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.branch-hero__cause[aria-pressed='true'] {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .branch-hero__cause:hover {
+    color: var(--clay-600);
+  }
+}
+
+.branch-hero__cause:active {
+  color: var(--clay-700);
+  transition-duration: var(--dur-press);
+}
+
+.branch-hero__cause .fallen-leaf {
+  right: calc(100% + 4px);
+  top: calc(50% - 6px);
+}
+
+@keyframes branch-lights {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .branch-hero__one:not(.is-on, .branch-hero__one--all) {
+    display: none;
+  }
+
+  @starting-style {
+    .branch-hero__one.is-on {
+      opacity: 0;
+    }
+  }
+}
+
+@media (min-width: 861px) {
+  .branch-hero {
+    /* Its tips end about the middle of the photograph; in a low window it is smaller, and the words under it stand higher */
+    --branch-wide: min(var(--branch-edge) + 0.71 * var(--branch-inner), 105svh + var(--branch-edge) * 0.2);
+  }
+
+  .branch-hero__in {
+    grid-template: 'head photo' auto 'said photo' 1fr 'causes causes' auto / minmax(0, 37fr) minmax(0, 63fr);
+    column-gap: clamp(28px, 3.4vw, 48px);
+    min-height: clamp(660px, 100svh, 960px);
+    padding-top: calc(var(--nav-h) + 12px);
+  }
+
+  .branch-hero__branch {
+    top: calc(var(--nav-h) - 24px);
+    left: -18px;
+  }
+
+  .branch-hero__photos {
+    grid-area: photo;
+    aspect-ratio: auto;
+  }
+
+  .branch-hero__head {
+    grid-area: head;
+    /* Under the bend of the branch */
+    margin-top: calc(var(--branch-wide) * 0.285);
+  }
+
+  .branch-hero__said {
+    position: relative;
+    z-index: 2;
+    grid-area: said;
+    display: grid;
+    margin-top: var(--cta-gap-above);
+  }
+
+  /* What was said goes before the next comes */
+  .branch-hero__one {
+    grid-area: 1 / 1;
+    align-self: start;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-quick) var(--ease-tone),
+      visibility 0s linear var(--dur-quick);
+  }
+
+  .branch-hero__one.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+  }
+
+  .branch-hero__causes {
+    grid-area: causes;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-block: 16px 34px;
+  }
+}
+
+/* A low window: the same, closer together, so that the names stand on the first screen too */
+@media (min-width: 861px) and (max-height: 860px) {
+  .branch-hero__head {
+    margin-top: calc(var(--branch-wide) * 0.265);
+  }
+
+  .branch-hero__said {
+    margin-top: var(--section-flow-gap);
+  }
+
+  .branch-hero__calls {
+    margin-top: var(--section-text-gap);
+  }
+
+  .branch-hero__causes {
+    margin-top: 20px;
+    padding-block: 8px 16px;
+  }
+}
