@@ -1,29 +1,35 @@
 # The small words of the open roles on the Seva page, and the photographs that stand among them.
 # The roles themselves are in content/roles, a file each; the section's title is in content/pages/seva.mdx.
 #
-# list and detail.close, detail.apply are drafts, pending editorial approval.
+# All of list, and detail.apply, detail.close, detail.before and detail.next are drafts, pending editorial approval.
+# This design of the page doesn't show all of them: card.button, list.department, detail.before and detail.next are for the designs being tried (/study/seva).
 
 # Over the roles: every role, and what the row of departments is called, for people who can't see it
 filters:
   all: All roles
   departments: Departments
 
-# On a role: whether it comes with a stipend. One that doesn't say has neither
+# On a role: whether it comes with a stipend (one that doesn't say has neither), and the button that opens it
 card:
   stipend: With stipend
   free: Offered freely
+  button: Read More and Apply
 
-# Under them, where there are more than are shown at first
+# Under them, where there are more than are shown at first: of all, or of one department. And what stands in their place while no role is open
 list:
   more: Show more roles
   shown: '{n} of {all}'
+  department: All of {department}
+  none: Every role is filled for now, and we are grateful. When a new one opens, you will find it here.
 
-# A role that is open
+# A role that is open. The last two lead to the one before it and the one after, and are only read aloud
 detail:
   role: The role
   requirements: Requirements
   apply: Apply
   close: Close
+  before: Previous role
+  next: Next role
 
 # Where a role is done (a role's `where`): what it is called, and its photographs by their names in assets/images.yaml.
 #   among   two, which stand by turns between the cards

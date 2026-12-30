@@ -23,7 +23,7 @@ import './roles-wall.css';
 
 /**
  * The open roles: a wall of cards, and among them photographs of the places where they are done. A card that is pressed grows as wide as the wall. One
- * role alone lies open under the head.
+ * role alone lies open under the head; while there is none, a sentence says so in the place of the opening line, which tells how to choose one.
  * roles:   the open roles in their order, as their files have them (role.js), each with its key
  * words:   their small words (content/site/roles.yaml)
  * places:  { ashram: { name, among: [two photographs], beside }, … }: where they are done
@@ -115,7 +115,7 @@ export function RolesWall({ id, eyebrow, title, titleEm, intro, roles, words, pl
   );
   return (
     <Section id={id} surface="sand" column={false} className="ground-grows">
-      <SectionHead id={id} className="roles-wall__head" eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
+      <SectionHead id={id} className="roles-wall__head" eyebrow={eyebrow} title={title} titleEm={titleEm} intro={roles.length ? intro : words.list.none} />
       {roles.length === 0 ? null : isAlone ? (
         <div className="roles-wall roles-wall--one is-open">{draw(roles[0], true)}</div>
       ) : (

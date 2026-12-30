@@ -37,6 +37,8 @@ Beside these, from `given/` and the site:
 
 - `given/Video.jsx`: `<Video />`, the film of "How seva transforms the seeker" as a talk's card has it. It is as wide as its place: give it
   a box. `words.transforms.video` has its words and the address of the talk's page.
+- `given/rolesSection.js`: `rolesSection(words.roles, roles)` is what the site gives its section of the open roles, for a page here that draws one of that
+  section's designs (`src/studies/roles`).
 - `#forms/FormButton.jsx`, `#components/Button.jsx`, `#components/Photo.jsx` and the others a page of the site uses.
 
 ## What the words and roles are
@@ -48,7 +50,7 @@ Beside these, from `given/` and the site:
 - The roles are the site's own files, `content/roles`. Of them only the Digital Media Lead is the document's (its `intro` is a draft, and whether it has a stipend isn't said: no tag).
   The other eight and the repeats of `many` are **samples** (`sample: true`), made to try the page with. A role of unknown stipend has
   no `stipend`: a design shows neither tag.
-- `roles.list` (`more`, `shown`, `department`) and `roles.detail.close` are the small words of the directions, all **drafts**:
+- `roles.list` (`more`, `shown`, `department`, `none`) and `roles.detail.close` are the small words of the directions, all **drafts**:
   `<MoreFoot words={words.roles} … />` takes them as they are.
 - The form's questions (`content/forms/seva-apply.yaml`) are drafts. Its answers go nowhere: `send.js` pretends, as for every form here.
 - Mind the lengths: one title is very long, one very short; requirements run from 1 to 8; `many` is 40 roles in five departments.

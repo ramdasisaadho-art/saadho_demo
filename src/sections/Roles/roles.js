@@ -18,7 +18,11 @@ export const roles = {
     form: z.string(),
   },
   async read({ opening }, { form }, page) {
-    const all = inOrder((await getCollection('roles')).map(({ id, data }) => ({ key: id, ...data })));
+    const files = await getCollection('roles');
+    // While the site runs, a file may be saved with a mistake in it (lib/talks/loaders.js, onPage)
+    const wrong = files.find(({ data }) => data.mistake);
+    if (wrong) throw new Error(`can't be shown until this is mended. ${wrong.data.mistake}`);
+    const all = inOrder(files.map(({ id, data }) => ({ key: id, ...data })));
     checkKeys(all, idsIn((await getEntry('pages', page.id)).body));
     const { where, instead, ...words } = (await getEntry('rolesPage', 'roles')).data;
     const application = await formNamed(form);

@@ -4,15 +4,15 @@ import { inOrder } from '#sections/Roles/inOrder.js';
 /*
   The open roles, as the site has them: content/roles, a file each, whose README.md says what a role has. Its file's name is its `key` here.
 
-  ROLES is all of them; ONE_ROLE the real one alone; manyRoles(n) makes n by repeating them with other times, and for those in a city or online other
+  ROLES is all of them; ONE_ROLE one alone; manyRoles(n) makes n by repeating them with other times, and for those in a city or online other
   places, as a page must hold once there are many. Those with `sample: true` are made up.
 */
 const FILES = import.meta.glob('/content/roles/*.yaml', { query: '?raw', import: 'default', eager: true });
 
 export const ROLES = inOrder(Object.entries(FILES).map(([path, words]) => ({ key: path.match(/([^/]+)\.yaml$/)[1], ...parse(words) })));
 
-/** The real one alone. */
-export const ONE_ROLE = ROLES.filter((role) => !role.sample).slice(0, 1);
+/** One alone: the first that is real, or else the first. */
+export const ONE_ROLE = [ROLES.find((role) => !role.sample) ?? ROLES[0]].filter(Boolean);
 
 const PLACES = {
   ashram: ['Dharamshala, Himachal Pradesh'],
@@ -21,8 +21,9 @@ const PLACES = {
 };
 const TIMES = ['3 hours a week', '5 hours a week', '8 hours a week', 'Weekends only', '2 weeks in June', '10 days in March 2027', '3 months, 10 hours a week', 'Full time, 6 months'];
 
-/** n roles: ROLES again and again, each time with another place and time, and a number in its key. */
+/** n roles: ROLES again and again, each time with another place and time, and a number in its key. None, if there are none. */
 export function manyRoles(n = 40) {
+  if (!ROLES.length) return [];
   return Array.from({ length: n }, (_, i) => {
     const role = ROLES[i % ROLES.length];
     const round = Math.floor(i / ROLES.length);

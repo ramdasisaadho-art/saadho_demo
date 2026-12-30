@@ -1,0 +1,81 @@
+/* The open roles as cards (RolesCards.jsx) */
+.roles-cards__head {
+  max-width: 46rem;
+  margin-bottom: 40px;
+}
+
+/* ---------- Departments: on a phone one line, which slides from edge to edge of the screen ---------- */
+.roles-cards-departments {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 calc(-1 * var(--gutter)) var(--section-flow-gap);
+  padding: 4px var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* The chosen one is brought clear of where the line goes out softly, and the next is seen to begin (useInSight.js) */
+  scroll-padding-inline: 56px;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+}
+
+.roles-cards-departments__all {
+  display: contents;
+}
+
+.roles-cards-departments__name {
+  flex: none;
+  margin-inline: 10px 2px;
+  color: var(--section-ink-2);
+}
+
+.roles-cards-departments .chip {
+  white-space: nowrap;
+}
+
+@media (min-width: 700px) {
+  .roles-cards-departments {
+    /* A little closer, so that a handful of departments keep to one line on a laptop */
+    --chip-pad: 8px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 var(--section-item-gap);
+    padding: 0;
+    overflow: visible;
+    mask-image: none;
+  }
+}
+
+/* ---------- The cards ---------- */
+.roles-cards__room {
+  position: relative;
+}
+
+.roles-cards {
+  display: grid;
+  gap: 20px;
+}
+
+/* A picture of the list as it was, on its way out (RolesCards.jsx, dissolve) */
+.roles-cards--was {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+/* What it is, then what it asks: over a row of cards the second begins at one height, however long a title is */
+.roles-cards__one {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+@media (min-width: 700px) {
+  .roles-cards:not([data-one]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .roles-cards:not([data-one]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
