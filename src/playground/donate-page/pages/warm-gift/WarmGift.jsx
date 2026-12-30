@@ -1,4 +1,4 @@
-import { WarmOpening } from '../warm/WarmOpening.jsx';
+import { WarmOpening } from '../../given/warm/WarmOpening.jsx';
 
 export const theme = 'dusk';
 

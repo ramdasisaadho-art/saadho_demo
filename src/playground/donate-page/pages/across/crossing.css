@@ -7,6 +7,8 @@
     --by       how far it goes over the edge as one scrolls past; else from one margin to the other, as far as the word leaves room
     --rows     the rows the photograph takes, and --tall, how tall it is, if it isn't all of them;  --word-row, --word-at, --word-block: the word's place in them
     --shade-from, --shade-by: from where, and how much, the photograph is shaded under the letters
+  And if it is another page's (../whisper): --shades: the whole shade;  --word-ink, --word-weight, --word-lead, --word-track: the letters;  --word-goes: `none`, and the
+  scroll doesn't move the word: it stands at --word-stands of its way, and --word-away and --word-pace bring it there
 */
 .across-ground {
   /* 1: the word goes to the right, into a photograph there; -1: to the left */
@@ -67,9 +69,11 @@
   content: '';
   position: absolute;
   inset: 0;
-  background:
+  background: var(
+    --shades,
     linear-gradient(var(--shade-from, to top), color-mix(in srgb, var(--shade) var(--shade-by, 56%), transparent), transparent var(--shade-until, 64%)),
-    color-mix(in srgb, var(--shade) 8%, transparent);
+    color-mix(in srgb, var(--shade) 8%, transparent)
+  );
 }
 
 .across-word {
@@ -80,13 +84,13 @@
   width: max-content;
   margin-block: var(--word-block, 0);
   margin-inline: var(--margin);
-  font: var(--type-display-weight) var(--size) / 0.8 var(--font-serif);
-  letter-spacing: -0.045em;
+  font: var(--word-weight, var(--type-display-weight)) var(--size) / var(--word-lead, 0.8) var(--font-serif);
+  letter-spacing: var(--word-track, -0.045em);
   white-space: nowrap;
-  color: var(--ink);
+  color: var(--word-ink, var(--ink));
   pointer-events: none;
   /* Half way, where nothing moves it */
-  transform: translateX(calc(var(--slide) * var(--to) * 0.5));
+  transform: translateX(calc(var(--slide) * var(--to) * var(--word-stands, 0.5)));
 }
 
 .across-word--cream {
@@ -100,12 +104,14 @@
 
 .across-word__in {
   display: block;
+  translate: var(--word-away, none);
+  transition: translate var(--word-pace, 0s) var(--ease-calm);
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .across-word {
-      animation: across-word-goes linear both;
+      animation: var(--word-goes, across-word-goes) linear both;
       animation-timeline: --across-ground;
       animation-range: var(--goes, cover 8% cover 84%);
     }

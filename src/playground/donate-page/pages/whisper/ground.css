@@ -1,0 +1,57 @@
+/*
+  A part whose name crosses over (Ground.jsx), on the ground of ../across/crossing.css. What is quiet in it: the name is no larger than the site's own names, the
+  photograph is shaded only where the letters lie, and the scroll moves nothing but the photograph, a little.
+    --comes  how far back on the paper the name begins;  --pace  how long it takes;  --veil  how dark the photograph is under the letters, and --veil-at, where: a soft round on a laptop
+*/
+.whisper-ground {
+  --column: max(var(--gutter), (100cqi - var(--container)) / 2);
+  --margin: 20px;
+  --edge: round(26cqi, 1px);
+  --wide: calc(100cqi - 2 * var(--margin));
+  --tallest: clamp(1.9rem, 8.8cqi, var(--type-display-size));
+  --word-lead: var(--type-display-lh);
+  --word-track: var(--type-display-track);
+  --word-block: 0 18px;
+  --word-goes: none;
+  --word-stands: 1;
+  --word-pace: var(--pace, 3.4s);
+  --comes: 11cqi;
+  --shades: linear-gradient(to top, color-mix(in srgb, var(--shade) var(--shade-by, 58%), transparent), transparent var(--shade-until, 32%));
+}
+
+.whisper-ground[data-here='false'] {
+  --word-away: calc(-1 * var(--comes) * var(--to) * var(--motion));
+  --word-pace: 0s;
+}
+
+@container whisper (max-width: 899px) {
+  .whisper-line {
+    display: block;
+  }
+}
+
+@container whisper (min-width: 900px) {
+  .whisper-ground {
+    --shades: radial-gradient(var(--veil-at), color-mix(in srgb, var(--shade) var(--veil, 46%), transparent), transparent);
+  }
+}
+
+/* What stands beside or under it */
+.whisper-says > .t-body {
+  color: var(--ink-2);
+}
+
+.whisper-says > * + * {
+  margin-top: var(--section-text-gap);
+}
+
+.whisper-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.whisper-says > .whisper-buttons {
+  margin-top: var(--cta-gap-above);
+}

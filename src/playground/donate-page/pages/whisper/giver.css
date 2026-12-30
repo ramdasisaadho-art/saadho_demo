@@ -1,0 +1,64 @@
+/* The one who gives (Giver.jsx) */
+.whisper-giver__hindi {
+  font: var(--type-hindi-weight) var(--type-body-size) / 1 var(--font-devanagari);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+
+.whisper-giver__sanskrit {
+  display: block;
+  margin-top: 12px;
+  color: var(--clay-600);
+}
+
+.whisper-giver {
+  display: flex;
+  gap: 16px;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+}
+
+.whisper-giver > li {
+  flex: 0 0 74%;
+  scroll-snap-align: start;
+}
+
+.whisper-giver__photo {
+  overflow: clip;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--section-text-gap);
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+.whisper-giver .t-body-s {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+/* On a laptop all four stand there, at two heights */
+@container whisper (min-width: 900px) {
+  .whisper-giver {
+    gap: 24px;
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .whisper-giver > li {
+    flex: 1 1 0;
+  }
+
+  .whisper-giver > li:nth-child(even) {
+    margin-top: 72px;
+  }
+
+  .whisper-giver__photo {
+    aspect-ratio: 3 / 4.2;
+  }
+}

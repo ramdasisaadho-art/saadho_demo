@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { Photo } from '#components/Photo.jsx';
 import { photoOf } from './photos.js';
@@ -29,14 +29,19 @@ function useEm(crossing, ink, word) {
  * in a window cut to the photograph's edge. Both slide by the same, so the letters change exactly there. It stands in an .across-ground (crossing.css).
  * photo: its name;  crop: { right, left, narrow }: what of it is seen on a laptop, by the side it is on, and on a phone; zoom: so much larger on a laptop, from its upper right;  side: that side
  * as: what the word is: 'p', or 'h1' where it is the page's name;  eager: it is on the first screen
+ * wordId: the word's id, where a part is called by it;  wordRef: called with its element, which stays where it is however the letters go
  */
-export function Crossing({ word, photo, crop, side, as: Word = 'p', eager = false, className, ...rest }) {
+export function Crossing({ word, photo, crop, side, as: Word = 'p', eager = false, wordId, wordRef, className, ...rest }) {
   const crossing = useRef(null);
   const ink = useRef(null);
+  const inkRef = useCallback((el) => {
+    ink.current = el;
+    wordRef?.(el);
+  }, [wordRef]);
   useEm(crossing, ink, word);
   return (
     <div className={cx('across-crossing', className)} ref={crossing} style={{ '--pos-wide': crop[side], '--pos-narrow': crop.narrow, '--zoom': crop.zoom }} {...rest}>
-      <Word className="across-word across-word--ink" ref={ink}>
+      <Word className="across-word across-word--ink" id={wordId} ref={inkRef}>
         <span className="across-word__in">{word}</span>
       </Word>
       <div className="across-window">
