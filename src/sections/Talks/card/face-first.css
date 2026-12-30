@@ -22,6 +22,10 @@
   font-variation-settings: var(--serif-axes);
 }
 
+.face-first__says > p:lang(hi) {
+  font-variation-settings: var(--type-hindi-told-axes);
+}
+
 /* "Read on" after them stays in the sans */
 .face-first__says .face-first__on {
   font-family: var(--font-sans);

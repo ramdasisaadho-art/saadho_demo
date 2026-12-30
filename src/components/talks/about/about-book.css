@@ -90,6 +90,10 @@
   font-variation-settings: var(--serif-axes);
 }
 
+.about-book__told > p:lang(hi) {
+  font-variation-settings: var(--type-hindi-told-axes);
+}
+
 /* Save and Share beside the title's first line, the last at the leaf's edge; a finger's size without pushing what follows */
 .about-book__tools {
   gap: 0;

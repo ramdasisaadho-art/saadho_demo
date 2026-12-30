@@ -71,11 +71,21 @@
   line-height: var(--type-body-s-lh);
 }
 
+/* A Hindi question is in the description's face: the sans has no Devanagari, and the device's own is drawn larger */
+.face-tells .face-tells__all > .talk-question:lang(hi) {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--type-hindi-told-axes);
+}
+
 /* What the talk is about is in the serif, and so are its first lines on the closed card (face-first.css), for they are the same words */
 .face-tells .face-tells__all > .face-tells__said {
   font-family: var(--font-serif);
   font-optical-sizing: auto;
   font-variation-settings: var(--serif-axes);
+}
+
+.face-tells .face-tells__all > .face-tells__said:lang(hi) {
+  font-variation-settings: var(--type-hindi-told-axes);
 }
 
 .face-tells__last {

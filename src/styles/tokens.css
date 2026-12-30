@@ -238,6 +238,8 @@
   --type-hindi-title-axes: 'wght' 420;
   /* Less than beside a word: a whole line of it, with its head stroke, weighs more than the serif's */
   --type-hindi-title-scale: 1.08;
+  /* What a talk tells and what is asked in it, in Hindi: left to the weight it is drawn light beside the serif */
+  --type-hindi-told-axes: 'wght' 400;
   /* What a talk tells and what is asked in it, under its film: one size on every screen, between the small text and a wide
      window's paragraph, with the paragraph's line height */
   --type-told-size: 1.0625rem;                                                        /* 17 */
