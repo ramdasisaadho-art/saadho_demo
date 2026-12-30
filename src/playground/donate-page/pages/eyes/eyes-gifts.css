@@ -1,0 +1,53 @@
+/* The four gifts of giving, in the same dark (EyesGifts.jsx). The Hindi word stands over the name, as the small label of any item does (section-item.css) */
+.eyes-gifts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--section-head-gap) clamp(32px, 4vw, 56px);
+  padding-block: var(--section-y-half) var(--section-y);
+}
+
+.eyes-gift {
+  opacity: 0;
+  translate: 0 calc(12px * var(--motion));
+  transition:
+    opacity var(--dur-bloom) var(--ease-calm),
+    translate var(--dur-bloom) var(--ease-calm);
+  transition-delay: calc(var(--i) * 140ms);
+}
+
+.eyes-gift[data-lit] {
+  opacity: 1;
+  translate: none;
+}
+
+/* As large as the name to the eye */
+.eyes-gift__hindi {
+  --type-hindi-size: calc(var(--type-heading-size) * 1.05);
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+@media (width < 1000px) {
+  .eyes-gifts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 640px) {
+  .eyes-gifts {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .eyes-gift > .section-item__words {
+    max-width: 22em;
+    margin-inline: auto;
+  }
+}
+
+@media (scripting: none) {
+  .eyes-gift {
+    opacity: 1;
+    translate: none;
+  }
+}

@@ -1,0 +1,434 @@
+/* The first screen, and what closes the eyes over it (EyesHero.jsx) */
+.eyes-hero {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--eyes-dark);
+}
+
+/* ---------- The photographs ----------
+   The one chosen comes over the others by its light; the one before stays under it until it has. Each lies on the dark, so past its own end it is dark */
+.eyes-picture {
+  position: absolute;
+  inset: 0;
+  background: var(--eyes-dark);
+  opacity: 0;
+  transition: opacity 0s linear var(--dur-bloom);
+}
+
+.eyes-picture[data-on] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.eyes-picture__in {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% * var(--wide));
+  overflow: hidden;
+  animation: eyes-picture-comes var(--dur-bloom) var(--ease-tone) both;
+}
+
+/* Where it doesn't take the whole width, its right side goes over into the dark, evenly, as light falls off */
+.eyes-picture__in[data-ends] {
+  mask-image: linear-gradient(90deg, #000 58%, rgb(0 0 0 / 0.82) 67%, rgb(0 0 0 / 0.5) 78%, rgb(0 0 0 / 0.18) 89%, transparent);
+}
+
+.eyes-picture__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--at);
+  scale: var(--zoom);
+  transform-origin: var(--from);
+}
+
+/* It settles as a breath slows (as every hero's, page-hero.css) */
+.eyes-picture[data-on] .eyes-picture__img {
+  animation: eyes-picture-settles 7s var(--ease) both;
+}
+
+.eyes-picture .eyes-picture__img--soft {
+  opacity: 0;
+}
+
+@keyframes eyes-picture-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes eyes-picture-settles {
+  from {
+    transform: scale(calc(1 + 0.05 * var(--motion)));
+  }
+}
+
+/* Dark at the head for the header, at the foot for the names, and at the side of the words: the page's own dark, so that the foot runs on into what follows */
+.eyes-hero__shade {
+  --dark: var(--eyes-dark);
+  position: absolute;
+  inset: 0 0 -2px;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--dark) 72%, transparent), color-mix(in srgb, var(--dark) 28%, transparent) 12%, transparent 26%),
+    linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 86%, transparent) 9%, color-mix(in srgb, var(--dark) 46%, transparent) 24%, transparent 46%),
+    linear-gradient(270deg, color-mix(in srgb, var(--dark) 84%, transparent) 8%, color-mix(in srgb, var(--dark) 66%, transparent) 30%, color-mix(in srgb, var(--dark) 26%, transparent) 48%, transparent 62%);
+}
+
+/* ---------- What closes the eyes ----------
+   The sun on closed eyes: warm, without a picture in it. It is there before the lids come near, so that they never close over a face */
+.eyes-hero__sun {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse max(74vw, 60svh) 78svh at 46% 56%,
+    color-mix(in oklab, var(--pigment-gold) 62%, var(--pigment-umber)),
+    color-mix(in oklab, var(--pigment-gold) 34%, var(--pigment-umber)) 38%,
+    color-mix(in oklab, var(--pigment-umber) 86%, var(--shade)) 74%,
+    color-mix(in oklab, var(--pigment-umber) 58%, var(--shade))
+  );
+  opacity: 0;
+}
+
+/* The lids: no shape with an edge, but a dusk that comes down, and one that rises to it. Each is two thirds of a screen of falling light, on a curve so wide that
+   it is nearly flat; where it is thin the sun comes through it. The upper one goes the longer way */
+.eyes-hero__lid {
+  --soft: 66svh;
+  --thin: color-mix(in oklab, var(--pigment-umber) 74%, var(--shade));
+  --deep: color-mix(in oklab, var(--pigment-umber) 32%, var(--shade));
+  position: absolute;
+  inset-inline: 0;
+  z-index: 3;
+  height: 134svh;
+  background: radial-gradient(
+    ellipse max(112vw, 100svh) var(--soft) at 50% var(--edge),
+    transparent 6%,
+    color-mix(in srgb, var(--thin) 10%, transparent) 20%,
+    color-mix(in srgb, var(--thin) 34%, transparent) 36%,
+    color-mix(in srgb, var(--thin) 64%, transparent) 52%,
+    color-mix(in srgb, var(--deep) 86%, transparent) 70%,
+    color-mix(in srgb, var(--eyes-dark) 97%, transparent) 88%,
+    var(--eyes-dark)
+  );
+  /* Out of the way, where nothing moves them */
+  visibility: hidden;
+}
+
+.eyes-hero__lid--upper {
+  --edge: 100%;
+  --away: -100%;
+  bottom: 4svh;
+}
+
+.eyes-hero__lid--lower {
+  --edge: 0%;
+  --away: 76%;
+  top: 40svh;
+}
+
+/* ---------- The words ---------- */
+.eyes-hero__words {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+}
+
+.eyes-hero__in {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: var(--nav-h);
+  /* Clear of the bottom bar where it shows from the top of the page (tabbar.css) */
+  padding-bottom: var(--tabbar-room-top, 0px);
+}
+
+/* All of them in one place, as high as the longest, so that nothing moves when another is chosen */
+.eyes-hero__causes {
+  display: grid;
+  width: var(--eyes-words);
+  margin: auto 0 auto auto;
+}
+
+.eyes-cause {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.eyes-cause[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.eyes-cause__word {
+  display: inline-block;
+}
+
+.eyes-cause[data-on] .eyes-cause__word {
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) calc(0.12s + var(--i) * 0.1s) backwards;
+}
+
+.eyes-cause[data-on] :is(.eyes-cause__second, .eyes-cause__line, .eyes-cause__calls, .eyes-cause__note) {
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) var(--comes, 0.3s) backwards;
+}
+
+.eyes-cause__title {
+  color: var(--cream-light);
+}
+
+.eyes-cause__second {
+  display: block;
+  margin-top: 0.15em;
+  color: var(--pigment-gold);
+}
+
+.eyes-cause__line {
+  --comes: 0.42s;
+  margin-top: var(--section-title-gap);
+  max-width: 23em;
+  color: color-mix(in srgb, var(--on-dark) 90%, transparent);
+}
+
+.eyes-cause__calls {
+  --comes: 0.58s;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+  margin-top: var(--cta-gap-above);
+}
+
+.eyes-cause .eyes-cause__note {
+  --comes: 0.7s;
+  margin-top: var(--cta-gap-below);
+  color: color-mix(in srgb, var(--on-dark) 66%, transparent);
+}
+
+/* ---------- The names, on the hairline every hero of the site has at its foot (fact-strip.css) ---------- */
+.eyes-names {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 16px 0 24px;
+}
+
+.eyes-names::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.5px;
+  background: color-mix(in srgb, var(--pigment-gold) 26%, transparent);
+  transform-origin: 0 50%;
+  animation: eyes-line-drawn var(--dur-bloom) var(--ease-calm) 0.9s both;
+}
+
+.eyes-names__name {
+  flex: none;
+  min-height: var(--tap);
+  color: color-mix(in srgb, var(--on-dark) 68%, transparent);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) calc(1.05s + var(--i) * 0.1s) backwards;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.eyes-names__name > span {
+  position: relative;
+  display: block;
+}
+
+.eyes-names__name .brush-line {
+  --line-at: 9px;
+  color: var(--ochre);
+}
+
+.eyes-names__name[aria-selected='true'] {
+  --near: 1;
+  color: var(--cream-light);
+}
+
+@media (hover: hover) {
+  .eyes-names__name:hover {
+    color: var(--cream-light);
+  }
+}
+
+@keyframes eyes-line-drawn {
+  from {
+    opacity: 0;
+    transform: scaleX(calc(1 - var(--motion)));
+  }
+}
+
+/* ---------- On a phone, and a tablet held upright: the photograph above, the words on the dark under it ---------- */
+@media (width < 1000px) {
+  .eyes-hero {
+    --eyes-words: 100%;
+  }
+
+  .eyes-picture__in,
+  .eyes-picture__in[data-ends] {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 74%;
+    mask-image: linear-gradient(#000 52%, rgb(0 0 0 / 0.82) 62%, rgb(0 0 0 / 0.5) 74%, rgb(0 0 0 / 0.18) 87%, transparent);
+  }
+
+  .eyes-picture__img {
+    object-position: var(--at-narrow);
+    scale: none;
+  }
+
+  .eyes-hero__shade {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--dark) 62%, transparent), transparent 18%),
+      linear-gradient(0deg, var(--dark) 10%, color-mix(in srgb, var(--dark) 88%, transparent) 34%, color-mix(in srgb, var(--dark) 52%, transparent) 48%, transparent 64%);
+  }
+
+  .eyes-hero__causes {
+    margin: auto 0 0;
+    align-items: end;
+  }
+
+  .eyes-cause__line {
+    margin-top: 14px;
+    max-width: 32em;
+    font-size: var(--type-body-size);
+  }
+
+  .eyes-cause__calls {
+    gap: 8px 24px;
+    margin-top: var(--section-flow-gap);
+  }
+
+  .eyes-cause .eyes-cause__note {
+    margin-top: 14px;
+  }
+
+  /* It runs out of the screen at the right, so one sees that there is more */
+  .eyes-names {
+    gap: 26px;
+    margin: 20px calc(-1 * var(--gutter)) 0;
+    padding: 12px var(--gutter) 18px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+  }
+
+  .eyes-names::before {
+    inset-inline: var(--gutter);
+  }
+}
+
+/* Without script all that one can give to stands under each other */
+@media (scripting: none) {
+  .eyes-hero {
+    height: auto;
+  }
+
+  .eyes-hero__causes {
+    display: block;
+    padding-block: var(--section-y);
+  }
+
+  .eyes-cause {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .eyes-cause + .eyes-cause {
+    margin-top: var(--section-head-gap);
+  }
+
+  .eyes-names {
+    display: none;
+  }
+}
+
+/* ---------- By the scroll (eyes.css has the whole of it) ---------- */
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (min-height: 540px) {
+    .eyes-hero {
+      position: absolute;
+      inset: 0 0 auto;
+    }
+
+    /* (each by its own name: the build makes `none` of an `animation` that has no name yet, and all else in it is lost) */
+    .eyes-hero,
+    .eyes-hero__words,
+    .eyes-hero__sun,
+    .eyes-hero__lid,
+    .eyes-picture .eyes-picture__img--soft {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --eyes-way;
+    }
+
+    .eyes-hero {
+      animation-name: eyes-go;
+      animation-range: contain 84svh contain 114svh;
+    }
+
+    .eyes-hero__words {
+      animation-name: eyes-go;
+      animation-range: contain 2svh contain 26svh;
+    }
+
+    .eyes-picture .eyes-picture__img--soft,
+    .eyes-picture[data-on] .eyes-picture__img--soft {
+      animation: eyes-soften linear both;
+      animation-timeline: --eyes-way;
+      animation-range: contain 6svh contain 36svh;
+    }
+
+    .eyes-hero__sun {
+      animation-name: eyes-sun;
+      animation-range: contain 12svh contain 60svh;
+    }
+
+    .eyes-hero__lid {
+      visibility: visible;
+      animation-name: eyes-close;
+      animation-timing-function: cubic-bezier(0.42, 0.1, 0.5, 1);
+      animation-range: contain 2svh contain 94svh;
+    }
+  }
+}
+
+@keyframes eyes-soften {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes eyes-sun {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.94;
+  }
+}
+
+/* Reduced motion: nothing comes down; the lids are where they meet, and only their dark comes */
+@keyframes eyes-close {
+  from {
+    opacity: var(--motion);
+    transform: translateY(calc(var(--away) * var(--motion)));
+  }
+}
