@@ -1,5 +1,5 @@
 /*
-  Draws what lies on the glass, from the photograph, into pictures/:  node src/playground/seva-sadhana/ideas/glass/drawGlass.mjs
+  Draws what lies on the glass, from the photograph, into pictures/:  node src/studies/scenesheet/drawGlass.mjs
 
     garden.webp    the garden going on past the photograph's left edge (its mirror, softer), so that the glass can be wider than the photograph
     mist.webp      the scene as mist shows it: blurred, paler, cooler, uneven, with the paths of a few drops that ran down
@@ -7,12 +7,12 @@
     paper.webp     the shape in which the mist thickens to paper under the page's own words, on a laptop, as a mask
     clearing.webp  the shape of a place where the mist has gone, as a mask: uneven at its edge, a few beads left in it
 
-  All are in the scene's own box: the photograph, and a quarter of its width more at its left (SCENE in Glass.jsx).
+  All are in the scene's own box: the photograph, and a quarter of its width more at its left (--scene-w in scene-misted.css).
 */
 import sharp from 'sharp';
 
 const HERE = import.meta.dirname;
-const PHOTO = `${HERE}/../../../../../assets/photos/seva/sadhana-embrace.jpg`;
+const PHOTO = `${HERE}/../../../assets/photos/seva/sadhana-embrace.jpg`;
 const out = (name) => `${HERE}/pictures/${name}.webp`;
 
 // The same picture each time
