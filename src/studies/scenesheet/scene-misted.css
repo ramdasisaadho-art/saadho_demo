@@ -1,0 +1,438 @@
+/*
+  Misted glass (SceneMisted.jsx). From the back to the front:
+    garden, photo   what is behind the glass; the garden goes on where the photograph ends, at the left
+    shade           the light falls off towards the foot, where the lines are
+    low             the lines as they are once the mist has gone: cream on the photograph
+    mist            one picture of the scene as mist shows it, and its beads; its mask is whole but for the places that have cleared. The lines are written in
+                    it, painted with the scene at the place where they lie (useThrough.js), and go as it goes: so each is dark on mist or light on the photograph
+    coming          the photograph once more, over the mist where the faces are: with each line that has cleared they are seen a little better
+    paper           into which the mist thickens where the page's own words stand, and those words
+
+  How far each line has cleared, and the whole, is --gone-1 to --gone-3 and --gone-all, 0 to 1, written on the pane as one scrolls (useMist.js); a line has
+  its own as --gone. Only the drops have a time of their own.
+*/
+.scene-misted {
+  /* How dark the letters in the mist are over what is seen through them */
+  --through: color-mix(in srgb, var(--shade) 66%, transparent);
+  /* For so long the section stays in the window as one scrolls, once its lines are all there */
+  --stretch: min(46svh, 420px);
+  /* From the lines' foot to the window's, or to the bar there */
+  --under: 14px;
+  /* The photograph, 3 : 2 (--photo-w is below, by the window's width), and a quarter of its width more at its left */
+  --scene-w: calc(var(--photo-w) * 1.25);
+  --scene-h: calc(var(--photo-w) * 0.667);
+  background: var(--paper);
+  scroll-margin-top: var(--nav-h);
+}
+
+/* Its lines' foot (--foot, useThrough.js) stands over the window's, or over the bar there; a high window has all of the pane, from its top */
+.scene-misted__stays {
+  position: sticky;
+  top: min(0px, 100svh - var(--foot, 100svh) - var(--tabbar-room, 0px) - var(--under));
+  padding-bottom: var(--section-y);
+}
+
+.scene-misted::after {
+  content: '';
+  display: block;
+  height: var(--stretch);
+}
+
+.scene-misted__pane {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- Behind the glass ---------- */
+
+/* As wide as the pane. What is in it lies from --scene-left on, --scene-w wide */
+.scene-misted__scene {
+  position: absolute;
+  inset-inline: 0;
+  height: var(--scene-h);
+}
+
+.scene-misted__scene > * {
+  position: absolute;
+  max-width: none;
+}
+
+.scene-misted__garden {
+  top: 0;
+  left: var(--scene-left);
+  width: calc(var(--photo-w) * 0.35);
+  height: 100%;
+}
+
+.scene-misted__photo {
+  top: 0;
+  left: calc(var(--scene-left) + var(--photo-w) * 0.25);
+  width: var(--photo-w);
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 8%);
+}
+
+.scene-misted__shade {
+  inset: 0;
+  background: linear-gradient(180deg, transparent 37%, color-mix(in srgb, var(--shade) 30%, transparent) 54%, color-mix(in srgb, var(--shade) 44%, transparent));
+  /* The garden at the left is dark enough by itself */
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.5) calc(var(--scene-left) + var(--scene-w) * 0.2), #000 calc(var(--scene-left) + var(--scene-w) * 0.44));
+}
+
+/* ---------- The mist ---------- */
+
+.scene-misted__mist {
+  /* How far each has grown. Reduced motion: it has its whole size from the first, and comes by its light */
+  --grow-1: calc(1 - var(--motion) * (1 - var(--gone-1, 0)));
+  --grow-2: calc(1 - var(--motion) * (1 - var(--gone-2, 0)));
+  --grow-3: calc(1 - var(--motion) * (1 - var(--gone-3, 0)));
+  --over-all: calc((60vw + var(--scene-w) * 0.75) * var(--gone-all, 0) * var(--motion));
+  /* From the middle of its line, as one wipes with a hand: sooner wide than high, and never so thin that it would strike the words through. Over the first line
+     and under the last there is room for more */
+  --left-1: calc((1 - var(--grow-1)) * (1 - var(--grow-1)));
+  --left-2: calc((1 - var(--grow-2)) * (1 - var(--grow-2)));
+  --left-3: calc((1 - var(--grow-3)) * (1 - var(--grow-3)));
+  --wide-1: calc(var(--band-w) * (1 - var(--left-1) * var(--left-1)) + var(--over-all));
+  --wide-2: calc(var(--band-w) * (1 - var(--left-2) * var(--left-2)) + var(--over-all));
+  --wide-3: calc(var(--band-w) * (1 - var(--left-3) * var(--left-3)) + var(--over-all));
+  --high-1: calc((var(--h1) + var(--band-more)) * (0.36 + 0.64 * var(--grow-1)) + var(--band-out) * var(--grow-1) + var(--over-all));
+  --high-2: calc((var(--h2) + var(--band-more)) * (0.36 + 0.64 * var(--grow-2)) + var(--over-all));
+  --high-3: calc((var(--h3) + var(--band-more)) * (0.36 + 0.64 * var(--grow-3)) + var(--band-out) * var(--grow-3) + var(--over-all));
+  inset: 0;
+  background:
+    url('./pictures/beads.webp') 0 0 / 240px,
+    url('./pictures/mist.webp') var(--scene-left) 0 / var(--scene-w) 100% no-repeat;
+  opacity: calc(1 - clamp(0, (var(--gone-all, 0) - 0.4) / 0.6, 1));
+}
+
+/* Once the script has found where the lines are */
+[data-found] .scene-misted__mist {
+  mask-image: linear-gradient(#000, #000), url('./pictures/clearing.webp'), url('./pictures/clearing.webp'), url('./pictures/clearing.webp');
+  mask-repeat: no-repeat;
+  mask-composite: subtract, add, add, add;
+  mask-size:
+    100% 100%,
+    var(--wide-1) var(--high-1),
+    var(--wide-2) var(--high-2),
+    var(--wide-3) var(--high-3);
+  mask-position:
+    0 0,
+    calc(var(--band-x) - var(--wide-1) / 2) calc(var(--y1) - (var(--band-out) * var(--grow-1) + var(--high-1)) / 2),
+    calc(var(--band-x) - var(--wide-2) / 2) calc(var(--y2) - var(--high-2) / 2),
+    calc(var(--band-x) - var(--wide-3) / 2) calc(var(--y3) + (var(--band-out) * var(--grow-3) - var(--high-3)) / 2);
+}
+
+/* Reduced motion: each place clears from edge to edge, by its light, and swiftly where word and ground are of one tone */
+@media (prefers-reduced-motion: reduce) {
+  [data-found] .scene-misted__mist {
+    --band-w: 200vw;
+    --band-x: 50vw;
+    --light-1: clamp(0, (var(--gone-1, 0) - 0.3) / 0.4, 1);
+    --light-2: clamp(0, (var(--gone-2, 0) - 0.3) / 0.4, 1);
+    --light-3: clamp(0, (var(--gone-3, 0) - 0.3) / 0.4, 1);
+    mask-image: linear-gradient(#000, #000),
+      linear-gradient(transparent, rgb(0 0 0 / var(--light-1)) 30% 70%, transparent),
+      linear-gradient(transparent, rgb(0 0 0 / var(--light-2)) 30% 70%, transparent),
+      linear-gradient(transparent, rgb(0 0 0 / var(--light-3)) 30% 70%, transparent);
+  }
+}
+
+.scene-misted__coming {
+  inset: 0;
+  background: var(--misted-photo) calc(var(--scene-left) + var(--scene-w) * 0.2) 0 / var(--photo-w) 100% no-repeat;
+  mask-image: radial-gradient(ellipse calc(var(--scene-w) * 0.32) 25% at calc(var(--scene-left) + var(--scene-w) * 0.54) 25%, #000 45%, transparent);
+  opacity: calc((var(--gone-1, 0) + var(--gone-2, 0) + var(--gone-3, 0)) * 0.233 + var(--gone-all, 0) * 0.301);
+}
+
+/* ---------- The words ---------- */
+
+.scene-misted__paper {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-misted__words {
+  position: relative;
+  z-index: 1;
+}
+
+.scene-misted__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.scene-misted__first {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.scene-misted__lead {
+  margin-top: var(--section-para-gap);
+  color: var(--ink-2);
+}
+
+.scene-misted__low {
+  position: relative;
+}
+
+.scene-misted__lines {
+  display: grid;
+  gap: var(--lines-gap);
+}
+
+/* The same lines at the same place, in the mist */
+.scene-misted__lines--mist {
+  position: absolute;
+  top: var(--lines-y);
+  left: var(--lines-x);
+  width: var(--lines-w);
+  user-select: none;
+}
+
+.scene-misted__line {
+  position: relative;
+  display: block;
+  scroll-margin-bottom: var(--tabbar-room, 0px);
+}
+
+/* On the clear photograph a word brings a little dusk of its own */
+.scene-misted__low .scene-misted__line::before {
+  content: '';
+  position: absolute;
+  inset: -32px auto -32px -70px;
+  width: calc(var(--long) * 0.7 + 150px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--shade) 50%, transparent) 50%, transparent);
+}
+
+.scene-misted__letters {
+  --type-display-weight: 500;
+  --type-display-lh: 1.16;
+  --type-display-track: -0.01em;
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  /* A painted ground ends with its box: room for the feet of g and j */
+  margin-block: -0.1em -0.2em;
+  padding-block: 0.1em 0.2em;
+  color: var(--cream-light);
+  transform-origin: 0 50%;
+  transform: scale(calc(1 - 0.3 * var(--gone) * var(--motion)));
+}
+
+/* What one sees through: the scene, at its very place, and darker than the mist round it; a little light on its lower edge */
+.scene-misted__lines--mist .scene-misted__letters {
+  background-image: linear-gradient(var(--through), var(--through)), var(--misted-photo), var(--misted-garden);
+  background-repeat: no-repeat;
+  background-size: auto, var(--photo-w) auto, calc(var(--photo-w) * 0.35) auto;
+  background-position: 0 0, calc(var(--x) + var(--scene-left) + var(--photo-w) * 0.25) var(--y), calc(var(--x) + var(--scene-left)) var(--y);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--cream-light) 75%, transparent));
+}
+
+/* A drop that runs down from the last letter, and the bead at its foot. It takes no room, and breaks no word */
+.scene-misted__last {
+  white-space: nowrap;
+}
+
+.scene-misted__drop {
+  position: relative;
+  display: inline-block;
+}
+
+.scene-misted__drop::before {
+  content: '';
+  position: absolute;
+  top: -0.05em;
+  left: -0.17em;
+  width: 4px;
+  height: 0.62em;
+  border-radius: 2px 2px 3px 3px;
+  background:
+    radial-gradient(circle at 50% calc(100% - 2px), color-mix(in srgb, var(--cream-light) 85%, transparent) 0.5px, transparent 2px),
+    linear-gradient(90deg, transparent, var(--through) 25% 75%, transparent) 0 0 / 100% calc(100% - 5px) no-repeat,
+    radial-gradient(circle closest-side, var(--through) 70%, transparent) 50% 100% / 4px 6px no-repeat;
+  transform-origin: 50% 0;
+}
+
+/* ---------- Written, one line after the other, as it comes into the window ---------- */
+
+/* --written: how far, 0 to 1 (useMist.js) */
+.scene-misted__lines--mist .scene-misted__line:not([data-written]) {
+  mask: linear-gradient(98deg, #000 46%, transparent 54%) calc((1 - var(--written, 0)) * 100%) 0 / 240% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-misted__lines--mist .scene-misted__line:not([data-written]) {
+    mask: none;
+    opacity: var(--written, 0);
+  }
+}
+
+.scene-misted__line:not([data-written]) .scene-misted__drop::before {
+  transform: scaleY(0);
+}
+
+.scene-misted__line[data-written=''] .scene-misted__drop::before {
+  animation: scene-misted-run 3.2s var(--ease) backwards;
+}
+
+@keyframes scene-misted-run {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.scene-misted__rest {
+  display: grid;
+}
+
+.scene-misted__third {
+  color: var(--ink-2);
+}
+
+@media (width >= 1000px) {
+  .scene-misted {
+    /* Wide enough for the garden to reach the window's left edge */
+    --photo-w: max(93vw - 150px, 1340px);
+    --margin: max(var(--gutter), (100vw - 1200px) / 2);
+    --column: 400px;
+    /* The first face stands clear of the column */
+    --scene-left: calc(var(--margin) + var(--column) + 120px - var(--photo-w) * 0.54);
+    --lines-gap: clamp(10px, 7svh - 36px, 24px);
+    /* From the words to the lines */
+    --between: clamp(40px, 33svh - 200px, 84px);
+  }
+
+  .scene-misted__pane {
+    padding: var(--section-y) var(--margin) 64px;
+  }
+
+  /* From the pane's top, so that nobody's head is cut */
+  .scene-misted__scene {
+    top: 0;
+  }
+
+  .scene-misted__mist {
+    --band-out: 56px;
+    --band-w: calc(var(--w3) * 1.8);
+    --band-x: var(--x3);
+    --band-more: calc(2 * var(--lines-gap) + 8px);
+  }
+
+  .scene-misted__paper {
+    inset: 0 auto auto 0;
+    width: calc(var(--margin) + var(--column) + 150px);
+    /* It ends between the words and the lines */
+    height: calc(var(--section-y) + 360px + 1.8 * var(--between));
+    background: var(--paper);
+    mask: url('./pictures/paper.webp') 0 0 / 100% 100% no-repeat;
+  }
+
+  .scene-misted__words {
+    width: var(--column);
+  }
+
+  .scene-misted__low {
+    /* In a very wide window, whose photograph is high: under the faces */
+    margin-top: max(var(--between), var(--scene-h) * 0.48 - 450px);
+  }
+
+  .scene-misted__letters {
+    --type-display-size: clamp(2.5rem, min(4.4vw, 7.4svh), 4rem);
+  }
+
+  .scene-misted__rest {
+    grid-template-columns: 4fr 5fr;
+    gap: 90px;
+    margin-top: 64px;
+  }
+}
+
+@media (width < 1000px) {
+  .scene-misted {
+    /* Smaller in a low window: the faces and the lines under them are to be in it together */
+    --photo-w: max(100vw, min(1050px, 139svh));
+    --scene-left: calc(50vw - var(--photo-w) * 0.725);
+    --lines-gap: clamp(10px, 4.2svh - 14px, 22px);
+    --room-under: 60px;
+  }
+
+  .scene-misted__pane {
+    padding: var(--section-y) var(--gutter) 0;
+  }
+
+  .scene-misted__scene {
+    bottom: -1px;
+  }
+
+  .scene-misted__mist {
+    --band-out: 36px;
+    --band-w: 156vw;
+    --band-x: 42vw;
+    --band-more: calc(2 * var(--lines-gap) + 24px);
+  }
+
+  .scene-misted__paper {
+    inset: auto 0 0;
+    height: calc(var(--scene-h) + 1px);
+    background: linear-gradient(180deg, var(--paper), transparent 120px);
+  }
+
+  /* As high as the scene, with the lines at its foot */
+  .scene-misted__low {
+    display: grid;
+    align-items: end;
+    min-height: var(--scene-h);
+    margin-top: 12px;
+    padding-bottom: var(--room-under);
+  }
+
+  .scene-misted__letters {
+    --type-display-size: min(6.2vw, 3.5rem);
+  }
+
+  .scene-misted__rest {
+    gap: var(--section-para-gap);
+    margin-top: 40px;
+  }
+}
+
+/* On a phone each goes over two lines */
+@media (width < 520px) {
+  .scene-misted__letters {
+    --type-display-size: clamp(1.625rem, min(9.7vw, 5.1svh), 2.375rem);
+    max-width: 7.7em;
+  }
+}
+
+/* In a very low window, a phone on its side, they never are: there the mist only clears as it goes by */
+@media (height < 500px) {
+  .scene-misted {
+    --stretch: 0px;
+  }
+}
+
+/* The mist stays, and the lines are ink upon it */
+@media (scripting: none) {
+  .scene-misted {
+    --stretch: 0px;
+  }
+
+  .scene-misted__lines--mist {
+    display: none;
+  }
+
+  .scene-misted__low {
+    z-index: 1;
+  }
+
+  .scene-misted__low .scene-misted__line::before {
+    content: none;
+  }
+
+  .scene-misted__letters {
+    color: var(--ink);
+  }
+}
