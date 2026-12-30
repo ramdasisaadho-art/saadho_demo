@@ -33,6 +33,7 @@ export default {
     fold: 'The folded letter',
     sankalp: 'One sentence',
     walk: 'Walking along',
+    lens: 'A photograph for each gift, and the sharpness goes to the one who gives',
     plain: 'Everything, bare',
   },
   notes: {
@@ -64,6 +65,7 @@ export default {
     fold: 'The form is a sheet of paper lying beside the photographs, folded in three like a letter: what it is for, how much, and your offering. When you have given, it folds itself and is sealed. Watch the letter open, and how it folds and is sealed at the end.',
     sankalp: 'Giving is one sentence you complete: “I offer ₹2,500 for Saadho Winter Seva.” What is underlined can be changed, and the page around it is as quiet as a letter. Watch how the sentence is written out at the thank-you.',
     walk: 'You go along with the volunteers, photograph by photograph, until a shawl is laid round an old woman’s shoulders; and giving opens out of the very photograph you are looking at. Watch the walk, and how the form grows out of the photograph.',
+    lens: 'A boy is given warm clothes, and only he is sharp. Scroll slowly: the sharpness passes over the gift to the one who gives, and that is all that moves. Then press one of the four names on the paper: the photograph goes out of focus and comes back as another one, with its own words and button. Press the same name again for the first one. Further down, press one of the four words in Hindi for its text. Only the first screen and the section after it are here.',
     plain: 'Only to see that the ground holds: every word of the page, in order, then a plain form that gives. Nothing is designed. Press any “Donate” or “Offer Dāna” button to open the form with its cause; in the form, try the monthly tab, an amount of your own, and a country of India for the receipt. Nothing is paid or sent.',
   },
   on: ['paper'],
