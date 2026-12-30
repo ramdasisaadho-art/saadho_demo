@@ -48,6 +48,7 @@ export default {
     fold: 'The folded letter',
     sankalp: 'One sentence',
     walk: 'Walking along',
+    'ease-fifth': 'The one who gives sits in the shade, and comes into the light',
     plain: 'Everything, bare',
   },
   notes: {
@@ -94,6 +95,7 @@ export default {
     fold: 'The form is a sheet of paper lying beside the photographs, folded in three like a letter: what it is for, how much, and your offering. When you have given, it folds itself and is sealed. Watch the letter open, and how it folds and is sealed at the end.',
     sankalp: 'Giving is one sentence you complete: “I offer ₹2,500 for Saadho Winter Seva.” What is underlined can be changed, and the page around it is as quiet as a letter. Watch how the sentence is written out at the thank-you.',
     walk: 'You go along with the volunteers, photograph by photograph, until a shawl is laid round an old woman’s shoulders; and giving opens out of the very photograph you are looking at. Watch the walk, and how the form grows out of the photograph.',
+    'ease-fifth': 'Not like “The gift opens, and one thought at a time”: here nothing opens and nothing is cut. The first screen is two people. At the right, in the light, the boy with his gift. At the left, in the shade under “Donate to Saadho”, someone sits with closed eyes: the one who gives. What one can give to stands as four names on a line under the photograph: press one, and its photograph comes into the light, its words and its button under the title; press it again, and it goes. Then scroll slowly: only the light changes. The words go, the shade lifts, and for a moment she sits beside the gift, in a shawl as blue as the wool in the boy’s hands. The gift passes up with the page; she stays, as high as the window, and beside her there is one thought at a time, as before. On a phone she is under the words, below the photograph, and goes up to the top with the page. Watch the moment the two are side by side, and whether she is seen enough at the start. Only the first screen and the section after it are here.',
     plain: 'Only to see that the ground holds: every word of the page, in order, then a plain form that gives. Nothing is designed. Press any “Donate” or “Offer Dāna” button to open the form with its cause; in the form, try the monthly tab, an amount of your own, and a country of India for the receipt. Nothing is paid or sent.',
   },
   on: ['paper'],
