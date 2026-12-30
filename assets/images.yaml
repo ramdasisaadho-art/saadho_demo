@@ -655,3 +655,10 @@ seva-night-walk:
   file: photos/sangha/night-walk.jpg
   alt: 'Volunteers walk along the river steps at night, folded blankets in their arms'
   position: '50% 60%'
+
+# 1804 × 1340 px: `seva-tree` closer, its blue tarpaulins calmer, and an electric plug that hung on the trunk painted out. The red end of the thread between
+# his fingers is where the Donate page's thread begins (playground/donate-page/pages/thread)
+seva-tree-thread:
+  file: photos/seva/seva-tree-thread.jpg
+  alt: 'A man tying a red and yellow thread round a tree, a small bell and a coconut hanging beside him'
+  position: '0% 40%'

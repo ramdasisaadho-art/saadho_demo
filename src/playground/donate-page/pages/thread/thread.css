@@ -1,0 +1,468 @@
+/*
+  The top of the Donate page: the red thread (Thread.jsx). The thread is drawn by script on the paper laid over all of it (useThread.js); here is what it goes by.
+*/
+.thread {
+  position: relative;
+  /* What the script reads: how thick the thread is, how large a turn of a knot, how far under a line of words it lies, and which way it goes */
+  --thread-width: 5px;
+  --thread-knot: 19px;
+  --thread-under: 7px;
+  --thread-goes: across;
+  /* Where the page's column begins */
+  --thread-edge: max(var(--gutter), calc((100% - var(--container)) / 2));
+  overflow-x: clip;
+}
+
+.thread__paper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.thread__paper canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+}
+
+/* ---------- The first screen ---------- */
+.thread-first {
+  display: grid;
+  grid-template:
+    'offer photo' auto
+    'causes photo' 1fr / minmax(0, clamp(366px, 34%, 480px)) minmax(0, 1fr);
+  column-gap: clamp(36px, 4.4%, 64px);
+  min-height: min(100svh, 940px);
+  padding: calc(var(--nav-h) + 12px) 0 var(--gutter) var(--thread-edge);
+}
+
+.thread-first__offer {
+  grid-area: offer;
+  padding-top: clamp(8px, 4svh, 44px);
+}
+
+.thread-first__title,
+.thread-first__second {
+  display: block;
+}
+
+.thread-first__second {
+  margin-top: 10px;
+  color: var(--clay-600);
+}
+
+/* The thread lies in the room over it */
+.thread-amounts {
+  margin-top: 44px;
+}
+
+.thread-amounts__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.thread-amount {
+  min-height: 40px;
+  padding-inline: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  font-variant-numeric: lining-nums;
+  transition:
+    border-color var(--dur) var(--ease-tone),
+    background-color var(--dur) var(--ease-tone),
+    color var(--dur) var(--ease-tone);
+}
+
+.thread-amount[aria-pressed='true'] {
+  border-color: var(--clay-600);
+  background-color: var(--clay-tint);
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .thread-amount:hover {
+    border-color: var(--clay-600);
+    color: var(--clay-600);
+  }
+}
+
+.thread-first__offer .thread-calls {
+  margin-top: var(--section-title-gap);
+}
+
+.thread-first__note {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-3);
+}
+
+.thread-first__photo {
+  grid-area: photo;
+  position: relative;
+  min-height: 0;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.thread-first__photo .photo {
+  position: absolute;
+  inset: 0;
+}
+
+.thread-first__causes {
+  grid-area: causes;
+  padding-top: 36px;
+}
+
+.thread-cause {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding-bottom: 6px;
+  color: var(--ink-2);
+  text-align: start;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.thread-cause .icon-arrow {
+  color: var(--clay-600);
+  opacity: 0.5;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.thread-cause.is-on {
+  color: var(--clay-600);
+}
+
+.thread-cause.is-on .icon-arrow {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .thread-cause:hover {
+    color: var(--clay-600);
+  }
+
+  .thread-cause:not(.is-on):hover .icon-arrow {
+    opacity: 1;
+  }
+}
+
+.thread-calls {
+  display: grid;
+}
+
+.thread-call {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.thread-call.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.thread-first__causes .thread-calls {
+  margin-top: 18px;
+}
+
+.thread-call__line {
+  margin-bottom: 4px;
+  color: var(--ink-2);
+}
+
+/* ---------- The section after it ---------- */
+.thread-dana__head {
+  width: fit-content;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.thread-dana__sanskrit {
+  margin-bottom: var(--section-flow-gap);
+  color: var(--section-accent);
+}
+
+.thread-gifts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--gifts), minmax(0, 1fr));
+  column-gap: 32px;
+  /* Room for the words of one, under all of them */
+  padding-bottom: calc(var(--section-flow-gap) + 3.2lh);
+}
+
+.thread-gift__name {
+  display: block;
+  width: 100%;
+  color: var(--ink);
+  text-align: center;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.thread-gift__knot {
+  display: block;
+  height: 104px;
+}
+
+.thread-gift__hindi,
+.thread-gift__title {
+  display: block;
+  opacity: 0;
+  translate: 0 calc(12px * var(--motion));
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone),
+    translate var(--dur-bloom) var(--ease);
+}
+
+.thread-gift.has-come :is(.thread-gift__hindi, .thread-gift__title) {
+  opacity: 1;
+  translate: none;
+}
+
+.thread-gift__hindi {
+  color: var(--clay-600);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.thread-gift__title {
+  max-width: 11em;
+  margin: 4px auto 0;
+  transition-delay: 90ms;
+}
+
+/* The arrow stands beside the name and takes no room, so that the name stays in the middle */
+.thread-gift__on {
+  position: relative;
+  display: inline-block;
+  width: 0;
+}
+
+.thread-gift__on .icon-arrow {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  max-width: none;
+  color: var(--clay-600);
+  opacity: 0.5;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.thread-gift.is-on .thread-gift__on .icon-arrow {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .thread-gift__name:hover {
+    color: var(--clay-600);
+  }
+
+  .thread-gift:not(.is-on) .thread-gift__name:hover .icon-arrow {
+    opacity: 1;
+  }
+}
+
+.thread-gift__more {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3.2lh;
+  text-align: center;
+  color: var(--ink-2);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.thread-gift__more p {
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.thread-gift.is-on .thread-gift__more {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--dur-slow);
+}
+
+.thread-dana__end {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(40px, 6%, 88px);
+  margin-top: var(--section-y);
+}
+
+.thread-dana__photo {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.thread-dana__quote {
+  --quote-name: var(--clay-600);
+}
+
+/* ---------- One under the other ---------- */
+@media (max-width: 860px) {
+  .thread {
+    --thread-width: 4.2px;
+    --thread-knot: 13px;
+    --thread-under: 5px;
+    --thread-rests: 22px;
+    --thread-goes: down;
+  }
+
+  .thread-first {
+    grid-template: 'offer' auto 'photo' clamp(220px, 30svh, 420px) 'causes' auto / minmax(0, 1fr);
+    min-height: 0;
+    padding: calc(var(--nav-h) + 12px) var(--gutter) 0;
+  }
+
+  .thread-first__offer {
+    padding: 0 0 24px;
+  }
+
+  .thread-first__second {
+    margin-top: 4px;
+  }
+
+  .thread-amounts {
+    margin-top: 18px;
+  }
+
+  .thread-amounts__row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .thread-amount {
+    min-height: var(--tap);
+    padding-inline: 0;
+  }
+
+  .thread-first__offer .thread-calls {
+    margin-top: 14px;
+  }
+
+  .thread-first__note {
+    margin-top: 12px;
+  }
+
+  .thread-first__photo {
+    border-radius: var(--r-md);
+  }
+
+  .thread-first__causes {
+    padding-top: 40px;
+  }
+
+  /* The words of a cause make their own room here, once one is chosen */
+  .thread-first__causes .thread-calls {
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    transition: grid-template-rows var(--unfold);
+  }
+
+  .thread-first__causes .thread-calls:has(.is-on) {
+    grid-template-rows: 1fr;
+  }
+
+  .thread-first__causes .thread-call {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .thread-first__causes .thread-call__line {
+    padding-top: 14px;
+  }
+
+  /* The thread goes down at the left, and each gift has its words under its name */
+  .thread-gifts {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    padding: 56px 0 72px;
+  }
+
+  .thread-gift__name {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: 20px;
+    padding-block: 12px;
+    text-align: start;
+  }
+
+  .thread-gift__knot {
+    grid-row: 1 / 3;
+    height: auto;
+    max-height: 84px;
+  }
+
+  .thread-gift__title {
+    max-width: none;
+    margin: 0;
+  }
+
+  .thread-gift__more {
+    position: static;
+    display: grid;
+    grid-template-rows: 0fr;
+    height: auto;
+    padding-left: 72px;
+    text-align: start;
+    transition:
+      grid-template-rows var(--unfold),
+      opacity var(--dur) var(--ease-tone),
+      visibility 0s var(--dur-unfold);
+  }
+
+  .thread-gift__more p {
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    text-wrap: pretty;
+  }
+
+  .thread-gift.is-on .thread-gift__more {
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--unfold),
+      opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+  }
+
+  .thread-dana__end {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-item-gap);
+    margin-top: 24px;
+  }
+}
+
+/* Without script every word is there to read, and there is no thread */
+@media (scripting: none) {
+  .thread-gift :is(.thread-gift__hindi, .thread-gift__title, .thread-gift__more),
+  .thread-first__causes .thread-call {
+    position: static;
+    grid-area: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+  }
+
+  .thread-gift__more {
+    grid-template-rows: 1fr;
+  }
+}
