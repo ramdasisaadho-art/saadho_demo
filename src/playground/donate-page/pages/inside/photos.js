@@ -8,10 +8,10 @@ const ABOUT = parse(told);
 const FILES = import.meta.glob(
   [
     '/assets/photos/{ashram-hall,books-by-lamplight,satsang-hero,pouring,garden-satsang,inner-preparation,abhishekam-kalash}.jpg',
-    '/assets/photos/sangha/{embrace,elder-greeting}.jpg',
-    '/assets/photos/flow/{prasadam,kirtan,awakening}.jpg',
+    '/assets/photos/sangha/{embrace,open-arms,elder-greeting}.jpg',
+    '/assets/photos/flow/{kirtan,awakening}.jpg',
     '/assets/photos/glimpses/seekers.jpg',
-    '/assets/photos/seva/{moment-blanket,seva-circle,moment-settlement,seva-serving,moment-8432,moment-wa0056,kit-caps,moment-8509,seva-field,seva-tree}.{jpg,webp}',
+    '/assets/photos/seva/{moment-blanket,seva-circle,moment-settlement,seva-serving,seva-meal,moment-8432,moment-wa0056,kit-caps,moment-8509,seva-field,seva-tree}.{jpg,webp}',
   ],
   { eager: true, import: 'default' },
 );

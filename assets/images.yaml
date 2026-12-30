@@ -634,6 +634,12 @@ sangha-embrace:
   alt: 'Three people in one embrace, smiling, under the trees'
   position: '45% 40%'
 
+# 1549 × 1033 px
+sangha-open-arms:
+  file: photos/sangha/open-arms.jpg
+  alt: 'At the ashram a man in white opens his arms, smiling, to someone who greets him with folded hands'
+  position: '46% 50%'
+
 # Upright, 689 × 1033 px
 sangha-elder-greeting:
   file: photos/sangha/elder-greeting.jpg
