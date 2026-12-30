@@ -1,0 +1,198 @@
+/* The words of the first screen (EaseThirdFirst.jsx): one column, low, on the photograph's dusk (ease-third-camera.css) */
+.ease-third-first {
+  position: relative;
+  z-index: 1;
+  height: var(--high);
+  color: var(--on-dark);
+}
+
+.ease-third-first__in {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  height: 100%;
+  padding-top: calc(var(--nav-h) + 24px);
+}
+
+.ease-third-first__in > * {
+  flex: none;
+}
+
+.ease-third-first__title {
+  --type-display-size: var(--name-size);
+  --type-display-lh: 1.02;
+  margin-left: -0.04em;
+}
+
+.ease-third-first__title > span {
+  display: block;
+  width: fit-content;
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) both;
+}
+
+.ease-third-first__title > span + span {
+  animation-delay: 0.12s;
+}
+
+.ease-third-first__second {
+  margin-top: 16px;
+  color: var(--pigment-gold);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.3s both;
+}
+
+/* What is said of the one chosen unfolds, and the title gives it room */
+.ease-third-first__told {
+  width: min(26rem, 32.5cqw);
+}
+
+.ease-third-told {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+.ease-third-told[data-on] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+.ease-third-told > div {
+  overflow: hidden;
+  color: color-mix(in srgb, var(--on-dark) 88%, transparent);
+}
+
+.ease-third-told > div > :first-child {
+  padding-top: 14px;
+}
+
+.ease-third-told .t-lede + * {
+  margin-top: var(--line-gap);
+}
+
+.ease-third-first__calls {
+  display: grid;
+  margin-top: var(--cta-gap-above);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.55s both;
+}
+
+.ease-third-calls {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.ease-third-calls[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.ease-third-calls > * {
+  flex: none;
+}
+
+.ease-third-first__note {
+  margin-top: var(--section-eyebrow-gap);
+  margin-bottom: clamp(28px, 5svh, 52px);
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.65s both;
+}
+
+@media (width < 1000px) {
+  .ease-third-first__in {
+    /* The phone's bar, which isn't in the playground */
+    padding-bottom: max(var(--tabbar-room-top, 0px), var(--tabbar-h) + 16px);
+  }
+
+  /* On one line */
+  .ease-third-first__title > span {
+    display: inline-block;
+  }
+
+  .ease-third-first__second {
+    max-height: 3em;
+    margin-top: 6px;
+    transition:
+      max-height var(--unfold),
+      margin-top var(--unfold),
+      opacity var(--dur) var(--ease-tone);
+  }
+
+  /* What is said of the one chosen takes its place */
+  .ease-third-first[data-chosen] .ease-third-first__second {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    animation: none;
+  }
+
+  .ease-third-first__told {
+    width: min(30rem, 100%);
+  }
+
+  .ease-third-told .t-lede {
+    --type-lede-size: 1rem;
+    --type-lede-lh: 1.45;
+  }
+
+  .ease-third-first__calls {
+    margin-top: var(--section-title-gap);
+  }
+
+  .ease-third-calls {
+    flex-wrap: wrap;
+    gap: 6px 24px;
+  }
+
+  .ease-third-calls:not([data-on]) {
+    height: 0;
+  }
+
+  .ease-third-first__note {
+    margin-top: 10px;
+    margin-bottom: 18px;
+  }
+}
+
+/* With no script none can be chosen: all that is said of them stands there to read, on the dusk's own colour */
+@media (scripting: none) {
+  .ease-third-first {
+    height: auto;
+    min-height: var(--high);
+    background: linear-gradient(transparent calc(var(--high) - 1px), var(--shade) var(--high));
+  }
+
+  .ease-third-told {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .ease-third-first__calls {
+    gap: 12px;
+  }
+
+  .ease-third-calls:not([data-on]) {
+    grid-area: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (width < 1000px) {
+    .ease-third-first__in {
+      padding-top: var(--over);
+    }
+  }
+}

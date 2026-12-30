@@ -746,3 +746,8 @@ ashram-hall-wide:
 pouring-wide:
   file: photos/pouring-wide.jpg
   alt: 'Gurudev bending to pour at the abhishekam in warm golden light, a copper kalash beside him'
+# Upright, 1680 × 2400 px: seva-kit-caps without a strip of empty road at its left, twice as large, for a first screen that begins close to the gift
+# (playground/donate-page/pages/ease-third). The original is only 900 × 1200 px: it stays soft where it is shown large
+seva-caps-given:
+  file: photos/seva/caps-given.jpg
+  alt: 'A volunteer gives a small packet to two children in new blue caps by the road'
