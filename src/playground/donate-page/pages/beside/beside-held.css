@@ -1,0 +1,31 @@
+/* The photograph of what one gives to, held beside the person's details (BesideHeld.jsx) */
+.beside-held {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.beside-held__frame {
+  position: sticky;
+  top: var(--beside-top);
+  height: var(--beside-h);
+  overflow: clip;
+  border-radius: var(--beside-round);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    visibility 0s var(--dur-slow);
+}
+
+.beside-held__frame.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+@media (width < 1024px) {
+  .beside-held {
+    display: none;
+  }
+}

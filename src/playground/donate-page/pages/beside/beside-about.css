@@ -1,0 +1,47 @@
+/* About the person (BesideAbout.jsx) */
+.beside-about {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* Given: it goes as the photograph comes */
+.beside-about[data-given] {
+  opacity: 0;
+}
+
+.beside-about__receipt {
+  --two-words-near: 10px;
+  --two-words-wrap: wrap;
+}
+
+.beside-about__fault {
+  color: var(--clay-500);
+}
+
+.beside-about__needs {
+  margin-top: var(--form-row-gap);
+  animation: comes-softly var(--dur-slow) var(--ease-calm) both;
+}
+
+.beside-about__why {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}
+
+.beside-about__why + .hp-field {
+  margin-top: var(--form-row-gap);
+}
+
+/* As many lines as it is written in */
+.beside-about__address {
+  field-sizing: content;
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+}

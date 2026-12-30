@@ -1,0 +1,68 @@
+/* What for (BesideCauses.jsx) */
+.beside-causes__label {
+  color: var(--ink-2);
+}
+
+.beside-causes__row {
+  --gap: 10px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 10px;
+}
+
+.beside-causes__one {
+  position: relative;
+  height: var(--beside-small, 62px);
+  border-radius: var(--r-sm);
+  overflow: clip;
+  cursor: pointer;
+}
+
+.beside-causes__one > input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.beside-causes__one > .photo {
+  opacity: 0.58;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.beside-causes__one.is-once-only > .photo {
+  opacity: 0.3;
+}
+
+.beside-causes__one > :checked + .photo {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .beside-causes__one:hover > .photo {
+    opacity: 1;
+  }
+}
+
+/* It lies round the one chosen, and goes along the row to the next */
+.beside-causes__ring {
+  position: absolute;
+  inset: -4px auto -4px -4px;
+  width: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) + 8px);
+  border: 2px solid var(--clay-600);
+  border-radius: calc(var(--r-sm) + 4px);
+  pointer-events: none;
+  translate: calc(var(--at) * (100% - 8px + var(--gap)));
+  transition: translate calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
+.beside-causes__row:has(:focus-visible) > .beside-causes__ring {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}

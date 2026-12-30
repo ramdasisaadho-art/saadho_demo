@@ -1,0 +1,135 @@
+/* The thanks (BesideThanks.jsx) */
+.beside-thanks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--shade);
+  color: var(--on-dark);
+}
+
+.beside-thanks::backdrop {
+  background: none;
+}
+
+.beside-thanks__picture {
+  position: absolute;
+  inset: 0;
+}
+
+/* Once it is there it comes nearer, as slowly as one breathes */
+[data-there] > .beside-thanks__picture {
+  transform: scale(calc(1 + 0.06 * var(--motion)));
+  transition: transform 16s cubic-bezier(0.2, 0.3, 0.3, 1);
+}
+
+.beside-thanks__picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The dusk its words stand on comes with them */
+.beside-thanks::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, color-mix(in srgb, var(--shade) 90%, transparent), color-mix(in srgb, var(--shade) 74%, transparent) 36%, color-mix(in srgb, var(--shade) 20%, transparent) 64%, transparent 80%);
+  opacity: 0;
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+
+.beside-thanks[data-there]::before {
+  opacity: 1;
+}
+
+.beside-thanks__words {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  max-height: 100%;
+  overflow: hidden auto;
+  padding: var(--gutter) var(--gutter) max(36px, env(safe-area-inset-bottom) + 20px);
+  text-shadow: var(--glow-on-photo);
+}
+
+.beside-thanks__words > * {
+  animation: comes-softly var(--dur-settle) var(--ease-calm) both;
+}
+
+.beside-thanks__title {
+  --type-display-size: clamp(2.125rem, 2.125rem + 26 * var(--type-grow), 3.75rem);
+  max-width: 13em;
+  outline: none;
+  text-wrap: balance;
+  animation: comes-into-focus 1.4s var(--ease-calm) both, comes-lit var(--dur-settle) var(--ease-tone) both;
+}
+
+.beside-thanks__stroke {
+  margin-block: var(--section-title-gap);
+  color: var(--pigment-gold);
+}
+
+.beside-thanks__text {
+  max-width: 25em;
+  animation-delay: 0.7s;
+}
+
+.beside-thanks__line {
+  margin-top: var(--section-text-gap);
+  color: var(--pigment-ash);
+  animation-delay: 1s;
+}
+
+.beside-thanks__again {
+  margin-top: var(--section-item-gap);
+  text-shadow: none;
+  animation-delay: 1.3s;
+}
+
+.beside-thanks__close {
+  --pen: 18px;
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 14px);
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
+  color: var(--cream-light);
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) 1.3s both;
+}
+
+@media (width >= 1024px) {
+  .beside-thanks::before {
+    background:
+      linear-gradient(to right, color-mix(in srgb, var(--shade) 82%, transparent), color-mix(in srgb, var(--shade) 58%, transparent) 36%, transparent 66%),
+      linear-gradient(to top, color-mix(in srgb, var(--shade) 40%, transparent), transparent 40%);
+  }
+
+  .beside-thanks__words {
+    inset: 0 auto 0 max(var(--gutter), (100% - var(--container)) / 2);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: safe center;
+    width: 560px;
+    padding-inline: 0;
+  }
+
+  .beside-thanks__close {
+    top: 24px;
+    right: 24px;
+  }
+}

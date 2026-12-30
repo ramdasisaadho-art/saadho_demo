@@ -1,0 +1,99 @@
+/* The five fires (BesideFires.jsx) */
+.beside-fires {
+  position: relative;
+  /* It comes over what still stands there (beside-power.css) */
+  margin-top: calc(-1 * var(--beside-h));
+  overflow: clip;
+  border-radius: 28px 28px 0 0;
+  /* A dark room, with a little of the fire in it */
+  --room: color-mix(in srgb, var(--shade) 80%, var(--clay-700));
+  background: var(--room);
+  color: var(--on-dark);
+}
+
+.beside-fires__picture {
+  position: relative;
+  height: 116vw;
+  max-height: 62svh;
+  min-height: 380px;
+}
+
+/* The photograph has no edge: its room goes into the dark */
+.beside-fires__picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--room), color-mix(in srgb, var(--room) 50%, transparent) 18%, transparent 42%);
+}
+
+.beside-fires__words {
+  position: relative;
+  padding: 0 var(--gutter) var(--section-y);
+}
+
+.beside-fires__text {
+  margin-top: var(--section-title-gap);
+  color: color-mix(in srgb, var(--on-dark) 84%, transparent);
+}
+
+.beside-fires__five {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: var(--section-item-gap);
+  text-align: center;
+}
+
+.beside-fires__five > li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.beside-fires__emblem {
+  --emblem-gold: var(--pigment-gold);
+  width: 100%;
+  max-width: 72px;
+  height: auto;
+  color: var(--pigment-ash);
+}
+
+@media (width >= 1024px) {
+  .beside-fires {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+  }
+
+  .beside-fires__picture {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(64%, 1100px);
+    height: auto;
+    max-height: none;
+  }
+
+  .beside-fires__picture::after {
+    background:
+      linear-gradient(to right, var(--room), color-mix(in srgb, var(--room) 62%, transparent) 22%, transparent 52%),
+      linear-gradient(to top, color-mix(in srgb, var(--shade) 50%, transparent), transparent 30%);
+  }
+
+  .beside-fires__words {
+    width: calc(max(var(--gutter), (100% - var(--container)) / 2) + 500px);
+    padding: var(--nav-h) 0 40px max(var(--gutter), (100% - var(--container)) / 2);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  /* As its frame comes up, it is laid open, as those before it were */
+  .beside-fires {
+    view-timeline: --beside-fires block;
+  }
+
+  .beside-fires__picture > .photo {
+    animation: beside-scene-comes linear both;
+    animation-timeline: --beside-fires;
+    animation-range: entry 0% entry 100%;
+  }
+}

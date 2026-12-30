@@ -1,3 +1,4 @@
+/* Where they stand narrow, whoever holds them may bring them closer (--two-words-near) and let the second go under the first (--two-words-wrap: wrap) */
 .two-words {
   margin-top: var(--form-part-gap);
 }
@@ -8,16 +9,17 @@
 
 .two-words__row {
   display: flex;
+  flex-wrap: var(--two-words-wrap, nowrap);
   gap: 8px;
-  margin-left: -14px;
+  margin-left: calc(-1 * var(--two-words-near, 14px));
 }
 
 .two-words__one {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--two-words-near, 14px);
   min-height: var(--tap);
-  padding-inline: 14px;
+  padding-inline: var(--two-words-near, 14px);
   color: var(--ink-2);
   transition: color var(--dur-slow) var(--ease-tone);
 }

@@ -1,0 +1,28 @@
+/* The page's last words (BesidePrayer.jsx) */
+.beside-prayer {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.beside-prayer__in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.beside-prayer__flame {
+  margin-bottom: var(--icon-gap-below);
+}
+
+.beside-prayer__title {
+  max-width: 12em;
+  text-wrap: balance;
+}
+
+.beside-prayer__text {
+  max-width: 25em;
+  margin-block: var(--section-flow-gap) var(--cta-gap-above);
+  color: var(--ink-2);
+  text-wrap: balance;
+}

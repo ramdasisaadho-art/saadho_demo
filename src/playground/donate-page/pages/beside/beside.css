@@ -1,0 +1,42 @@
+/* The giving stays beside you (Beside.jsx): the measures its parts share.
+     --beside-name    the page's name, larger than any other
+     --beside-top, --beside-h, --beside-stay, --beside-round    the photographs' (beside-scenes.css)
+     --beside-words-foot    from their words to the photograph's foot */
+.beside__seen {
+  position: relative;
+}
+
+.beside {
+  --beside-name: clamp(4.75rem, 21vw, 7rem);
+  --beside-top: 0px;
+  --beside-h: 100lvh;
+  --beside-stay: 34svh;
+  --beside-round: 28px 28px 0 0;
+  --beside-round-full: 0px;
+  /* Clear of the bar, on the phone's own bars where they are there */
+  --beside-words-foot: calc(100lvh - 100svh + max(0px, var(--tabbar-room, 0px)) + 112px);
+}
+
+@media (width >= 1024px) {
+  .beside {
+    --beside-name: clamp(5.5rem, 7.4vw, 7.5rem);
+    --beside-top: calc(var(--nav-h) + 4px);
+    --beside-h: calc(100svh - var(--beside-top) - 20px);
+    --beside-stay: 26svh;
+    --beside-round: var(--r-lg);
+    --beside-round-full: var(--r-lg);
+  }
+
+  .beside__pair {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: clamp(36px, 4.4vw, 72px);
+    padding: var(--beside-top) 24px 0 max(var(--gutter), (100% - var(--container)) / 2);
+  }
+}
+
+@media (width >= 1024px) and (max-height: 760px) {
+  .beside {
+    --beside-name: 5.25rem;
+  }
+}

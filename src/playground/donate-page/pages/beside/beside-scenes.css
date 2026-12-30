@@ -1,0 +1,32 @@
+/* How the photographs come over one another (BesideScenes.jsx). Each one's way is as long as it is seen: it comes up, it is there for a while,
+   and it stays under the next as that comes up over it. So its way reaches one photograph's height into the next one's, and the photograph
+   itself is sticky in it.
+
+   --beside-h      how tall a photograph is
+   --beside-top    where it comes to stand
+   --beside-stay   how long it is there alone, in scrolling */
+.beside-scenes__way {
+  --way: calc(var(--beside-h) + var(--beside-stay));
+  position: relative;
+  height: calc(var(--way) + var(--beside-h));
+  view-timeline: --beside-way block;
+  view-timeline-inset: 0px;
+  pointer-events: none;
+}
+
+/* (what comes after the last one lies over it too: --beside-over) */
+.beside-scenes__way:not(:last-child) {
+  margin-bottom: calc(-1 * var(--beside-h));
+}
+
+@media (width < 1024px) {
+  .beside-scenes__way[data-on='wide'] {
+    display: none;
+  }
+}
+
+@media (width >= 1024px) {
+  .beside-scenes__way[data-on='narrow'] {
+    display: none;
+  }
+}

@@ -1,0 +1,155 @@
+/* What giving does (BesidePower.jsx). The ways of the four lie in one place, each beginning one photograph later than the one before and all of them
+   ending together: so each stays to the end, and then they go as one.
+     --strip   what is left to be seen of each: its name on a band of its photograph */
+.beside-power {
+  --strip: 60px;
+  /* The photographs' own top: under the header, for their names are to be read there */
+  --gifts-top: max(var(--beside-top), var(--nav-h));
+  --gift-h: calc(var(--beside-h) + var(--beside-top) - var(--gifts-top));
+  position: relative;
+  /* It comes over the last photograph (beside-scenes.css) */
+  margin-top: calc(-1 * var(--beside-h));
+}
+
+.beside-power__paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: var(--beside-h);
+  padding: calc(var(--nav-h) + 24px) var(--gutter) var(--section-y);
+  border-radius: var(--beside-round);
+  background: var(--paper);
+}
+
+.beside-power__sanskrit {
+  margin-bottom: var(--section-item-gap);
+  color: var(--ink-2);
+}
+
+.beside-power__label {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.beside-power__quote {
+  max-width: 22em;
+  margin-block: var(--section-item-gap);
+}
+
+.beside-power__intro {
+  max-width: 30em;
+  color: var(--ink-2);
+}
+
+/* ---------- The four ---------- */
+.beside-power__gifts {
+  display: grid;
+}
+
+.beside-power__way {
+  --way: calc(var(--gift-h) + var(--beside-stay));
+  grid-area: 1 / 1;
+  /* (and the fires come over all four: beside-fires.css) */
+  min-height: calc(var(--way) + var(--beside-h));
+  margin-top: calc(var(--i) * var(--way));
+  view-timeline: --beside-gift block;
+  view-timeline-inset: 0px;
+  pointer-events: none;
+}
+
+.beside-power__gift {
+  position: sticky;
+  top: calc(var(--gifts-top) + var(--i) * var(--strip));
+  height: calc(var(--gift-h) - var(--i) * var(--strip));
+  overflow: clip;
+  border-radius: var(--beside-round);
+  background: var(--bark);
+  color: var(--on-dark);
+  text-shadow: var(--glow-on-photo);
+  pointer-events: auto;
+}
+
+.beside-power__picture,
+.beside-power__picture > .photo {
+  position: absolute;
+  inset: 0;
+}
+
+.beside-power__picture > .photo {
+  --frame: var(--pos-narrow);
+}
+
+.beside-power__picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--shade) 78%, transparent), color-mix(in srgb, var(--shade) 62%, transparent) 60px, transparent 170px),
+    linear-gradient(to top, color-mix(in srgb, var(--shade) 82%, transparent), color-mix(in srgb, var(--shade) 58%, transparent) 30%, transparent 58%);
+}
+
+.beside-power__name {
+  position: relative;
+  height: var(--strip);
+  line-height: var(--strip);
+  padding-inline: var(--gutter);
+  white-space: nowrap;
+}
+
+.beside-power__hindi {
+  font: var(--type-hindi-weight) var(--type-body-size) / 1 var(--font-devanagari);
+  margin-left: 0.5em;
+  letter-spacing: 0;
+  color: var(--pigment-gold);
+}
+
+.beside-power__text {
+  position: absolute;
+  inset: auto 0 0;
+  max-width: calc(30em + 2 * var(--gutter));
+  padding: 0 var(--gutter) var(--beside-words-foot);
+}
+
+@media (width >= 1024px) {
+  .beside-power {
+    --strip: 64px;
+  }
+
+  .beside-power__paper {
+    padding: 40px clamp(32px, 4vw, 56px);
+  }
+
+  .beside-power__picture > .photo {
+    --frame: var(--pos);
+  }
+
+  .beside-power__name {
+    padding-inline: clamp(28px, 3.4vw, 48px);
+  }
+
+  .beside-power__text {
+    max-width: calc(30em + 2 * clamp(28px, 3.4vw, 48px));
+    padding: 0 clamp(28px, 3.4vw, 48px) clamp(28px, 4.4vh, 44px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .beside-power__picture,
+  .beside-power__text {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --beside-gift;
+  }
+
+  .beside-power__picture {
+    animation-name: beside-scene-comes;
+    animation-range: cover 0px cover var(--gift-h);
+  }
+
+  .beside-power__text {
+    animation-name: beside-scene-is-said;
+    animation-range: cover calc(0.5 * var(--gift-h)) cover calc(0.92 * var(--gift-h));
+  }
+}
