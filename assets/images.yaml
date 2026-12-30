@@ -698,3 +698,9 @@ sangha-eyes-closed-light:
   file: photos/sangha/eyes-closed-light.jpg
   alt: 'A woman in a blue shawl sits on brick steps among ferns in daylight, her eyes closed'
   position: '78% 40%'
+
+# 1549 × 1033 px (`pass`): only the giving of seva-serving, cut out of it, with a soft shadow on whatever it lies on. In the same frame, so that the one lies
+# exactly over the other
+seva-serving-hands:
+  file: photos/seva/serving-hands.webp
+  alt: 'Two hands serve dal from steel pots onto a plate of leaves with rice'

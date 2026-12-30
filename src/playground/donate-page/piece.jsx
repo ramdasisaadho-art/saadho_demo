@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    pass: 'Everything goes, the giving stays',
     lens: 'A photograph for each gift, and the sharpness goes to the one who gives',
     clear: 'The photograph has another side',
     sun: 'The photograph opens into a sun',
@@ -43,6 +44,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    pass: 'Hands serve a meal, seen from above, and beside them stands “Donate to Saadho”. Scroll slowly: our cream paper comes up over the photograph and everything in it goes, only the hands, the pots and the full leaf stay, and now lie on the paper beside “Dāna transforms the one who gives”. On the first screen press one of the four things you can give to, each with its small photograph; further down press one of the four words in Hindi. Only the first screen and the section after it are here.',
     lens: 'A boy is given warm clothes, and only he is sharp. Scroll slowly: the sharpness passes over the gift to the one who gives, and that is all that moves. Then press one of the four names on the paper: the photograph goes out of focus and comes back as another one, with its own words and button. Press the same name again for the first one. Further down, press one of the four words in Hindi for its text. Only the first screen and the section after it are here.',
     clear: 'Our light paper lies open like a book: “Donate to Saadho” on the left page, and on the right a gift going from hand to hand. Press one of the four names below: its own photograph is drawn over the first, with its line and its button. Then scroll slowly: the photograph turns over like a page, and on its other side is the one who gives, her eyes closed. Where it lay stand “Dāna transforms the one who gives” and four small names: press one, and only that one is there to read. On a phone the page turns upwards. Only the first screen and the section after it are here.',
     sun: 'People sit round a fire in a large round photograph. Scroll slowly: where the fire is, a small sun rises, takes the photograph’s place and opens until you are inside it. Then it gathers and stands on the paper again, with the four words of giving round it and one short text at a time in its midst; press a word to read its own. On the first screen, press one of the four names beside the photograph and watch it change. Only the first screen and the section after it are here.',

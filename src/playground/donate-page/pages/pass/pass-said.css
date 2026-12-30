@@ -1,0 +1,26 @@
+/* The sentence and the quotation, one after the other (PassSaid.jsx) */
+.pass-said {
+  padding-block: var(--section-y) calc(var(--section-y) * 1.5);
+}
+
+.pass-said__line {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.pass-said__line > .t-statement-l {
+  max-width: 30rem;
+  text-wrap: balance;
+}
+
+.pass-said__sanskrit {
+  margin-bottom: var(--section-flow-gap);
+  color: var(--clay-600);
+}
+
+.pass-said__quote {
+  /* Its words stand under the sentence's, only the paint goes out */
+  --quote-out: calc(-1 * clamp(10px, 3vw, 32px));
+  max-width: 48rem;
+  margin: var(--section-y) auto 0;
+}
