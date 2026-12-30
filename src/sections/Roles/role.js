@@ -34,9 +34,9 @@ const place = z.strictObject({ name: said, among: z.tuple([photo, photo], { erro
 
 export const rolesWords = z.strictObject({
   filters: z.strictObject({ all: said, departments: said }),
-  card: z.strictObject({ stipend: said, free: said }),
-  list: z.strictObject({ more: said, shown: said }),
-  detail: z.strictObject({ role: said, requirements: said, apply: said, close: said }),
+  card: z.strictObject({ stipend: said, free: said, button: said }),
+  list: z.strictObject({ more: said, shown: said, department: said, none: said }),
+  detail: z.strictObject({ role: said, requirements: said, apply: said, close: said, before: said, next: said }),
   where: z.strictObject(Object.fromEntries(WHERE.map((where) => [where, place]))),
   instead: photo,
 });

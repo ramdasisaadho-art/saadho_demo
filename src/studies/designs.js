@@ -133,6 +133,9 @@ import { TagsPlaces } from './talks/TagsPlaces.jsx';
 import { TagsStill } from './talks/TagsStill.jsx';
 import { SearchSky } from './talks/SearchSky.jsx';
 import { TagsWords } from './talks/TagsWords.jsx';
+import { RolesCards } from './roles/cards/RolesCards.jsx';
+import { RolesLeaf } from './roles/leaf/RolesLeaf.jsx';
+import { RolesLines } from './roles/lines/RolesLines.jsx';
 import { SceneMisted } from './scenesheet/SceneMisted.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
@@ -590,6 +593,14 @@ export const STUDIES = {
   scenesheet: {
     // Three friends hold each other behind misted glass, and on the mist the old patterns are written, as with a finger. As you scroll down, the mist clears round one after another, then everywhere, and you see them smile. It clears once: when you scroll back up, all stays clear. There is nothing to press
     misted: [SceneMisted],
+  },
+  roles: {
+    // Each open role is a card, and over the cards there is a button for each department. Press a card: it grows into a sheet of paper that tells all of the role, with Apply always in view
+    cards: [RolesCards],
+    // A quiet list of the open roles, department by department. Press a line, and the role opens right where it stands
+    lines: [RolesLines],
+    // The open roles are cards at the left, and beside them lies a leaf of paper with the chosen one, its requirements and Apply. Press another card, and the leaf turns to that role
+    leaf: [RolesLeaf],
   },
   closing: {
     // Gurudev's words large under the lit flame (word); the invitation on a sheet lit from its head

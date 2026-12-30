@@ -80,10 +80,11 @@ export const words = {
     // On a role's card; a role whose stipend is not known (roles.js) has neither tag
     card: { stipend: 'With stipend', free: 'Offered freely', button: 'Read More and Apply' },
     // Under the list of roles. All DRAFTS, from the directions (archive/docs/seva-design): `more` and `shown` for a list that shows its first nine
-    // (`<MoreFoot words={words.roles} …/>`); `department` for a department's other roles ({department} is its name)
+    // (`<MoreFoot words={words.roles} …/>`); `department` for a department's other roles ({department} is its name); `none` in the place of
+    // the roles while there are none
     // Which department is Tan (through the body) and which Man (through heart and skills): DRAFTS, after the document's own words for each
     ways: { tan: ['Ashram Hospitality', 'Programs & Retreats'], man: ['Marketing & Communications', 'Talks & Translation', 'Technology'] },
-    list: { more: 'Show more roles', shown: '{n} of {all}', department: 'All of {department}' },
+    list: { more: 'Show more roles', shown: '{n} of {all}', department: 'All of {department}', none: 'Every role is filled for now, and we are grateful. When a new one opens, you will find it here.' },
     // Where a role is done (roles.js, `where`)
     where: { ashram: 'Ashram', city: 'City', home: 'From home' },
     // A role opened, in its order: its `intro`, its `does` under `role`, its `requirements`, then the button to the form.
