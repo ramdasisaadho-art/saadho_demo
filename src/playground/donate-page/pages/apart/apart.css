@@ -1,12 +1,13 @@
 /* The top of the page (Apart.jsx): what is measured, for both of its parts.
    --stage    how high the first screen is, which stays while one scrolls --way
    --w, --h   the whole picture, --r its corners;  --band  the paper over it (and under it, on a laptop)
+   --words    on a phone, the room its words take under it
    --gap      the room between its halves at first
    --out      how far each half then stands from its place: its outer corners lie beyond the screen's edge
    --meets    how far what comes after goes up over the stage, to stand right under what is there at last */
 .apart {
   --r: var(--r-lg);
-  --stage: max(100svh, 600px);
+  --stage: max(100svh, 700px);
   --way: 125svh;
   --band: calc(var(--nav-h) + 12px);
   --gap: clamp(470px, 41.6vw, 660px);
@@ -20,19 +21,22 @@
 @media (width < 1000px) {
   .apart {
     --r: var(--r-md);
-    --stage: max(100svh, 700px);
+    --stage: max(100svh, 752px);
+    --words: 462px;
     --way: 86svh;
     --band: calc(var(--nav-h) + 8px);
     --gap: 0px;
     --w: min(100vw - 2 * var(--gutter), 700px);
-    --h: min(var(--w) / 1.2, 33svh);
+    --h: min(var(--w) / 1.2, var(--stage) - var(--band) - var(--words) - var(--tabbar-room-top, 0px));
     --sutra: 92px;
     --meets: calc(var(--stage) - var(--band) - var(--h) - var(--sutra));
   }
 }
 
-@media (700px <= width < 1000px) {
+/* On the narrowest phones what the chosen one is takes two lines more */
+@media (width < 380px) {
   .apart {
-    --h: 44svh;
+    --stage: max(100svh, 800px);
+    --words: 512px;
   }
 }
