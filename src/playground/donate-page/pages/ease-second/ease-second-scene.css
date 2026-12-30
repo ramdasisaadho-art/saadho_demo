@@ -1,0 +1,58 @@
+/*
+  How the whole photograph of each thing one can give to stands in the window, once its leaf has opened to it (EaseSecondFirst.jsx).
+
+  Said of each, in parts of the photograph:
+    --r      its width by its height
+    --side   wide: how dark the shade is behind the words
+    --mid    narrow: what stands in the middle
+*/
+[data-scene='winter'] {
+  --r: 2.0812;
+  --side: 74%;
+  --mid: 0.79;
+}
+
+[data-scene='annadanam'] {
+  --r: 2.0136;
+  --side: 80%;
+  --mid: 0.765;
+}
+
+[data-scene='ashram'] {
+  --r: 2.0094;
+  --side: 74%;
+  --mid: 0.7685;
+}
+
+[data-scene='monthly'] {
+  --r: 2.0152;
+  --side: 40%;
+  --mid: 0.77;
+}
+
+/* Wide: as high as the window, its right edge at the window's */
+.ease-second-first__picture {
+  --h: max(var(--leaves-h), 100cqw / var(--r));
+  --w: calc(var(--r) * var(--h));
+  --x: calc(100cqw - var(--w));
+  --y: calc((var(--leaves-h) - var(--h)) / 2);
+}
+
+/* Narrow, the whole photograph is the leaf's own (ease-second-leaves.css): --mid is said of that one */
+@media (width < 1000px) {
+  [data-scene='winter'] {
+    --mid: 0.55;
+  }
+
+  [data-scene='annadanam'] {
+    --mid: 0.5;
+  }
+
+  [data-scene='ashram'] {
+    --mid: 0.6;
+  }
+
+  [data-scene='monthly'] {
+    --mid: 0.5;
+  }
+}

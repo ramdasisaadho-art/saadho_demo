@@ -1,0 +1,110 @@
+/*
+  The leaves of the first screen (EaseSecondFirst.jsx): an upright piece of a photograph for each thing one can give to, side by side from edge to edge, a
+  thread of the dark ground between them. How they draw together and open: ease-second.css.
+
+  Said of each photograph:
+    --r      its width by its height
+    --s      its height, in heights of the leaves
+    --cx     what stands in the middle of the leaf, in parts of the photograph's width
+    --nudge  how far the photograph goes aside as the leaf is drawn in to a slat, in widths of a leaf, so that a face that was whole stays whole
+    --ty     where its top is, in heights of the leaves
+*/
+.ease-second-leaf {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(var(--i) * var(--leaf-w));
+  width: var(--leaf-w);
+  height: var(--leaves-h);
+}
+
+/* An inner leaf goes under its neighbour */
+.ease-second-leaf[data-inner] {
+  z-index: 1;
+}
+
+.ease-second-leaf__in {
+  position: absolute;
+  inset: 0 1px;
+  overflow: hidden;
+}
+
+.ease-second-leaf:first-child > .ease-second-leaf__in {
+  left: 0;
+}
+
+.ease-second-leaf:last-child > .ease-second-leaf__in {
+  right: 0;
+}
+
+.ease-second-leaf__view {
+  position: absolute;
+  inset: 0;
+}
+
+.ease-second-leaf__photo {
+  --photo-h: calc(var(--s) * var(--leaves-h));
+  position: absolute;
+  top: calc(var(--ty) * var(--leaves-h));
+  left: calc(50% - var(--cx) * var(--r) * var(--photo-h));
+  width: calc(var(--r) * var(--photo-h));
+  max-width: none;
+  height: var(--photo-h);
+  transition: transform var(--dur-settle) var(--ease);
+  /* Out of a little closeness, one after the other, as the other pages' first photographs */
+  animation: ease-second-settles 7s var(--ease) calc(var(--i) * 0.16s) both;
+}
+
+@keyframes ease-second-settles {
+  from {
+    opacity: 0;
+    transform: scale(calc(1 + 0.05 * var(--motion)));
+  }
+
+  24% {
+    opacity: 1;
+  }
+}
+
+[data-leaf='winter'] {
+  --r: 0.75;
+  --s: 1.13;
+  --cx: 0.34;
+  --ty: -0.13;
+  --nudge: 0.16;
+}
+
+[data-leaf='annadanam'] {
+  --r: 1.4995;
+  --s: 1;
+  --cx: 0.535;
+  --ty: 0;
+}
+
+[data-leaf='ashram'] {
+  --r: 1.4997;
+  --s: 1;
+  --cx: 0.6;
+  --ty: 0;
+}
+
+[data-leaf='monthly'] {
+  --r: 0.6305;
+  --s: 1;
+  --cx: 0.5;
+  --ty: 0;
+}
+
+/* Narrow: a leaf is hardly wider than its slat */
+@media (width < 1000px) {
+  [data-leaf='winter'] {
+    --cx: 0.285;
+    --nudge: 0;
+  }
+
+  /* (as wide as the window, for when it is the whole photograph) */
+  [data-leaf='monthly'] {
+    --s: 1.16;
+    --ty: -0.04;
+  }
+}
