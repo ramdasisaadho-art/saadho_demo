@@ -6,6 +6,7 @@ import { rectOf } from '#forms/sheet/unfoldSheet.js';
 import { ms } from '#lib/motion.js';
 import { RoleFacts } from './RoleFacts.jsx';
 import { WayDown } from './WayDown.jsx';
+import { layOut } from './layOut.js';
 import './role-sheet.css';
 
 /** The form's id, by which its own CSS knows it too (role-sheet.css). */
@@ -14,14 +15,17 @@ export const formIdOf = (key) => `roles-cards-form-${key}`;
 /**
  * A role, opened: the site's sheet of paper (forms/sheet), grown out of the role's card, its department and title going along. The card's other
  * words set out with them and go by light, and are there again as the paper comes home: it is never blank. The sheet's order: what is
- * asked for in a few words, the role, its requirements, Apply. With room the requirements stand beside the role; on a narrow screen
- * they come after it, and the foot, which stays, says how many there are and leads to them. The form unfolds out of Apply, over this sheet.
+ * asked for in a few words, the role, its requirements, Apply. Only the title and the foot stay as one reads. With room the requirements stand beside the role, or
+ * where that leaves the least of the paper empty (layOut.js); where they come after it, the foot says how many there are and leads to them, and back.
+ * The form unfolds out of Apply, over this sheet.
  * where: what the place is called, where the role is done;  onClosing(): it begins to fold back
  * cardRef: a ref to the card;  wide: it lies across the page, its facts beside its words
  */
 export function RoleSheet({ id, role, wide, words, where, form, controllerRef, cardRef, onClosing }) {
   const head = useRef(null);
   const own = useRef(null);
+  const parts = useRef(null);
+  const opening = useRef(null);
   const needs = useRef(null);
   const formGoes = useRef(null);
   const { card, detail } = words;
@@ -56,10 +60,11 @@ export function RoleSheet({ id, role, wide, words, where, form, controllerRef, c
           </>
         ),
       }}
-      when={<RoleFacts className="roles-cards-sheet__facts" role={role} where={where} words={card} />}
       closeLabel={detail.close}
+      list
       wide
       travel={travel}
+      onWidth={() => layOut(parts.current)}
       controllerRef={controllerRef}
       onStateChange={onState}
       onSubmit={(e) => e.preventDefault()}
@@ -73,7 +78,7 @@ export function RoleSheet({ id, role, wide, words, where, form, controllerRef, c
             </span>
           </div>
           <div className="roles-cards-sheet__foot" data-rise>
-            <WayDown className="roles-cards-sheet__down" to={needs} label={detail.requirements} count={role.requirements.length} />
+            <WayDown className="roles-cards-sheet__down" from={opening} to={needs} label={detail.requirements} count={role.requirements.length} back={detail.role} />
             <div className="roles-cards-sheet__apply">
               <FormButton id={formId} form={form} label={detail.apply} />
             </div>
@@ -81,20 +86,28 @@ export function RoleSheet({ id, role, wide, words, where, form, controllerRef, c
         </>
       }
     >
-      <div className="roles-cards-sheet">
-        <div className="roles-cards-sheet__what">
+      <RoleFacts className="roles-cards-sheet__facts" role={role} where={where} words={card} data-rise />
+      <div ref={parts} className="roles-cards-sheet__parts">
+        <div ref={opening} className="roles-cards-sheet__opening" tabIndex={-1}>
           <p className="roles-cards-sheet__intro t-highlight" data-rise>{role.intro}</p>
-          <div data-rise>
+          {role.about.length > 0 && (
+            <div className="roles-cards-sheet__about t-body" data-rise>
+              {role.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          )}
+        </div>
+        <div className="roles-cards-sheet__lists">
+          <div className="roles-cards-sheet__does" data-rise>
             <h3 className="roles-cards-sheet__name t-label">{detail.role}</h3>
             <Points of={role.does} />
           </div>
+          <section ref={needs} className="roles-cards-sheet__needs" tabIndex={-1} aria-labelledby={`${id}-needs`} data-rise>
+            <h3 className="roles-cards-sheet__name t-label" id={`${id}-needs`}>
+              {detail.requirements} <span className="roles-cards-sheet__count">{role.requirements.length}</span>
+            </h3>
+            <Points of={role.requirements} />
+          </section>
         </div>
-        <section ref={needs} className="roles-cards-sheet__needs" tabIndex={-1} aria-labelledby={`${id}-needs`} data-rise>
-          <h3 className="roles-cards-sheet__name t-label" id={`${id}-needs`}>
-            {detail.requirements} <span className="roles-cards-sheet__count">{role.requirements.length}</span>
-          </h3>
-          <Points of={role.requirements} />
-        </section>
       </div>
     </UnfoldSheet>
   );
