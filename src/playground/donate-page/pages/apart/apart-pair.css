@@ -1,0 +1,57 @@
+/* One photograph in two halves (ApartPair.jsx). --w and --h are the whole picture's, --r its corners' */
+.apart-pair {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+}
+
+/* The left one goes a pixel on under the right one: while they come together no light falls through between them */
+.apart-pair__half {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.apart-pair__half--left {
+  --from: -1;
+  clip-path: inset(0 calc(50% - 1px) 0 0 round var(--r) 0 0 var(--r));
+}
+
+.apart-pair__half--right {
+  --from: 1;
+  clip-path: inset(0 0 0 50% round 0 var(--r) var(--r) 0);
+}
+
+/* They come by light, from a little further out */
+.apart-pair__light {
+  position: absolute;
+  inset: 0;
+  animation: apart-pair-comes var(--dur-settle) var(--ease-calm) both;
+}
+
+@keyframes apart-pair-comes {
+  from {
+    opacity: 0;
+    transform: translateX(calc(24px * var(--from) * var(--motion)));
+  }
+}
+
+/* As large as it must be to fill both sides of its line, and laid so that the line is the middle (pairs.js) */
+.apart-pair__photo {
+  --d: max(var(--w) / (2 * var(--across)), var(--h) / (var(--ratio) * var(--down)));
+  position: absolute;
+  top: calc(var(--h) / 2 - var(--middle) * var(--ratio) * var(--d));
+  left: calc(var(--w) / 2 - var(--cut) * var(--d));
+  width: var(--d);
+  max-width: none;
+  height: calc(var(--ratio) * var(--d));
+  opacity: 0;
+  /* The one that goes stays under the one that comes until that is there, so the paper never shows through */
+  transition: opacity 0s var(--dur-bloom);
+}
+
+.apart-pair__photo[data-on] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}

@@ -1,0 +1,51 @@
+/* What one can give to (ApartCause.jsx): the one goes, then the next comes, by light alone */
+.apart-cause {
+  grid-area: 1 / 1;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.apart-cause[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+.apart-cause__first {
+  display: block;
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) 0.2s both;
+}
+
+.apart-cause__rest {
+  display: block;
+  margin-top: var(--line-gap);
+  color: var(--clay-600);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.4s both;
+}
+
+.apart-cause__line {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  text-wrap: balance;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.5s both;
+}
+
+.apart-cause__give {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--section-item-gap);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.65s both;
+}
+
+/* Without script each stands under the other */
+@media (scripting: none) {
+  .apart-cause {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+}

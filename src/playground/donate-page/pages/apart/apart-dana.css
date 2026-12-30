@@ -1,0 +1,57 @@
+/* What giving does (ApartDana.jsx) */
+.apart-dana {
+  --section-accent: var(--clay-600);
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --quote-name: var(--clay-600);
+  position: relative;
+  margin-top: calc(-1 * var(--meets));
+  padding-block: var(--section-title-gap) var(--section-y);
+  text-align: center;
+}
+
+.apart-dana__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.apart-dana__quote {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.apart-dana__intro {
+  max-width: 32em;
+  margin: var(--section-item-gap) auto 0;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.apart-dana__gifts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(32px, 3.4vw, 48px);
+  margin-top: var(--section-head-gap);
+}
+
+/* The word in Hindi leads each as a sign would */
+.apart-dana__hindi {
+  font: var(--type-hindi-weight) var(--type-heading-l-size) / var(--type-hindi-line-lh) var(--font-devanagari);
+}
+
+.apart-dana .section-item__words {
+  text-wrap: pretty;
+}
+
+@media (width < 1000px) {
+  .apart-dana__gifts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--section-head-gap) var(--section-item-gap);
+  }
+}
+
+@media (width < 600px) {
+  .apart-dana__gifts {
+    grid-template-columns: minmax(0, 24rem);
+    justify-content: center;
+  }
+}
