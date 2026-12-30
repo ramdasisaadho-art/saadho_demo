@@ -1,0 +1,70 @@
+/*
+  How each photograph of the first screen stands in the window: whole photographs, none of them made wider than it was taken, so each is drawn larger than
+  the window and laid so that what it is about stands clear of the words.
+
+  Said of each:
+    --r              its width by its height
+    --side           wide: how dark the shade is behind the words
+    wide             --zoom: how much larger than would just fill the window;  --ax, --ay: which of its sides lie at the window's (0: left, top;  1: right, bottom)
+    narrow           --tall: its height in heights of the first screen, 1 or more;  --mid: what stands in the middle, in parts of its width;
+                     --head: what stands right under the header, in parts of its height
+*/
+[data-scene='winter'] {
+  --r: 1.5;
+  --zoom: 1.18;
+  --ax: 0;
+  --ay: 0.6;
+  --side: 54%;
+  --tall: 1.5;
+  --mid: 0.59;
+  --head: 0.375;
+}
+
+[data-scene='annadanam'] {
+  --r: 1.4995;
+  --zoom: 1.35;
+  --ax: 0;
+  --ay: 0.22;
+  --side: 62%;
+  --tall: 1;
+  --mid: 0.5;
+  --head: 0.1;
+}
+
+[data-scene='ashram'] {
+  --r: 1.4997;
+  --zoom: 1.15;
+  --ax: 0.1;
+  --ay: 0.45;
+  --side: 66%;
+  --tall: 1.2;
+  --mid: 0.535;
+  --head: 0.2;
+}
+
+[data-scene='monthly'] {
+  --r: 0.6668;
+  --zoom: 1;
+  --ax: 0.5;
+  --ay: 0.086;
+  --side: 30%;
+  --tall: 1;
+  --mid: 0.56;
+  --head: 0.02;
+}
+
+.ease-fourth-first__picture {
+  --w: calc(max(100cqw, var(--r) * var(--high)) * var(--zoom));
+  --h: calc(var(--w) / var(--r));
+  --x: calc((100cqw - var(--w)) * var(--ax));
+  --y: calc((var(--high) - var(--h)) * var(--ay));
+}
+
+@media (width < 1000px) {
+  .ease-fourth-first__picture {
+    --h: calc(var(--tall) * var(--high));
+    --w: max(100cqw, var(--r) * var(--h));
+    --x: clamp(100cqw - var(--w), 50cqw - var(--mid) * var(--w), 0px);
+    --y: max(var(--high) - var(--h), min(0px, var(--nav-h) + 20px - var(--head) * var(--h)));
+  }
+}

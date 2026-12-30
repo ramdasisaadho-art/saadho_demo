@@ -1,0 +1,25 @@
+/* One word that turns into another (EaseFourthWord.jsx). How it changes with the scroll: ease-fourth.css */
+.ease-fourth-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ease-fourth-word > span {
+  display: inline-block;
+}
+
+/* Two letters in one place, which is as wide as the wider of them */
+.ease-fourth-word > .ease-fourth-word__turns {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.ease-fourth-word__turns > span {
+  grid-area: 1 / 1;
+}
+
+/* The first word: what will come isn't there yet. The second: what went isn't there any more */
+[data-side='was'] .ease-fourth-word__comes,
+[data-side='is'] .ease-fourth-word__goes {
+  opacity: 0;
+}
