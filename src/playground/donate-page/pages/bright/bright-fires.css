@@ -1,0 +1,48 @@
+.bright-fires__two {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+.bright-fires .bright-fires__light {
+  aspect-ratio: 1;
+}
+
+.bright-fires__five {
+  display: flex;
+  justify-content: space-between;
+  max-width: 28rem;
+  margin-top: var(--section-item-gap);
+}
+
+.bright-fires__five li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--section-ink-2);
+}
+
+.bright-fires__emblem {
+  --emblem-pace: 0.5;
+  width: 54px;
+  height: 54px;
+  color: var(--section-accent);
+}
+
+@media (min-width: 861px) {
+  .bright-fires__two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: center;
+    gap: clamp(40px, 5.5vw, 80px);
+  }
+
+  .bright-fires .bright-fires__light {
+    --py: 0.35;
+    grid-column: 2;
+    aspect-ratio: 1.12;
+  }
+
+  .bright-fires__two > :last-child {
+    grid-area: 1 / 1;
+  }
+}

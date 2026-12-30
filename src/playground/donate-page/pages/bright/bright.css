@@ -1,0 +1,54 @@
+/* The page (Bright.jsx): the site's cream paper from its head to its foot, one band of sand in its middle. The parts take their colours from here. */
+.bright {
+  /* A picture's place, until the light is there */
+  --bright-waits: color-mix(in srgb, var(--paper-2) 62%, var(--paper));
+  /* All that comes, in one rhythm. A picture is painted in this time, evenly, as a hand goes (the gold thins softly by itself: light.glsl.js); its words begin a
+     moment after it, each a step after the other (bright-words.css) */
+  --bright-light: 1.5s linear;
+  --bright-step: 80ms;
+  /* What the screen is full of once a gift is received: the bead's gold, all light */
+  --bright-flood: color-mix(in srgb, var(--pigment-gold) 36%, var(--cream-light));
+  /* The page's name, and an amount: larger than any role */
+  --glow-word: clamp(5.75rem, 5.75rem + 84 * var(--type-grow), 11rem);
+  /* What the giving of the dark page says of its colours (../glow): here in ink and clay */
+  --glow-gold: var(--clay-600);
+  --glow-bead: var(--pigment-gold);
+  --glow-stroke: var(--clay-stroke);
+  --glow-figure: var(--ink);
+  --glow-figure-shadow: none;
+  --glow-halo: var(--pigment-gold);
+
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --section-accent: var(--clay-600);
+  --section-line: var(--line-strong);
+  background: var(--paper);
+  color: var(--section-ink);
+}
+
+/* What the parts are made of */
+.bright-part {
+  position: relative;
+  padding-top: var(--section-y);
+}
+
+.bright-eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.bright-text {
+  color: var(--section-ink-2);
+}
+
+:is(.bright-title, .bright-eyebrow) + .bright-text {
+  margin-top: var(--section-title-gap);
+}
+
+.bright-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 30px;
+  margin-top: var(--cta-gap-above);
+}

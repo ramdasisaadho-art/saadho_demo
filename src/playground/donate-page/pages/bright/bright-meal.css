@@ -1,0 +1,36 @@
+.bright-meal .bright-meal__light {
+  --px: 0.36;
+  --py: 0.6;
+  aspect-ratio: 1.08;
+  border-radius: 0;
+}
+
+.bright-meal__words {
+  padding-top: var(--section-item-gap);
+}
+
+.bright-meal__told {
+  margin-top: var(--section-title-gap);
+}
+
+@media (min-width: 861px) {
+  .bright-meal .bright-meal__light {
+    --px: 0.5;
+    --py: 0.62;
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
+    aspect-ratio: 2.05;
+    border-radius: var(--r-md);
+  }
+
+  .bright-meal__words {
+    display: grid;
+    grid-template-columns: 1fr 1.55fr;
+    gap: clamp(40px, 5.5vw, 80px);
+    padding-top: var(--section-head-gap);
+  }
+
+  .bright-meal__told {
+    margin-top: 6px;
+  }
+}

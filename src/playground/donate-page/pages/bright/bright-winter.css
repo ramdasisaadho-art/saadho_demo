@@ -1,0 +1,26 @@
+.bright-winter__two {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+.bright-winter .bright-winter__light {
+  --px: 0.44;
+  aspect-ratio: 1;
+}
+
+.bright-winter__facts {
+  margin-top: var(--section-title-gap);
+}
+
+@media (min-width: 861px) {
+  .bright-winter__two {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(40px, 5.5vw, 80px);
+  }
+
+  .bright-winter .bright-winter__light {
+    --px: 0.45;
+    aspect-ratio: 1.28;
+  }
+}

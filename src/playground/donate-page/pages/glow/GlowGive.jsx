@@ -14,10 +14,8 @@ import { GlowChoice } from './GlowChoice.jsx';
 import { GlowDawn } from './GlowDawn.jsx';
 import { GlowFor } from './GlowFor.jsx';
 import { GlowPerson } from './GlowPerson.jsx';
+import { useGlowGiving } from './useGlowGiving.js';
 import './glow-give.css';
-
-/** Which of the tab's amounts stands there until one chooses */
-const FIRST = 1;
 
 /**
  * The giving, by one light: the amount. Under it what it is for, and the bead that draws it; then who gives. When it is received the dark goes, and
@@ -28,24 +26,10 @@ export function GlowGive({ words, giving, gift, placeRef }) {
   const { form, prayer } = words;
   const whole = useRef(null);
   const night = useRef(null);
-  const field = useRef(null);
-  const choosers = useRef({});
   const head = useRef([]);
   const isLit = useReadTo(head, 0.8);
-  const [open, setOpen] = useState(null);
-  // Winter Seva is given once: said, where one turned to the monthly tab with it
-  const [wasOnce, setWasOnce] = useState(false);
+  const { field, choosers, open, setOpen, wasOnce, isAbout, amount, amounts, keepAmount, onTab, onAmount, shut, onSubmit, choices } = useGlowGiving({ words, giving, gift, placeRef });
   const [isDay, setDay] = useState(false);
-  const isAbout = gift.step === 'details';
-  const { amounts, amount } = gift;
-
-  // An amount is always there: at first, and in a tab that hasn't the one chosen in the other
-  useEffect(() => {
-    if (amount === null && document.activeElement !== field.current) gift.pick(amounts[FIRST]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [amount, gift.tab]);
-  // A button of the page may have brought another tab, or cause
-  useEffect(() => setOpen(null), [gift.tab, gift.step]);
 
   // It is received: what was written goes into the dark, and only then does the day begin, at the top of the screen
   useEffect(() => {
@@ -59,31 +43,6 @@ export function GlowGive({ words, giving, gift, placeRef }) {
     });
   }, [gift.isDone]);
 
-  function onTab(tab) {
-    setWasOnce(tab === 'monthly' && !giving.causes.find(({ key }) => key === gift.cause).monthly);
-    const at = amounts.indexOf(gift.picked);
-    gift.setTab(tab);
-    if (at >= 0) gift.pick(giving.amounts[tab][at]);
-  }
-
-  const onAmount = (n) => (amounts.includes(n) ? gift.pick(n) : gift.onOwn(String(n)));
-
-  function shut(which, change) {
-    flushSync(() => {
-      change?.();
-      setOpen(null);
-    });
-    choosers.current[which]?.focus({ preventScroll: true });
-  }
-
-  function onSubmit(e) {
-    e.preventDefault();
-    if (isAbout) return void gift.submit();
-    field.current.blur();
-    if (gift.next()) requestAnimationFrame(() => placeRef.current?.scrollIntoView({ block: 'start' }));
-    return undefined;
-  }
-
   const again = () => {
     flushSync(() => {
       setDay(false);
@@ -94,16 +53,6 @@ export function GlowGive({ words, giving, gift, placeRef }) {
   };
 
   if (isDay) return <GlowDawn ref={whole} done={form.done} gift={gift} onAgain={again} />;
-
-  const choices = {
-    cause: { label: form.cause.label, options: gift.causes.map(({ key, name }) => ({ key, text: name })), chosen: gift.cause, choose: gift.setCause },
-    duration: {
-      label: form.duration.label,
-      options: giving.durations.map((months) => ({ key: months, text: form.duration.options[months] })),
-      chosen: gift.months,
-      choose: gift.setMonths,
-    },
-  }[open];
 
   const sum = (
     <>
@@ -116,7 +65,7 @@ export function GlowGive({ words, giving, gift, placeRef }) {
         still={isAbout}
         describedBy="glow-give-fault"
         // An empty one isn't left behind
-        onLeft={() => amount === null && gift.pick(amounts[FIRST])}
+        onLeft={keepAmount}
       />
       <GlowFor words={words} gift={gift} open={open} onOpen={setOpen} still={isAbout} buttons={choosers} />
       <p className="glow-give__fault t-meta" id="glow-give-fault" aria-live="polite">{gift.errors.amount && form.errors.amount[gift.errors.amount]}</p>

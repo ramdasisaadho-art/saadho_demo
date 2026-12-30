@@ -1,0 +1,38 @@
+/* The sun that goes up as a gift is received (BrightSun.jsx). It lies over all of the page, its header too, for as long as it opens */
+.bright-sun {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-tabbar) + 1);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.bright-sun__way {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+}
+
+.bright-sun__bead,
+.bright-sun__disc {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* As the bead one drew the amount with, and a little larger */
+.bright-sun__bead {
+  inset: -22px;
+  background: radial-gradient(circle at 42% 38%, var(--cream-light), var(--pigment-gold) 62%, color-mix(in srgb, var(--pigment-ember) 55%, var(--pigment-gold)));
+  box-shadow:
+    0 0 22px 4px color-mix(in srgb, var(--pigment-gold) 55%, transparent),
+    0 0 70px 22px color-mix(in srgb, var(--pigment-gold) 34%, transparent);
+}
+
+/* From its middle it reaches past every corner */
+.bright-sun__disc {
+  --reach: hypot(50vw, 60vh);
+  inset: calc(-1.02 * var(--reach));
+  background: var(--bright-flood);
+  box-shadow: 0 0 calc(0.2 * var(--reach)) calc(0.04 * var(--reach)) var(--bright-flood);
+  scale: 0;
+}

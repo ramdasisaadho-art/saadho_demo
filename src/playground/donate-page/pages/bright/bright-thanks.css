@@ -1,0 +1,84 @@
+.bright-thanks {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  color: var(--on-dark);
+}
+
+/* Not yet: it lies behind the sun, and its words haven't begun */
+.bright-thanks.is-behind {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+}
+
+.bright-thanks.is-behind * {
+  animation: none;
+}
+
+/* It is painted out of the light that was left (BrightSun), and a little slower than the others */
+.bright-thanks .bright-thanks__light {
+  --bright-waits: var(--bright-flood);
+  --bright-light: 2.6s linear;
+  --px: 0.64;
+  --py: 0.3;
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+
+/* The words' own ground, which comes with them */
+.bright-thanks__shade {
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 62%, transparent) 55%, color-mix(in srgb, var(--shade) 80%, transparent));
+  animation: comes-lit var(--dur-settle) var(--ease-tone) 1.2s backwards;
+}
+
+.bright-thanks__stand {
+  position: relative;
+  padding-bottom: calc(var(--section-head-gap) + var(--tabbar-room, 0px));
+}
+
+.bright-thanks__stand > * {
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) calc(1.5s + var(--i, 0) * 120ms) backwards;
+}
+
+.bright-thanks__sum {
+  color: var(--pigment-gold);
+}
+
+.bright-thanks__title {
+  --i: 1;
+  max-width: 12em;
+  margin: var(--section-eyebrow-gap) 0 var(--section-title-gap);
+  color: var(--cream-light);
+  outline: none;
+}
+
+.bright-thanks__title + p {
+  --i: 2;
+  max-width: 26rem;
+}
+
+.bright-thanks__again {
+  --i: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  margin-top: var(--section-text-gap);
+  color: var(--pigment-gold);
+}
+
+@media (min-width: 861px) {
+  .bright-thanks__shade {
+    inset: 0 45% 0 0;
+    background: linear-gradient(to left, transparent, color-mix(in srgb, var(--shade) 55%, transparent) 60%, color-mix(in srgb, var(--shade) 70%, transparent));
+  }
+
+  .bright-thanks__stand {
+    padding-bottom: var(--section-y);
+  }
+}

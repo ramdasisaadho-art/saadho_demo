@@ -1,0 +1,49 @@
+.bright-monthly__sky {
+  position: relative;
+}
+
+.bright-monthly .bright-monthly__light {
+  --px: 0.22;
+  aspect-ratio: 0.78;
+  border-radius: 0;
+}
+
+/* In the photograph's own sky */
+.bright-monthly__head {
+  position: absolute;
+  inset: var(--section-item-gap) var(--gutter) auto;
+}
+
+.bright-monthly__words {
+  display: grid;
+  gap: var(--section-flow-gap);
+  padding-top: var(--section-item-gap);
+}
+
+.bright-monthly__quote {
+  --quote-name: var(--section-accent);
+}
+
+@media (min-width: 861px) {
+  .bright-monthly__sky {
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
+  }
+
+  .bright-monthly .bright-monthly__light {
+    --px: 0.5;
+    --py: 0.55;
+    aspect-ratio: 1.75;
+    border-radius: var(--r-md);
+  }
+
+  .bright-monthly__head {
+    inset: clamp(32px, 4vw, 56px) auto auto clamp(32px, 4vw, 56px);
+  }
+
+  .bright-monthly__words {
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(40px, 5.5vw, 80px);
+    padding-top: var(--section-head-gap);
+  }
+}

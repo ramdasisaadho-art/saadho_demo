@@ -1,0 +1,146 @@
+/* The paper grows warm towards the sun of the amount, and is paper again at the foot */
+.bright-give {
+  position: relative;
+  overflow: clip;
+  margin-top: var(--section-y);
+  padding-block: var(--section-y);
+  --warm: color-mix(in srgb, var(--paper-dawn) 65%, var(--paper));
+  background: linear-gradient(transparent, var(--warm) 34%, var(--warm) 66%, transparent);
+  text-align: center;
+}
+
+/* Received: what was written gives way to the light */
+.bright-give__all {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.bright-give__all.is-going {
+  opacity: 0;
+}
+
+.bright-give__head > * {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.bright-give__form {
+  padding-top: var(--section-item-gap);
+  scroll-margin-top: calc(var(--nav-h) - 20px);
+  outline: none;
+}
+
+.bright-give__tabs.tabs {
+  --tabs-gap: clamp(20px, 5svh, 48px);
+}
+
+.bright-give__fault {
+  color: var(--clay-600);
+}
+
+.bright-give__fault:empty {
+  display: none;
+}
+
+/* The bead and all under it, or what one chooses from: in one place, as tall as the taller */
+.bright-give__under {
+  display: grid;
+  max-width: 34rem;
+  margin: var(--section-flow-gap) auto 0;
+}
+
+.bright-give__under > * {
+  grid-area: 1 / 1;
+}
+
+.bright-give__draw {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.bright-give__draw.is-away {
+  opacity: 0;
+  transition-duration: var(--dur);
+}
+
+.bright-give__own {
+  position: relative;
+  padding-bottom: 5px;
+  margin-top: var(--section-text-gap);
+  background: var(--clay-stroke) 0 100% / 100% 4px no-repeat;
+  color: var(--section-ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.bright-give__own::after {
+  content: '';
+  position: absolute;
+  inset: -10px -12px;
+}
+
+@media (hover: hover) {
+  .bright-give__own:hover {
+    color: var(--section-ink);
+  }
+}
+
+.bright-give__draw > .btn {
+  display: flex;
+  width: fit-content;
+  margin: var(--section-flow-gap) auto 0;
+}
+
+.bright-give__note {
+  max-width: 28rem;
+  margin: var(--cta-gap-below) auto 0;
+  color: var(--section-ink-2);
+}
+
+.bright-give__edit {
+  min-height: var(--tap);
+  padding-inline: 14px;
+  color: var(--section-accent);
+}
+
+.bright-give__person {
+  max-width: 30rem;
+  margin: var(--section-item-gap) auto 0;
+  text-align: left;
+  animation: comes-softly var(--dur-slow) var(--ease-calm) backwards;
+}
+
+.bright-give__send {
+  width: fit-content;
+  margin-top: var(--cta-gap-above);
+}
+
+.bright-give__failure {
+  color: var(--clay-600);
+}
+
+.bright-give__failure:not(:empty) {
+  margin-top: var(--section-text-gap);
+}
+
+.bright-give__person .bright-give__note {
+  margin-inline: 0;
+}
+
+/* On a laptop what one gives stays beside who gives */
+@media (min-width: 861px) {
+  .bright-give__form.is-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    align-items: start;
+    gap: clamp(40px, 6vw, 96px);
+    max-width: calc(66rem + 2 * var(--gutter));
+    padding-top: var(--section-head-gap);
+  }
+
+  .is-about .bright-give__sum {
+    position: sticky;
+    top: calc(50svh - 130px);
+  }
+
+  .is-about .bright-give__person {
+    margin: 0;
+  }
+}
