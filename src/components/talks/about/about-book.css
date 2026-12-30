@@ -4,7 +4,8 @@
   --film-under: 184px;
   --film-keeps: 46svh;
   --page-least: 640px;
-  --words-w: 100%;
+  /* As wide as the film over it, also where a low window draws that narrower than the page */
+  --words-w: min(100%, var(--film-fit));
   --part-space: 52px;
 }
 
