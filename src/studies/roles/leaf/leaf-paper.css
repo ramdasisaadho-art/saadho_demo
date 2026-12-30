@@ -1,25 +1,30 @@
-/* The leaf a role is read on (LeafPaper.jsx).
-   .roles-leaf-paper__head, __page [data-state]   'asked' (on show) | 'leaving' (turning away) | none (unseen)
-   .roles-leaf-paper__points[data-on]             the list of the tab that is chosen
-   --ask-h       how high the higher of the two lists on show is (useAsk);  --leaf-tab  how high the chosen one is
-   --leaf-above  how far down the leaf they begin */
+/* The leaf a role is read on (LeafPaper.jsx). It is as long as the words on it.
+   .roles-leaf-paper__head, __half [data-state]   'asked' (on show) | 'leaving' (lifting away) | none (not drawn)
+   [data-comes]                                   it is on show since a moment, in place of another
+   --leaf-head-was, --leaf-half-was   where what leaves was, from where the new begins (useLeafTurns)
+   --leaf-top, --leaf-foot            where it stands on the screen (roles-leaf.css)
+   scroll-margin, on the leaf and on its line: where on the screen each begins, as script needs it */
 .roles-leaf-paper {
   --leaf-pad: clamp(24px, 24px + 12 * var(--type-grow), 34px);
-  /* Air over the leaf and under it, where it stays in sight beside the list */
-  --leaf-air: 20px;
-  --leaf-top: calc(var(--nav-h) + var(--leaf-air));
-  /* Between its parts: over the opening sentence, over the line, under it */
-  --leaf-gap-intro: 20px;
-  --leaf-gap-line: 24px;
-  --leaf-gap-list: 20px;
+  /* Between its parts: over the tabs, and under them */
+  --leaf-gap-line: 20px;
+  --leaf-gap-half: 22px;
+  /* The tabs' line under the header, as one reads on: the paper over it, and how high it is */
+  --leaf-bar-air: 8px;
+  --leaf-bar-h: calc(var(--tap) + 10px);
+  --leaf-bar-top: calc(var(--nav-h) + var(--leaf-bar-air));
+  --leaf-paper: var(--paper-grain), var(--paper-sheet);
+  /* Where words go under a part of it that stands still, they fade into the paper */
+  --leaf-fade: 14px;
   /* A leaf turning: the old words lift away quickly, and the new ones rise before they have gone, their head first: it is never empty */
   --leaf-rise: 10px;
   --leaf-out: var(--dur) var(--ease-tone);
   --leaf-head-at: calc(var(--dur) * 0.3);
-  --leaf-list-at: calc(var(--leaf-head-at) + var(--stagger));
+  --leaf-half-at: calc(var(--leaf-head-at) + var(--stagger));
   position: relative;
   isolation: isolate;
   padding: var(--leaf-pad);
+  scroll-margin-block: var(--leaf-top) var(--leaf-foot);
 }
 
 /* Its paper, a thing of its own, so that it can come out of a card (useLeafInPlace) */
@@ -29,51 +34,26 @@
   inset: 0;
   z-index: -1;
   border-radius: var(--r-lg);
-  background: var(--paper-grain), var(--paper-sheet);
+  background: var(--leaf-paper);
   box-shadow:
     0 0 0 1px var(--edge-soft),
     var(--shadow-md);
 }
 
-.roles-leaf-paper__back {
-  --pen: 13px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  width: fit-content;
-  min-height: var(--tap);
-  margin: -14px 0 4px;
-  color: var(--clay-600);
-}
-
-.roles-leaf-paper__back > .pen-icon {
-  rotate: 90deg;
-}
-
 /* ---------- What it is ---------- */
 
-/* All in one place, which is as high as the highest: what lies under it never moves */
-.roles-leaf-paper__heads {
-  display: grid;
+.roles-leaf-paper__heads,
+.roles-leaf-paper__halves {
+  position: relative;
 }
 
 .roles-leaf-paper__head {
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+  position: relative;
   overflow-wrap: break-word;
 }
 
 .roles-leaf-paper__label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  /* As high with a tag as without */
-  min-height: 27px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--section-accent);
 }
 
@@ -83,35 +63,79 @@
 }
 
 .roles-leaf-paper__facts {
-  display: grid;
   margin-top: 8px;
   color: var(--section-ink-2);
+  text-wrap: wrap;
 }
 
-.roles-leaf-paper__intro {
-  /* What room is left over by a short head lies above and below it */
-  margin-block: auto;
-  padding-top: var(--leaf-gap-intro);
-  color: var(--section-ink);
-  text-wrap: pretty;
+.roles-leaf-paper__place {
+  display: block;
 }
 
-/* ---------- The line, and what the tab holds ---------- */
+/* On a phone it opens the line of the time; elsewhere it stands at the right, level with the department */
+.roles-leaf-paper__tag {
+  display: inline-block;
+  margin: 0 8px 2px 0;
+}
 
+@media (width >= 560px) {
+  .roles-leaf-paper__label {
+    /* As high with a tag as without, and clear of it */
+    display: flex;
+    align-items: center;
+    min-height: 27px;
+    margin-bottom: 10px;
+    padding-right: 10rem;
+  }
+
+  .roles-leaf-paper__tag {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+  }
+}
+
+/* ---------- The line: the tabs, and Apply ---------- */
+
+/* The tabs, Apply and the paper under them lie in one place, and each stands still on the screen as the words go by */
 .roles-leaf-paper__line {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: var(--leaf-gap-line);
+  scroll-margin-top: var(--leaf-bar-top);
+}
+
+.roles-leaf-paper__line > *,
+.roles-leaf-paper__line::before {
+  grid-area: 1 / 1;
+}
+
+.roles-leaf-paper__line::before {
+  content: '';
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 1;
+  align-self: start;
+  height: calc(var(--leaf-bar-air) + var(--leaf-bar-h) + var(--leaf-fade));
+  margin: calc(var(--leaf-bar-air) * -1) calc(var(--leaf-pad) * -1) 0;
+  background: var(--leaf-paper);
+  mask-image: linear-gradient(to top, transparent, #000 var(--leaf-fade));
+  pointer-events: none;
 }
 
 .roles-leaf-paper__tabs {
   --tabs-place: 0 auto;
-  --tabs-gap: var(--leaf-gap-list);
+  --tabs-gap: var(--leaf-gap-half);
   --tabs-line: var(--line-strong);
 }
 
-/* STOPGAP: Tabs makes its cells equally wide, which breaks "Requirements 8" on a phone. Until it can do otherwise, its cells are as wide as
-   their words here, and stand closer on the narrowest phones */
+/* STOPGAP: Tabs makes its cells equally wide, which breaks "Requirements 8" on a phone, and has no way of its own to keep its row in sight over a
+   long panel. Until it can do both, its cells are as wide as their words here, closer on the narrowest phones, and its row stands under the header */
 .roles-leaf-paper .tabs__list {
+  position: sticky;
+  top: var(--leaf-bar-top);
+  z-index: 2;
   grid-auto-columns: auto;
 }
 
@@ -131,49 +155,68 @@
   font-variant-numeric: tabular-nums;
 }
 
-.roles-leaf-paper__pages {
-  position: relative;
-  /* (the others would make it longer to scroll) */
-  overflow: clip;
+.roles-leaf-paper__foot {
+  position: sticky;
+  z-index: 2;
 }
 
-.roles-leaf-paper__page {
+.roles-leaf-paper__back {
+  --pen: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+  text-align: start;
+}
+
+.roles-leaf-paper__back > .pen-icon {
+  flex: none;
+  rotate: 90deg;
+}
+
+/* ---------- What the tab holds ---------- */
+
+.roles-leaf-paper__halves {
+  container-type: inline-size;
+}
+
+.roles-leaf-paper__half {
+  color: var(--section-ink-2);
+}
+
+.roles-leaf-paper__half > * + * {
+  margin-top: var(--section-flow-gap);
+}
+
+.roles-leaf-paper__intro {
+  max-width: var(--measure);
+  color: var(--section-ink);
+  text-wrap: pretty;
+}
+
+.roles-leaf-paper__about {
   display: grid;
-  min-width: 0;
+  gap: var(--section-para-gap);
+  max-width: var(--measure);
+  text-wrap: pretty;
 }
 
-.roles-leaf-paper__page:not([data-state='asked']) {
-  position: absolute;
-  inset: 0 0 auto;
-}
-
-/* Both lists lie in one place, so that from one tab to the other the leaf keeps its size */
 .roles-leaf-paper__points {
-  grid-area: 1 / 1;
-  display: grid;
-  align-self: start;
-  gap: 10px;
   max-width: var(--measure);
   padding: 0;
-  color: var(--section-ink-2);
   list-style: none;
   text-wrap: pretty;
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity var(--dur-quick) var(--ease-tone),
-    visibility 0s var(--dur-quick);
-}
-
-.roles-leaf-paper__points[data-on] {
-  visibility: inherit;
-  opacity: 1;
-  transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
 .roles-leaf-paper__points > li {
   position: relative;
   padding-left: 20px;
+  break-inside: avoid;
+}
+
+.roles-leaf-paper__points > li + li {
+  margin-top: 10px;
 }
 
 .roles-leaf-paper__points > li::before {
@@ -187,25 +230,37 @@
   background: var(--clay-500);
 }
 
+/* Many points, where there is room: two columns, so that they are seen together */
+@container (width >= 36rem) {
+  .roles-leaf-paper__points[data-many] {
+    columns: 2;
+    column-gap: 32px;
+    max-width: none;
+  }
+
+  /* (A room over the first would put the second column lower) */
+  .roles-leaf-paper__points[data-many] > li {
+    margin: 0;
+    padding-bottom: 12px;
+  }
+}
+
 /* ---------- The leaf turns ---------- */
 
-.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__page) {
+.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__half) {
   --at: var(--leaf-head-at);
-  visibility: hidden;
   opacity: 0;
-  translate: 0 calc(var(--leaf-rise) * var(--motion));
-  transition:
-    opacity var(--leaf-out),
-    translate 0s linear var(--dur),
-    visibility 0s linear var(--dur);
 }
 
-.roles-leaf-paper .roles-leaf-paper__page {
-  --at: var(--leaf-list-at);
+.roles-leaf-paper .roles-leaf-paper__half {
+  --at: var(--leaf-half-at);
 }
 
-.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__page)[data-state='asked'] {
-  visibility: visible;
+.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__half):not([data-state]) {
+  display: none;
+}
+
+.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__half)[data-state='asked'] {
   opacity: 1;
   translate: none;
   transition:
@@ -213,48 +268,53 @@
     translate var(--dur-slow) var(--ease) var(--at);
 }
 
-.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__page)[data-state='leaving'] {
+@starting-style {
+  .roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__half)[data-comes] {
+    opacity: 0;
+    translate: 0 calc(var(--leaf-rise) * var(--motion));
+  }
+}
+
+.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__half)[data-state='leaving'] {
+  position: absolute;
+  top: var(--leaf-head-was, 0);
+  right: 0;
+  left: 0;
   translate: 0 calc(var(--leaf-rise) * -0.6 * var(--motion));
   transition:
     opacity var(--leaf-out),
-    translate var(--dur-fold) var(--ease-fold),
-    visibility 0s linear var(--dur);
+    translate var(--dur-fold) var(--ease-fold);
+}
+
+.roles-leaf-paper .roles-leaf-paper__half[data-state='leaving'] {
+  top: var(--leaf-half-was, 0);
 }
 
 /* ---------- Beside the list, or in its place ---------- */
 
 @media (width >= 1000px) {
-  .roles-leaf-paper {
-    position: sticky;
-    top: var(--leaf-top);
-    scroll-margin-top: var(--leaf-top);
-  }
-
   .roles-leaf-paper__back {
     display: none;
   }
 
-  /* Never higher than the window: then only the list scrolls, under the line that stands still */
-  .roles-leaf-paper__scroll {
-    --room: calc(100svh - var(--leaf-top) - var(--leaf-air) - var(--leaf-above, 0px) - var(--leaf-pad));
-    height: min(var(--ask-h, auto), max(90px, var(--room)));
-    transition: height calc(var(--dur-slow) * var(--motion)) var(--ease);
-  }
-
-  /* There is only so much to scroll as the chosen list has */
-  .roles-leaf-paper__pages {
-    height: var(--leaf-tab, auto);
+  /* At the right of the tabs */
+  .roles-leaf-paper__foot {
+    top: var(--leaf-bar-top);
+    display: flex;
+    align-items: center;
+    align-self: start;
+    justify-self: end;
+    height: var(--leaf-bar-h);
   }
 }
 
-/* A low window: closer together, so that more of the list is seen at once */
+/* A low window: closer together, so that more is seen at once */
 @media (width >= 1000px) and (height < 800px) {
   .roles-leaf-paper {
     --leaf-pad: 24px;
-    --leaf-air: 10px;
-    --leaf-gap-intro: 12px;
-    --leaf-gap-line: 16px;
-    --leaf-gap-list: 14px;
+    --leaf-gap-line: 14px;
+    --leaf-gap-half: 16px;
+    --leaf-bar-air: 5px;
   }
 
   .roles-leaf-paper__label {
@@ -270,108 +330,60 @@
 }
 
 @media (width < 1000px) {
-  /* One at a time is read here: only it has room */
-  .roles-leaf-paper__head:not([data-state='asked']),
-  .roles-leaf-paper__page:not([data-state='asked']) {
-    display: none;
+  /* The way back and Apply stand at the screen's foot over the bottom bar and its coin, as long as one reads */
+  .roles-leaf-paper {
+    /* (On a wide tablet: its lines would end far from its edge) */
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-bottom: 0;
+  }
+
+  .roles-leaf-paper__foot {
+    bottom: var(--leaf-foot);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    align-self: end;
+    gap: 20px;
+  }
+
+  .roles-leaf-paper__tabs {
+    margin-bottom: calc(var(--leaf-pad) + 48px);
+  }
+
+  /* What is under them is paper as far as the leaf goes, so that no words are seen below */
+  .roles-leaf-paper__foot::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--leaf-fade) * -1 - 4px) calc(var(--leaf-pad) * -1) calc(var(--leaf-foot) * -1);
+    z-index: -1;
+    background: var(--leaf-paper);
+    mask-image: linear-gradient(transparent, #000 var(--leaf-fade));
+  }
+
+  .roles-leaf-paper__line {
+    padding-bottom: var(--leaf-pad);
+    clip-path: inset(-100vh calc(var(--leaf-pad) * -1) 0 round 0 0 var(--r-lg) var(--r-lg));
+  }
+
+  .roles-leaf-paper__apply {
+    display: grid;
+  }
+
+  .roles-leaf-paper__apply:only-child {
+    grid-column: 1 / -1;
   }
 }
 
-.roles-leaf-paper__apply {
-  display: flex;
-}
-
-/* On the tabs' line, at its right */
-@media (width >= 560px) {
+@media (560px <= width < 1000px) {
   .roles-leaf-paper__apply {
-    position: absolute;
-    top: 0;
-    right: 0;
-    align-items: center;
-    height: calc(var(--tap) + 10px);
+    justify-self: end;
   }
 }
 
 @media (width < 560px) {
-  /* The tag stands before the time, as on the card: beside a long department there is no room for it */
-  .roles-leaf-paper__head {
-    flex-flow: row wrap;
-    align-items: center;
-    column-gap: 12px;
-  }
-
-  .roles-leaf-paper__label,
-  .roles-leaf-paper__facts {
-    display: contents;
-  }
-
-  .roles-leaf-paper__label > .t-label,
-  .roles-leaf-paper__title,
-  .roles-leaf-paper__facts > :last-child,
-  .roles-leaf-paper__intro {
-    flex: 0 0 100%;
-  }
-
-  .roles-leaf-paper__title {
-    order: 1;
-    margin-block: 8px;
-  }
-
-  .roles-leaf-paper__label > .roles-leaf-tag {
-    order: 2;
-    margin-block: 2px;
-  }
-
-  .roles-leaf-paper__facts > * {
-    order: 3;
-  }
-
-  .roles-leaf-paper__intro {
-    order: 4;
-  }
-
-  /* As wide as the leaf, at the screen's foot over the bottom bar and its circle, as long as one reads */
   .roles-leaf-paper {
-    padding-bottom: 0;
-  }
-
-  /* What is under Apply is paper as far as the leaf goes, so that no words are seen below it */
-  .roles-leaf-paper__line {
-    clip-path: inset(-20px calc(var(--leaf-pad) * -1) 0 round 0 0 var(--r-lg) var(--r-lg));
-  }
-
-  .roles-leaf-paper__apply > * {
-    pointer-events: auto;
-  }
-
-  .roles-leaf-paper__apply::after {
-    content: '';
-    position: absolute;
-    inset: calc(100% - var(--r-lg)) 0 auto;
-    z-index: -1;
-    height: calc(var(--under) + var(--r-lg));
-    background: var(--paper-sheet);
-  }
-
-  /* Apply never stands over the tabs: the room over it, which it can't leave, is as high as they are, and lies on the list's foot */
-  .roles-leaf-paper__tabs {
-    margin-bottom: calc(var(--over) * -1);
-  }
-
-  .roles-leaf-paper__line {
-    --over: 64px;
-  }
-
-  .roles-leaf-paper__apply {
-    --under: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 26px);
-    position: sticky;
-    bottom: var(--under);
-    z-index: 1;
-    display: grid;
-    margin-inline: calc(var(--leaf-pad) * -1);
-    padding: calc(var(--over) + 16px) var(--leaf-pad) var(--leaf-pad);
-    border-radius: 0 0 var(--r-lg) var(--r-lg);
-    background: linear-gradient(transparent var(--over), var(--paper-sheet) calc(var(--over) + 14px));
-    pointer-events: none;
+    --leaf-gap-line: 14px;
+    --leaf-gap-half: 18px;
   }
 }
