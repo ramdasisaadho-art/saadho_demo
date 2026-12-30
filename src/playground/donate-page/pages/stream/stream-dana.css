@@ -1,0 +1,56 @@
+/* What giving does, and the picture of the one who gives (StreamDana.jsx) */
+.stream-dana {
+  padding-top: var(--stream-falls);
+}
+
+.stream-dana__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(360px, 36vw, 500px);
+  gap: clamp(48px, 8vw, 128px);
+}
+
+.stream-dana__words {
+  display: flex;
+  flex-direction: column;
+  padding-block: clamp(8px, 3svh, 36px);
+}
+
+.stream-dana__words > h2 {
+  max-width: 11em;
+}
+
+.stream-dana__slot {
+  /* (what the header hides of a window: useFlows.js reads it) */
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+  height: clamp(420px, 100svh - var(--nav-h) - 120px, 640px);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.stream-dana__slot > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--stream-giver-at);
+}
+
+/* While the stream may come to it, the picture on the sheet stands here (stream.css) */
+.stream__sheet[data-flows] + .stream-dana .stream-dana__slot > img {
+  visibility: hidden;
+}
+
+@media (max-width: 860px) {
+  .stream-dana__in {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--section-item-gap);
+  }
+
+  .stream-dana__slot {
+    height: min(118vw, 60svh);
+  }
+
+  .stream-dana__words {
+    padding-block: 0;
+  }
+}
