@@ -1,0 +1,269 @@
+/* The first screen (BloomHero.jsx). On a phone the parts stand under one another; from 861 px the words and the names of the causes stand beside the
+   offering, and nothing under it, for its flowers go that way (bloom-gifts.css) */
+.bloom-hero__in {
+  display: grid;
+  padding-top: calc(var(--nav-h) + 4px);
+}
+
+/* ---------- The offering, and the photograph it lies before ---------- */
+.bloom-hero__stage {
+  position: relative;
+  order: -1;
+  aspect-ratio: 342 / 262;
+}
+
+.bloom-hero__offering {
+  position: absolute;
+  width: 81%;
+  left: 9.5%;
+  top: 0;
+  aspect-ratio: 1280 / 1260;
+  transform-origin: 100% 100%;
+  transition:
+    translate var(--bloom-aside),
+    scale var(--bloom-aside);
+}
+
+.bloom-hero[data-chosen] .bloom-hero__offering {
+  translate: 14% 7%;
+  scale: 0.42;
+}
+
+.bloom-hero__photos {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.bloom-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: calc(var(--closer) * (1 + 0.03 * var(--motion)));
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone),
+    scale 2.4s var(--ease);
+}
+
+.bloom-hero__photo[data-shown] {
+  opacity: 1;
+  scale: var(--closer);
+}
+
+@starting-style {
+  .bloom-hero__photo[data-shown] {
+    opacity: 0;
+    scale: calc(var(--closer) * (1 + 0.03 * var(--motion)));
+  }
+}
+
+.bloom-hero__offering--place {
+  visibility: hidden;
+  transition: none;
+}
+
+/* ---------- The words ---------- */
+.bloom-hero__head {
+  margin-top: 26px;
+  animation: bloom-lights var(--dur-bloom) var(--ease-tone) backwards;
+}
+
+.bloom-hero__title {
+  max-width: 5.4em;
+}
+
+.bloom-hero__second {
+  margin-top: 10px;
+  color: var(--clay-600);
+}
+
+.bloom-hero__said {
+  display: grid;
+  margin-top: var(--section-flow-gap);
+  animation: bloom-lights var(--dur-bloom) var(--ease-tone) 0.3s backwards;
+}
+
+.bloom-hero__one {
+  grid-area: 1 / 1;
+  align-self: start;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-quick);
+}
+
+.bloom-hero__one.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.bloom-hero__note {
+  margin-top: 14px;
+  color: var(--ink-3);
+}
+
+.bloom-hero__line {
+  max-width: 25em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.bloom-hero__calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  margin-top: var(--section-text-gap);
+}
+
+.bloom-hero__calls .more-link {
+  min-height: var(--tap);
+  align-items: center;
+}
+
+.bloom-hero__last,
+.bloom-hero__facts {
+  color: var(--ink-3);
+}
+
+.bloom-hero__last {
+  margin-top: 14px;
+  color: var(--clay-600);
+}
+
+/* ---------- What one can give to ---------- */
+.bloom-hero__causes {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: 6px 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  animation: bloom-lights var(--dur-bloom) var(--ease-tone) 0.6s backwards;
+}
+
+.bloom-hero__cause {
+  --open: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  text-align: left;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.bloom-hero__bud {
+  flex: none;
+  width: 32px;
+  margin-left: -8px;
+}
+
+.bloom-hero__cause > :last-child {
+  text-wrap: balance;
+}
+
+.bloom-hero__cause[aria-pressed='true'] {
+  --open: 1;
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .bloom-hero__cause:hover {
+    color: var(--clay-600);
+  }
+
+  .bloom-hero__cause:not([aria-pressed='true']):hover {
+    --open: 0.5;
+  }
+}
+
+.bloom-hero__cause:active {
+  color: var(--clay-700);
+  transition-duration: var(--dur-press);
+}
+
+/* On a phone only what is said takes room: the names under it make way */
+@media (max-width: 860px) {
+  .bloom-hero__one:not(.is-on) {
+    display: none;
+  }
+
+  @starting-style {
+    .bloom-hero__one.is-on {
+      opacity: 0;
+    }
+  }
+}
+
+@media (min-width: 861px) {
+  .bloom-hero__in {
+    grid-template: 'head stage' auto 'said stage' 1fr 'causes stage' auto / minmax(0, 40fr) minmax(0, 60fr);
+    column-gap: clamp(28px, 3.4vw, 56px);
+    min-height: clamp(640px, 100svh, 900px);
+    padding-block: calc(var(--nav-h) + 4px) 40px;
+  }
+
+  .bloom-hero__photos {
+    inset-block: 0 24px;
+  }
+
+  .bloom-hero__stage {
+    grid-area: stage;
+    order: 0;
+    aspect-ratio: auto;
+    min-height: 460px;
+    container-type: size;
+  }
+
+  /* As large as its place lets it be, and in the middle of it */
+  .bloom-hero__offering {
+    --bloom-wide: min(94cqi, 100cqb);
+    width: var(--bloom-wide);
+    left: calc((100cqi - var(--bloom-wide)) * 0.62);
+    top: calc((100cqb - var(--bloom-wide) * 0.984) / 2);
+  }
+
+  .bloom-hero[data-chosen] .bloom-hero__offering {
+    translate: calc((100cqi - var(--bloom-wide)) * 0.38 + 5cqi) calc((100cqb - var(--bloom-wide) * 0.984) / 2 + 4cqb);
+    scale: 0.44;
+  }
+
+  .bloom-hero__head {
+    grid-area: head;
+    margin-top: clamp(20px, 11svh, 104px);
+  }
+
+  .bloom-hero__said {
+    grid-area: said;
+    margin-top: var(--section-item-gap);
+  }
+
+  .bloom-hero__causes {
+    grid-area: causes;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: clamp(16px, 2.6vw, 40px);
+    margin-top: 22px;
+  }
+}
+
+/* Without script each cause says all of its own */
+@media (scripting: none) {
+  .bloom-hero__said {
+    display: block;
+  }
+
+  .bloom-hero__one {
+    display: block !important;
+    margin-bottom: var(--section-item-gap);
+    opacity: 1;
+    visibility: visible;
+  }
+}

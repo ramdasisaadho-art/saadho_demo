@@ -36,6 +36,7 @@ export default {
     fold: 'The folded letter',
     sankalp: 'One sentence',
     walk: 'Walking along',
+    bloom: 'An offering: flowers laid on a leaf',
     plain: 'Everything, bare',
   },
   notes: {
@@ -70,6 +71,7 @@ export default {
     fold: 'The form is a sheet of paper lying beside the photographs, folded in three like a letter: what it is for, how much, and your offering. When you have given, it folds itself and is sealed. Watch the letter open, and how it folds and is sealed at the end.',
     sankalp: 'Giving is one sentence you complete: “I offer ₹2,500 for Saadho Winter Seva.” What is underlined can be changed, and the page around it is as quiet as a letter. Watch how the sentence is written out at the thank-you.',
     walk: 'You go along with the volunteers, photograph by photograph, until a shawl is laid round an old woman’s shoulders; and giving opens out of the very photograph you are looking at. Watch the walk, and how the form grows out of the photograph.',
+    bloom: 'A changed copy of “A golden branch”: no branch, and far fewer words. Beside “Donate to Saadho” lies the simplest offering, painted: a leaf with marigolds on it. Scroll slowly: the leaf goes, four of its flowers stay, and they turn out to be the four gifts of giving, each with one word in Hindi. Press a flower: it opens, and only then its name and words come. Back at the top, press one of the four small names: its photograph comes, with its line and its button, and the offering lies before it. On a phone the flowers do not travel: they open as you come to them. Only the first screen and the section after it are here.',
     plain: 'Only to see that the ground holds: every word of the page, in order, then a plain form that gives. Nothing is designed. Press any “Donate” or “Offer Dāna” button to open the form with its cause; in the form, try the monthly tab, an amount of your own, and a country of India for the receipt. Nothing is paid or sent.',
   },
   on: ['paper'],

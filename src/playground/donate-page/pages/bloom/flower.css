@@ -1,0 +1,74 @@
+/* A painted marigold (Flower.jsx) */
+.bloom-flower {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.bloom-flower__turned,
+.bloom-flower__ring {
+  position: absolute;
+  inset: 0;
+}
+
+.bloom-flower__turned {
+  rotate: var(--turn);
+}
+
+/* Its rings lie beside each other in one picture. Shut, each is as small as its --shut says, and turned a little; the outermost is the first to go */
+.bloom-flower__ring {
+  --shut: 1;
+  background: var(--rings) calc(100% / 7 * var(--k)) 0 / 800% 100% no-repeat;
+  scale: calc(var(--shut) + (1 - var(--shut)) * var(--open, 1));
+  rotate: calc((1 - var(--open, 1)) * var(--twist, 0deg) * var(--motion));
+  transition:
+    scale 1.5s var(--ease-calm) calc((7 - var(--k)) * 45ms),
+    rotate 1.5s var(--ease-calm) calc((7 - var(--k)) * 45ms);
+}
+
+.bloom-flower__ring:nth-child(2) {
+  --shut: 0.5;
+  --twist: -22deg;
+}
+
+.bloom-flower__ring:nth-child(3) {
+  --shut: 0.56;
+  --twist: 16deg;
+}
+
+.bloom-flower__ring:nth-child(4) {
+  --shut: 0.63;
+  --twist: -14deg;
+}
+
+.bloom-flower__ring:nth-child(5) {
+  --shut: 0.72;
+  --twist: 12deg;
+}
+
+.bloom-flower__ring:nth-child(6) {
+  --shut: 0.8;
+  --twist: -9deg;
+}
+
+.bloom-flower__ring:nth-child(7) {
+  --shut: 0.86;
+  --twist: 7deg;
+}
+
+.bloom-flower__ring:nth-child(8) {
+  --shut: 0.9;
+}
+
+/* The shade it casts on what it lies on: a thin wash, as the leaf's is */
+.bloom-flower__shade {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pigment-umber), var(--bark)) 84%, transparent 99%);
+  opacity: 0.2;
+  translate: 5% 7%;
+  scale: calc(0.5 + 0.44 * var(--open, 1));
+  transition: scale 1.5s var(--ease-calm);
+}
