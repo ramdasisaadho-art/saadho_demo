@@ -1,0 +1,159 @@
+/* The four gifts, one at a time (EaseFifthGifts.jsx) */
+.ease-fifth-gifts {
+  position: relative;
+  color: var(--ink);
+}
+
+/* They lie in one place, and the longest gives the room */
+.ease-fifth-gifts__one {
+  display: grid;
+  touch-action: pan-y;
+}
+
+.ease-fifth-gift {
+  grid-area: 1 / 1;
+}
+
+.ease-fifth-gift__hindi {
+  --type-display-size: clamp(4rem, 4rem + 52 * var(--type-grow), 7.25rem);
+  --type-display-lh: 1.35;
+  --type-display-track: 0;
+  --type-display-weight: 300;
+  display: block;
+  width: fit-content;
+  color: var(--clay-600);
+  transform-origin: 0 0;
+}
+
+.ease-fifth-gift__name {
+  display: block;
+  --type-heading-l-size: clamp(1.4rem, 1.4rem + 7.6 * var(--type-grow), 1.875rem);
+  margin-top: 6px;
+}
+
+.ease-fifth-gift__text {
+  max-width: 25em;
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+/* What stands there gives way; the word that was asked for is on its way (EaseFifthGifts.jsx), and what it means comes once it is there */
+.ease-fifth-gift :is(.ease-fifth-gift__hindi, .ease-fifth-gift__name, .ease-fifth-gift__text) {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.ease-fifth-gift[data-on] .ease-fifth-gift__hindi {
+  opacity: 1;
+  transition-delay: var(--dur-go);
+}
+
+.ease-fifth-gift[data-on] :is(.ease-fifth-gift__name, .ease-fifth-gift__text) {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-slow);
+}
+
+.ease-fifth-gift[data-on] .ease-fifth-gift__text {
+  transition-delay: calc(var(--dur-slow) + var(--dur-go));
+}
+
+/* ---------- All four, small ---------- */
+.ease-fifth-gifts__foot {
+  display: flex;
+  align-items: center;
+  margin-top: var(--section-item-gap);
+}
+
+.ease-fifth-gifts__words {
+  display: flex;
+  gap: 30px;
+}
+
+.ease-fifth-gifts__press {
+  --line-h: 5px;
+  position: relative;
+  min-height: var(--tap);
+  color: var(--clay-600);
+}
+
+.ease-fifth-gifts__word {
+  --type-heading-size: clamp(1.3125rem, 1.3125rem + 4 * var(--type-grow), 1.5625rem);
+  --type-heading-lh: var(--type-hindi-line-lh);
+  display: block;
+  width: fit-content;
+  opacity: 0.84;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* Its own word is the large one now: here is its trace */
+.ease-fifth-gifts__press[aria-selected='true'] {
+  --near: 1;
+}
+
+.ease-fifth-gifts__press[aria-selected='true'] > .ease-fifth-gifts__word {
+  opacity: 0.3;
+}
+
+@media (hover: hover) {
+  .ease-fifth-gifts__press[aria-selected='false']:hover > .ease-fifth-gifts__word {
+    opacity: 1;
+  }
+}
+
+/* ---------- On to the next: an arrow for a mouse, the word for a finger ---------- */
+.ease-fifth-gifts__on {
+  margin-left: 14px;
+  color: var(--clay-600);
+}
+
+/* (at the height of the large word) */
+.ease-fifth-gifts__swipe {
+  position: absolute;
+  top: clamp(1.4rem, 1.4rem + 18 * var(--type-grow), 2.5rem);
+  right: 0;
+  color: var(--clay-600);
+}
+
+@media (any-pointer: coarse) {
+  .ease-fifth-gifts__on {
+    display: none;
+  }
+}
+
+@media not (any-pointer: coarse) {
+  .ease-fifth-gifts__swipe {
+    display: none;
+  }
+}
+
+/* A phone: over the whole breadth */
+@media (width <= 600px) {
+  .ease-fifth-gifts__words {
+    flex: 1;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ease-fifth-gifts__foot {
+    margin-top: var(--section-title-gap);
+  }
+}
+
+/* With no script all four stand there to read, one under the other */
+@media (scripting: none) {
+  .ease-fifth-gifts__one {
+    gap: var(--section-item-gap);
+  }
+
+  .ease-fifth-gift {
+    grid-area: auto;
+  }
+
+  .ease-fifth-gift :is(.ease-fifth-gift__hindi, .ease-fifth-gift__name, .ease-fifth-gift__text) {
+    opacity: 1;
+  }
+
+  .ease-fifth-gifts__foot {
+    display: none;
+  }
+}
