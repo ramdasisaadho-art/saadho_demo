@@ -1,9 +1,21 @@
 /*
-  The top of the Donate page (EaseLeaves.jsx): how it is laid out, and what goes along with the scrolling.
+  The top of the Donate page (EaseLeaves.jsx): how it is laid out, and how long each part of the way down is.
 
-  First, for any window and with no script: the first screen, the causes one under the other, and what follows. Then, where the window has the room for it, the
-  stage: the screen stays in the window (ease-leaves-screen.css), and the way down past it is laid out in stretches (--in, --step, --opening).
+  First, for any window and with no script: the first screen, the causes one under the other, and what follows. Then, where the window has the room for it and the
+  scroll can move things, the stage: the screen stays in the window (ease-leaves-screen.css) while one scrolls past it.
 */
+@property --ease-leaves-drawn {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ease-leaves-foot {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .ease-leaves {
   /* The first screen's height; the page's margin at each side, and the column between */
   --high: max(100svh, 600px);
@@ -18,33 +30,42 @@
   --screen-x: calc(var(--margin) + var(--column) - var(--screen-w));
   --screen-y: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--screen-h)) / 2);
 
-  /* Along the row its leaves stand in: one of the first screen, an open one, a narrow one, and one of all side by side */
+  /* Along the row its leaves stand in: where it begins, how long it is, and one leaf of the first screen, an open one, a narrow one */
+  --start: var(--screen-x);
   --row: var(--screen-w);
   --first: calc(100cqw / var(--n));
   --narrow: clamp(50px, 4.1cqw, 60px);
   --open: calc(var(--row) - (var(--n) - 1) * var(--narrow));
-  --beside: calc(var(--row) / var(--n));
 
   /* The names at the foot of the first screen */
   --names-foot: clamp(20px, 3.8svh, 36px);
   --names-h: 78px;
 
-  /* The way down: as the leaves draw together (they have, a little before its end), for each cause, as the screen opens */
-  --in: 44svh;
-  --drawn: calc(0.84 * var(--in));
-  --step: 46svh;
-  --opening: 54svh;
-  --opens-at: calc(var(--in) + var(--n) * var(--step));
-
-  /* How a leaf slides, and what goes with it */
-  --slides: var(--dur-bloom) var(--ease-calm);
+  /*
+    The way down. The first screen's words go, light comes to the photographs, and they draw together (--in). Then each cause rests, open (--rest), and changes to the
+    next (--change: half as long, as the keyframes that go over both have it: 25% and 75%). At the end the screen parts (--parts), and the next title comes to its place.
+  */
+  --in: 56svh;
+  --rest: 36svh;
+  --change: 18svh;
+  --parts: 40svh;
+  --parts-at: calc(var(--in) + var(--n) * (var(--rest) + var(--change)) - var(--change));
+  --title-at: calc(var(--parts-at) + 54svh);
+  /*
+    How far the leaves have drawn together, from 0 to 1, and before that, on a phone, how far the dark under them has gone. Leaves, photographs, the edge around them
+    and the words that come are all drawn from it, in one and the same frame. (As movements of their own the browser runs some of them ahead of the others.)
+  */
+  --ease-leaves-drawn: 0;
+  --ease-leaves-foot: 0;
+  --still: calc(1 - var(--ease-leaves-drawn));
+  --draws: calc(0.3 * var(--in)) var(--in);
+  --foot-goes: 0px 1px;
   container-type: inline-size;
 }
 
 /* Narrow: the leaves lie one over the other, over the words */
 @media (width < 1000px) {
   .ease-leaves {
-    --high: max(100svh, 600px);
     /* What the words need at the foot of the first screen, and under the screen; and the phone's bar, which isn't in the playground */
     --bar: max(var(--tabbar-room-top, 0px), var(--tabbar-h) + 14px);
     --first-words: 212px;
@@ -53,15 +74,21 @@
     --screen-x: var(--margin);
     --screen-y: calc(var(--nav-h) + 6px);
     --screen-h: min(100svh - var(--screen-y) - var(--words) - var(--bar), 1.2 * var(--screen-w));
+    --start: var(--screen-y);
     --row: var(--screen-h);
     --first: calc((var(--high) - var(--first-words) - var(--bar)) / var(--n));
-    --narrow: var(--tap);
+    /* (a little less than a finger's height in a low window, for the open one: it is as wide as the window) */
+    --narrow: clamp(40px, 5.6svh, var(--tap));
+    --title-at: calc(var(--parts-at) + 100svh - var(--screen-y) - var(--screen-h));
+    /* (the paper comes up from below first, like on any page) */
+    --draws: calc(0.38 * var(--in)) calc(0.96 * var(--in));
+    --foot-goes: calc(0.1 * var(--in)) calc(0.42 * var(--in));
   }
 }
 
 @media (width < 380px) {
   .ease-leaves {
-    --words: 294px;
+    --words: 272px;
   }
 }
 
@@ -77,7 +104,15 @@
   grid-template: auto auto / minmax(0, 1fr);
 }
 
-.ease-leaves__way {
+/* For the header: where it lies on the photographs */
+.ease-leaves__dark {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: var(--high);
+}
+
+.ease-leaves__stop {
   display: none;
 }
 
@@ -87,47 +122,98 @@
   text-align: center;
 }
 
-/* ---------- The stage ---------- (as STAGED, EaseLeaves.jsx) */
-@media (scripting: enabled) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (width < 1000px) and (height >= 600px) {
-  .ease-leaves__whole {
-    grid-template: auto / minmax(0, 1fr);
+/* ---------- The stage ---------- (as in useWhere.js) */
+@supports (animation-timeline: scroll()) {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width < 1000px) and (height >= 600px) {
+    .ease-leaves {
+      animation-name: ease-leaves-draw-together, ease-leaves-foot-goes;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--draws), var(--foot-goes);
+    }
+
+    .ease-leaves__whole {
+      grid-template: auto / minmax(0, 1fr);
+    }
+
+    .ease-leaves__whole > * {
+      grid-area: 1 / 1;
+    }
+
+    .ease-leaves__dark {
+      height: calc(0.7 * var(--in));
+    }
+
+    /* A cause's stop: from the middle of the change to it, to where a press leads, a little way into its rest */
+    .ease-leaves__stop {
+      --from: calc(var(--in) + var(--i) * (var(--rest) + var(--change)) - var(--change) / 2);
+      --to: calc(var(--in) + var(--i) * (var(--rest) + var(--change)) + 0.4 * var(--rest));
+      display: block;
+      position: absolute;
+      top: var(--from);
+      height: calc(var(--to) - var(--from));
+      visibility: hidden;
+      /* (the browser itself goes to its foot too: Back, a reload. The page's own scroll-padding is taken off) */
+      scroll-margin-top: calc(var(--from) - var(--to) - var(--nav-h) - 12px);
+    }
+
+    .ease-leaves__stop:last-of-type {
+      --from: calc(var(--parts-at) + var(--parts) / 4);
+      --to: var(--title-at);
+    }
+  }
+}
+
+@keyframes ease-leaves-draw-together {
+  to {
+    --ease-leaves-drawn: 1;
+  }
+}
+
+@keyframes ease-leaves-foot-goes {
+  to {
+    --ease-leaves-foot: 1;
+  }
+}
+
+/* ---------- A press past all of it ----------
+   What was seen melts into what is there (goOver.js): the pictures through one another, but never the words, which go at once and come at the end. */
+:root:active-view-transition-type(ease-leaves-melts) {
+  .ease-leaves-first__words {
+    view-transition-name: ease-leaves-first;
   }
 
-  .ease-leaves__whole > * {
-    grid-area: 1 / 1;
+  .ease-leaves-causes__says {
+    view-transition-name: ease-leaves-says;
   }
 
-  .ease-leaves__way {
-    display: block;
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
+  .ease-leaves-thought:first-of-type > div {
+    view-transition-name: ease-leaves-thought;
   }
 
-  .ease-leaves__stretch {
-    position: absolute;
-    top: calc(var(--in) + var(--i) * var(--step));
-    width: 1px;
-    height: var(--step);
+  /* (it lets the next press through) */
+  &::view-transition {
+    pointer-events: none;
   }
 
-  .ease-leaves__stretch:first-child {
-    top: 0;
-    height: calc(var(--in) / 2);
+  &::view-transition-group(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
+    animation-duration: var(--dur-unfold);
+    animation-timing-function: var(--ease-tone);
   }
 
-  .ease-leaves__stretch:nth-child(2) {
-    top: calc(var(--in) / 2);
-    height: calc(var(--in) / 2 + var(--step));
+  &::view-transition-old(ease-leaves-first),
+  &::view-transition-old(ease-leaves-says),
+  &::view-transition-old(ease-leaves-thought) {
+    animation-duration: var(--dur-quick);
   }
 
-  .ease-leaves__stretch:nth-last-child(2) {
-    height: var(--opening);
-  }
-
-  .ease-leaves__stretch:last-child {
-    top: calc(var(--opens-at) + var(--opening));
-    bottom: 0;
-    height: auto;
+  &::view-transition-new(ease-leaves-says),
+  &::view-transition-new(ease-leaves-thought) {
+    animation-duration: var(--dur-draw);
+    animation-delay: var(--dur-release);
+    animation-fill-mode: both;
   }
 }

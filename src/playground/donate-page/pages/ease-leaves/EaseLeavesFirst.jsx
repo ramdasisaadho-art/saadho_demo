@@ -10,7 +10,7 @@ import './ease-leaves-first.css';
  */
 export function EaseLeavesFirst({ hero, offer, onward, isGone }) {
   return (
-    <section className="ease-leaves-first" aria-labelledby="ease-leaves-title" data-nav="dark">
+    <section className="ease-leaves-first" aria-labelledby="ease-leaves-title">
       <div className="ease-leaves-first__words" inert={isGone}>
         <div className="ease-leaves-first__name">
           <h1 className="ease-leaves-first__title t-display" id="ease-leaves-title">{hero.title}</h1>

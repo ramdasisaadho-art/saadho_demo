@@ -1,16 +1,16 @@
 /*
   The folding screen (EaseLeavesScreen.jsx). Its leaves lie one over the other along a row, each over the one before it, so that they need only slide:
     on the first screen    from edge to edge of the window, each as wide as its neighbour (--first)
-    on the stage           in the place beside the words: the open one wide (--open), the others narrow (--narrow), or all alike (--beside)
-  Every leaf stands where it belongs on the stage (`translate`, a change of leaves, which takes its time), and is brought from there to its place on the first screen
-  (`transform`, which goes along with the scrolling). The photographs in them do the same. How long each length is: ease-leaves.css.
+    on the stage           in the place beside the words: the open one wide (--open), the others narrow (--narrow)
+  Each stands where it belongs once it is open; from there it is brought to its places before that. How long each length is: ease-leaves.css.
 */
 .ease-leaves-screen {
+  --deep: var(--high);
   position: relative;
   z-index: 2;
   grid-area: 1 / 1;
   align-self: start;
-  height: var(--high);
+  height: var(--deep);
   overflow: clip;
   pointer-events: none;
 }
@@ -18,100 +18,83 @@
 .ease-leaves-screen__leaves {
   position: absolute;
   inset: 0;
-  /* How far they have drawn together: along the height, and across */
-  --down: var(--ease-leaves-down);
-  --across: var(--ease-leaves-across);
-  clip-path: inset(
-    calc(var(--down) * var(--screen-y))
-    calc(var(--across) * (100cqw - var(--screen-x) - var(--screen-w)))
-    calc(var(--down) * (100svh - var(--screen-y) - var(--screen-h)))
-    calc(var(--across) * var(--screen-x))
-    round calc(var(--down) * var(--r-md))
-  );
-}
-
-[data-in] .ease-leaves-screen__leaves {
-  --down: 1;
-  --across: 1;
 }
 
 /* ---------- A leaf ---------- */
 .ease-leaf {
   --size: calc(max(var(--open), var(--first)) + 2px);
-  --at-first: calc(var(--i) * var(--first));
-  /* Where it comes to as the leaves draw together, the first of them open */
-  --at-in: calc(min(1, var(--i)) * var(--open) + max(0, var(--i) - 1) * var(--narrow));
-  --at: calc(var(--i) * var(--narrow));
-  --seen: var(--narrow);
+  /* How far it goes as it opens (the first one is open from the beginning), and from its place on the first screen to where it waits for that */
+  --slides: calc(min(1, var(--i)) * (var(--open) - var(--narrow)));
+  --comes: calc(var(--i) * var(--first) - var(--start) - var(--i) * var(--narrow) - var(--slides));
+  --at: calc(var(--start) + var(--i) * var(--narrow));
+  /* …and as the screen parts: those before the open one to one side, it to the other */
+  --leaves: calc((1 - var(--n)) * var(--narrow));
+  --waits: var(--slides) 0px;
+  --gone: var(--leaves) 0px;
+  --strip: inset(0px calc(100% - var(--narrow)) 0px 0px);
   position: absolute;
   z-index: var(--i);
   top: 0;
-  left: 0;
-  overflow: clip;
+  left: var(--at);
   width: var(--size);
   height: 100%;
+  translate: var(--waits);
+  transform: translateX(calc(var(--still) * var(--comes)));
+}
+
+.ease-leaf:last-child {
+  --leaves: calc(var(--open) + 4px);
+}
+
+.ease-leaf__sheet {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
   background: var(--shade);
-  translate: calc(var(--screen-x) + var(--at)) 0;
-  transform: translateX(calc(var(--at-first) - var(--screen-x) - var(--at-in)));
-  transition: translate var(--slides);
   pointer-events: auto;
 }
 
-[data-in] .ease-leaf {
-  transform: none;
-}
-
-.ease-leaf[data-place='open'] {
-  --seen: var(--open);
-}
-
-.ease-leaf[data-place='after'] {
-  --at: calc(var(--open) + (var(--i) - 1) * var(--narrow));
-}
-
-.ease-leaf[data-place='beside'] {
-  --at: calc(var(--i) * var(--beside));
-  --seen: var(--beside);
-}
-
-/* ---------- Its photograph ---------- */
-.ease-leaf__view {
-  position: absolute;
-  inset: 0;
-  /* On the first screen it lies higher: what it is about is over the words */
-  transform: translateY(calc(var(--rise) - var(--screen-y)));
-}
-
-[data-in] .ease-leaf__view {
-  transform: none;
-}
-
+/* ---------- Its photograph ----------
+   On the first screen it is as high as the window (--k times as large as later), and lies a little higher (--rise) */
 .ease-leaf__photo {
-  /* (a little over the screen's height, and down into the shade of the first screen, so that its foot is never seen) */
-  --h: max(1.02 * var(--screen-h), 0.88 * var(--high), var(--size) / var(--r));
+  --h: max(var(--screen-h), (var(--deep) - var(--rise)) / var(--k), var(--size) / var(--r));
   --w: calc(var(--r) * var(--h));
-  --x-first: clamp(var(--first) - var(--w), 0.5 * var(--first) - var(--c-first) * var(--w), 0px);
+  --x-first: clamp(var(--first) - var(--k) * var(--w), 0.5 * var(--first) - var(--k) * var(--c-first) * var(--w), 0px);
   --x-open: clamp(var(--open) - var(--w), 0.5 * var(--open) - var(--c-open) * var(--w), 0px);
   --x-narrow: clamp(var(--narrow) - var(--w), 0.5 * var(--narrow) - var(--c-narrow) * var(--w), 0px);
-  --x-beside: clamp(var(--beside) - var(--w), 0.5 * var(--beside) - var(--c-beside) * var(--w), 0px);
-  --x-in: var(--x-narrow);
-  --x: var(--x-narrow);
   --y: calc(var(--screen-y) + var(--c-off, 0) * (var(--screen-h) - var(--h)));
+  /* As it waits, open, and once the next one lies over it; and as it is when the leaves have drawn together */
+  --opens: var(--x-open) 0px;
+  --before: var(--x-narrow) 0px;
+  --after: var(--before);
+  --drawn: var(--x-narrow);
+  /* (it grows out of what the photograph is about, which stays in the middle) */
+  --about: calc(100% * var(--c-first)) 0;
+  --first-x: calc(var(--x-first) - var(--drawn) + (var(--k) - 1) * var(--c-first) * var(--w));
+  --first-y: calc(var(--rise) - var(--y));
   position: absolute;
-  top: 0;
+  top: var(--y);
   left: 0;
   width: var(--w);
   max-width: none;
   height: var(--h);
   filter: var(--light);
-  translate: var(--x) var(--y);
-  transform: translateX(calc(var(--x-first) - var(--x-in)));
-  transform-origin: calc(100% * var(--c-first)) 40%;
-  transition:
-    translate var(--slides),
-    scale var(--dur-settle) var(--ease);
+  translate: var(--before);
+  transform: translate(calc(var(--still) * var(--first-x)), calc(var(--still) * var(--first-y))) scale(calc(1 + var(--still) * (var(--k) - 1)));
+  transform-origin: var(--about);
+  transition: scale var(--dur-settle) var(--ease);
   /* Out of a little closeness, one after the other, as the other pages' first photographs */
   animation: ease-leaves-settles 6s var(--ease) calc(var(--i) * 0.16s) backwards;
+}
+
+.ease-leaf:first-child .ease-leaf__photo {
+  --before: var(--opens);
+  --after: var(--x-narrow) 0px;
+  --drawn: var(--x-open);
+}
+
+.ease-leaf:last-child .ease-leaf__photo {
+  --after: var(--opens);
 }
 
 @keyframes ease-leaves-settles {
@@ -125,25 +108,9 @@
   }
 }
 
-[data-in] .ease-leaf__photo {
-  transform: none;
-}
-
-.ease-leaf:first-child .ease-leaf__photo {
-  --x-in: var(--x-open);
-}
-
-[data-place='open'] .ease-leaf__photo {
-  --x: var(--x-open);
-}
-
-[data-place='beside'] .ease-leaf__photo {
-  --x: var(--x-beside);
-}
-
 /* ---------- The shade ----------
    On the first screen: deep at the foot, where the words are, and a little at the head */
-.ease-leaf::after {
+.ease-leaf__sheet::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -153,43 +120,33 @@
   pointer-events: none;
 }
 
-[data-in] .ease-leaf::after {
-  opacity: 0;
-}
-
-/* …and on the stage a line of the paper between two leaves */
-.ease-leaf:not(:first-child)::before {
+/* …and between two leaves a dark line, which on the stage is one of the paper */
+.ease-leaf:not(:first-child) > .ease-leaf__sheet::before {
   content: '';
   position: absolute;
   z-index: 2;
-  inset: 0 auto 0 -1px;
-  width: 3px;
-  background: var(--shade);
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--shade) calc(100% * var(--still)), var(--paper));
   pointer-events: none;
-  transition: background-color var(--dur-slow) var(--ease-tone);
-}
-
-[data-in] .ease-leaf:not(:first-child)::before {
-  background: var(--paper);
 }
 
 /* ---------- Its name ---------- */
 .ease-leaf__link {
   position: absolute;
   z-index: 1;
-  inset: 0 auto 0 0;
-  width: var(--first);
+  inset: 0;
   color: var(--on-dark);
-  outline-offset: -8px;
+  outline: none;
+}
+
+.ease-leaf__link:focus-visible :is(.ease-leaf__name, .ease-leaf__spine) {
+  outline: var(--focus-ring);
   outline-color: var(--pigment-gold);
+  outline-offset: -6px;
 }
 
-[data-in] .ease-leaf__link {
-  inset-block: var(--screen-y) calc(100% - var(--screen-y) - var(--screen-h));
-  width: var(--seen);
-}
-
-[data-in] [data-place='open'] > .ease-leaf__link {
+.ease-leaf__link[aria-current] {
   cursor: default;
 }
 
@@ -199,7 +156,7 @@
   --name-out: 24px;
   position: absolute;
   left: var(--name-in);
-  bottom: var(--names-foot);
+  bottom: calc(var(--deep) - var(--high) + var(--names-foot));
   width: calc(var(--first) - var(--name-in) - var(--name-out));
   min-height: var(--names-h);
   padding-top: 14px;
@@ -250,20 +207,28 @@
     mask-position var(--dur-slow) var(--ease-calm);
 }
 
-/* On the stage along a narrow leaf, as on the back of a book, and in a shade of its own. (The shade is as wide as the leaf: it is there before the leaf is narrow) */
-.ease-leaf__link::before {
-  content: '';
+/* On the stage along a narrow leaf, as on the back of a book, and in a shade of its own */
+.ease-leaf__back {
+  /* Whether it is seen: as the leaf waits, and once the next one lies over it. (In between it is open) */
+  --before: 1;
+  --after: 1;
   position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--size);
+  inset: 0;
   background: linear-gradient(0deg, color-mix(in srgb, var(--shade) 80%, transparent), color-mix(in srgb, var(--shade) 58%, transparent) 26%, color-mix(in srgb, var(--shade) 14%, transparent) 52%, transparent 70%);
   opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.ease-leaf:first-child .ease-leaf__back {
+  --before: 0;
+}
+
+.ease-leaf:last-child .ease-leaf__back {
+  --after: 0;
 }
 
 .ease-leaf__spine {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: var(--screen-y) auto calc(var(--deep) - var(--screen-y) - var(--screen-h)) 0;
   display: flex;
   align-items: center;
   width: var(--narrow);
@@ -271,21 +236,7 @@
   writing-mode: vertical-rl;
   rotate: 180deg;
   white-space: nowrap;
-  opacity: 0;
-  transition:
-    opacity var(--dur) var(--ease-tone),
-    color var(--dur) var(--ease-tone);
-}
-
-[data-in] :is([data-place='before'], [data-place='after']) .ease-leaf__link::before {
-  opacity: 1;
-}
-
-[data-in] :is([data-place='before'], [data-place='after']) .ease-leaf__spine {
-  opacity: 1;
-  transition:
-    opacity var(--dur-slow) var(--ease-tone) var(--dur-unfold),
-    color var(--dur) var(--ease-tone);
+  transition: color var(--dur) var(--ease-tone);
 }
 
 @media (hover: hover) {
@@ -293,29 +244,36 @@
     --lit: 1;
   }
 
-  .ease-leaf:has(> .ease-leaf__link:hover):not([data-place='open']) .ease-leaf__photo,
-  .ease-leaves:not([data-in]) .ease-leaf:has(> .ease-leaf__link:hover) .ease-leaf__photo {
-    scale: calc(1 + 0.03 * var(--motion));
+  .ease-leaf__link:hover .ease-leaf__spine {
+    color: var(--pigment-gold);
   }
 
-  .ease-leaf__link:hover > .ease-leaf__spine {
-    color: var(--pigment-gold);
+  .ease-leaf__sheet:has(> .ease-leaf__link:not([aria-current]):hover) > .ease-leaf__photo {
+    scale: calc(1 + 0.03 * var(--motion));
   }
 }
 
 /* ---------- Narrow: one over the other, and all of the above along the height ---------- */
 @media (width < 1000px) {
-  .ease-leaf {
-    /* (the last one goes on under the words of the first screen) */
-    --size: calc(max(var(--open), var(--first)) + var(--first-words) + var(--bar) + 2px);
-    width: 100%;
-    height: var(--size);
-    translate: 0 calc(var(--screen-y) + var(--at));
-    transform: translateY(calc(var(--at-first) - var(--screen-y) - var(--at-in)));
+  /* The dark the words of the first screen stand on: it begins where the last leaf ends */
+  .ease-leaves-screen__leaves::after {
+    content: '';
+    position: absolute;
+    z-index: var(--n);
+    inset: calc(var(--n) * var(--first)) 0 0;
+    background: var(--shade);
+    pointer-events: none;
   }
 
-  .ease-leaf__view {
-    transform: none;
+  .ease-leaf {
+    --waits: 0px var(--slides);
+    --gone: 0px var(--leaves);
+    --strip: inset(0px 0px calc(100% - var(--narrow)) 0px);
+    top: var(--at);
+    left: 0;
+    width: 100%;
+    height: var(--size);
+    transform: translateY(calc(var(--still) * var(--comes)));
   }
 
   .ease-leaf__photo {
@@ -323,59 +281,44 @@
     --y-first: clamp(var(--first) - var(--h), var(--p-first, 0.5) * var(--first) - var(--c-first) * var(--h), 0px);
     --y-open: clamp(var(--open) - var(--h), var(--p-open, 0.5) * var(--open) - var(--c-open) * var(--h), 0px);
     --y-narrow: clamp(var(--narrow) - var(--h), 0.5 * var(--narrow) - var(--c-narrow) * var(--h), 0px);
-    --y-beside: clamp(var(--beside) - var(--h), 0.5 * var(--beside) - var(--c-beside) * var(--h), 0px);
-    --y-in: var(--y-narrow);
-    --y: var(--y-narrow);
-    translate: calc((100cqw - var(--w)) * var(--c-off, 0.5) - var(--c-aside, 0) * var(--screen-x)) var(--y);
-    transform: translate(calc(var(--c-aside, 0) * var(--screen-x)), calc(var(--y-first) - var(--y-in)));
-    transform-origin: 50% calc(100% * var(--c-first));
+    --opens: 0px var(--y-open);
+    --before: 0px var(--y-narrow);
+    --drawn: var(--y-narrow);
+    --about: 50% calc(100% * var(--c-first));
+    --first-x: calc(var(--c-aside, 0) * var(--screen-x));
+    --first-y: calc(var(--y-first) - var(--drawn));
+    --k: 1;
+    top: 0;
+    left: calc((100cqw - var(--w)) * var(--c-off, 0.5) - var(--c-aside, 0) * var(--screen-x));
   }
 
   .ease-leaf:first-child .ease-leaf__photo {
-    --y-in: var(--y-open);
-  }
-
-  [data-place='open'] .ease-leaf__photo {
-    --y: var(--y-open);
-  }
-
-  [data-place='beside'] .ease-leaf__photo {
-    --y: var(--y-beside);
+    --after: 0px var(--y-narrow);
+    --drawn: var(--y-open);
   }
 
   /* (it goes on past the foot, under the next leaf, and ends softly there: the leaf opens before it has gone) */
-  .ease-leaf::after {
+  .ease-leaf__sheet::after {
     --foot: linear-gradient(transparent 20%, color-mix(in srgb, var(--shade) 34%, transparent) 42%, color-mix(in srgb, var(--shade) 74%, transparent) 66%, transparent);
     bottom: auto;
     height: calc(1.5 * var(--first));
     background: var(--foot);
   }
 
-  .ease-leaf:first-child::after {
+  .ease-leaf:first-child > .ease-leaf__sheet::after {
     background: var(--foot), linear-gradient(color-mix(in srgb, var(--shade) 50%, transparent), transparent 34%);
   }
 
-  .ease-leaf:last-child::after {
-    height: 100%;
-    background: linear-gradient(transparent calc(0.3 * var(--first)), color-mix(in srgb, var(--shade) 40%, transparent) calc(0.66 * var(--first)), color-mix(in srgb, var(--shade) 80%, transparent) var(--first), var(--shade) calc(var(--first) + 56px));
+  /* (the last one goes over into the dark under it) */
+  .ease-leaf:last-child > .ease-leaf__sheet::after {
+    height: var(--first);
+    background: linear-gradient(transparent 26%, color-mix(in srgb, var(--shade) 40%, transparent) 60%, color-mix(in srgb, var(--shade) 80%, transparent) 86%, var(--shade));
   }
 
-  .ease-leaf:not(:first-child)::before {
-    inset: -1px 0 auto;
-    width: auto;
-    height: 3px;
-  }
-
-  .ease-leaf__link {
+  .ease-leaf:not(:first-child) > .ease-leaf__sheet::before {
     inset: 0 0 auto;
     width: auto;
-    height: var(--first);
-  }
-
-  [data-in] .ease-leaf__link {
-    inset: 0 var(--screen-x) auto;
-    width: auto;
-    height: var(--seen);
+    height: 2px;
   }
 
   .ease-leaf__name,
@@ -400,20 +343,17 @@
     display: none;
   }
 
+  .ease-leaf__back {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--shade) 76%, transparent), color-mix(in srgb, var(--shade) 50%, transparent) 60%, color-mix(in srgb, var(--shade) 16%, transparent));
+  }
+
   .ease-leaf__spine {
-    inset: 0 0 auto;
+    inset: 0 var(--screen-x) auto;
     width: auto;
     height: var(--narrow);
     padding: 0 16px;
     writing-mode: horizontal-tb;
     rotate: none;
-  }
-
-  .ease-leaf__link::before {
-    inset: 0 0 auto calc(-1 * var(--screen-x));
-    width: auto;
-    height: var(--size);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--shade) 76%, transparent), color-mix(in srgb, var(--shade) 50%, transparent) 60%, color-mix(in srgb, var(--shade) 16%, transparent));
   }
 }
 
@@ -429,10 +369,6 @@
   visibility: hidden;
 }
 
-:is([data-together], [data-open]) > .ease-leaves-screen__behind {
-  visibility: visible;
-}
-
 /* The two faces and the cloth: a little closer than the whole photograph */
 .ease-leaves-screen__giver {
   --h: calc(1.24 * max(var(--screen-h), var(--screen-w) / 0.969));
@@ -444,289 +380,110 @@
   height: var(--h);
 }
 
-/* ---------- On the stage ---------- */
-@media (scripting: enabled) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (width < 1000px) and (height >= 600px) {
-  .ease-leaves-screen {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
-
-  .ease-leaves-screen__leaves {
-    transition:
-      clip-path var(--slides),
-      opacity var(--dur-bloom) var(--ease-tone),
-      visibility 0s;
-  }
-
-  .ease-leaf {
-    transition:
-      translate var(--slides),
-      transform var(--slides);
-  }
-
-  .ease-leaf__view {
-    transition: transform var(--slides);
-  }
-
-  .ease-leaf__photo {
-    transition:
-      translate var(--slides),
-      transform var(--slides),
-      scale var(--dur-settle) var(--ease);
-  }
-
-  .ease-leaf::after {
-    transition: opacity var(--dur-slow) var(--ease-tone);
-  }
-
-  [data-in] .ease-leaf__name {
-    opacity: 0;
-    transition: opacity var(--dur) var(--ease-tone);
-    animation: none;
-  }
-
-  /* The leaves are gone */
-  [data-open] > .ease-leaves-screen__leaves {
-    opacity: 0;
-    visibility: hidden;
-    transition-delay: 0s, 0s, var(--dur-bloom);
-  }
-
-  /* Reduced motion: nothing slides. The leaves are in their new places at once, and the one that is open comes by its light; the screen goes by its light too */
-  @media (prefers-reduced-motion: reduce) {
-    .ease-leaves-screen__leaves {
-      transition-property: opacity, visibility;
-      transition-duration: var(--dur-bloom), 0s;
+/* ---------- On the stage: all of it goes with the scroll ----------
+   (each by its own name: the build makes `none` of an `animation` that has no name yet) */
+@supports (animation-timeline: scroll()) {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width < 1000px) and (height >= 600px) {
+    .ease-leaves-screen {
+      /* (as deep as a phone's window becomes once its bars have gone) */
+      --deep: 100lvh;
+      --by: ease-in-out;
+      position: sticky;
+      top: 0;
     }
 
-    [data-open] > .ease-leaves-screen__leaves {
-      transition-delay: 0s, var(--dur-bloom);
+    .ease-leaves-screen__leaves::after,
+    .ease-leaves-screen__behind,
+    .ease-leaf,
+    .ease-leaf__sheet,
+    .ease-leaf__sheet::after,
+    .ease-leaf__first,
+    .ease-leaf__back {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* From a leaf's opening to the end of the next one's */
+    .ease-leaf {
+      --turns: calc(var(--in) + var(--i) * (var(--rest) + var(--change)) - var(--change));
+      --turned: calc(var(--turns) + var(--rest) + 2 * var(--change));
+    }
+
+    /* ----- The first screen: its words go, and light comes to the photographs ----- */
+    .ease-leaf__first {
+      animation-name: ease-leaves-goes;
+      animation-range: 0px calc(0.24 * var(--in));
+    }
+
+    .ease-leaf__sheet::after {
+      animation-name: ease-leaves-goes;
+      animation-range: calc(0.05 * var(--in)) calc(0.5 * var(--in));
+    }
+
+    .ease-leaves-screen__leaves {
+      clip-path: inset(
+        calc(var(--ease-leaves-drawn) * var(--screen-y)) calc(var(--ease-leaves-drawn) * (100cqw - var(--screen-x) - var(--screen-w)))
+        calc(var(--still) * var(--ease-leaves-foot) * (var(--deep) - var(--n) * var(--first)) + var(--ease-leaves-drawn) * (var(--deep) - var(--screen-y) - var(--screen-h)))
+        calc(var(--ease-leaves-drawn) * var(--screen-x)) round calc(var(--ease-leaves-drawn) * var(--r-md))
+      );
     }
 
     .ease-leaf,
-    .ease-leaf__view,
     .ease-leaf__photo {
-      transition: none;
+      will-change: transform;
     }
 
-    [data-in] [data-place='open'] .ease-leaf__photo {
-      animation: comes-lit var(--dur-bloom) var(--ease-tone);
+    /* ----- One after another opens ----- */
+    .ease-leaf:not(:first-child) {
+      animation-name: ease-leaf-slides;
+      animation-timing-function: var(--by);
+      animation-range: var(--turns) calc(var(--turns) + var(--change));
+    }
+
+    .ease-leaf__photo {
+      animation-name: ease-leaf-photo-opens, ease-leaves-settles;
+      animation-duration: auto, 6s;
+      animation-delay: 0s, calc(var(--i) * 0.16s);
+      animation-timing-function: var(--by), var(--ease);
+      animation-fill-mode: both, backwards;
+      animation-timeline: scroll(root block), auto;
+      animation-range: var(--turns) var(--turned), normal;
+    }
+
+    .ease-leaf__back {
+      opacity: calc(var(--before) * (var(--ease-leaves-drawn) - 0.9) * 10);
+      animation-name: ease-leaf-back-turns;
+      animation-fill-mode: forwards;
+      animation-range: var(--turns) var(--turned);
+    }
+
+    /* ----- The screen parts, once, to both sides ----- */
+    .ease-leaf__sheet {
+      animation-name: ease-leaf-leaves;
+      animation-timing-function: var(--by);
+      animation-range: var(--parts-at) calc(var(--parts-at) + var(--parts));
+    }
+
+    /* (once its neighbour lies over it, a narrow one is cut to what is seen of it, and what is behind the screen is there: long before it parts) */
+    .ease-leaf:not(:last-child) > .ease-leaf__sheet {
+      animation-name: ease-leaf-leaves, ease-leaf-is-a-strip;
+      animation-range: var(--parts-at) calc(var(--parts-at) + var(--parts)), var(--turned) calc(var(--turned) + 1px);
+      clip-path: inset(0px);
+    }
+
+    .ease-leaves-screen__behind {
+      animation-name: ease-leaves-is-there;
+      animation-range: calc(var(--parts-at) - var(--rest) / 2) calc(var(--parts-at) - var(--rest) / 2 + 1px);
     }
   }
 
-  /* ---------- What goes along with the scrolling: the leaves draw together, and the screen opens ---------- */
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .ease-leaves-screen__leaves,
-      .ease-leaf,
-      .ease-leaf__view,
-      .ease-leaf__photo,
-      .ease-leaf::after,
-      .ease-leaves-screen__giver {
-        animation-duration: auto;
-        animation-delay: 0s;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root block);
-      }
-
-      /* The height first, while the feet of the photographs still lie in the shade */
-      .ease-leaves-screen__leaves,
-      [data-in] .ease-leaves-screen__leaves {
-        --down: var(--ease-leaves-down);
-        --across: var(--ease-leaves-across);
-        animation-name: ease-leaves-draws-down, ease-leaves-draws-across;
-        animation-range: 0 calc(0.48 * var(--in)), 0 var(--drawn);
-      }
-
-      [data-open] > .ease-leaves-screen__leaves {
-        opacity: 1;
-        transition: visibility 0s;
-      }
-
-      .ease-leaf {
-        --out: calc(-1 * var(--beside));
-        animation-name: ease-leaf-comes, ease-leaf-leaves;
-        animation-fill-mode: both, forwards;
-        animation-range:
-          0 var(--drawn),
-          calc(var(--opens-at) + 7svh) calc(var(--opens-at) + var(--opening));
-      }
-
-      .ease-leaf[data-side='end'] {
-        --out: var(--beside);
-      }
-
-      /* An inner one goes to its neighbour first */
-      .ease-leaf[data-side='start']:not(:first-child),
-      .ease-leaf[data-side='end']:not(:last-child) {
-        animation-name: ease-leaf-comes, ease-leaf-leaves-inner;
-      }
-
-      .ease-leaf__view {
-        animation-name: ease-leaf-view-comes;
-        animation-range: 0 calc(0.48 * var(--in));
-      }
-
-      .ease-leaf__photo {
-        animation-name: ease-leaf-photo-comes, ease-leaves-settles;
-        animation-duration: auto, 6s;
-        animation-delay: 0s, calc(var(--i) * 0.16s);
-        animation-timing-function: linear, var(--ease);
-        animation-fill-mode: both, backwards;
-        animation-timeline: scroll(root block), auto;
-        animation-range: 0 var(--drawn), normal;
-      }
-
-      .ease-leaf::after,
-      [data-in] .ease-leaf::after {
-        opacity: 1;
-        animation-name: ease-leaves-goes;
-        animation-range: calc(0.36 * var(--in)) calc(0.82 * var(--in));
-      }
-
-      .ease-leaves-screen__giver {
-        animation-name: ease-leaves-arrives;
-        animation-range: calc(var(--opens-at) + 7svh) calc(var(--opens-at) + var(--opening));
-      }
-
-      .ease-leaf__link {
-        animation: ease-leaves-goes-first linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 15svh;
-      }
-
-      .ease-leaf__link > .ease-leaf__name,
-      [data-in] .ease-leaf__link > .ease-leaf__name {
-        opacity: calc(1 - var(--ease-leaves-gone));
-        animation: comes-lit var(--dur-bloom) var(--ease-calm) calc(0.9s + var(--i) * 0.12s) backwards;
-        transition: none;
-      }
+  /* (cut away by then: this is for a press, where it goes by its light) */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width < 1000px) and (height >= 600px) {
+    .ease-leaves-screen__leaves::after {
+      animation-name: ease-leaves-goes;
+      animation-range: calc(0.42 * var(--in)) calc(0.43 * var(--in));
     }
-  }
-}
-
-/* How far the words of the first screen have gone */
-@property --ease-leaves-gone {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
-
-@keyframes ease-leaves-goes-first {
-  to {
-    --ease-leaves-gone: 1;
-  }
-}
-
-@property --ease-leaves-down {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --ease-leaves-across {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 0;
-}
-
-/* (all of these go by one curve, slowly at first, so that the words have gone before an edge comes to them) */
-@keyframes ease-leaves-draws-down {
-  from {
-    --ease-leaves-down: 0;
-    animation-timing-function: var(--ease-tone);
-  }
-
-  to {
-    --ease-leaves-down: 1;
-  }
-}
-
-@keyframes ease-leaves-draws-across {
-  from {
-    --ease-leaves-across: 0;
-    animation-timing-function: var(--ease-tone);
-  }
-
-  to {
-    --ease-leaves-across: 1;
-  }
-}
-
-@keyframes ease-leaf-comes {
-  from {
-    transform: translateX(calc(var(--at-first) - var(--screen-x) - var(--at-in)));
-    animation-timing-function: var(--ease-tone);
-  }
-
-  to {
-    transform: translateX(0px);
-  }
-}
-
-@keyframes ease-leaf-view-comes {
-  from {
-    transform: translateY(calc(var(--rise) - var(--screen-y)));
-    animation-timing-function: var(--ease-tone);
-  }
-
-  to {
-    transform: translateY(0px);
-  }
-}
-
-@keyframes ease-leaf-photo-comes {
-  from {
-    transform: translateX(calc(var(--x-first) - var(--x-in)));
-    animation-timing-function: var(--ease-tone);
-  }
-
-  to {
-    transform: translateX(0px);
-  }
-}
-
-/* An outer leaf waits for its neighbour, and leaves to its side. (Cut to what is seen of it: there is nothing of it beyond its neighbour's edge) */
-@keyframes ease-leaf-leaves {
-  from {
-    clip-path: inset(0px calc(100% - var(--beside) - 1px) 0px 0px);
-  }
-
-  48% {
-    transform: translateX(0px);
-    animation-timing-function: var(--ease-calm);
-  }
-
-  to {
-    clip-path: inset(0px calc(100% - var(--beside) - 1px) 0px 0px);
-    transform: translateX(var(--out));
-  }
-}
-
-@keyframes ease-leaf-leaves-inner {
-  from {
-    clip-path: inset(0px calc(100% - var(--beside) - 1px) 0px 0px);
-    transform: translateX(0px);
-    animation-timing-function: var(--ease-calm);
-  }
-
-  45%,
-  48% {
-    transform: translateX(var(--out));
-    animation-timing-function: var(--ease-calm);
-  }
-
-  to {
-    clip-path: inset(0px calc(100% - var(--beside) - 1px) 0px 0px);
-    transform: translateX(calc(2 * var(--out)));
-  }
-}
-
-@keyframes ease-leaves-arrives {
-  from {
-    transform: scale(1.07);
   }
 }
 
@@ -736,68 +493,64 @@
   }
 }
 
-/* Narrow: the same ways, along the height */
-@media (width < 1000px) {
-  @keyframes ease-leaf-comes {
-    from {
-      transform: translateY(calc(var(--at-first) - var(--screen-y) - var(--at-in)));
-      animation-timing-function: var(--ease-tone);
-    }
-
-    to {
-      transform: translateY(0px);
-    }
+@keyframes ease-leaf-slides {
+  from {
+    translate: var(--waits);
   }
 
-  @keyframes ease-leaf-view-comes {
-    to {
-      transform: none;
-    }
+  to {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ease-leaf-photo-opens {
+  0% {
+    translate: var(--before);
   }
 
-  @keyframes ease-leaf-photo-comes {
-    from {
-      transform: translate(calc(var(--c-aside, 0) * var(--screen-x)), calc(var(--y-first) - var(--y-in)));
-      animation-timing-function: var(--ease-tone);
-    }
-
-    to {
-      transform: translate(0px, 0px);
-    }
+  25%,
+  75% {
+    translate: var(--opens);
   }
 
-  @keyframes ease-leaf-leaves {
-    from {
-      clip-path: inset(0px 0px calc(100% - var(--beside) - 1px));
-    }
+  100% {
+    translate: var(--after);
+  }
+}
 
-    48% {
-      transform: translateY(0px);
-      animation-timing-function: var(--ease-calm);
-    }
-
-    to {
-      clip-path: inset(0px 0px calc(100% - var(--beside) - 1px));
-      transform: translateY(var(--out));
-    }
+@keyframes ease-leaf-back-turns {
+  0% {
+    opacity: var(--before);
   }
 
-  @keyframes ease-leaf-leaves-inner {
-    from {
-      clip-path: inset(0px 0px calc(100% - var(--beside) - 1px));
-      transform: translateY(0px);
-      animation-timing-function: var(--ease-calm);
-    }
+  10%,
+  90% {
+    opacity: 0;
+  }
 
-    45%,
-    48% {
-      transform: translateY(var(--out));
-      animation-timing-function: var(--ease-calm);
-    }
+  100% {
+    opacity: var(--after);
+  }
+}
 
-    to {
-      clip-path: inset(0px 0px calc(100% - var(--beside) - 1px));
-      transform: translateY(calc(2 * var(--out)));
-    }
+@keyframes ease-leaf-leaves {
+  from {
+    translate: 0px 0px;
+  }
+
+  to {
+    translate: var(--gone);
+  }
+}
+
+@keyframes ease-leaf-is-a-strip {
+  to {
+    clip-path: var(--strip);
+  }
+}
+
+@keyframes ease-leaves-is-there {
+  to {
+    visibility: visible;
   }
 }
