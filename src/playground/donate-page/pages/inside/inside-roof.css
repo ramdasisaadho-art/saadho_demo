@@ -58,8 +58,9 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
-    .inside-roof {
+    .inside-roof__way {
       --way: 96svh;
+      height: calc(100svh + var(--way));
       view-timeline: --inside-roof block;
       view-timeline-inset: 0px;
     }
@@ -68,10 +69,6 @@
       position: sticky;
       top: 0;
       height: 100svh;
-    }
-
-    .inside-roof__says {
-      margin-top: var(--way);
     }
 
     .inside-roof :is(.inside-layer, .inside-roof__side, .inside-roof__under, .inside-roof__top, .inside-roof__title) {

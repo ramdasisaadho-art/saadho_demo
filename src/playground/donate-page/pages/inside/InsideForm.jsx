@@ -21,7 +21,7 @@ const DONE = `${ID}-done`;
 /**
  * The giving, all on one sheet, which unfolds from what was pressed. Over it stands who is in the gift (scene/InsideScene.jsx); under that what for, how much, and
  * who gives, plain and still.
- * ref: { offer(button, event) }: opens it with what the button of the page's words says (`gift`)
+ * ref: { offer(button, event, { isIn }) }: opens it with what the button of the page's words says (`gift`);  isIn: those who are in it are seen where it was pressed
  */
 export function InsideForm({ words, giving, ref, onOpenChange }) {
   const gift = useGift(giving);
@@ -30,19 +30,21 @@ export function InsideForm({ words, giving, ref, onOpenChange }) {
   const thanks = useRef(null);
   const faces = { opener: useRef(null), send: useRef(null) };
   const [from, setFrom] = useState({});
-  // How often it was opened: each time one goes in anew
+  // How often it was opened: each time one goes in anew;  isIn: one had gone in before it was pressed
   const [opened, setOpened] = useState(0);
+  const [isIn, setIn] = useState(false);
   // It follows the giving, once the form has gone from the sheet
   const [isDone, setDone] = useState(false);
   const given = useRef(null);
   if (gift.isDone) given.current = gift.summary;
 
   useImperativeHandle(ref, () => ({
-    offer(button, e) {
+    offer(button, e, { isIn: hasGoneIn = false } = {}) {
       loadScene(button.gift.cause);
       flushSync(() => {
         setFrom({ label: button.label, hasArrow: Boolean(e.currentTarget.querySelector('svg.icon-arrow')) });
         gift.start(button.gift);
+        setIn(hasGoneIn);
         setOpened((n) => n + 1);
       });
       sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent?.pointerType === 'touch' || matchMedia('(pointer: coarse)').matches });
@@ -61,7 +63,9 @@ export function InsideForm({ words, giving, ref, onOpenChange }) {
     turn(() => {
       setDone(gift.isDone);
       paper.scroll.scrollTop = 0;
-      if (!gift.isDone) setOpened((n) => n + 1);
+      if (gift.isDone) return;
+      setIn(false);
+      setOpened((n) => n + 1);
     }, paper.lines.filter((el) => !el.matches('.hp__close'))).then((hasTurned) => {
       if (hasTurned && gift.isDone && paper.state === 'open') thanks.current?.focus({ preventScroll: true, focusVisible: false });
     });
@@ -90,7 +94,7 @@ export function InsideForm({ words, giving, ref, onOpenChange }) {
       closeLabel={words.close}
       formId={FORM}
       wide
-      ground={<InsideScene cause={isDone ? given.current.cause.key : gift.cause} text={gift.amount ? rupees(gift.amount) : ''} opened={opened} isGiven={isDone} />}
+      ground={<InsideScene cause={isDone ? given.current.cause.key : gift.cause} text={gift.amount ? rupees(gift.amount) : ''} opened={opened} isIn={isIn} isGiven={isDone} />}
       controllerRef={sheet}
       travel={({ button }) => (isDone ? [] : [{ el: () => pill.current, from: () => rectOf(button), as: 'widen' }])}
       swapWords={() => (isDone ? undefined : { from: faces.opener.current, to: faces.send.current })}

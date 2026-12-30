@@ -73,22 +73,24 @@ export function InsideRoof({ words }) {
   return (
     <section className="inside-roof" aria-labelledby={headingId('ashram')}>
       <style>{FOLDS}</style>
-      <div className="inside-roof__stage" ref={stage}>
-        <div className="inside-layer inside-roof__fire" data-layer="fire">
-          <img src={fire} alt={FIRE.alt} style={goesRound(FIRE_SIZE, DARK)} />
+      <div className="inside-roof__way">
+        <div className="inside-roof__stage" ref={stage}>
+          <div className="inside-layer inside-roof__fire" data-layer="fire">
+            <img src={fire} alt={FIRE.alt} style={goesRound(FIRE_SIZE, DARK)} />
+          </div>
+          <div className="inside-layer inside-roof__hall" data-layer="hall">
+            <img src={hall} alt={HALL.alt} width={HALL.width} height={HALL.height} />
+            <div className="inside-roof__sky" />
+            {SIDES.map(({ name, src, box, hinge }) => (
+              <div key={name} className="inside-roof__side" style={{ ...boxed(box), transformOrigin: hinged(hinge, box), '--folds': `inside-roof-${name}`, '--under': `inside-roof-${name}-under` }}>
+                <img src={src} alt="" />
+                <img className="inside-roof__under" src={src} alt="" />
+              </div>
+            ))}
+            <img className="inside-roof__top" src={top} alt="" style={boxed(TOP_BOX)} />
+          </div>
+          <h3 className="inside-roof__title t-title" id={headingId('ashram')}><span className="container">{words.title}</span></h3>
         </div>
-        <div className="inside-layer inside-roof__hall" data-layer="hall">
-          <img src={hall} alt={HALL.alt} width={HALL.width} height={HALL.height} />
-          <div className="inside-roof__sky" />
-          {SIDES.map(({ name, src, box, hinge }) => (
-            <div key={name} className="inside-roof__side" style={{ ...boxed(box), transformOrigin: hinged(hinge, box), '--folds': `inside-roof-${name}`, '--under': `inside-roof-${name}-under` }}>
-              <img src={src} alt="" />
-              <img className="inside-roof__under" src={src} alt="" />
-            </div>
-          ))}
-          <img className="inside-roof__top" src={top} alt="" style={boxed(TOP_BOX)} />
-        </div>
-        <h3 className="inside-roof__title t-title" id={headingId('ashram')}><span className="container">{words.title}</span></h3>
       </div>
       <div className="container inside-roof__says">
         {words.items.map(({ title, text }) => (

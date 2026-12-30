@@ -50,3 +50,15 @@
     opacity: 0;
   }
 }
+
+/* The phone's bar stands over the page's foot (DanaBar) */
+@media (max-width: 1023px) {
+  .inside {
+    padding-bottom: 84px;
+  }
+}
+
+.inside__streams {
+  --section-accent: var(--clay-600);
+  --section-ink-2: var(--ink-2);
+}

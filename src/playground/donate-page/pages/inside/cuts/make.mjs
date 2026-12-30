@@ -6,7 +6,7 @@
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { BLANKET, ROOF } from './shapes.js';
+import { BLANKET, ROOF, SHELF } from './shapes.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ASSETS = resolve(HERE, '../../../../../../assets');
@@ -54,6 +54,10 @@ const roof = file(ROOF);
 await open('roof', roof, [...roof.sides.map(({ shape }) => shape), roof.top], 2200);
 for (const { name, shape } of roof.sides) await part(`roof-${name}`, roof, [shape], 1, 0.8);
 await part('roof-top', roof, [roof.top], 1, 0.8);
+
+const books = file(SHELF);
+await open('shelf', books, [books.picture], 2200);
+await part('shelf-picture', books, [books.picture], 1.5, 1);
 
 // The people of the embrace, without the garden. What of the photograph they are was found by the Mac itself ("lift subject"), and is kept as a picture beside this file
 {

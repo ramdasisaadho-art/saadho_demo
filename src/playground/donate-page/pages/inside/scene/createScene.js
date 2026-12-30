@@ -190,16 +190,16 @@ export function createScene(canvas, band) {
 
   return {
     measure,
-    /** From the start: the thing itself, whole, and then one goes in. */
-    begin(key) {
+    /** From the start: the thing itself, whole, and then one goes in; or among them at once. */
+    begin(key, isIn) {
       [cause, before, text, was] = [key, null, '', ''];
-      set({ open: 0, sum: 0, roll: 1, other: 1, go: 0 });
+      set({ open: isIn ? 1 : 0, sum: 0, roll: 1, other: 1, go: 0 });
       draw();
       loadScene(key).then((loaded) => {
         images = { ...images, [key]: loaded };
         if (cause !== key) return;
         draw();
-        go('open', 1, { after: 520 });
+        if (!isIn) go('open', 1, { after: 520 });
       });
     },
     /** Another cause. With figures there, its people come into them; without, one goes through its thing. */
