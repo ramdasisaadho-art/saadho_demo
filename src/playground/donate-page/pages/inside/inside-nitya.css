@@ -1,0 +1,121 @@
+/* Nitya Dāna (InsideNitya.jsx) */
+.inside-nitya {
+  padding-bottom: var(--section-y);
+}
+
+.inside-nitya__stream {
+  /* Where in the frame it falls, and how wide it is */
+  --falls: 73%;
+  --thin: 9%;
+  position: relative;
+  aspect-ratio: 0.8;
+  max-height: 84svh;
+  width: 100%;
+  overflow: clip;
+  view-timeline: --inside-nitya block;
+}
+
+.inside-nitya__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+/* The paper at both sides of the stream, which draws back */
+.inside-nitya__side {
+  position: absolute;
+  inset-block: -1px;
+  background: var(--paper);
+  visibility: hidden;
+}
+
+.inside-nitya__side--left {
+  left: -1px;
+  width: calc(var(--falls) - var(--thin) / 2);
+}
+
+.inside-nitya__side--right {
+  right: -1px;
+  left: calc(var(--falls) + var(--thin) / 2);
+}
+
+.inside-nitya__words {
+  padding: 40px var(--gutter) 0;
+}
+
+.inside-nitya__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.inside-nitya__quote {
+  margin-top: var(--section-flow-gap);
+  color: var(--clay-600);
+}
+
+.inside-nitya__text {
+  margin-top: var(--section-flow-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.inside-nitya__button {
+  margin-top: 28px;
+}
+
+@media (min-width: 1000px) {
+  .inside-nitya {
+    --side: max(var(--gutter), (100vw - var(--container)) / 2);
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: center;
+    padding-left: var(--side);
+  }
+
+  .inside-nitya__stream {
+    --falls: 64%;
+    --thin: 5%;
+    order: 1;
+    aspect-ratio: auto;
+    height: min(86svh, 760px);
+    max-height: none;
+  }
+
+  .inside-nitya__photo {
+    object-position: 50% 50%;
+  }
+
+  .inside-nitya__words {
+    padding: 0 56px 0 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .inside-nitya .inside-nitya__side {
+      visibility: visible;
+      animation-name: inside-nitya-opens;
+      animation-timing-function: var(--ease-unfold);
+      animation-fill-mode: both;
+      animation-timeline: --inside-nitya;
+      animation-range: entry 40% cover 58%;
+    }
+
+    .inside-nitya__side--left {
+      --goes: -101%;
+    }
+
+    .inside-nitya__side--right {
+      --goes: 101%;
+    }
+  }
+}
+
+@keyframes inside-nitya-opens {
+  to {
+    transform: translateX(var(--goes));
+  }
+}

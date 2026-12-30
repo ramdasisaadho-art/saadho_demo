@@ -1,18 +1,20 @@
 /*
-  Draws what lies on the glass, from the photograph, into pictures/:  node src/playground/seva-sadhana/ideas/glass/drawGlass.mjs
+  Draws what lies on the glass, from the photograph, into pictures/:  node src/studies/scenesheet/drawGlass.mjs
 
     garden.webp    the garden going on past the photograph's left edge (its mirror, softer), so that the glass can be wider than the photograph
     mist.webp      the scene as mist shows it: blurred, paler, cooler, uneven, with the paths of a few drops that ran down
     beads.webp     the fine beads the mist is made of, a tile
     paper.webp     the shape in which the mist thickens to paper under the page's own words, on a laptop, as a mask
     clearing.webp  the shape of a place where the mist has gone, as a mask: uneven at its edge, a few beads left in it
+    edge.webp      breath along an edge of the pane, as a mask: whole along the edge itself, in the middle of its height, and thinning out over and under it as
+                   clouds do
 
-  All are in the scene's own box: the photograph, and a quarter of its width more at its left (SCENE in Glass.jsx).
+  All but paper, clearing and edge are in the scene's own box: the photograph, and a quarter of its width more at its left (--scene-w in scene-misted.css).
 */
 import sharp from 'sharp';
 
 const HERE = import.meta.dirname;
-const PHOTO = `${HERE}/../../../../../assets/photos/seva/sadhana-embrace.jpg`;
+const PHOTO = `${HERE}/../../../assets/photos/seva/sadhana-embrace.jpg`;
 const out = (name) => `${HERE}/pictures/${name}.webp`;
 
 // The same picture each time
@@ -181,4 +183,22 @@ await sharp(await sharp(scene).blur(7).toBuffer())
     }
   }
   await sharp(px, { raw: { width: W, height: H, channels: 4 } }).webp({ quality: 40, alphaQuality: 80 }).toFile(out('clearing'));
+}
+
+// ---------- Breath along the edge ----------
+{
+  const [W, H] = [2000, 300];
+  const cloud = hills(190, 2);
+  const wisp = hills(80, 2);
+  const px = Buffer.alloc(W * H * 4, 255);
+  for (let y = 0; y < H; y += 1) {
+    for (let x = 0; x < W; x += 1) {
+      // How far from the edge, which is in the middle, 0 to 1, up or down
+      const far = Math.abs(y / H - 0.5) * 2;
+      const uneven = (cloud(x, y * 0.7) - 0.5) * 1.5 + (wisp(x, y * 0.7) - 0.5) * 0.4;
+      const here = far + uneven * smooth(0, 0.35, far);
+      px[(y * W + x) * 4 + 3] = 255 * (1 - smooth(0.02, 0.92, here)) * (1 - smooth(0.55, 1, far));
+    }
+  }
+  await sharp(px, { raw: { width: W, height: H, channels: 4 } }).webp({ quality: 40, alphaQuality: 100 }).toFile(out('edge'));
 }

@@ -1,0 +1,87 @@
+/* The giving on the site's sheet (InsideForm.jsx) */
+#inside-form {
+  /* The scene over it: while a phone's keys are up it is low, and the amount is still in sight */
+  --inside-band: clamp(58px, (var(--hp-max-h, 596px) - 300px) * 0.5, 172px);
+  --inside-whole: min(var(--hp-max-h, 596px) - 284px, 440px);
+  --hp-over: calc(var(--inside-band) - 12px);
+}
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  #inside-form {
+    --hp-width: 880px;
+    --hp-pad: 44px;
+    --inside-band: clamp(58px, (var(--hp-max-h, 780px) - 380px) * 0.55, 220px);
+  }
+}
+
+#inside-form:has(.inside-form__thanks) {
+  --hp-over: calc(var(--inside-whole) - 4px);
+}
+
+/* On a photograph and on paper alike */
+#inside-form .hp__close {
+  background: color-mix(in srgb, var(--paper-sheet) 84%, transparent);
+}
+
+#inside-form:has([data-shows='people']) .hp__grip {
+  background: var(--cream-light);
+}
+
+/* ---------- What stands on the paper ---------- */
+.inside-form__fields {
+  display: grid;
+  gap: var(--form-part-gap) 56px;
+}
+
+@media (min-width: 861px) {
+  .inside-form__fields {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
+
+.inside-form__note {
+  margin-top: var(--form-part-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.inside-form__foot {
+  display: grid;
+}
+
+.inside-form__failure {
+  margin-bottom: var(--line-gap);
+  color: var(--clay-500);
+}
+
+/* ---------- The thanks: once one has gone in ---------- */
+.inside-form__thanks {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.inside-form__thanks > * {
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 1.3s both;
+}
+
+.inside-form__title {
+  outline: none;
+}
+
+.inside-form__text {
+  max-width: 26em;
+  margin: 10px auto 0;
+  color: var(--ink-2);
+  animation-delay: 1.5s;
+}
+
+.inside-form__cause {
+  margin-top: 12px;
+  color: var(--clay-600);
+  animation-delay: 1.7s;
+}
+
+.inside-form__again {
+  margin-top: 4px;
+  animation-delay: 1.9s;
+}

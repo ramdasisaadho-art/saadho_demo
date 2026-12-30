@@ -1,0 +1,149 @@
+/* The roof that opens (InsideRoof.jsx) */
+.inside-roof__stage {
+  position: relative;
+  height: 100svh;
+  min-height: 30rem;
+  overflow: clip;
+}
+
+/* Where nothing goes in, those round the fire follow (.inside-still) */
+.inside-roof__fire {
+  display: none;
+}
+
+.inside-roof__still {
+  overflow: clip;
+  max-height: 100svh;
+}
+
+.inside-roof__still-fire {
+  position: relative;
+  overflow: clip;
+}
+
+.inside-roof__still-fire > img {
+  position: absolute;
+  max-width: none;
+}
+
+/* The sky is the page's paper: the photograph comes out of it */
+.inside-roof__sky {
+  position: absolute;
+  inset: -100% 0 58%;
+  background: linear-gradient(to top, transparent, color-mix(in srgb, var(--paper) 50%, transparent) 9%, color-mix(in srgb, var(--paper) 90%, transparent) 16%, var(--paper) 23%);
+}
+
+.inside-roof__side,
+.inside-roof__top {
+  position: absolute;
+}
+
+.inside-roof__side > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* From below: its wood, in the light of the fire */
+.inside-roof__under {
+  filter: grayscale(1) brightness(0.52) sepia(0.85) saturate(1.9) hue-rotate(-14deg);
+  opacity: 0;
+}
+
+.inside-roof__title {
+  position: absolute;
+  inset: calc(var(--nav-h) + 26px) 0 auto;
+}
+
+.inside-roof__title > .container {
+  display: block;
+}
+
+.inside-roof__says {
+  display: grid;
+  gap: var(--section-item-gap);
+  padding-block: 44px var(--section-y);
+}
+
+@media (min-width: 760px) {
+  .inside-roof__says {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 64px;
+  }
+}
+
+.inside-roof__text {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+    .inside-roof__way {
+      --way: 96svh;
+      height: calc(100svh + var(--way));
+      view-timeline: --inside-roof block;
+      view-timeline-inset: 0px;
+    }
+
+    .inside-roof__stage {
+      position: sticky;
+      top: 0;
+      min-height: 0;
+    }
+
+    .inside-roof__fire {
+      display: block;
+    }
+
+    .inside-roof :is(.inside-layer, .inside-roof__side, .inside-roof__under, .inside-roof__top, .inside-roof__title) {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --inside-roof;
+    }
+
+    .inside-roof .inside-layer {
+      animation-name: inside-goes-in;
+      animation-timing-function: var(--grows);
+      animation-range: contain 0% contain calc(var(--way) * 0.96);
+    }
+
+    .inside-roof .inside-roof__side {
+      animation-name: var(--folds);
+      animation-timing-function: var(--ease-tone);
+      animation-range: contain calc(var(--way) * (0.05 + var(--after, 0))) contain calc(var(--way) * (0.62 + var(--after, 0)));
+    }
+
+    .inside-roof .inside-roof__under {
+      animation-name: var(--under);
+      animation-timing-function: var(--ease-tone);
+      animation-range: contain calc(var(--way) * (0.05 + var(--after, 0))) contain calc(var(--way) * (0.62 + var(--after, 0)));
+    }
+
+    .inside-roof__side:nth-of-type(3) { --after: 0.03; }
+    .inside-roof__side:nth-of-type(5) { --after: 0.05; }
+
+    .inside-roof .inside-roof__top {
+      animation-name: inside-roof-lifts;
+      animation-timing-function: ease-in;
+      animation-range: contain calc(var(--way) * 0.02) contain calc(var(--way) * 0.36);
+    }
+
+    .inside-roof .inside-roof__title {
+      animation-name: inside-goes;
+      animation-range: contain calc(var(--way) * 0.08) contain calc(var(--way) * 0.26);
+    }
+  }
+}
+
+@keyframes inside-roof-lifts {
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-150%) scale(1.25);
+  }
+}

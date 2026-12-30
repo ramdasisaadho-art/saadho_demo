@@ -1,7 +1,7 @@
 import { Photo } from '#components/Photo.jsx';
 import { headingId } from '#sections/parts/SectionHead.jsx';
 import { photoOf } from '../../given/section.js';
-import { patternsOf } from '../../given/patternsOf.js';
+import { patternsOf } from '#studies/scenesheet/patternsOf.js';
 import nightWalk from './pictures/night-walk.jpg?url';
 import feet from './pictures/feet.webp?url';
 import left from './pictures/shadow-left.webp?url';
