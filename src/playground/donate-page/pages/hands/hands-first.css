@@ -10,6 +10,13 @@
   margin-bottom: -100svh;
 }
 
+/* (Without script nothing changes, and nobody has to scroll through it) */
+@media (scripting: none) {
+  .hands-first {
+    --step: 0px;
+  }
+}
+
 /* What one scrolls through (useWorldsWay.js) */
 .hands-first__room {
   position: absolute;
@@ -88,28 +95,23 @@
 }
 
 
-/* ---------- The button: one place, and the words on it go as their world goes ---------- */
+/* ---------- The button: one place, and other words on it as their world comes ---------- */
 .hands-first__gives {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
   align-items: center;
-  justify-items: start;
+  justify-content: space-between;
   margin-top: 10px;
 }
 
-.hands-first__give {
-  --away: max(var(--off), -1 * var(--off));
-  grid-area: 1 / 1;
-  opacity: calc((0.5 - var(--away)) / 0.16);
-}
-
-.hands-first__give[inert] {
-  visibility: hidden;
-}
-
 .hands-first__hint {
-  grid-area: 1 / 2;
   color: var(--ink-2);
+  white-space: nowrap;
+}
+
+@media (max-width: 375px) {
+  .hands-first__hint {
+    display: none;
+  }
 }
 
 .hands-first__foot {
@@ -187,6 +189,7 @@
   }
 
   .hands-first__names > .hands-names__one {
+    max-width: none;
     font: var(--type-heading-weight) var(--type-heading-size) / var(--type-heading-lh) var(--font-serif);
     letter-spacing: var(--type-heading-track);
   }

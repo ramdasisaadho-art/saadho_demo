@@ -104,7 +104,7 @@
   padding: 0 var(--gutter);
   overflow-y: auto;
   overscroll-behavior: contain;
-  mask-image: linear-gradient(transparent, #000 16px);
+  mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 22px), transparent);
 }
 
 .hands-giving__form {
@@ -144,7 +144,7 @@
 }
 
 .hands-giving__long {
-  margin-top: 30px;
+  margin-top: 22px;
 }
 
 .hands-giving__says,

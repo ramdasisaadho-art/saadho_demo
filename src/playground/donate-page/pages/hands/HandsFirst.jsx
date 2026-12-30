@@ -20,7 +20,6 @@ const soft = (t) => 0.12 * t + 0.88 * (t * t * t * (t * (t * 6 - 15) + 10));
 export function HandsFirst({ words, name, onGift, buttonRef, ref }) {
   const { slides } = words;
   const worlds = useRef(null);
-  const says = useRef([]);
   const names = useRef(null);
   const [on, setOn] = useState(0);
   const [first, ...rest] = name.split(/(?<=:) /);
@@ -28,7 +27,6 @@ export function HandsFirst({ words, name, onGift, buttonRef, ref }) {
   const { room, stage, go, swipe } = useWorldsWay(slides.length, (at) => {
     const i = Math.min(Math.floor(at), slides.length - 2);
     worlds.current.show(slides[i].key, slides[i + 1].key, soft(at - i));
-    says.current.forEach((el, k) => el.style.setProperty('--off', (at - k).toFixed(4)));
     names.current.markAt(i + soft(at - i));
     setOn(Math.round(at));
   });
@@ -54,19 +52,12 @@ export function HandsFirst({ words, name, onGift, buttonRef, ref }) {
           </h1>
           <HandsNames ref={names} className="hands-first__names" items={slides} on={on} label={words.label} onChoose={(i) => go(i)} />
           <div className="hands-first__gives">
-            {slides.map(({ key, buttons }, i) => (
-              <Button
-                key={key}
-                ref={(el) => { says.current[i] = el; }}
-                className="hands-first__give"
-                style={{ '--off': i === 0 ? 0 : -1 }}
-                inert={i !== on}
-                onClick={(e) => onGift(buttons[0], e)}
-                iconAfter={<ArrowIcon />}
-              >
-                {buttons[0].label}
-              </Button>
-            ))}
+            <Button
+              className="hands-first__give"
+              faces={Object.fromEntries(slides.map(({ key, buttons }) => [key, { label: buttons[0].label, icon: <ArrowIcon /> }]))}
+              face={slides[on].key}
+              onClick={(e) => onGift(slides[on].buttons[0], e)}
+            />
             <span className="hands-first__hint t-meta" aria-hidden="true">{words.hint}</span>
           </div>
           <p className="hands-first__foot t-meta">{words.note}</p>

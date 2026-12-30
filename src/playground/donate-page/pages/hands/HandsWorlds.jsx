@@ -89,6 +89,21 @@ export function HandsWorlds({ places, opens = false, eager = false, className, r
       return true;
     }
 
+    /** Whatever is loaded is given to the painter before it is needed, one after another, so that nobody waits for it on the way. */
+    let ahead = Promise.resolve();
+    const getsReady = () => {
+      for (const { place } of places) {
+        ahead = ahead.then(async () => {
+          const img = photos.current[place];
+          const name = worldOf[place];
+          if (isGone || isStill || !painter || painter.has(name) || !img?.src || !img.complete || !img.naturalWidth) return;
+          const drawnAside = await createImageBitmap(img).catch(() => null);
+          if (drawnAside && !isGone && painter && !painter.has(name)) painter.add(name, drawnAside);
+          drawnAside?.close();
+        });
+      }
+    };
+
     const nameOf = (lie) => lie.place ?? lie;
 
     function byLight({ from, to, come }) {
@@ -135,6 +150,7 @@ export function HandsWorlds({ places, opens = false, eager = false, className, r
       isSeen = true;
       painter ??= worldsPainter(at);
       if (painter) has(place);
+      getsReady();
     };
 
     const onLost = (e) => {
@@ -143,12 +159,16 @@ export function HandsWorlds({ places, opens = false, eager = false, className, r
       ask.current();
     };
     at.addEventListener('webglcontextlost', onLost);
-    const loaded = () => ask.current();
+    const loaded = () => {
+      ask.current();
+      getsReady();
+    };
     el.addEventListener('load', loaded, true);
     const seen = new IntersectionObserver(([entry]) => {
       isSeen = entry.isIntersecting;
       if (isSeen) painter ??= worldsPainter(at);
       ask.current();
+      if (isSeen) getsReady();
     }, { rootMargin: '80px 0px' });
     seen.observe(el);
     const sized = new ResizeObserver(() => {

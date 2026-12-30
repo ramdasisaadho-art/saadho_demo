@@ -104,6 +104,7 @@ export function HandsGiving({ words, giving, first, onOpenChange, ref }) {
       letGo.current = holdPage();
       layer.current.style.opacity = 0;
       dialog.current.showModal();
+      said.current.focus({ preventScroll: true, focusVisible: false });
       onOpenChange(true);
       flies(el.getBoundingClientRect(), false);
       worlds.current.show(world, world, 0);
@@ -231,7 +232,11 @@ export function HandsGiving({ words, giving, first, onOpenChange, ref }) {
     e.preventDefault();
     if (gift.isSending || view !== next) return;
     if (view === 'details') gift.submit();
-    else if (!gift.next()) document.getElementById(`${ID}-own`).focus();
+    else if (!gift.next()) {
+      // (a phone's keys don't come up unasked)
+      const missing = sheet.current.querySelector(matchMedia('(pointer: fine)').matches ? `#${ID}-own` : '.warm-pick__one');
+      missing.focus({ focusVisible: false });
+    }
   }
 
   function again() {

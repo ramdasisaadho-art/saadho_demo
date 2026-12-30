@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { cx } from '#lib/cx.js';
 import { InkField } from '#forms/fields/InkField.jsx';
 import { rupees } from '../../given/giving.js';
 import { WarmPick } from '../warm/WarmPick.jsx';
@@ -13,6 +14,7 @@ export function HandsAmount({ id, words, gift }) {
   const line = useRef(null);
   const { amount: fault } = gift.errors;
   const says = `${id}-amount-says`;
+  const label = gift.tab === 'monthly' ? `${words.amount.label}, ${words.amount.monthly}` : words.amount.label;
   const isPicked = gift.picked !== null;
 
   /** Whoever goes to the line has the amount on it to change. */
@@ -24,11 +26,13 @@ export function HandsAmount({ id, words, gift }) {
 
   return (
     <div className="hands-amount">
-      <p className="hands-amount__label t-meta t-strong" aria-hidden="true">
-        {words.amount.label}{gift.tab === 'monthly' && `, ${words.amount.monthly}`}
-      </p>
+      {/* What is missing is said in the label's own line: nothing moves for it */}
+      <div className={cx('hands-amount__label t-meta t-strong', fault && 'is-wrong')}>
+        {!fault && <p aria-hidden="true">{label}</p>}
+        <p id={says} role="alert">{fault && words.errors.amount[fault]}</p>
+      </div>
       <WarmPick
-        label={`${words.amount.label}${gift.tab === 'monthly' ? `, ${words.amount.monthly}` : ''}`}
+        label={label}
         items={gift.amounts.map((amount) => ({ key: amount, name: rupees(amount) }))}
         chosen={gift.amount}
         onChoose={gift.pick}
@@ -42,7 +46,6 @@ export function HandsAmount({ id, words, gift }) {
             {isPicked && <span className="hands-amount__figure"><HandsFigure amount={gift.picked} /></span>}
           </span>
         </InkField>
-        <p className="hands-amount__says t-meta" id={says} role="alert">{fault && words.errors.amount[fault]}</p>
       </div>
     </div>
   );

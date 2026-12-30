@@ -3,7 +3,13 @@
   position: relative;
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+}
+
+/* The longest of them isn't the narrowest */
+.hands-names__one:last-of-type {
+  flex: none;
+  max-width: 6.2em;
 }
 
 .hands-names__one {

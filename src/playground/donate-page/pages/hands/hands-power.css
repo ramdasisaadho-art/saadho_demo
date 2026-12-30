@@ -96,13 +96,12 @@
     --hx: 53cqw;
     grid-area: 1 / 2 / 3;
     height: 100svh;
+    mask-image: linear-gradient(to right, transparent, #000 24%), linear-gradient(transparent, #000 80px, #000 calc(100% - 110px), transparent);
+    mask-composite: intersect;
   }
 
   .hands-power__view::after {
-    inset: 0 auto 0 0;
-    width: 24%;
-    height: auto;
-    background: linear-gradient(to left, transparent, var(--paper) 96%);
+    content: none;
   }
 
   .hands-power__one + .hands-power__one {

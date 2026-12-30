@@ -5,11 +5,11 @@
 
 .hands-nitya__view {
   /* It rests near, and begins further away */
-  --wide: 182cqw;
+  --wide: 158cqw;
   --ax: 0.545;
-  --ay: 0.52;
-  --hy: 52cqh;
-  --near: 0.62;
+  --ay: 0.485;
+  --hy: 50cqh;
+  --near: 0.7;
   --bx: 0.5;
   --by: 0.52;
   height: 62svh;

@@ -1,4 +1,8 @@
 /* The five fires (HandsFires.jsx) */
+.hands-fires {
+  margin-top: var(--section-y-half);
+}
+
 .hands-fires__stage {
   position: relative;
   display: flex;
@@ -15,7 +19,7 @@
   --x: 0.555;
   --y: 0.47;
   --high: 1.0256;
-  --wide: min(119cqw, 70cqh);
+  --wide: min(119cqw, 64cqh);
   --left: calc(50cqw - 0.557 * var(--wide));
   --top: 0px;
   --near: 3.1;
@@ -30,13 +34,19 @@
 
 .hands-fires__words {
   position: relative;
-  padding: 0 var(--gutter) calc(max(62px, var(--tabbar-room, 0px)) + 4px);
+  padding: 0 var(--gutter) calc(max(62px, var(--tabbar-room, 0px)) + 14px);
 }
 
 .hands-fires__text {
   margin-top: var(--section-text-gap);
   color: var(--ink-2);
   text-wrap: pretty;
+}
+
+@media (min-width: 601px) {
+  .hands-fires__circle {
+    --wide: min(108cqw, 78cqh);
+  }
 }
 
 @media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
@@ -54,7 +64,7 @@
 
   .hands-fires__words {
     box-sizing: border-box;
-    width: 38%;
+    width: 35%;
     padding: var(--nav-h) 0 0 max(var(--gutter), (100% - var(--container)) / 2);
   }
 }

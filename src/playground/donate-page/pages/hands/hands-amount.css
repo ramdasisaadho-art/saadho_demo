@@ -4,6 +4,10 @@
   color: var(--ink-2);
 }
 
+.hands-amount__label.is-wrong {
+  color: var(--clay-500);
+}
+
 .hands-amount__own {
   position: relative;
   margin-top: var(--form-row-gap);
@@ -49,13 +53,4 @@
   content: '₹';
   margin-right: 0.12em;
   visibility: hidden;
-}
-
-/* What is missing is said in the line's own row: nothing moves for it */
-.hands-amount__says {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 4px);
-  color: var(--clay-500);
 }
