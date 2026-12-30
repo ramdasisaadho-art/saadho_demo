@@ -4,7 +4,9 @@ import { useReducedMotion } from '#lib/hooks.js';
 import { Button } from '#components/Button.jsx';
 import { Quote } from '#components/Quote.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
+import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { Facts } from '../../given/Facts.jsx';
 import { PICTURES } from './pictures.js';
 import { useComingToRest } from './useComingToRest.js';
 import './rest.css';
@@ -13,18 +15,23 @@ const at = ([x, y]) => `${x * 100}% ${y * 100}%`;
 
 /**
  * The top of the Donate page: the first screen and "Dāna transforms the one who gives", as one movement, with few words in sight.
- * The first screen is one photograph from edge to edge with the page's own name, its second voice and one button; the four things one can
+ * The first screen is one photograph from edge to edge with the page's own name, its second voice, once or monthly, one button and the note under it; the four things one can
  * give to stand as names on a line at its foot. A name that is pressed brings its photograph, its line and its button; pressed again, the page's own return.
  * As one scrolls the words go, and the photograph draws in and comes to rest on the paper, beside the section's words.
  * The four gifts are their Hindi word and their name; the words of one come when it is pressed.
- * (Of Winter Seva's slide, "Last winter…" and the facts are not on the first screen: the campaign's own section has the facts.)
+ * The ashram has the second of the document's two texts (`lineOr`). Winter Seva's "Last winter…" and facts come small, with its line.
  */
-export default function Rest({ words: { hero, dana, bar } }) {
+// The site's warm paper, as the program pages have it (unless the address asks for another)
+export const theme = 'dusk';
+
+export default function Rest({ words: { hero, dana, bar, form } }) {
   const id = useId();
   // Which thing to give to is chosen: none at first, so the page speaks for itself
   const [chosen, setChosen] = useState(null);
   const key = hero.slides.some((slide) => slide.key === chosen) ? chosen : 'page';
   const still = useReducedMotion();
+  // Once or each month: only said here, so that one sees at once that this is where one gives
+  const [way, setWay] = useState('once');
   // Which gift's words are open: none at first
   const [open, setOpen] = useState(null);
 
@@ -60,17 +67,32 @@ export default function Rest({ words: { hero, dana, bar } }) {
           <h1 className="rest__title t-display">{hero.title}</h1>
           <p className="rest__second t-heading-l">{hero.second}</p>
 
-          {/* The page's own button, or the line and the button of what was chosen: they lie on one another, so nothing jumps */}
-          <div className="rest__calls" id={`${id}-call`} aria-live="polite">
-            <div className={cx('rest__call', key === 'page' && 'is-on')} inert={key !== 'page'}>
-              <div className="rest__buttons">
-                <Button iconAfter={<ArrowIcon />}>{bar.button.label}</Button>
+          {/* What comes with the choice opens and closes over the button, so the name, the button and the note stay one group */}
+          <div id={`${id}-call`} aria-live="polite">
+            <div className={cx('rest__with', key === 'page' && 'is-on')} inert={key !== 'page'}>
+              <div className="rest__with-in">
+                <div className="rest__ways" role="group" aria-label={form.heading}>
+                  {Object.entries(form.tabs).map(([name, label]) => (
+                    <button key={name} type="button" className="rest__way t-body-s" aria-pressed={way === name} style={{ '--near': way === name ? 1 : 0 }} onClick={() => setWay(name)}>
+                      {label}
+                      <BrushLine ink />
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
             {hero.slides.map((slide) => (
-              <div key={slide.key} className={cx('rest__call', slide.key === key && 'is-on')} inert={slide.key !== key}>
-                <p className="rest__line t-body-l">{slide.line}</p>
-                <div className="rest__buttons">
+              <div key={slide.key} className={cx('rest__with', slide.key === key && 'is-on')} inert={slide.key !== key}>
+                <div className="rest__with-in">
+                  <p className="rest__line t-body-l">{slide.lineOr ?? slide.line}</p>
+                  {slide.last && <p className="rest__last t-meta">{slide.last}</p>}
+                  {slide.facts && <Facts facts={slide.facts} className="rest__facts t-meta" />}
+                </div>
+              </div>
+            ))}
+            <div className="rest__calls">
+              {[{ key: 'page', buttons: [bar.button] }, ...hero.slides].map((slide) => (
+                <div key={slide.key} className={cx('rest__call', slide.key === key && 'is-on')} inert={slide.key !== key}>
                   {slide.buttons.map((button) =>
                     button.gift ? (
                       <Button key={button.label} iconAfter={<ArrowIcon />}>{button.label}</Button>
@@ -79,8 +101,9 @@ export default function Rest({ words: { hero, dana, bar } }) {
                     ),
                   )}
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            <p className="rest__note t-meta">{hero.note}</p>
           </div>
 
           <div className="rest__foot">
@@ -94,14 +117,17 @@ export default function Rest({ words: { hero, dana, bar } }) {
                     aria-pressed={slide.key === key}
                     aria-controls={`${id}-call`}
                     className="rest__cause t-statement-s"
+                    style={{ '--near': slide.key === key ? 1 : 0 }}
                     onClick={() => choose(slide, i)}
                   >
-                    {slide.title}
+                    <span className="rest__cause-name">
+                      {slide.title}
+                      <BrushLine ink />
+                    </span>
                   </button>
                 </li>
               ))}
             </ul>
-            <p className="rest__note t-meta">{hero.note}</p>
           </div>
         </div>
       </header>
@@ -141,7 +167,7 @@ export default function Rest({ words: { hero, dana, bar } }) {
                 <li key={item.title}>
                   <button type="button" className="rest__gift" aria-expanded={open === i} aria-controls={`${id}-gift`} onClick={() => setOpen(open === i ? null : i)}>
                     <span className="rest__hindi t-title" lang="hi">{item.hindi}</span>
-                    <span className="rest__name t-heading-s">{item.title}</span>
+                    <span className="rest__name t-heading">{item.title}</span>
                     <PenIcon name="down" className="rest__sign" />
                   </button>
                 </li>

@@ -35,7 +35,9 @@ export function useComingToRest({ root, slot, frame, view, shade, pictures, on }
       request = 0;
       const { vw, vh, fw, fh, x, y, wide, cover } = at;
       const p = clamp(window.scrollY / Math.max(1, y - vh * 0.52));
-      const m = soft(clamp((p - BEGINS) / (1 - BEGINS)));
+      const nearly = soft(clamp((p - BEGINS) / (1 - BEGINS)));
+      // Within a pixel or two of its place it is there: a frame a hair larger than itself is drawn with a seam at its edge
+      const m = (wide - 1) * (1 - nearly) * Math.max(fw, fh) < 3 ? 1 : nearly;
       // Where the picture's middle rests, from the window's
       const restX = x - vw / 2;
       const restY = y - window.scrollY - vh / 2;
@@ -50,9 +52,9 @@ export function useComingToRest({ root, slot, frame, view, shade, pictures, on }
       pictures.current.forEach((picture, i) => {
         const { w, h } = cover[i];
         const from = tall ? picture.tall : picture.wide;
-        // What of it can be seen round the picture's middle: the frame itself, or the window where that is smaller
-        const ex = Math.min((s * fw) / 2, vw / 2 + Math.abs(dx));
-        const ey = Math.min((s * fh) / 2, vh / 2 + Math.abs(dy));
+        // What of it can be seen round the picture's middle: the frame itself, or the window where that is smaller, and a few pixels more, so that no edge of it shows at a corner
+        const ex = Math.min((s * fw) / 2, vw / 2 + Math.abs(dx)) + 6;
+        const ey = Math.min((s * fh) / 2, vh / 2 + Math.abs(dy)) + 6;
         // It draws back as the frame closes, never further than it can fill
         const k = Math.max(mix(tall ? 1 : (picture.near ?? 1), fh / (picture.share * h), m), (2 * ex) / w, (2 * ey) / h);
         const rx = ex / k;
