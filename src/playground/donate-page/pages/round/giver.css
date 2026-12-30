@@ -1,0 +1,25 @@
+/* The one who gives, at the foot of the ring (Giver.jsx) */
+.round-giver {
+  position: relative;
+  width: calc(var(--giver) * var(--shape));
+  margin: 40px auto 0;
+}
+
+.round-giver__photo {
+  transition:
+    opacity var(--dur-settle) var(--ease-tone),
+    scale calc(var(--dur-settle) * 1.4) var(--ease);
+}
+
+.round-giver[data-waits] > .round-giver__photo {
+  opacity: 0;
+  scale: calc(1 - 0.04 * var(--motion));
+}
+
+@media (width >= 1024px) {
+  .round-giver {
+    grid-area: 3 / 1;
+    z-index: 1;
+    margin-top: 0;
+  }
+}

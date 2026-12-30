@@ -1,0 +1,96 @@
+/* What giving does in the giver: four words, and what is said of one (Gifts.jsx) */
+.round-gifts__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 20px;
+}
+
+.round-gifts__one {
+  --near: 0;
+  display: grid;
+  align-content: start;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--ink-2);
+  text-align: center;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+.round-gifts__one[aria-selected='true'] {
+  --near: 1;
+  color: var(--ink);
+}
+
+.round-gifts__words {
+  display: grid;
+  justify-items: center;
+}
+
+/* The word is what is seen: as large as a section's title */
+.round-gifts__hindi {
+  --type-hindi-size: var(--type-title-size);
+  --type-hindi-lh: 1.45;
+  color: var(--clay-600);
+}
+
+.round-gifts__name {
+  max-width: 9.5em;
+  margin-top: 8px;
+  text-wrap: balance;
+}
+
+.round-gifts__line {
+  position: relative;
+  width: 72px;
+  height: 5px;
+  margin-top: 12px;
+}
+
+@media (hover: hover) {
+  .round-gifts__one:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* All lie in one place, as high as the longest */
+.round-gifts__says {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 34em;
+  margin: 30px auto 0;
+  text-align: center;
+}
+
+.round-gifts__text {
+  grid-area: 1 / 1;
+  color: var(--ink-2);
+  text-wrap: balance;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s var(--dur-go);
+}
+
+.round-gifts__text.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
+}
+
+@media (width >= 1024px) {
+  .round-gifts__row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (scripting: none) {
+  .round-gifts__text {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+}

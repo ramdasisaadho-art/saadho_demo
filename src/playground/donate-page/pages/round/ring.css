@@ -1,0 +1,20 @@
+/* A ring of the brush (Ring.jsx): the box is the ring's, from the middle of its line to the middle of its line; the paint stands out of it */
+:where(.round-ring) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.round-ring__paint {
+  position: absolute;
+  inset: calc(-1 * var(--ring-out));
+  width: calc(100% + 2 * var(--ring-out));
+  height: calc(100% + 2 * var(--ring-out));
+}
+
+/* Reduced motion: it comes by its light, whole */
+@media (prefers-reduced-motion: reduce) {
+  .round-ring {
+    animation: comes-lit var(--dur-bloom) var(--ease-tone) backwards;
+  }
+}

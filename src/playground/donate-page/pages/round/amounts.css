@@ -1,0 +1,36 @@
+/* A few amounts on one line (Amounts.jsx) */
+.round-amounts {
+  display: flex;
+  justify-content: center;
+  gap: 0 clamp(2px, 1.4vw, 14px);
+  margin-bottom: 12px;
+}
+
+.round-amounts__one {
+  --near: 0;
+  min-height: var(--tap);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+.round-amounts__one[aria-pressed='true'] {
+  --near: 1;
+  color: var(--clay-600);
+}
+
+.round-amounts__figure {
+  --line-at: 4px;
+  position: relative;
+}
+
+@media (hover: hover) {
+  .round-amounts__one:hover {
+    --near: 1;
+    color: var(--clay-600);
+  }
+}
