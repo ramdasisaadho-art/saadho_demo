@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useImperativeHandle, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { prefersReducedMotion, token } from '#lib/motion.js';
 import { colourOf, mixed } from '#components/ink/colour.js';
-import { ramp } from '#components/ink/pigment.js';
+import { noiseOf, ramp } from '#components/ink/pigment.js';
 import { lay, ringOf } from './brushRing.js';
 import './ring.css';
 
@@ -13,18 +13,23 @@ const FINE = 2;
 /** How soon the hand is at its pace, and slows down before it rests: a share of the way that is left, each second. */
 const EASES = 2.6;
 
-/** The theme's colours for the stroke: clay where the brush is put down, the late light's gold as it comes round. A few hairs are gold from the start. */
-function paints() {
-  const [clay, soft, gold, deep] = ['--clay-500', '--pigment-apricot', '--ochre', '--clay-600'].map((name) => colourOf(token(name)));
+/** The colours are told apart in so many steps on the way. */
+const STEPS = 90;
+
+/** The theme's colours for the stroke: clay where the brush is put down, the late light's gold as it comes round. Here and there some hairs are deeper, or gold already. */
+function paints(seed) {
+  const [clay, paper, gold, deep] = ['--clay-500', '--paper', '--ochre', '--clay-600'].map((name) => colourOf(token(name)));
+  const noise = noiseOf(seed + 70);
   const known = new Map();
-  return (u, { tone }) => {
-    const kind = tone > 0.8 ? 'gold' : tone < 0.24 ? 'deep' : 'body';
-    const step = Math.round(u * 40);
-    const key = `${kind}${step}`;
+  return (u, { tone, nth }) => {
+    const step = Math.round(u * STEPS);
+    const key = nth * 1000 + step;
     if (!known.has(key)) {
-      const late = ramp(step / 40, 0.3, 1);
-      const body = mixed(mixed(clay, soft, 0.2), gold, 0.16 + 0.62 * late);
-      const paint = { gold: mixed(gold, body, 0.25 * late), deep: mixed(deep, body, 0.25 + 0.6 * late), body }[kind];
+      const late = ramp(step / STEPS, 0.26, 0.96);
+      const body = mixed(mixed(clay, paper, 0.12), gold, 0.72 * late);
+      const here = noise(step / 7, nth * 0.55) - 0.5;
+      const deeper = mixed(body, deep, (1 - 0.7 * late) * 0.75 * ramp(here, 0.02, 0.32));
+      const paint = mixed(deeper, gold, 0.55 * ramp(tone, 0.72, 0.9) * ramp(-here, -0.08, 0.2) * ramp(u, 0.02, 0.2));
       known.set(key, `rgb(${paint.map(Math.round).join(' ')})`);
     }
     return known.get(key);
@@ -92,7 +97,7 @@ export function Ring({ ref, from, turn, press, dry, seed, breadth, pace = 900, t
       el.width = Math.round((width + 2 * OUT) * fine);
       el.height = Math.round((height + 2 * OUT) * fine);
       context.setTransform(fine, 0, 0, fine, el.width / 2, el.height / 2);
-      colour ??= paints();
+      colour ??= paints(seed);
       ring = ringOf({ rx: width / 2, ry: height / 2, from, turn, press, dry, seed, breadth: Math.max(9, width * breadth) });
       lay(context, ring, 0, state.at, colour);
       state.start();

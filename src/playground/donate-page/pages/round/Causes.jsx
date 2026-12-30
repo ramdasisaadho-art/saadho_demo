@@ -1,93 +1,83 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { Button } from '#components/Button.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { Turns } from '#components/Turns.jsx';
+import { Amounts } from './Amounts.jsx';
+import { BrushedPhoto } from './BrushedPhoto.jsx';
 import { PICTURES } from './pictures.js';
-import { RoundPhoto } from './RoundPhoto.jsx';
 import { useGoesRound } from './useGoesRound.js';
 import { useSwipe } from './useSwipe.js';
 import './causes.css';
 
-/** Where each stands, counted from the chosen one: 0, to its right 1, 2, …, to its left -1, … */
-const placeOf = (i, chosen, count) => {
-  const on = (i - chosen + count) % count;
+/** Where each stands, counted from the one in front: 0, to its right 1, 2, …, to its left -1, … */
+const placeOf = (i, front, count) => {
+  const on = (i - front + count) % count;
   return on > count / 2 ? on - count : on;
 };
 
-/** A name of two parts is said in two voices: "Nitya Dāna," and "a Monthly Offering". */
-function Title({ as: Tag, title }) {
-  const [name, second] = title.split(/(?<=,) /);
-  return (
-    <Tag className="round-says__title t-display">
-      {name}
-      {second && ' '}
-      {second && <span className="round-says__second t-title-s">{second}</span>}
-    </Tag>
-  );
-}
+/** What stands under the title when nothing has been chosen: a few amounts, and the page's own button. */
+const ALL = 'all';
+
+const Buttons = ({ of }) => (
+  <div className="round-says__buttons">
+    {of.map((button) =>
+      button.gift ? (
+        <Button key={button.label} iconAfter={<ArrowIcon />}>{button.label}</Button>
+      ) : (
+        <MoreLink key={button.label} label={button.label} href={button.to} />
+      ),
+    )}
+  </div>
+);
 
 /**
- * The first screen: what one can give to, as round photographs on the ring, the chosen one large, and its words. Another one is chosen by a press, by the arrow
- * keys, or on a phone by a finger going across; the pictures then go round until it is in its place.
- * children: the ring they lie on
+ * The first screen. The page's title stands inside the ring, with a few amounts and one button for all; what one can give to are photographs lying on the ring,
+ * named, one of them large. Press one, and they go round until it is the large one, and its line and its own button come under the title; press that one again, and the page's
+ * button is back. On a phone a finger that goes across turns them too.
+ * hero, button, amountLabel: the words;  amounts: in rupees;  children: the ring they lie on
  */
-export function Causes({ label, note, slides, children }) {
+export function Causes({ hero: { title, second, label, note, slides }, button, amountLabel, amounts, children }) {
   const id = useId();
-  const [key, setKey] = useState(slides[0].key);
-  const chosen = Math.max(0, slides.findIndex((slide) => slide.key === key));
-  const { circle, remember } = useGoesRound(chosen);
-  const tabs = useRef([]);
+  const [key, setKey] = useState(null);
   const count = slides.length;
+  const chosen = slides.findIndex((slide) => slide.key === key);
+  const front = Math.max(0, chosen);
+  const { circle, remember } = useGoesRound(front);
   const choose = (i) => {
-    if (i === chosen) return;
-    remember();
-    setKey(slides[i].key);
+    if (i !== front) remember();
+    setKey(i === chosen ? null : slides[i].key);
   };
-  const goOn = (by) => (chosen + by + count) % count;
-  const swipes = useSwipe((by) => choose(goOn(by)));
-
-  const onKeyDown = (e) => {
-    const to = { ArrowRight: goOn(1), ArrowLeft: goOn(-1), Home: 0, End: count - 1 }[e.key];
-    if (to === undefined) return;
-    e.preventDefault();
-    choose(to);
-    tabs.current[to].focus({ preventScroll: true });
-  };
-  const places = slides.map((slide, i) => ({ slide, i, place: placeOf(i, chosen, count) }));
+  const swipes = useSwipe((by) => choose((front + by + count) % count));
+  const shown = chosen < 0 ? ALL : slides[chosen].key;
+  const places = slides.map((slide, i) => ({ slide, i, place: placeOf(i, front, count) }));
 
   return (
-    <section className="round-causes" aria-label={label}>
-      <div ref={circle} className="round-causes__circle" data-count={count} {...swipes}>
+    <section className="round-causes" aria-labelledby={`${id}-title`}>
+      <div ref={circle} className="round-causes__circle" role="group" aria-label={label} data-count={count} {...swipes}>
         {children}
-        <div role="tablist" aria-label={label} onKeyDown={onKeyDown}>
-          {places.map(({ slide, i, place }) => (
-            <button
-              key={slide.key}
-              ref={(el) => (tabs.current[i] = el)}
-              type="button"
-              role="tab"
-              id={`${id}-${slide.key}`}
-              className="round-causes__picture"
-              data-place={place}
-              data-goes-round
-              aria-label={slide.title}
-              aria-selected={i === chosen}
-              aria-controls={`${id}-${slide.key}-says`}
-              tabIndex={i === chosen ? 0 : -1}
-              onClick={() => choose(i)}
-            >
-              <RoundPhoto picture={PICTURES[slide.key]} eager />
-            </button>
-          ))}
-        </div>
+        {places.map(({ slide, i, place }) => (
+          <button
+            key={slide.key}
+            type="button"
+            className="round-causes__picture"
+            data-place={place}
+            data-first={placeOf(i, 0, count)}
+            data-goes-round
+            aria-label={slide.title}
+            aria-pressed={i === chosen}
+            aria-controls={`${id}-says`}
+            onClick={() => choose(i)}
+          >
+            <BrushedPhoto picture={PICTURES[slide.key]} eager />
+          </button>
+        ))}
         {/* The names stand at their places, and turn there; the pictures say them to whoever hears the page */}
-        {places
-          .filter(({ place }) => place !== 0)
+        {[...places]
           .sort((one, other) => one.place - other.place)
           .map(({ slide, i, place }) => (
-            <span key={place} className="round-causes__name t-statement-s" data-place={place} aria-hidden="true" onClick={() => choose(i)}>
+            <span key={place} className="round-causes__name t-statement-s" data-place={place} data-first={place} aria-hidden="true" onClick={() => choose(i)}>
               <Turns is={slide.key} wide>
                 {slide.title}
               </Turns>
@@ -95,29 +85,24 @@ export function Causes({ label, note, slides, children }) {
           ))}
       </div>
       <div className="round-says" {...swipes}>
-        {slides.map((slide, i) => (
-          <div
-            key={slide.key}
-            role="tabpanel"
-            id={`${id}-${slide.key}-says`}
-            aria-labelledby={`${id}-${slide.key}`}
-            className={cx('round-says__one', i === chosen && 'is-on')}
-            inert={i !== chosen}
-          >
-            <Title as={i === 0 ? 'h1' : 'h2'} title={slide.title} />
-            <p className="round-says__line t-body-l">{slide.line}</p>
-            <div className="round-says__buttons">
-              {slide.buttons.map((button) =>
-                button.gift ? (
-                  <Button key={button.label} iconAfter={<ArrowIcon />}>{button.label}</Button>
-                ) : (
-                  <MoreLink key={button.label} label={button.label} href={button.to} />
-                ),
-              )}
-            </div>
+        <h1 id={`${id}-title`} className="round-says__title">
+          <span className="t-display">{title}</span> <span className="round-says__second t-title-s">{second}</span>
+        </h1>
+        <div id={`${id}-says`} className="round-says__of" aria-live="polite">
+          <div className={cx('round-says__one', shown === ALL && 'is-on')} inert={shown !== ALL}>
+            <Amounts label={amountLabel} amounts={amounts} />
+            <Buttons of={[button]} />
             <p className="round-says__note t-body-s">{note}</p>
           </div>
-        ))}
+          {/* Of the ashram's two lines the one that asks for something */}
+          {slides.map((slide) => (
+            <div key={slide.key} className={cx('round-says__one', shown === slide.key && 'is-on')} inert={shown !== slide.key}>
+              <p className="round-says__line t-body">{slide.lineOr ?? slide.line}</p>
+              <Buttons of={slide.buttons} />
+              <p className="round-says__note t-body-s">{note}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

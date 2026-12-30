@@ -1,87 +1,141 @@
 /* The first screen (Causes.jsx) */
+.round-causes {
+  /* Under the lowest pictures of a phone's ring: their names */
+  --names: 74px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
 
 /* ---------- The pictures on their ring ---------- */
+/* The ring's own box: from the middle of the photograph in front to that of the lowest */
 .round-causes__circle {
   position: relative;
+  grid-area: 1 / 1;
   width: var(--ring-w);
-  aspect-ratio: 1;
-  margin: calc(var(--nav-h) + 26px) auto 0;
-  touch-action: pan-y;
+  margin: var(--top) auto calc(var(--bead) / 2 + var(--names));
 }
 
 /*
-  Where each stands, counted from the chosen one (data-place), read by the script too (useGoesRound.js):
+  Where each stands, counted from the one in front (data-place), read by the script too (useGoesRound.js):
     --angle   on the ring, degrees from the top
     --far     from the ring's middle, 0, to its line, 1
-  On a phone the chosen one is in the middle, and the others are strung on the ring round it.
+  On a phone the others lie at the foot of the ring, side by side.
 */
 .round-causes [data-place] {
   --far: 1;
-  --wide: var(--bead);
+  --high: var(--bead);
   position: absolute;
   left: calc(50% + sin(var(--angle) * 1deg) * var(--far) * 50%);
   top: calc(50% - cos(var(--angle) * 1deg) * var(--far) * 50%);
 }
 
-.round-causes [data-place='0'] { --angle: 0; --far: 0; --wide: var(--large); }
-.round-causes [data-place='1'] { --angle: 58; }
-.round-causes [data-place='2'] { --angle: 118; }
-.round-causes [data-place='-1'] { --angle: -62; }
+.round-causes [data-place='0'] { --angle: 0; --high: var(--large); }
+.round-causes [data-place='1'] { --angle: 143; }
+.round-causes [data-place='2'] { --angle: 180; }
+.round-causes [data-place='-1'] { --angle: -143; }
 .round-causes [data-place='-2'] { --angle: -112; }
+.round-causes [data-count='3'] > [data-place='1'] { --angle: 156; }
+.round-causes [data-count='3'] > [data-place='-1'] { --angle: -156; }
 
 .round-causes__picture {
-  width: var(--wide);
-  height: var(--wide);
-  margin: calc(var(--wide) / -2) 0 0 calc(var(--wide) / -2);
+  width: calc(var(--high) * var(--shape));
+  height: var(--high);
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--r-md);
   background: none;
+  translate: -50% -50%;
   cursor: pointer;
 }
 
 .round-causes__picture[data-place='0'] {
-  cursor: default;
-}
-
-/* The others lie over the large one where they meet it, on a rim of the page's paper */
-.round-causes__picture:not([data-place='0']) {
   z-index: 1;
 }
 
-.round-causes__picture > .round-photo {
+/* As the page opens the large one is there; the others come by their light as the brush goes by. Said by where they are first (data-first), so that it is once */
+.round-causes__picture:not([data-first='0']) > .brushed-photo {
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) var(--by, 0s) backwards;
+}
+
+.round-causes [data-first='-1'] { --by: 500ms; }
+.round-causes [data-first='1'] { --by: 1.3s; }
+.round-causes [data-first='2'] { --by: 1.8s; }
+
+.round-causes__picture > .brushed-photo {
   transition: scale var(--dur-slow) var(--ease);
 }
 
 @media (hover: hover) {
-  .round-causes__picture:not([data-place='0']):hover > .round-photo {
-    scale: calc(1 + 0.05 * var(--motion));
+  .round-causes__picture:hover > .brushed-photo {
+    scale: calc(1 + 0.03 * var(--motion));
   }
 }
 
 .round-causes__name {
-  display: none;
-}
-
-/* The large one is there with the page; the others come by their light as the brush goes by */
-.round-causes__picture:not([data-place='0']) > .round-photo {
-  animation: comes-lit var(--dur-bloom) var(--ease-tone) var(--by, 0s) backwards;
-}
-
-[data-place='-1'] { --by: 350ms; }
-[data-place='1'] { --by: 1.15s; }
-[data-place='2'] { --by: 1.6s; }
-
-/* ---------- What is said of it ---------- */
-.round-says {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding: 40px var(--gutter) 0;
+  width: calc(var(--bead) * var(--shape) + 14px);
+  margin-top: calc(var(--high) / 2 + 8px);
+  color: var(--ink-2);
   text-align: center;
+  text-wrap: balance;
+  translate: -50% 0;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) calc(var(--by, 0s) + 200ms) backwards;
+}
+
+.round-causes__name[data-place='0'] {
+  width: max-content;
+  margin-top: calc(var(--high) / 2 + 4px);
+}
+
+@media (hover: hover) {
+  .round-causes__name:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* ---------- The page's title, and what is said of the chosen one ---------- */
+.round-says {
+  grid-area: 1 / 1;
+  z-index: 1;
+  justify-self: center;
+  align-content: center;
+  width: var(--ring-w);
+  padding: calc(var(--top) + var(--large) / 2 + 40px) 0 calc(var(--bead) + var(--names) + 58px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.round-says > * {
+  pointer-events: auto;
+}
+
+.round-causes__circle,
+.round-says {
   touch-action: pan-y;
 }
 
+.round-says__title {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.round-says__title > * {
+  display: block;
+}
+
+.round-says__second {
+  margin-top: 6px;
+  color: var(--clay-600);
+}
+
 /* All lie in one place, which is as high as the longest: nothing under it moves as they change */
+.round-says__of {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 22px;
+}
+
 .round-says__one {
   grid-area: 1 / 1;
   opacity: 0;
@@ -94,23 +148,12 @@
 .round-says__one.is-on {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-unfold);
-}
-
-.round-says__title {
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-.round-says__second {
-  display: block;
-  margin-top: 4px;
-  color: var(--clay-600);
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-fold);
 }
 
 .round-says__line {
-  max-width: 30em;
-  margin: var(--section-text-gap) auto 0;
+  max-width: 32em;
+  margin: 0 auto 22px;
   color: var(--ink-2);
   text-wrap: balance;
 }
@@ -121,83 +164,87 @@
   align-items: center;
   justify-content: center;
   gap: 14px 30px;
-  margin-top: 28px;
 }
 
 .round-says__note {
-  margin-top: 18px;
+  margin-top: 16px;
   color: var(--ink-3);
 }
 
+/* On a phone the second voice is a step smaller, so that it stays on one line inside the ring, and a line of a cause too */
 @media (width < 1024px) {
+  .round-says__second {
+    --type-title-s-size: var(--type-heading-l-size);
+  }
+
   .round-says__line {
-    --type-body-l-size: var(--type-body-size);
-    --type-body-l-lh: var(--type-body-lh);
+    --type-body-size: var(--type-body-s-size);
+  }
+
+  .round-causes__name {
+    --type-statement-s-size: var(--type-body-s-size);
+    --type-statement-s-lh: 1.3;
   }
 }
 
 /* ---------- On a laptop: on the page's ring ---------- */
 @media (width >= 1024px) {
-  .round-causes,
-  .round-within {
+  .round-causes {
     display: contents;
   }
 
   .round-causes__circle {
     grid-area: 1 / 1 / 4 / 2;
-    aspect-ratio: auto;
-    margin: var(--top) auto calc(var(--giver) / 2);
+    margin-bottom: calc(var(--giver) / 2);
     pointer-events: none;
   }
 
-  .round-causes [data-place='0'] { --far: 1; }
-  .round-causes [data-place='1'] { --angle: 46; }
-  .round-causes [data-place='2'] { --angle: 82; }
-  .round-causes [data-place='-1'] { --angle: -46; }
-  .round-causes [data-place='-2'] { --angle: -78; }
-
-  .round-causes__picture {
+  .round-causes__circle > [data-place] {
     pointer-events: auto;
   }
 
+  .round-causes [data-place='1'],
+  .round-causes [data-count='3'] > [data-place='1'] { --angle: 49; }
+  .round-causes [data-place='2'] { --angle: 83; }
+  .round-causes [data-place='-1'],
+  .round-causes [data-count='3'] > [data-place='-1'] { --angle: -49; }
+  .round-causes [data-place='-2'] { --angle: -80; }
+
   /* A name stands outside the ring, which there turns away from it; the lowest one inside, where there is more room */
-  .round-causes__name {
-    display: block;
+  .round-causes__name:not([data-place='0']) {
+    --aside: calc(var(--bead) * var(--shape) / 2 + 14px);
     width: max-content;
-    max-width: 8.4em;
-    margin: 0 calc(var(--bead) / 2 + 16px);
-    color: var(--ink-2);
-    text-wrap: balance;
-    translate: 0 -62%;
-    cursor: pointer;
-    pointer-events: auto;
-    transition: color var(--dur) var(--ease);
-    animation: comes-lit var(--dur-bloom) var(--ease-tone) calc(var(--by, 0s) + 200ms) backwards;
+    max-width: 8.2em;
+    margin: 0 0 0 var(--aside);
+    text-align: left;
+    translate: 0 -60%;
   }
 
   .round-causes__name[data-place='-1'],
-  .round-causes__name[data-place='2'] {
+  .round-causes__name[data-place='2'],
+  .round-causes__name[data-place='-2'] {
+    margin-left: calc(-1 * var(--aside));
     text-align: right;
-    translate: calc(-100% - var(--bead) - 32px) -62%;
+    translate: -100% -60%;
   }
 
-  .round-causes__name[data-place='2'] {
-    translate: calc(-100% - var(--bead) - 32px) -50%;
+  .round-causes__name[data-place='-2'] {
+    margin-left: var(--aside);
+    text-align: left;
+    translate: 0 -50%;
   }
 
   .round-says {
-    grid-area: 1 / 1;
     align-content: start;
-    justify-self: center;
-    z-index: 1;
-    width: min(100%, 660px);
-    padding: calc(var(--top) + var(--large) / 2 + 26px) 0 24px;
+    width: min(100%, 640px);
+    padding: calc(var(--top) + var(--large) / 2 + 52px) 0 24px;
   }
 }
 
-@media (hover: hover) {
-  .round-causes__name:hover {
-    color: var(--clay-600);
+/* Where there is room for it, the longest name takes two lines */
+@media (width >= 1280px) {
+  .round-causes__name:not([data-place='0']) {
+    max-width: 9em;
   }
 }
 

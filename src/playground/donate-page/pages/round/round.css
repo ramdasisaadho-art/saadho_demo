@@ -1,18 +1,20 @@
 /*
-  The top of the Donate page, `round` (Round.jsx): a ring of the brush. On a laptop it is as large as the page: the first screen is its upper half, the section after
-  it the lower one, and the ring lies from the middle of the chosen photograph to the middle of the giver's, whatever stands between them. On a phone, and
-  on a tablet held upright, each of the two has a ring of its own.
+  The top of the Donate page, `round` (Round.jsx). One stroke of the brush holds it together, a great ring. On a laptop it is as large as the page: the first screen is
+  its upper half, the section after it the lower one, and it lies from the middle of the photograph in front to the middle of the giver's, whatever stands between
+  them. On a phone, and on a tablet held upright, the first screen and the section have each its own.
 */
 .round {
   --section-ink: var(--ink);
   --section-ink-2: var(--ink-2);
   --section-accent: var(--clay-600);
-  /* The chosen photograph, the others on the ring, and the giver's */
-  --large: min(66vw, 38svh, 420px);
-  --bead: calc(var(--ring-w) * 0.205);
-  --giver: min(62vw, 340px);
-  /* A phone's ring: the photograph with some room round it */
-  --ring-w: calc(var(--large) * 1.2);
+  /* How high the photograph in front is, the others and the giver's; all are of one shape (BrushedPhoto.jsx) */
+  --large: min(62vw, 28.5svh, 380px);
+  --bead: clamp(66px, 17.5vw, 104px);
+  --giver: min(64vw, 380px);
+  --shape: 1.3;
+  /* The middle of the one in front, from the top of the page, which is the top of the ring */
+  --top: calc(var(--nav-h) + 8px + var(--large) / 2);
+  --ring-w: min(100vw - 20px, 600px);
   padding-bottom: var(--section-y);
   overflow-x: clip;
 }
@@ -21,15 +23,56 @@
   display: none;
 }
 
+.round-within__hold {
+  position: relative;
+  padding-top: calc(var(--section-y) * 1.1);
+}
+
+.round__ring-second {
+  inset: calc(var(--section-y) * 0.55) calc(50% - var(--ring-w) / 2) calc(var(--giver) / 2);
+}
+
+.round-within__words {
+  position: relative;
+  max-width: calc(var(--ring-w) * 0.82);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.round-within__sanskrit {
+  margin-bottom: 22px;
+  color: var(--clay-600);
+}
+
+.round-within__head {
+  margin-bottom: 0;
+}
+
+.round-within__intro {
+  max-width: 34em;
+  margin: 56px auto var(--section-head-gap);
+  text-align: center;
+}
+
+.round-within__intro > .section-head__intro {
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+.round-within__quote {
+  --quote-name: var(--clay-600);
+  margin-top: var(--section-y);
+}
+
 @media (width >= 1024px) {
   .round {
     /* What stands under the photograph has its room first */
-    --large: clamp(230px, 100svh - var(--nav-h) - 400px, 440px);
-    --bead: clamp(108px, 10.4vw, 156px);
-    --giver: clamp(230px, 21vw, 310px);
+    --large: clamp(220px, 100svh - var(--nav-h) - 364px, 440px);
+    --bead: clamp(88px, 9.2vw, 136px);
+    --giver: clamp(270px, 27vw, 390px);
     --top: calc(var(--nav-h) + 12px + var(--large) / 2);
     /* As wide as it is high, where the window is wide enough: down to the giver it is a screen, the words of the section and half a photograph */
-    --ring-w: min(100svh + 350px + var(--giver) / 2 - var(--top), 100vw - 2 * var(--gutter) - var(--bead));
+    --ring-w: min(100svh + 292px + var(--giver) / 2 - var(--top), 100vw - 2 * var(--gutter) - var(--bead) * var(--shape));
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(100svh, auto) auto auto auto;
@@ -39,7 +82,23 @@
     display: block;
   }
 
-  .round__ring-small {
+  .round__ring-first,
+  .round__ring-second {
     display: none;
+  }
+
+  .round-within,
+  .round-within__hold {
+    display: contents;
+  }
+
+  .round-within__words {
+    grid-area: 2 / 1;
+    max-width: none;
+    padding: 88px 0 72px;
+  }
+
+  .round-within__after {
+    grid-area: 4 / 1;
   }
 }

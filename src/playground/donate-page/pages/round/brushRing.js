@@ -32,7 +32,7 @@ export function ringOf({ rx, ry, from, turn, breadth, press, dry, seed }) {
     const u = i / steps;
     const angle = turned(from + turn * u);
     // The hand wavers slowly, and comes round a little further out than it began
-    const off = breadth * (0.5 * (noise(u * 7, 40) - 0.5) + 0.32 * (u - 0.5));
+    const off = breadth * (0.17 * Math.sin(u * 9.1 + seed) + 0.1 * Math.sin(u * 15.7 + 2 * seed) + 0.36 * (u - 0.5));
     const [sin, cos] = [Math.sin(angle), Math.cos(angle)];
     return { u, x: (rx + off) * sin, y: -(ry + off) * cos, sin, cos, half: (breadth / 2) * press(u) * (0.86 + 0.28 * noise(u * 11, 80)) };
   });
@@ -42,18 +42,18 @@ export function ringOf({ rx, ry, from, turn, breadth, press, dry, seed }) {
     const edge = ramp(Math.abs(v), 0.55, 1);
     const tuft = noise(h * 0.31 + 200, 9);
     // No two are set down together, nor lifted together
-    const sets = breadth * (0.55 * (1 - Math.sqrt(1 - v * v)) + 0.5 * hand(0, 1) * tuft);
+    const sets = breadth * (0.62 * (1 - Math.sqrt(1 - v * v)) + 0.07 * hand(0, 1) + 0.12 * tuft);
     const lifts = length - breadth * 2.6 * hand(0, 1) ** 1.5;
     const points = way.map(({ u, x, y, sin, cos, half }, i) => {
       const along = i * (length / steps);
       const holds = 0.55 * noise(h * 0.9 + 100, along / 210) + 0.45 * tuft + 0.34 * (noise(h * 1.7 + 300, along / 34) - 0.5);
-      const full = ramp(holds - dry(u) - 0.26 * edge, -0.04, 0.26) * ramp(along, sets, sets + 10) * (1 - ramp(along, lifts - breadth * 1.5, lifts));
+      const full = ramp(holds - dry(u) - 0.26 * edge, -0.04, 0.26) * ramp(along, sets - 1, sets + 4) * (1 - ramp(along, lifts - breadth * 1.5, lifts));
       const across = v * half + 1.5 * (noise(h + 500, along / 80) - 0.5);
       // Pressed together where the brush is narrower
       const thick = full < 0.05 ? 0 : Math.max(0.35, (half / count) * (0.3 + 1.15 * full));
       return { x: x + sin * across, y: y - cos * across, nx: sin * thick, ny: -cos * thick };
     });
-    return { points, late: breadth * (0.9 * edge * hand(0, 1) + 0.7 * hand(0, 1)), tone: hand(0, 1), v };
+    return { points, late: breadth * (0.9 * edge * hand(0, 1) + 0.7 * hand(0, 1)), tone: hand(0, 1), nth: h };
   });
   return { length, steps, hairs, latest: Math.max(...hairs.map(({ late }) => late)) };
 }
@@ -69,7 +69,7 @@ function placeAt(points, t) {
 
 /**
  * Lays the ring from one part of its way to another, 0 to 1. The hairs at the brush's tip come one a little after the other.
- * colour(u, hair)  what a hair paints with there
+ * colour(u, hair)  what a hair paints with there: hair is { tone, nth, … }, tone a number of its own, 0 to 1
  */
 export function lay(context, { length, steps, hairs, latest }, from, to, colour) {
   const whole = length + latest;

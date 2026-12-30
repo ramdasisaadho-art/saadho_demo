@@ -17,13 +17,13 @@ const between = (one, next, s) => one + (next - one) * s;
 /**
  * The pictures go round on their line to their new places, each growing or shrinking on the way. Where the places are is the sheet's to say; here is only the way.
  *
- *   const { circle, remember } = useGoesRound(chosen);
+ *   const { circle, remember } = useGoesRound(front);
  *   <div ref={circle}> <button data-goes-round …/> … </div>
- *   remember(); setChosen(next);       // just before they change
+ *   remember(); setFront(next);        // just before they change
  *
  * Reduced motion: each comes up by its light where it is now.
  */
-export function useGoesRound(chosen) {
+export function useGoesRound(front) {
   const circle = useRef(null);
   const were = useRef(null);
   const ways = useRef(new Map());
@@ -59,7 +59,7 @@ export function useGoesRound(chosen) {
       // Out of the middle, or into it, it goes straight
       if (!from.far) from.angle = to.angle;
       const ends = to.far ? to.angle : from.angle;
-      const goesAside = isLargeOnLine && from.angle * ends < 0;
+      const goesAside = isLargeOnLine && from.angle * ends < 0 && Math.abs(from.angle - ends) < 180;
       // The shorter way round
       const by = goesAside ? 0 : ((((ends - from.angle + 180) % 360) + 360) % 360) - 180;
       const [x, y] = point(to);
@@ -79,7 +79,7 @@ export function useGoesRound(chosen) {
       ways.current.set(el, { way, from, to: { ...to, angle: from.angle + by } });
     }
     were.current = null;
-  }, [chosen]);
+  }, [front]);
 
   return { circle, remember };
 }
