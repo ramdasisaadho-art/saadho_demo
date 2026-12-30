@@ -1,0 +1,45 @@
+import { parse } from 'yaml';
+import told from '/assets/images.yaml?raw';
+
+/*
+  WHICH PHOTOGRAPH STANDS WHERE: none twice, but where one goes on looking at the same one.
+
+    First screen, and the giving   seva-serving, seva-moment-8520, seva-cloth, pouring (WORLDS); at the thank-you sangha-greeting
+    What Dāna does                 sangha-tilak
+    Two streams                    satsang-hero, seva-tree
+    Winter Seva                    seva-winter-drive; the two cards seva-kit-caps, seva-moment-settlement
+    Nitya Dāna                     seva-moment-ghat-shawl
+    The five fires                 seva-circle; the glimpses flow-kirtan, …
+    The prayer                     sangha-elder-greeting
+*/
+const ABOUT = parse(told);
+const FILES = import.meta.glob(
+  ['/assets/photos/{pouring,satsang-hero}.jpg', '/assets/photos/sangha/{greeting,tilak,elder-greeting}.jpg', '/assets/photos/flow/{kirtan,celebration}.jpg', '/assets/photos/seva/{seva-serving,moment-8520,seva-cloth,seva-tree,hero-winter-drive-1,kit-caps,moment-settlement,moment-ghat-shawl,seva-circle,seva-field}.{jpg,webp}'],
+  { eager: true, import: 'default' },
+);
+
+/**
+ * A photograph by its name in assets/images.yaml, as <Photo> takes it. On the site a section's `read` hands it over (photoNamed, lib/images.js), in
+ * several widths; the playground draws in the browser, and has the one file.
+ */
+export function photo(name, position) {
+  const { file, alt } = ABOUT[name];
+  const { src, width, height } = FILES[`/assets/${file}`];
+  return { name, alt, src, width, height, position };
+}
+
+/**
+ * The worlds round the hands. Each has its photograph and the hands in it, from the wrist to the fingers, in shares of the photograph: [x, y, x, y].
+ *   comes   the hand that lies on the one before it, as this world comes
+ *   goes    the hand the next one's lies on, as this world goes (the same one, unless it is said)
+ *   low     it is shown only so far down
+ * Where each lies in the window is CSS (hands-worlds.css, by data-world).
+ */
+export const WORLDS = {
+  // The right of the two that serve
+  annadanam: { photo: photo('seva-serving'), comes: [0.632, 0.165, 0.56, 0.31] },
+  // It comes with the hand that gives, and goes with the one that has received
+  winter: { photo: photo('seva-moment-8520'), comes: [0.735, 0.535, 0.65, 0.56], goes: [0.462, 0.785, 0.575, 0.705] },
+  ashram: { photo: photo('seva-cloth'), comes: [0.632, 0.648, 0.715, 0.6] },
+  monthly: { photo: photo('pouring'), comes: [0.525, 0.595, 0.665, 0.625], low: 0.845 },
+};

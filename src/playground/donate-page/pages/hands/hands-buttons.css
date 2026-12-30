@@ -1,0 +1,13 @@
+/* The buttons of the words (HandsButtons.jsx) */
+.hands-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+}
+
+.hands-buttons > .more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}

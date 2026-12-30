@@ -1,0 +1,218 @@
+/* The first screen (HandsFirst.jsx) */
+.hands-first {
+  /* How far one scrolls from one to the next: all of them in less than one screen */
+  --step: 30svh;
+  /* The site's bottom bar, whether or not it is there */
+  --bar: max(62px, var(--tabbar-room, 0px));
+  position: relative;
+  height: calc(100svh + var(--steps) * var(--step));
+}
+
+.hands-first__stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 580px;
+  overflow: clip;
+  touch-action: pan-y;
+}
+
+/* ---------- The hands ---------- */
+.hands-first__picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  /* It goes on under the first words, as it goes into the paper */
+  margin-bottom: -52px;
+}
+
+.hands-first__picture > .hands-worlds {
+  container-type: size;
+  --hy: calc(var(--nav-h) + (100cqh - var(--nav-h) - 72px) * 0.5);
+  --foot-from: calc(100% - 112px);
+  --foot-to: calc(100% - 14px);
+}
+
+.hands-first__picture [data-place='annadanam'] {
+  --wide: 262cqw;
+  --ax: 0.475;
+  --ay: 0.29;
+}
+
+.hands-first__picture [data-place='winter'] {
+  --wide: 316cqw;
+  --ax: 0.645;
+  --ay: 0.63;
+}
+
+.hands-first__picture [data-place='ashram'] {
+  --wide: 420cqw;
+  --ax: 0.712;
+  --ay: 0.61;
+}
+
+.hands-first__picture [data-place='monthly'] {
+  --wide: 270cqw;
+  --ax: 0.625;
+  --ay: 0.62;
+}
+
+/* ---------- The words, on the paper ---------- */
+.hands-first__words {
+  position: relative;
+  padding: 0 var(--gutter) calc(var(--bar) + 8px);
+}
+
+.hands-first__name {
+  color: var(--ink);
+}
+
+/* ---------- The names ---------- */
+.hands-first__names {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.hands-first__to {
+  min-height: var(--tap);
+  padding: 4px 0 9px;
+  color: var(--ink-3);
+  text-align: left;
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.hands-first__to.is-on {
+  color: var(--ink);
+}
+
+/* One stroke of the brush, which goes from name to name */
+.hands-first__mark {
+  position: absolute;
+  left: 0;
+  top: -7px;
+  width: 100px;
+  height: 5px;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* ---------- The button: one place, and the words on it go as their world goes ---------- */
+.hands-first__gives {
+  display: grid;
+  justify-items: start;
+  margin-top: 10px;
+}
+
+.hands-first__give {
+  --away: max(var(--off), -1 * var(--off));
+  grid-area: 1 / 1;
+  opacity: calc((0.5 - var(--away)) / 0.16);
+}
+
+.hands-first__give[inert] {
+  visibility: hidden;
+}
+
+.hands-first__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--ink-3);
+}
+
+/* ---------- A laptop: the words at the left, and the photograph goes into the paper beside them ---------- */
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  .hands-first__stage {
+    justify-content: center;
+    min-height: 480px;
+  }
+
+  .hands-first__picture {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .hands-first__picture > .hands-worlds {
+    --left-from: 33%;
+    --left-to: 54%;
+    --foot-from: calc(100% + 1px);
+    --foot-to: calc(100% + 2px);
+  }
+
+  /* As high as the window, and every face whole under the header */
+  .hands-first__picture [data-place='annadanam'] {
+    --wide: 192cqh;
+    --ax: 0.6;
+    --ay: 0.25;
+    --hx: 86%;
+    --hy: 40.5%;
+  }
+
+  .hands-first__picture [data-place='winter'] {
+    --wide: 157cqh;
+    --ax: 0.69;
+    --ay: 0.55;
+    --hx: 88%;
+    --hy: 53.4%;
+  }
+
+  .hands-first__picture [data-place='ashram'] {
+    --wide: 168.6cqh;
+    --ax: 0.685;
+    --ay: 0.615;
+    --hx: 76.4%;
+    --hy: 58.8%;
+  }
+
+  .hands-first__picture [data-place='monthly'] {
+    --wide: 179cqh;
+    --ax: 0.6;
+    --ay: 0.61;
+    --hx: 80%;
+    --hy: 72.6%;
+  }
+
+  .hands-first__words {
+    box-sizing: border-box;
+    width: 44%;
+    padding: var(--nav-h) 0 0 max(var(--gutter), (100% - var(--container)) / 2);
+  }
+
+  .hands-first__name {
+    font: var(--type-display-weight) var(--type-display-size) / var(--type-display-lh) var(--font-serif);
+    letter-spacing: var(--type-display-track);
+  }
+
+  .hands-first__name > :last-child {
+    display: block;
+    color: var(--clay-600);
+  }
+
+  .hands-first__names {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 36px;
+  }
+
+  .hands-first__gives {
+    margin-top: 32px;
+  }
+
+  .hands-first__foot {
+    margin-top: 14px;
+  }
+
+  .hands-first__hint {
+    display: none;
+  }
+}
