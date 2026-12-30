@@ -1,0 +1,105 @@
+/* What giving does in the one who gives (EaseHandsGives.jsx) */
+
+/* ---------- The first page: the picture, and the title at its foot, on the empty paper beside it ---------- */
+.ease-hands-gives__plate {
+  display: grid;
+  grid-template-columns: var(--picture-w) minmax(0, 1fr);
+  align-items: end;
+  column-gap: clamp(36px, 4.2cqw, 60px);
+  padding: var(--section-y) var(--margin);
+}
+
+.ease-hands-gives__picture {
+  position: relative;
+  width: var(--picture-w);
+  height: var(--picture-h);
+  overflow: hidden;
+  clip-path: inset(0px 0px 0px 0px round var(--r-md));
+}
+
+/* From the tents behind them down to the cloth on their knees */
+.ease-hands-gives__photo {
+  position: absolute;
+  bottom: auto;
+  top: calc(-1 * var(--crop-y) / var(--crop) * var(--picture-w));
+  left: calc(-1 * var(--crop-x) / var(--crop) * var(--picture-w));
+  width: calc(930 / var(--crop) * var(--picture-w));
+  max-width: none;
+  height: auto;
+}
+
+.ease-hands-gives__head {
+  padding-bottom: 6px;
+}
+
+.ease-hands-gives__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+/* It waits in the window while the first screen is drawn off it */
+@supports (animation-timeline: scroll()) {
+  @media (width >= 1000px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) {
+    .ease-hands-gives__plate {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding-block: var(--picture-y) 0;
+      align-items: start;
+    }
+
+    .ease-hands-gives__head {
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      height: var(--picture-h);
+    }
+  }
+}
+
+/* ---------- The second: two sayings, the old one and his ---------- */
+.ease-hands-gives__sayings {
+  display: grid;
+  gap: var(--section-head-gap);
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: var(--section-y) var(--gutter);
+  text-align: center;
+  /* His words are as large as a section's title: they are the page */
+  --type-statement-l-size: var(--type-title-size);
+  --type-statement-l-lh: 1.25;
+  --type-statement-l-track: var(--type-title-track);
+  --quote-name: var(--clay-600);
+}
+
+.ease-hands-gives__sanskrit {
+  color: var(--clay-600);
+}
+
+/* ---------- The third: the sentence, and what it leads to ---------- */
+.ease-hands-gives__inside {
+  padding: calc(1.2 * var(--section-y)) var(--margin) calc(1.5 * var(--section-y));
+}
+
+.ease-hands-gives__intro {
+  max-width: 25em;
+  margin: 0 auto calc(1.25 * var(--section-head-gap));
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (width < 1000px) {
+  .ease-hands-gives__plate {
+    display: block;
+    padding-block: 0;
+  }
+
+  .ease-hands-gives__head {
+    padding-block: var(--section-item-gap) 0;
+    text-align: center;
+  }
+
+  .ease-hands-gives__sayings {
+    padding-block: calc(1.3 * var(--section-y)) var(--section-y);
+  }
+}
