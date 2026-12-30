@@ -1,0 +1,157 @@
+/* The names of what one can give to, each at the foot of its leaf (EaseSecondCauses.jsx) */
+.ease-second-causes {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--leaves-h);
+}
+
+.ease-second-cause {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * var(--leaf-w));
+  width: var(--leaf-w);
+  height: 100%;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) calc(0.9s + var(--i) * 0.12s) both;
+}
+
+/* As large as its leaf, the name at its foot. The first one's stands at the page's margin, under the title, as long as its leaf has the room */
+.ease-second-cause__press {
+  display: flex;
+  align-items: end;
+  width: 100%;
+  height: 100%;
+  padding: 0 16px var(--names-foot) var(--names-in);
+  color: var(--on-dark);
+  text-align: start;
+  outline-offset: -6px;
+}
+
+.ease-second-cause:first-child > .ease-second-cause__press {
+  padding-left: min(var(--margin), var(--leaf-w) - 12rem);
+}
+
+.ease-second-cause__name {
+  --type-statement-s-size: clamp(1.0625rem, 1.0625rem + 2 * var(--type-grow), 1.1875rem);
+  --type-statement-s-lh: 1.3;
+  position: relative;
+  display: block;
+  min-height: 2.6em;
+  padding-top: 16px;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* (the name on two lines) */
+.ease-second-cause__name:not(:has(.ease-second-cause__what)) {
+  max-width: 6em;
+}
+
+.ease-second-cause__what {
+  display: block;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--on-dark) 72%, transparent);
+}
+
+/* A hair of gold over each name; over the one chosen, or near, it is painted by the brush */
+.ease-second-cause__name::before,
+.ease-second-cause__name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: min(100%, 9rem);
+}
+
+.ease-second-cause__name::before {
+  top: 0;
+  height: 0.5px;
+  min-width: 5.5rem;
+  background: color-mix(in srgb, var(--pigment-gold) 46%, transparent);
+}
+
+.ease-second-cause__name::after {
+  top: -3px;
+  height: 6px;
+  min-width: 5.5rem;
+  background: var(--light-stroke) 0 0 / 100% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 40%, transparent 60%) calc(100% * (1 - var(--lit, 0)) * var(--motion)) 0 / 250% 100% no-repeat;
+  opacity: var(--lit, 0);
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    mask-position var(--dur-slow) var(--ease-calm);
+}
+
+.ease-second-cause__press[aria-pressed='true'] {
+  --lit: 1;
+  color: var(--pigment-gold);
+}
+
+@media (hover: hover) {
+  .ease-second-cause__press:hover {
+    --lit: 1;
+  }
+}
+
+/* A leaf whose name is near comes a little closer */
+@media (hover: hover) {
+  .ease-second-first:has(.ease-second-cause:nth-child(1) > :hover) .ease-second-leaf:nth-child(1) .ease-second-leaf__photo,
+  .ease-second-first:has(.ease-second-cause:nth-child(2) > :hover) .ease-second-leaf:nth-child(2) .ease-second-leaf__photo,
+  .ease-second-first:has(.ease-second-cause:nth-child(3) > :hover) .ease-second-leaf:nth-child(3) .ease-second-leaf__photo,
+  .ease-second-first:has(.ease-second-cause:nth-child(4) > :hover) .ease-second-leaf:nth-child(4) .ease-second-leaf__photo {
+    transform: scale(calc(1 + 0.03 * var(--motion)));
+  }
+}
+
+/* Narrow: small, each as wide as its leaf, in one row over the title: when the words of one chosen need more room, the names go up with them */
+@media (width < 1000px) {
+  .ease-second-causes {
+    position: relative;
+    order: -1;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    height: auto;
+    padding-top: 56px;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--dark) 72%, transparent) 46%, var(--dark));
+  }
+
+  .ease-second-cause {
+    position: relative;
+    left: 0;
+    width: auto;
+    height: auto;
+  }
+
+  .ease-second-cause__press,
+  .ease-second-cause:first-child > .ease-second-cause__press {
+    position: relative;
+    height: auto;
+    padding: 0 4px 22px 10px;
+  }
+
+  .ease-second-cause:first-child > .ease-second-cause__press {
+    padding-left: var(--gutter);
+  }
+
+  /* (the leaf over a name is pressed with it) */
+  .ease-second-cause__press::before {
+    content: '';
+    position: absolute;
+    inset: calc(56px - var(--leaves-h)) 0 100%;
+  }
+
+  .ease-second-cause__name {
+    --type-statement-s-size: 0.875rem;
+    --type-statement-s-lh: 1.22;
+    --type-meta-size: 0.75rem;
+    min-height: 3.9em;
+    padding-top: 10px;
+  }
+
+  .ease-second-cause__name::before,
+  .ease-second-cause__name::after {
+    min-width: 0;
+    width: 2.5rem;
+  }
+
+  .ease-second-cause__what {
+    white-space: normal;
+  }
+}

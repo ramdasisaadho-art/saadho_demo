@@ -46,6 +46,7 @@ export default {
     fold: 'The folded letter',
     sankalp: 'One sentence',
     walk: 'Walking along',
+    'ease-second': 'Four leaves of what you give to, and the screen opens',
     plain: 'Everything, bare',
   },
   notes: {
@@ -90,6 +91,7 @@ export default {
     fold: 'The form is a sheet of paper lying beside the photographs, folded in three like a letter: what it is for, how much, and your offering. When you have given, it folds itself and is sealed. Watch the letter open, and how it folds and is sealed at the end.',
     sankalp: 'Giving is one sentence you complete: “I offer ₹2,500 for Saadho Winter Seva.” What is underlined can be changed, and the page around it is as quiet as a letter. Watch how the sentence is written out at the thank-you.',
     walk: 'You go along with the volunteers, photograph by photograph, until a shawl is laid round an old woman’s shoulders; and giving opens out of the very photograph you are looking at. Watch the walk, and how the form grows out of the photograph.',
+    'ease-second': 'From “The gift opens, and one thought at a time”, with another first screen and another movement. Here the first screen is made of what one gives to: four upright photographs side by side like the leaves of a folding screen (a child in a new cap, dal being served, the roof of the ashram’s hall, the kalash that drips), each with its name at its foot, under “Donate to Saadho”. Press a leaf: it opens to its whole photograph, with its words and button; press it again and it closes. Then scroll slowly: the words go, the four leaves draw together into one screen on the paper, and it opens from the middle to both sides. Behind it is the shawl laid round two people: whatever one gives to, this is what it comes to. Stop half way: two leaves still stand at the sides, like the wings of an open shrine. What follows is as in “one thought at a time”. Only the first screen and the section after it are here.',
     plain: 'Only to see that the ground holds: every word of the page, in order, then a plain form that gives. Nothing is designed. Press any “Donate” or “Offer Dāna” button to open the form with its cause; in the form, try the monthly tab, an amount of your own, and a country of India for the receipt. Nothing is paid or sent.',
   },
   on: ['paper'],
