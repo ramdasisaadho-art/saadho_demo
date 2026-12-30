@@ -4,7 +4,7 @@ import { formNamed } from '#forms/formNamed.js';
 import { photoFramed } from '#lib/images.js';
 import { idsIn } from '#lib/leadsTo.js';
 import { toLines } from '#lib/readSection.js';
-import { inOrder } from './inOrder.js';
+import { rolesOf } from './rolesOf.js';
 
 /** The open roles, each a file in content/roles. Here are only their title and a line; their small words are in content/site/roles.yaml. */
 export const roles = {
@@ -22,7 +22,7 @@ export const roles = {
     // While the site runs, a file may be saved with a mistake in it (lib/talks/loaders.js, onPage)
     const wrong = files.find(({ data }) => data.mistake);
     if (wrong) throw new Error(`can't be shown until this is mended. ${wrong.data.mistake}`);
-    const all = inOrder(files.map(({ id, data }) => ({ key: id, ...data })));
+    const all = rolesOf(files.map(({ id, data }) => ({ key: id, ...data })));
     checkKeys(all, idsIn((await getEntry('pages', page.id)).body));
     const { where, instead, ...words } = (await getEntry('rolesPage', 'roles')).data;
     const application = await formNamed(form);

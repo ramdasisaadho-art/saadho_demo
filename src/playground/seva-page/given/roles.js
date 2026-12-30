@@ -1,15 +1,16 @@
 import { parse } from 'yaml';
-import { inOrder } from '#sections/Roles/inOrder.js';
+import { rolesOf } from '#sections/Roles/rolesOf.js';
 
 /*
-  The open roles, as the site has them: content/roles, a file each, whose README.md says what a role has. Its file's name is its `key` here.
+  The open roles, as the site has them: content/roles, a file each, whose README.md says what a role has. Its file's name is its `key` here,
+  and what `intro` says after its first paragraph is `about`, a list of paragraphs (src/sections/Roles/rolesOf.js).
 
   ROLES is all of them; ONE_ROLE one alone; manyRoles(n) makes n by repeating them with other times, and for those in a city or online other
   places, as a page must hold once there are many. Those with `sample: true` are made up.
 */
 const FILES = import.meta.glob('/content/roles/*.yaml', { query: '?raw', import: 'default', eager: true });
 
-export const ROLES = inOrder(Object.entries(FILES).map(([path, words]) => ({ key: path.match(/([^/]+)\.yaml$/)[1], ...parse(words) })));
+export const ROLES = rolesOf(Object.entries(FILES).map(([path, words]) => ({ key: path.match(/([^/]+)\.yaml$/)[1], ...parse(words) })));
 
 /** One alone: the first that is real, or else the first. */
 export const ONE_ROLE = [ROLES.find((role) => !role.sample) ?? ROLES[0]].filter(Boolean);

@@ -48,12 +48,12 @@ Beside these, from `given/` and the site:
   document's, `requirements` the owner's word, `apply` a **draft**.
 - An item's `title` is its first words (the document sets a colon or a full stop after them): a design may set it apart; it needs no mark of its own.
 - The roles are the site's own files, `content/roles`. Of them only the Digital Media Lead is the document's (its `intro` is a draft, and whether it has a stipend isn't said: no tag).
-  The other eight and the repeats of `many` are **samples** (`sample: true`), made to try the page with. A role of unknown stipend has
+  The other nine and the repeats of `many` are **samples** (`sample: true`), made to try the page with. A role of unknown stipend has
   no `stipend`: a design shows neither tag.
 - `roles.list` (`more`, `shown`, `department`, `none`) and `roles.detail.close` are the small words of the directions, all **drafts**:
   `<MoreFoot words={words.roles} … />` takes them as they are.
 - The form's questions (`content/forms/seva-apply.yaml`) are drafts. Its answers go nowhere: `send.js` pretends, as for every form here.
-- Mind the lengths: one title is very long, one very short; requirements run from 1 to 8; `many` is 40 roles in five departments.
+- Mind the lengths: one title is very long, one very short; requirements run from 1 to 16; a description is one sentence (`intro`), or that and several paragraphs more (`about`); `many` is 40 roles in five departments.
 
 ## The pictures
 
