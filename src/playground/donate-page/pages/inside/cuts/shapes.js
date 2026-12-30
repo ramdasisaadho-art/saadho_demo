@@ -35,3 +35,12 @@ export const ROOF = {
 
 /** The framed photograph over the books, and what of it is open. */
 export const SHELF = { photo: 'photos/books-by-lamplight.jpg', size: [2560, 1707], picture: [[1098, 283], [1447, 283], [1435, 543], [1088, 540]] };
+
+/** The flame at the night's fire, without the small tongue at its side. `middle`: what it opens round, in its heart. */
+export const FLAME = {
+  size: [768, 768],
+  middle: [322, 632],
+  shape: [[322, 452], [331, 462], [338, 480], [345, 500], [351, 516], [354, 532], [357, 546], [364, 556], [371, 572], [371, 590], [368, 615], [364, 645], [361, 675], [353, 694], [350, 715], [350, 768], [240, 768], [249, 745], [257, 722], [266, 704], [277, 684], [274, 660], [272, 635], [273, 615], [280, 600], [287, 578], [297, 560], [300, 540], [300, 515], [298, 495], [299, 478], [312, 468]],
+};
+/** Its glow goes this far round it, in the same pixels. */
+export const GLOW = 56;
