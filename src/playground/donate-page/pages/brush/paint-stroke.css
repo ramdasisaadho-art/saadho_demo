@@ -1,0 +1,23 @@
+/* A stroke of clay (PaintStroke.jsx). The parent gives it its place and size */
+.brush-paint {
+  position: absolute;
+  pointer-events: none;
+}
+
+.brush-paint > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Reduced motion: it comes by light, whole */
+@media (prefers-reduced-motion: reduce) {
+  .brush-paint {
+    opacity: 0;
+    transition: opacity var(--dur-bloom) var(--ease-tone);
+  }
+
+  .brush-paint.is-here {
+    opacity: 1;
+  }
+}

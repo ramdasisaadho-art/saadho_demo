@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    brush: 'One brushstroke gives its paint away',
     branch: 'A golden branch, then in young leaf',
     eyes: 'The page closes its eyes',
     thread: 'A red thread leaves the photograph',
@@ -39,6 +40,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    brush: 'The page’s name, “Donate to Saadho”, lies on one stroke of clay at the foot of a photograph, with the button and four sums right under it. Further down the same brush comes again: over the first gift of giving it is full, over the last it has hardly a breath of paint left. Watch both strokes being laid, choose one of the four things you can give to, and press a gift to read what it says. Only the first screen and the section after it are here.',
     branch: 'A painted branch grows over the first screen, from its trunk to its tips, and reaches into the photograph of a gift going from hand to hand. Press one of the four names at the foot: its photograph comes, and the branch lets a leaf fall to it. Then scroll: the same branch grows in from the other side, bare, and young leaves come, a few and then more. Press the four gifts under it, too. Only the first screen and the section after it are here.',
     eyes: 'The first screen says at once that here one gives: “Donate to Saadho”, once or monthly, one button, beside a gift that goes from hand to hand. The names at its foot each bring their own photograph and line. As you scroll, the page closes its eyes: the photograph melts into the warmth of the sun on closed eyelids, and it grows dark. In that dark a woman comes to light, her eyes closed, and beside her a few words at a time. Scroll slowly and watch the light go and come again; then press one of the four gifts to read what it says. Only the first screen and the section after it are here.',
     thread: 'A man ties the sacred red and yellow thread round a tree. The thread runs on out of his hand onto our paper and lies under the name of the page. Choose what you would give to, and it swings over to lie under that name. Scroll, and it runs ahead of you down to four small knots, one for each thing giving does to the giver: press one, and it lets go as its words come. Only the first screen and the section after it are here.',
