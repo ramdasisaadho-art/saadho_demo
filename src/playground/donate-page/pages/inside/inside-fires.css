@@ -1,40 +1,23 @@
 /* The five fires (InsideFires.jsx) */
-.inside-fires.program-section {
-  --inside-dark: color-mix(in oklab, var(--shade), var(--pigment-umber) 16%);
-  background: var(--inside-dark);
+.inside-fires {
+  --section-ink-2: var(--ink-2);
+  padding-bottom: var(--section-y-half);
 }
 
-.inside-fires__head {
-  max-width: 44rem;
+/* ---------- Where nothing goes in: the five side by side ---------- */
+.inside-fires__track {
+  display: none;
 }
 
-.inside-fires__field {
-  --gap: 8px;
-  position: relative;
-  overflow: clip;
-  max-width: calc(var(--container) + 2 * var(--gutter));
-  margin: 36px auto 0;
-  padding-inline: 8px;
-  view-timeline: --inside-fires block;
-}
-
-.inside-fires__five {
+.inside-fires__all {
   display: grid;
   grid-template:
-    'isht isht isht isht guru guru' 52vw
-    'sangha sangha sadhana sadhana sadhana sadhana' 60vw
-    'seva seva seva seva seva seva' 52vw / 1fr 1fr 1fr 1fr 1fr 1fr;
-  gap: var(--gap);
-}
-
-.inside-fires__five--names {
-  position: absolute;
-  inset: 0 8px;
-}
-
-.inside-fires__one {
-  overflow: hidden;
-  border-radius: var(--r-md);
+    'isht isht isht isht guru guru' auto
+    'sangha sangha sadhana sadhana sadhana sadhana' auto
+    'seva seva seva seva seva seva' auto / 1fr 1fr 1fr 1fr 1fr 1fr;
+  gap: 20px 8px;
+  margin-top: 32px;
+  padding-inline: 8px;
 }
 
 [data-fire='isht'] { grid-area: isht; }
@@ -43,119 +26,274 @@
 [data-fire='sangha'] { grid-area: sangha; }
 [data-fire='seva'] { grid-area: seva; }
 
+.inside-fires__still {
+  margin: 0;
+}
+
+.inside-fires__photo {
+  overflow: hidden;
+  height: 54vw;
+  border-radius: var(--r-md);
+}
+
 /* Its painted edge stays outside */
-[data-fire='isht'] > .photo {
+[data-fire='isht'] .photo {
   scale: 1.08;
 }
 
-.inside-fires__name {
-  display: flex;
-  align-items: flex-end;
-  padding: 14px 16px;
-  border-radius: var(--r-md);
-  background: linear-gradient(to top, color-mix(in srgb, var(--shade) 84%, transparent), color-mix(in srgb, var(--shade) 56%, transparent) 18%, transparent 46%);
-  color: var(--cream-light);
-}
-
-/* The dark over them, with the light in it: far larger than they are, so that it moves as a whole and its edge is never seen */
-.inside-fires__light {
-  display: none;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 340%;
-  aspect-ratio: 1;
-  margin: -170% 0 0 -170%;
-  background: radial-gradient(closest-side, transparent 9%, color-mix(in srgb, var(--inside-dark) 34%, transparent) 15%, color-mix(in srgb, var(--inside-dark) 80%, transparent) 24%, color-mix(in srgb, var(--inside-dark) 80%, transparent) 100%);
-  pointer-events: none;
+.inside-fires__still > figcaption {
+  margin-top: 8px;
 }
 
 @media (min-width: 861px) {
-  .inside-fires__field {
-    --gap: 14px;
-    margin-top: 56px;
+  .inside-fires__all {
+    grid-template: 'isht guru sadhana sangha seva' auto / 1.4fr 1.2fr 1.4fr 0.9fr 1.4fr;
+    gap: 14px;
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    margin-inline: auto;
     padding-inline: var(--gutter);
   }
 
-  .inside-fires__five {
-    grid-template:
-      'isht isht isht isht isht guru guru guru guru sangha sangha sangha' 340px
-      'sadhana sadhana sadhana sadhana seva seva seva seva seva sangha sangha sangha' 340px / 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-  }
-
-  .inside-fires__five--names {
-    inset-inline: var(--gutter);
-  }
-
-  .inside-fires__name {
-    padding: 18px 22px;
+  .inside-fires__photo {
+    height: 380px;
   }
 }
 
+/* ---------- One goes in ---------- */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .inside-fires .inside-fires__light {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+    .inside-fires {
+      --way: 96svh;
+      --names: 92px;
+      --picture: min(100svh - var(--nav-h) - var(--inside-bar) - var(--names), 132vw);
+      --stands: calc((100svh + var(--nav-h) - var(--inside-bar) - var(--names) - var(--picture)) / 2);
+    }
+
+    .inside-fires__all {
+      display: none;
+    }
+
+    /* It stays for `way`: that is what the timeline's `contain` is, from the line where it stands to the one where it is let go */
+    .inside-fires__track {
       display: block;
-      animation-name: inside-fires-light;
-      animation-timing-function: linear;
+      height: calc(var(--picture) + var(--names) + var(--way));
+      margin-top: 36px;
+      view-timeline: --inside-fires block;
+      view-timeline-inset: var(--stands) calc(100svh - var(--stands) - var(--picture) - var(--names));
+    }
+
+    .inside-fires__stage {
+      position: sticky;
+      top: var(--stands);
+    }
+
+    .inside-fires__picture {
+      position: relative;
+      overflow: clip;
+      height: var(--picture);
+      background: var(--shade);
+    }
+
+    .inside-fires :is(.inside-fires__one, .inside-fires__flame, .inside-fires__light) {
+      position: absolute;
+      inset: 0;
+    }
+
+    .inside-fires__one > img,
+    .inside-fires__glow {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--wide);
+      height: var(--high);
+      max-width: none;
+    }
+
+    .inside-fires__glow {
+      pointer-events: none;
+    }
+
+    .inside-fires :is(.inside-fires__one--night, .inside-fires__flame, .inside-fires__glow, .inside-fires__light) {
+      animation-timing-function: var(--grows), linear;
       animation-fill-mode: both;
+      animation-timeline: --inside-fires, --inside-fires;
+      animation-range: contain -7svh contain 16svh;
+    }
+
+    .inside-fires :is(.inside-fires__one--night, .inside-fires__glow) {
+      transform-origin: var(--round);
+      animation-name: inside-fires-nearer, inside-fires-past;
+    }
+
+    .inside-fires .inside-fires__glow {
+      animation-name: inside-fires-nearer, inside-fires-glows;
+      animation-range: contain -7svh contain 16svh, contain -11svh contain 16svh;
+    }
+
+    .inside-fires .inside-fires__flame {
+      animation-name: inside-fires-opens, inside-comes;
+      animation-range: contain -7svh contain 16svh, contain -7svh contain -2svh;
+    }
+
+    /* The flame stays a flame as it begins to open: who is in it comes out of its light */
+    .inside-fires .inside-fires__flame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      animation: inside-fires-clears linear both;
       animation-timeline: --inside-fires;
-      animation-range: cover 22% cover 60%;
+      animation-range: contain -6svh contain 7svh;
+    }
+
+    /* Each of the others has 17 of the way's 96 to come in, and 3 to be there alone; the last has come as the picture is let go.
+       (Half of the reach is whole light: WHOLE in InsideFires.jsx) */
+    .inside-fires .inside-fires__light {
+      --begins: calc(var(--nth) * 20svh - 1svh);
+      mask-image: radial-gradient(circle at var(--round), #000 calc(var(--inside-fires-reach) * 0.5), transparent var(--inside-fires-reach));
+      animation-name: inside-fires-reaches;
+      animation-timing-function: linear;
+      animation-timeline: --inside-fires;
+      animation-range: contain var(--begins) contain calc(var(--begins) + 17svh);
+    }
+
+    /* What comes is warm at first, from the light it comes in */
+    .inside-fires__light::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--round), transparent calc(var(--inside-fires-reach) * 0.5), color-mix(in srgb, var(--pigment-gold) 70%, transparent) calc(var(--inside-fires-reach) * 0.8));
+    }
+
+    .inside-fires__names {
+      display: grid;
+      grid-template-columns: repeat(5, auto);
+      justify-content: space-between;
+      align-content: center;
+      height: var(--names);
+      padding-inline: var(--gutter);
+    }
+
+    .inside-fires__name {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      color: var(--ink-2);
+      transition: color var(--dur-bloom) var(--ease-calm);
+    }
+
+    .inside-fires__name.is-lit {
+      color: var(--ink);
+    }
+
+    .inside-fires__emblem {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 500px) and (min-width: 1000px) {
+    .inside-fires {
+      --side: max(var(--gutter), (100vw - var(--container)) / 2);
+      --names: 104px;
+      --picture: min(100svh - var(--nav-h) - var(--names) - 24px, 50vw);
+      --stands: calc((100svh + var(--nav-h) - var(--names) - var(--picture)) / 2);
+      display: grid;
+      grid-template-columns: 56% 1fr;
+      padding-right: var(--side);
+    }
+
+    .inside-fires__track {
+      order: -1;
+      margin: 0;
+    }
+
+    .inside-fires__picture {
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+    }
+
+    .inside-fires .inside-fires__head {
+      position: sticky;
+      top: calc(var(--stands) + var(--picture) * 0.28);
+      align-self: start;
+      padding: 0 0 0 64px;
+    }
+
+    .inside-fires__names {
+      padding-inline: var(--side) 48px;
     }
   }
 }
 
-/* From the first to the last at the height one looks at, and at last over all of them */
-@keyframes inside-fires-light {
+@keyframes inside-fires-opens {
   from {
-    transform: translate(-5%, -16%) scale(0.5);
-  }
-
-  26% {
-    transform: translate(8%, -15%) scale(0.5);
-  }
-
-  48% {
-    transform: translate(5%, 0) scale(0.65);
-  }
-
-  64% {
-    transform: translate(-6%, 2%) scale(0.75);
-  }
-
-  80% {
-    transform: translate(0, 12%) scale(1.1);
+    clip-path: var(--shut);
   }
 
   to {
-    transform: translate(0, 0) scale(3.6);
+    clip-path: var(--open);
   }
 }
 
-@media (min-width: 861px) {
-  @keyframes inside-fires-light {
-    from {
-      transform: translate(-9%, -4%) scale(0.45);
-    }
+@keyframes inside-fires-nearer {
+  to {
+    transform: scale(var(--near));
+  }
+}
 
-    24% {
-      transform: translate(2%, -4%) scale(0.45);
-    }
+@keyframes inside-fires-past {
+  99% {
+    visibility: visible;
+  }
 
-    44% {
-      transform: translate(10.5%, 0) scale(0.55);
-    }
+  to {
+    visibility: hidden;
+  }
+}
 
-    62% {
-      transform: translate(1%, 4%) scale(0.6);
-    }
+@keyframes inside-fires-glows {
+  from {
+    opacity: 0;
+  }
 
-    78% {
-      transform: translate(-8%, 4%) scale(0.8);
-    }
+  16%,
+  50% {
+    opacity: 1;
+  }
 
-    to {
-      transform: translate(0, 0) scale(3.6);
-    }
+  to {
+    opacity: 0;
+  }
+}
+
+/* White, then gold, then gone */
+@keyframes inside-fires-clears {
+  from,
+  12% {
+    background: var(--cream-light);
+  }
+
+  50% {
+    background: color-mix(in srgb, var(--pigment-gold) 78%, transparent);
+  }
+
+  to {
+    background: transparent;
+  }
+}
+
+/* How far the light has come */
+@property --inside-fires-reach {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@keyframes inside-fires-reaches {
+  from {
+    --inside-fires-reach: 0px;
+  }
+
+  to {
+    --inside-fires-reach: var(--reach);
   }
 }

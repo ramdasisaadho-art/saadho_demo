@@ -71,6 +71,23 @@ export function through(rects, [W, H], more = 1.04) {
     .sort((a, b) => a.k - b.k)[0];
 }
 
+const isIn = (points, x, y) => points.reduce((is, [ax, ay], i) => {
+  const [bx, by] = points.at(i - 1);
+  return (ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !is : is;
+}, false);
+const EDGE = Array.from({ length: 21 }, (_, i) => i / 20).flatMap((t) => [[t, 0], [t, 1], [0, t], [1, t]]);
+
+/**
+ * An outline that opens round a point of its own, `middle`: how often larger (`k`) it has to be until it is all round [W, H], and what it is then (`open`). What
+ * is drawn round the outline grows by the same k round the same point, and so stays on it.
+ */
+export function opens(outline, middle, [W, H]) {
+  const larger = (k) => outline.map((p) => p.map((v, side) => middle[side] + (v - middle[side]) * k));
+  let k = 1;
+  while (k < 24 && !EDGE.every(([x, y]) => isIn(larger(k), x * W, y * H))) k *= 1.05;
+  return { k, open: larger(k) };
+}
+
 /** A picture that goes on round the photograph (cuts/make.mjs, wider), as it stands in that one's layer. */
 export const goesRound = ([w, h], [left, top, right, bottom]) => ({
   left: `${(-left / w) * 100}%`, top: `${(-top / h) * 100}%`, width: `${((w + left + right) / w) * 100}%`, height: `${((h + top + bottom) / h) * 100}%`,

@@ -6,7 +6,7 @@
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { BLANKET, ROOF, SHELF } from './shapes.js';
+import { BLANKET, FLAME, GLOW, ROOF, SHELF } from './shapes.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ASSETS = resolve(HERE, '../../../../../../assets');
@@ -49,6 +49,14 @@ const file = (thing) => ({ ...thing, photo: resolve(ASSETS, thing.photo) });
 const blanket = file(BLANKET);
 await open('blanket', blanket, blanket.holes, 1600);
 await part('blanket-cloth', blanket, blanket.holes, 1.5, 0.75);
+// What he stands on goes on below the photograph, out of focus and into the dark: its last strip, drawn out downwards
+{
+  const [w, h] = [400, 480];
+  const strip = await sharp(blanket.photo).extract({ left: 0, top: 925, width: 1600, height: 142 }).flip().resize(w, h, { fit: 'fill' }).blur(52).modulate({ saturation: 0.8 }).toBuffer();
+  const fall = (id, stops) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><linearGradient id="${id}" x2="0" y2="1">${stops.map(([at, colour, alpha]) => `<stop offset="${at}" stop-color="${colour}" stop-opacity="${alpha}"/>`).join('')}</linearGradient><rect width="${w}" height="${h}" fill="url(#${id})"/></svg>`;
+  const dark = await sharp(strip).composite([{ input: Buffer.from(fall('d', [[0, '#15110c', 0.2], [0.16, '#15110c', 0.62], [0.42, '#15110c', 0.88], [1, '#15110c', 1]])) }]).png().toBuffer();
+  await write(sharp(dark).ensureAlpha().composite([{ input: Buffer.from(fall('a', [[0, '#fff', 0], [0.06, '#fff', 1]])), blend: 'dest-in' }]), 'blanket-ground');
+}
 
 const roof = file(ROOF);
 await open('roof', roof, [...roof.sides.map(({ shape }) => shape), roof.top], 2200);
@@ -91,4 +99,19 @@ await wider(sharp(resolve(ASSETS, 'photos/sangha/embrace.jpg')), 'embrace-wide',
 {
   const from = 212;
   await wider(sharp(resolve(ASSETS, 'photos/seva/seva-circle.jpg')).extract({ left: from, top: 0, width: 1248 - from, height: 1280 }), 'fire-wide', { left: 420, top: 460, right: 420, bottom: 60 }, 'copy', '#2b1a10');
+}
+
+// The glow round the flame's outline, and nothing within it: it grows with the outline, and one goes through it
+{
+  const xs = FLAME.shape.map(([x]) => x);
+  const ys = FLAME.shape.map(([, y]) => y);
+  const [left, top] = [Math.min(...xs) - GLOW, Math.min(...ys) - GLOW];
+  const [w, h] = [Math.max(...xs) - left + GLOW, Math.max(...ys) - top + GLOW];
+  const line = FLAME.shape.map(([x, y]) => `${x - left},${y - top}`).join(' ');
+  const drawn = (inside) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w * 2}" height="${h * 2}" viewBox="0 0 ${w} ${h}">
+    ${[1.6, 5, 15].map((blur, i) => `<filter id="b${i}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${blur}"/></filter>`).join('')}${inside}</svg>`);
+  const glow = drawn(`<g fill="none" stroke-linejoin="round"><polygon points="${line}" stroke="#e2611c" stroke-width="26" opacity="0.6" filter="url(#b2)"/>
+    <polygon points="${line}" stroke="#ffb24a" stroke-width="9" filter="url(#b1)"/><polygon points="${line}" stroke="#fff1c9" stroke-width="3" filter="url(#b0)"/></g>`);
+  const within = drawn(`<polygon points="${line}" fill="#000" stroke="#000" stroke-width="-1" filter="url(#b1)" opacity="0.86"/>`);
+  await write(sharp(glow).composite([{ input: within, blend: 'dest-out' }]), 'flame-glow');
 }

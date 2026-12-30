@@ -1,6 +1,6 @@
 import { WarmButtons } from '../warm/WarmButtons.jsx';
 import { Facts } from '../../given/Facts.jsx';
-import { grows } from './camera.js';
+import { grows, opens } from './camera.js';
 import { SCENES } from './scene/scenes.js';
 import './inside-gifts.css';
 
@@ -16,20 +16,11 @@ const seen = ({ width, height }, [cx, cy, most]) => {
   return { width: 1 / part, height: high, left: Math.min(0, Math.max(1 - 1 / part, 0.5 - cx / part)), top: Math.min(0, Math.max(1 - high, 0.5 - cy * high)) };
 };
 
-const isIn = (points, x, y) => points.reduce((is, [ax, ay], i) => {
-  const [bx, by] = points.at(i - 1);
-  return (ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !is : is;
-}, false);
-const EDGE = Array.from({ length: 21 }, (_, i) => i / 20).flatMap((t) => [[t, 0], [t, 1], [0, t], [1, t]]);
-
 /** The outline of the thing in its card, its middle, and how often larger it has to be until it is all round the card. */
 function opening(thing, at) {
   const shut = thing.shape.map(([x, y]) => [at.left + (x / thing.width) * at.width, at.top + (y / thing.height) * at.height]);
   const middle = [0, 1].map((side) => (Math.min(...shut.map((p) => p[side])) + Math.max(...shut.map((p) => p[side]))) / 2);
-  const larger = (k) => shut.map((p) => p.map((v, side) => middle[side] + (v - middle[side]) * k));
-  let k = 1;
-  while (k < 24 && !EDGE.every(([x, y]) => isIn(larger(k), x, y))) k *= 1.05;
-  return { shut, middle, k, open: larger(k) };
+  return { shut, middle, ...opens(shut, middle, [1, 1]) };
 }
 
 const boxed = (at) => Object.fromEntries(Object.entries(at).map(([name, value]) => [name, share(value)]));
