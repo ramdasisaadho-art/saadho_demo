@@ -66,6 +66,13 @@
   }
 }
 
-.wall-causes__note {
-  margin-top: 22px;
+.wall-cause__small {
+  display: grid;
+  gap: 4px;
+}
+
+.wall-cause__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
 }
