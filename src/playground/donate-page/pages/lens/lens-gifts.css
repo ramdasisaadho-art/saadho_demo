@@ -1,0 +1,98 @@
+/* What giving does (LensGifts.jsx). Its name lies on the photograph as the first screen's words do (lens-hero.css, which places both) */
+
+
+.lens-gifts__name-of {
+  --section-ink: currentcolor;
+  --section-accent: var(--clay-600);
+  margin-bottom: 0;
+
+  [data-tone='cream'] & {
+    --section-accent: var(--pigment-gold);
+  }
+}
+
+.lens-gifts {
+  align-self: end;
+}
+
+.lens-gifts__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: center;
+  min-height: var(--lens-foot);
+}
+
+.lens-gifts__gift {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  text-align: center;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.lens-gifts__hindi {
+  font: var(--type-hindi-weight) var(--type-title-s-size) / var(--type-hindi-line-lh) var(--font-devanagari);
+  color: var(--clay-600);
+}
+
+.lens-gifts__title {
+  position: relative;
+  padding-bottom: 5px;
+  text-wrap: balance;
+}
+
+.lens-gifts__gift[aria-expanded='true'] {
+  --near: 1;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .lens-gifts__gift:hover {
+    --near: 1;
+    color: var(--ink);
+  }
+}
+
+.lens-gifts__text {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 34px;
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) var(--dur-go) backwards;
+}
+
+@media (scripting: none) {
+  .lens-gifts__text[hidden] {
+    display: block;
+  }
+}
+
+@media (width < 900px) {
+  /* (what the first screen's words needed more is shared out) */
+  .lens-gifts {
+    display: grid;
+    align-self: stretch;
+    align-content: space-evenly;
+  }
+
+  .lens-gifts__name-of[class] {
+    --section-accent: var(--clay-600);
+  }
+
+  .lens-gifts__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+    min-height: 0;
+    padding-block: 22px 26px;
+  }
+
+  .lens-gifts__text {
+    padding-bottom: 26px;
+  }
+}

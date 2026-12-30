@@ -1,0 +1,204 @@
+/* The leaf (ClearLeaf.jsx): one photograph on its front, another on its back, sharp to their edge. It turns about the fold, as a page does; its other
+   side is there all the time, only turned away */
+.clear-leaf {
+  display: contents;
+}
+
+.clear-face {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+.clear-face--front {
+  grid-area: 1 / 2;
+}
+
+.clear-face--back {
+  grid-area: 2 / 1;
+}
+
+.clear-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--tall);
+}
+
+/* ---------- What one chose to give to, over the page's own ----------
+   The window it is seen through is drawn in from the right while the photograph itself stands still. Reduced motion: it comes by light where it is */
+.clear-over,
+.clear-over__in {
+  position: absolute;
+  inset: 0;
+}
+
+.clear-over {
+  overflow: hidden;
+  transform: translateX(calc(100.5% * var(--motion)));
+  opacity: var(--motion);
+  transition:
+    transform var(--dur-bloom) var(--ease-unfold),
+    opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.clear-over__in {
+  transform: translateX(calc(-100.5% * var(--motion)));
+  transition: transform var(--dur-bloom) var(--ease-unfold);
+}
+
+.clear-over[data-on] {
+  z-index: 1;
+  opacity: 1;
+}
+
+.clear-over[data-on],
+.clear-over[data-on] .clear-over__in {
+  transform: none;
+}
+
+/* Another was chosen: the one before stays until that has covered it */
+.clear-face[data-chosen] .clear-over:not([data-on]),
+.clear-face[data-chosen] .clear-over:not([data-on]) .clear-over__in {
+  transition-duration: 0s;
+  transition-delay: var(--dur-bloom);
+}
+
+/* A leaf that turns away from the light is a little darker, all of it alike */
+.clear-face__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--ink);
+  opacity: 0;
+}
+
+@media (width < 1000px) {
+  .clear-face--front {
+    grid-area: 1 / 1;
+  }
+
+  .clear-face--back {
+    grid-area: 2 / 1;
+  }
+
+  .clear-picture {
+    object-position: var(--wide);
+  }
+}
+
+/* ---------- By the scroll (clear.css has the whole of it) ---------- */
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (min-height: 560px) {
+    .clear-leaf {
+      --turned: rotateY(-180deg);
+      --other-side: rotateY(180deg);
+      /* As it is first seen it is just coming to lie on the page */
+      --comes: y -9deg;
+      position: relative;
+      display: block;
+      transform-origin: calc(-1 * var(--clear-fold)) 50%;
+      transform-style: preserve-3d;
+      animation:
+        clear-lies-down 1.6s var(--ease) both,
+        clear-turns cubic-bezier(0.4, 0.12, 0.6, 0.94) both;
+      animation-timeline: auto, --clear-way;
+      animation-range: normal, contain 3svh contain 92svh;
+    }
+
+    .clear-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      pointer-events: auto;
+    }
+
+    .clear-face--back {
+      transform: var(--other-side);
+    }
+
+    .clear-face__shade {
+      animation: clear-shade linear both;
+      animation-timeline: --clear-way;
+      animation-range: contain 3svh contain 92svh;
+    }
+  }
+
+  @media (scripting: enabled) and (min-height: 560px) and (width < 1000px) {
+    .clear-leaf {
+      --turned: rotateX(180deg);
+      --other-side: rotateX(180deg);
+      --comes: x 9deg;
+      transform-origin: 50% calc(-1 * var(--clear-fold));
+    }
+  }
+
+  /* Reduced motion: it doesn't turn. The first page goes by light, both its words and its photograph, and then the second comes */
+  @media (scripting: enabled) and (min-height: 560px) and (prefers-reduced-motion: reduce) {
+    .clear-leaf {
+      animation: none;
+    }
+
+    .clear-face--back {
+      inset: 0 calc(100% + 2 * var(--clear-fold)) 0 auto;
+      width: 100%;
+      transform: none;
+      animation: clear-comes linear both;
+      animation-timeline: --clear-way;
+      animation-range: contain 46svh contain 80svh;
+    }
+
+    .clear-face--front {
+      animation: clear-goes linear both;
+      animation-timeline: --clear-way;
+      animation-range: contain 10svh contain 44svh;
+    }
+
+    .clear-face__shade {
+      animation: none;
+    }
+  }
+
+  @media (scripting: enabled) and (min-height: 560px) and (prefers-reduced-motion: reduce) and (width < 1000px) {
+    .clear-face--back {
+      inset: auto 0 calc(100% + 2 * var(--clear-fold));
+      height: 100%;
+    }
+  }
+}
+
+@keyframes clear-lies-down {
+  from {
+    rotate: var(--comes);
+  }
+}
+
+@keyframes clear-turns {
+  to {
+    transform: var(--turned);
+  }
+}
+
+@keyframes clear-shade {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes clear-goes {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes clear-comes {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

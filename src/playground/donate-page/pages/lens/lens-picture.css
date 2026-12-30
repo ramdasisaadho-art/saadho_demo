@@ -1,0 +1,105 @@
+/* A photograph and its lens (LensPicture.jsx; its places: photos.js). What is seen of it is the stage without its foot (lens-opening.css) */
+.lens-picture {
+  --sees-x: var(--wide-sees-x);
+  --sees-y: var(--wide-sees-y);
+  --at-x: var(--wide-x);
+  --at-y: var(--wide-y);
+  --at-across: var(--wide-across);
+  --at-down: var(--wide-down);
+  /* How large one px of the picture is drawn, and where its corner lies: never so that its edge shows */
+  --one: max(100cqw / var(--sees-x), var(--lens-h) / var(--sees-y));
+  --x: clamp(100cqw - var(--size-x) * var(--one), 100cqw * var(--at-across) - var(--at-x) * var(--one), 0px);
+  --y: clamp(var(--lens-h) - var(--size-y) * var(--one), var(--lens-h) * var(--at-down) - var(--at-y) * var(--one), 0px);
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--lens-h);
+  overflow: clip;
+  /* One comes over the other while neither has anything sharp */
+  transition: opacity 800ms var(--ease-tone);
+}
+
+@starting-style {
+  .lens-picture:not(:first-child) {
+    opacity: 0;
+  }
+}
+
+@media (width < 900px) {
+  .lens-picture {
+    --sees-x: var(--narrow-sees-x);
+    --sees-y: var(--narrow-sees-y);
+    --at-x: var(--narrow-x);
+    --at-y: var(--narrow-y);
+    --at-across: var(--narrow-across);
+    --at-down: var(--narrow-down);
+  }
+}
+
+.lens-picture__steps {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--size-x) * var(--one));
+  height: calc(var(--size-y) * var(--one));
+  transform: translate(var(--x), var(--y));
+}
+
+.lens-picture__steps > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+/* ---------- Out of focus, and into it: first a little, then altogether; and back the same way ---------- */
+.lens-picture__mid,
+.lens-picture__all {
+  opacity: 0;
+}
+
+.lens-picture__mid {
+  transition: opacity 900ms var(--ease-tone) 520ms;
+}
+
+.lens-picture__all {
+  transition: opacity 900ms var(--ease-tone);
+}
+
+[data-soft] > * > .lens-picture__mid {
+  opacity: 1;
+  transition: opacity 460ms var(--ease-tone);
+}
+
+[data-soft] > * > .lens-picture__all {
+  opacity: 1;
+  transition: opacity 560ms var(--ease-tone) 260ms;
+}
+
+@media (scripting: none) {
+  .lens-picture__steps > :is(.lens-picture__mid, .lens-picture__all) {
+    opacity: 0;
+  }
+}
+
+/* ---------- The sharpness goes from the one who receives to the one who gives, by the scroll (the scene: lens-opening.css) ----------
+   Reduced motion: the same. Nothing travels, light and sharpness change */
+.lens-picture__step {
+  opacity: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-height: 480px) {
+    .lens-picture__step {
+      animation: lens-comes linear both;
+      animation-timeline: --lens-scene;
+      animation-range: contain calc(6% + 9% * var(--i)) contain calc(15% + 9% * var(--i));
+    }
+  }
+}
+
+@keyframes lens-comes {
+  to {
+    opacity: 1;
+  }
+}

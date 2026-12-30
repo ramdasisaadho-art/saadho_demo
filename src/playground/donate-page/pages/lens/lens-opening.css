@@ -1,0 +1,113 @@
+/* The scene (LensOpening.jsx): the photograph, and the page's own paper at its foot. Where a browser can move things by the scroll, it stays in the window while one
+   goes on; elsewhere the first screen has its photograph, and the words after it stand under it on the paper. */
+.lens-opening {
+  /* The paper's height at rest, and what is seen of the photograph over it */
+  --lens-foot: 116px;
+  --lens-h: calc(max(100svh, 480px) - var(--lens-foot));
+  position: relative;
+}
+
+.lens-opening__stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: clip;
+  background: var(--paper);
+}
+
+.lens-opening__photos {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--lens-h);
+}
+
+/* What stands on it stands in one place, before and after; it has no position of its own, so that words can lie on the photograph */
+.lens-opening__paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: var(--lens-foot);
+  margin-top: var(--lens-h);
+
+  & > * {
+    grid-area: 1 / 1;
+  }
+}
+
+/* (it goes on under the window's edge, for when it glides) */
+.lens-opening__ground {
+  margin-bottom: -60svh;
+  background: var(--paper);
+}
+
+/* Where the first screen is left */
+.lens-opening__turn {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 40svh;
+  visibility: hidden;
+}
+
+@media (width < 900px) {
+  .lens-opening {
+    --lens-foot: 370px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-height: 480px) {
+    .lens-opening {
+      height: 190svh;
+      view-timeline: --lens-scene block;
+      /* (else the page's scroll-padding, for the header, begins it too early) */
+      view-timeline-inset: 0px;
+    }
+
+    .lens-opening__stage {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      height: 100svh;
+    }
+
+    .lens-opening__paper {
+      flex: none;
+      margin-top: 0;
+    }
+
+    .lens-hero,
+    .lens-gifts {
+      animation: lens-words-go linear both;
+      animation-timeline: --lens-scene;
+      animation-range: contain 3% contain 24%;
+    }
+
+    .lens-gifts {
+      animation-name: lens-words-come;
+      animation-range: contain 46% contain 66%;
+    }
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .lens-opening__paper > .lens-gifts {
+    grid-row: 2;
+  }
+}
+
+@keyframes lens-words-go {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes lens-words-come {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
