@@ -1,0 +1,182 @@
+/* What giving does in the one who gives (EaseGifts.jsx) */
+.ease-gifts__beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--picture-w);
+  padding: var(--section-y) var(--margin) 0;
+}
+
+/* ---------- The picture: it waits in the window while the words go by beside it ---------- */
+.ease-gifts__way {
+  grid-area: 1 / 2;
+}
+
+.ease-gifts__picture {
+  position: sticky;
+  top: var(--picture-y);
+  width: var(--picture-w);
+  height: var(--picture-h);
+  overflow: hidden;
+  clip-path: inset(0px 0px 0px 0px round var(--r-md));
+}
+
+/* From the tents behind them down to the cloth on their knees */
+.ease-gifts__photo {
+  position: absolute;
+  bottom: auto;
+  top: calc(-130 / var(--crop) * var(--picture-w));
+  left: calc(-1 * var(--crop-x) / var(--crop) * var(--picture-w));
+  width: calc(930 / var(--crop) * var(--picture-w));
+  max-width: none;
+  height: auto;
+}
+
+/* ---------- The words ---------- */
+.ease-gifts__says {
+  grid-area: 1 / 1;
+  padding-right: 48px;
+}
+
+.ease-gifts__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.ease-gifts__list {
+  margin-top: var(--section-item-gap);
+}
+
+.ease-gift__press {
+  --pen: 16px;
+  --line-h: 4px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.1rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 6px;
+  width: 100%;
+  padding-block: 13px 15px;
+  color: var(--ink);
+  text-align: start;
+}
+
+.ease-gift__hindi {
+  color: var(--clay-600);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.ease-gift__press > .pen-icon {
+  align-self: center;
+  color: var(--clay-600);
+  opacity: 0.6;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform var(--unfold);
+}
+
+/* The brush's line lies faint under each, and is drawn over as one is near it, or as it is open */
+.ease-gift__under {
+  --near: 1;
+  opacity: 0.34;
+}
+
+.ease-gift[data-open] .ease-gift__press {
+  --near: 1;
+}
+
+.ease-gift[data-open] .pen-icon {
+  opacity: 1;
+  transform: rotate(calc(180deg * var(--motion)));
+}
+
+@media (hover: hover) {
+  .ease-gift__press:hover {
+    --near: 1;
+  }
+
+  .ease-gift__press:hover > .pen-icon {
+    opacity: 1;
+  }
+}
+
+.ease-gift__opens {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--unfold);
+}
+
+.ease-gift__opens > div {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.ease-gift[data-open] .ease-gift__opens {
+  grid-template-rows: 1fr;
+}
+
+.ease-gift[data-open] .ease-gift__opens > div {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.ease-gift__text {
+  padding-block: 16px 14px;
+  color: var(--ink-2);
+}
+
+.ease-gifts__intro {
+  margin-top: 46svh;
+  padding-bottom: 26svh;
+  color: var(--ink);
+}
+
+/* ---------- The quotation ---------- */
+.ease-gifts__last {
+  padding-block: var(--section-y) calc(1.6 * var(--section-y));
+}
+
+.ease-gifts__sanskrit {
+  color: var(--clay-600);
+  text-align: center;
+}
+
+.ease-gifts__last > .quotation {
+  max-width: 48rem;
+  margin: var(--section-item-gap) auto 0;
+}
+
+/* ---------- Narrow: one under the other ---------- */
+@media (width < 1000px) {
+  .ease-gifts__beside {
+    display: block;
+  }
+
+  .ease-gifts__picture {
+    position: relative;
+    top: 0;
+  }
+
+  .ease-gifts__says {
+    padding: var(--section-item-gap) 0 0;
+  }
+
+  .ease-gift__press {
+    grid-template-columns: 4.7rem minmax(0, 1fr) auto;
+  }
+
+  .ease-gifts__intro {
+    max-width: 30rem;
+    margin-top: var(--section-y);
+    padding-bottom: 0;
+  }
+}
+
+@media (scripting: none) {
+  .ease-gift__opens {
+    grid-template-rows: 1fr;
+  }
+
+  .ease-gift__opens > div {
+    opacity: 1;
+  }
+}

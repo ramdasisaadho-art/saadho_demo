@@ -1,0 +1,127 @@
+/*
+  How each photograph of the first screen stands in the window. The page itself (Ease.jsx, data-shown) has the same numbers of the one that is there: what
+  opens under it begins as wide as the gift in it, right under the hands (ease.css).
+
+  Said of each, in parts of the photograph:
+    --r              its width by its height
+    --under          how far down the hands or the thing itself ends: there the photograph is cut as the words go
+    --from, --to     the gift's two sides
+    --fx, --at       wide: this point across the photograph stands there across the window;  --fy, --down: the same, down
+    --zoom           wide: how much larger than filling the window
+    --near, --mid    narrow: how wide it is, by the room over the words;  what stands in the middle
+*/
+[data-scene='page'],
+[data-shown='page'] {
+  --r: 1.4995;
+  --under: 0.848;
+  --from: 0.4625;
+  --to: 0.7125;
+  --mid: 0.5;
+}
+
+[data-scene='winter'],
+[data-shown='winter'] {
+  --r: 1.5004;
+  --under: 0.86;
+  --from: 0.37;
+  --to: 0.7;
+  --fx: 0.53;
+  --at: 0.62;
+  --fy: 0.6;
+  --down: 0.56;
+  --zoom: 1.2;
+  --near: 2.27;
+  --mid: 0.53;
+}
+
+[data-scene='annadanam'],
+[data-shown='annadanam'] {
+  --r: 1.4995;
+  --under: 0.89;
+  --from: 0.14;
+  --to: 0.65;
+  --fx: 0;
+  --at: 0;
+  --fy: 0.5;
+  --down: 0.5;
+  --near: 1.76;
+  --mid: 0.42;
+}
+
+[data-scene='ashram'],
+[data-shown='ashram'] {
+  --r: 1.4997;
+  --under: 0.95;
+  --from: 0.35;
+  --to: 0.82;
+  --fx: 0.6;
+  --at: 0.66;
+  --fy: 0.55;
+  --down: 0.5;
+  --near: 1.83;
+  --mid: 0.6;
+}
+
+[data-scene='monthly'],
+[data-shown='monthly'] {
+  --r: 1.4997;
+  --under: 0.97;
+  --from: 0.53;
+  --to: 0.83;
+  --fx: 0.5;
+  --at: 0.66;
+  --fy: 0.5;
+  --down: 0.5;
+  --zoom: 1.32;
+  --near: 1.76;
+  --mid: 0.52;
+}
+
+/* ---------- Wide ---------- */
+.ease-first__picture,
+.ease {
+  --w: calc(max(100cqw, var(--r) * var(--high)) * var(--zoom, 1));
+  --h: calc(var(--w) / var(--r));
+  --x: clamp(100cqw - var(--w), var(--at) * 100cqw - var(--fx) * var(--w), 0px);
+  --y: clamp(var(--high) - var(--h), var(--down) * var(--high) - var(--fy) * var(--h), 0px);
+  --line: calc(var(--y) + var(--under) * var(--h));
+}
+
+/* The page's own: his hair begins where the page's name ends, on any window. On a very wide one the photograph begins a little inside it, in its own shade */
+[data-scene='page'],
+.ease[data-shown='page'] {
+  --name-ends: calc(var(--margin) + max(3.05 * var(--name-size), 240px) + 34px);
+  --w: max(var(--r) * var(--high), 102cqw, (100cqw - var(--name-ends)) / 0.695);
+  --x: calc(var(--name-ends) - 0.305 * var(--w));
+  --y: clamp(var(--high) - var(--h), var(--nav-h) + 20px - 0.1406 * var(--h), 0px);
+}
+
+/* ---------- Narrow: the photograph over the words. What the hands hold ends right over the words at rest, or a little higher ---------- */
+@media (width < 1000px) {
+  .ease-first__picture,
+  .ease,
+  [data-scene='page'],
+  .ease[data-shown='page'] {
+    --over: calc(var(--high) - 436px);
+    --w: max(100cqw, var(--near) * var(--over));
+    --x: clamp(100cqw - var(--w), 50cqw - var(--mid) * var(--w), 0px);
+    --y: min(0px, var(--over) - var(--under) * var(--h));
+  }
+
+  [data-scene='page'],
+  .ease[data-shown='page'] {
+    --w: clamp(100cqw, 2.12 * (var(--over) - var(--nav-h) - 8px), 235cqw);
+  }
+
+  /* Most is said of this one, so it stands higher */
+  [data-scene='winter'],
+  [data-shown='winter'] {
+    --under: 0.95;
+  }
+
+  /* All of his head */
+  [data-scene='monthly'],
+  [data-shown='monthly'] {
+    --under: 0.87;
+  }
+}

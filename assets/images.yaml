@@ -693,3 +693,10 @@ seva-tree-thread:
   file: photos/seva/seva-tree-thread.jpg
   alt: 'A man tying a red and yellow thread round a tree, a small bell and a coconut hanging beside him'
   position: '0% 40%'
+
+# seva-winter-drive, a little lighter and gentler in its colours, without its lowest part (930 × 960 px): what the gift opens into on the Donate page
+# (playground/donate-page/pages/ease)
+seva-shawl-light:
+  file: photos/seva/shawl-light.jpg
+  alt: 'A young person laying a grey shawl round the shoulders of an old woman, in a camp of tents'
+  position: '50% 40%'

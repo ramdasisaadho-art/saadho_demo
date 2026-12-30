@@ -38,6 +38,7 @@ export default {
     fold: 'The folded letter',
     sankalp: 'One sentence',
     walk: 'Walking along',
+    ease: 'The gift opens, and is a shawl round two',
     plain: 'Everything, bare',
   },
   notes: {
@@ -74,6 +75,7 @@ export default {
     fold: 'The form is a sheet of paper lying beside the photographs, folded in three like a letter: what it is for, how much, and your offering. When you have given, it folds itself and is sealed. Watch the letter open, and how it folds and is sealed at the end.',
     sankalp: 'Giving is one sentence you complete: “I offer ₹2,500 for Saadho Winter Seva.” What is underlined can be changed, and the page around it is as quiet as a letter. Watch how the sentence is written out at the thank-you.',
     walk: 'You go along with the volunteers, photograph by photograph, until a shawl is laid round an old woman’s shoulders; and giving opens out of the very photograph you are looking at. Watch the walk, and how the form grows out of the photograph.',
+    ease: 'One bright photograph fills the first screen: a gift goes from hand to hand, and “Donate” stands beside it. Then scroll: the dark at its foot goes up to the hands, and right under them, as wide as the gift, warm cloth comes to light and opens to both sides, until it is a shawl laid round two people. That picture stays while the title and the four gifts come beside it, then the sentence. On a phone it hangs under the hands and goes along. On the line at the foot press Winter Seva, Annadanam, the ashram or the monthly offering: each brings its own photograph, words and button, and pressed again it goes. Only the first screen and the section after it are here.',
     plain: 'Only to see that the ground holds: every word of the page, in order, then a plain form that gives. Nothing is designed. Press any “Donate” or “Offer Dāna” button to open the form with its cause; in the form, try the monthly tab, an amount of your own, and a country of India for the receipt. Nothing is paid or sent.',
   },
   on: ['paper'],
