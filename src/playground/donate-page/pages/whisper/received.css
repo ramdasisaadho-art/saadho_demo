@@ -1,0 +1,73 @@
+/* The thank-you (Received.jsx). Here the line stays and the edge moves: the window that holds the photograph, and the line in cream, opens from the right */
+.whisper-received {
+  outline: none;
+}
+
+.whisper-received__ground {
+  --edge: 0px;
+  --margin: 24px;
+  --tallest: 11cqi;
+  --word-stands: 0;
+  --comes: 0px;
+  --round: 0px;
+  --word-block: 0 24px;
+  --shade-by: 66%;
+  --shade-until: 62%;
+  grid-template-rows: clamp(380px, 116cqi, 62svh);
+}
+
+.whisper-received .across-word--ink {
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) both;
+}
+
+.whisper-received .across-window {
+  animation: whisper-received-goes-over 4.2s var(--ease-calm) 0.9s backwards;
+}
+
+@keyframes whisper-received-goes-over {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+.whisper-received__says {
+  display: grid;
+  justify-items: center;
+  gap: var(--section-text-gap);
+  padding-top: var(--section-item-gap);
+  text-align: center;
+}
+
+.whisper-received__says > * {
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 3.2s backwards;
+}
+
+.whisper-received__says .t-lede {
+  max-width: var(--measure-letter);
+  color: var(--ink-2);
+}
+
+.whisper-received__what {
+  color: var(--clay-600);
+}
+
+@container whisper (min-width: 900px) {
+  .whisper-received__ground {
+    --margin: 48px;
+    --round: var(--r-md);
+    --wide: calc(min(100cqi - 2 * var(--gutter), var(--container)) - 2 * var(--margin));
+    --tallest: 4.1cqi;
+    --word-block: 0 36px;
+    --shades: linear-gradient(to top, color-mix(in srgb, var(--shade) 62%, transparent), transparent 44%);
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
+    grid-template-rows: min(70svh, 600px);
+  }
+}
+
+/* Reduced motion: the photograph comes up by its light, over the line */
+@media (prefers-reduced-motion: reduce) {
+  .whisper-received .across-window {
+    animation-name: comes-lit;
+  }
+}

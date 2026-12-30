@@ -1,0 +1,61 @@
+/* The first screen (Opening.jsx) */
+.whisper-opening {
+  --tallest: 22cqi;
+  --margin: 24px;
+  --comes: 10cqi;
+  --pace: 3.4s 0.4s;
+  --word-lead: 0.9;
+  --word-stands: 0.18;
+  --shade-until: 44%;
+  margin-top: var(--nav-h);
+  grid-template-rows: clamp(320px, 56svh, 128cqi) auto;
+}
+
+.whisper-opening .across-window__photo {
+  animation: comes-lit var(--dur-settle) var(--ease-tone) both;
+}
+
+.whisper-opening__says {
+  grid-area: 2 / all;
+  padding: var(--section-flow-gap) var(--gutter) 0;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.9s both;
+}
+
+.whisper-opening__rest {
+  color: var(--clay-600);
+}
+
+.whisper-opening__quote {
+  max-width: 19rem;
+  color: var(--ink-2);
+}
+
+.whisper-opening__note {
+  color: var(--ink-3);
+}
+
+@container whisper (min-width: 900px) {
+  .whisper-opening {
+    --edge: round(44cqi, 1px);
+    --tallest: min(11cqi, 22svh);
+    --margin: 33cqi;
+    --comes: 15cqi;
+    --word-stands: 0;
+    --rows: 1 / -1;
+    --word-row: 1;
+    --word-block: 0 4px;
+    --veil: 54%;
+    --veil-at: 32cqi 16cqi at 8cqi 56%;
+    grid-template-rows: 62% auto;
+    height: max(640px, min(100svh - var(--nav-h) - 40px, 58cqi));
+  }
+
+  .whisper-opening__says {
+    grid-area: 2 / paper;
+    padding: 24px 40px 0 var(--column);
+  }
+
+  .whisper-opening__quote {
+    max-width: 20rem;
+  }
+}

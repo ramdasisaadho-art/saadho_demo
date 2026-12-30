@@ -1,0 +1,77 @@
+/* The giving (Giving.jsx): the form on the paper, and the amount over the photograph's edge */
+.whisper-giving {
+  --form-row-gap: var(--section-title-gap);
+  --form-part-gap: var(--section-flow-gap);
+  --section-head-gap: var(--section-item-gap);
+  --tabs-gap: var(--section-item-gap);
+}
+
+.whisper-giving__tabs {
+  --side: 8px;
+  --type-label-track: 0.09em;
+  padding-inline: var(--side);
+}
+
+.whisper-giving__top {
+  margin-inline: calc(-1 * var(--side));
+}
+
+.whisper-giving__ground {
+  --tallest: 16cqi;
+  --margin: 24px;
+  --word-stands: 0.16;
+  --comes: 5cqi;
+  --comes-from: 3cqi;
+  --word-block: 0 14px;
+  --shade-by: 64%;
+  --shade-until: 60%;
+  grid-template-rows: clamp(240px, 36svh, 340px) auto;
+  transition: grid-template-rows var(--unfold);
+}
+
+.whisper-giving[data-step='details'] .whisper-giving__ground {
+  grid-template-rows: 170px auto;
+}
+
+.whisper-giving__form {
+  grid-area: 2 / all;
+  padding: var(--section-title-gap) var(--gutter) 0;
+}
+
+.whisper-giving__form > * + * {
+  margin-top: var(--section-flow-gap);
+}
+
+.whisper-giving__to {
+  color: var(--clay-600);
+}
+
+.whisper-giving__to .t-body-s {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+@container whisper (min-width: 900px) {
+  .whisper-giving .whisper-giving__ground {
+    --edge: round(50cqi, 1px);
+    --tallest: min(7.4cqi, 14svh);
+    --margin: 38cqi;
+    --word-stands: 0;
+    --comes: 10cqi;
+    /* The person's fields may make it long: its photograph stays as tall as a screen */
+    --tall: min(100%, 820px);
+    --word-block: 56px 0;
+    --rows: 1 / -1;
+    --word-row: 1;
+    --veil: 60%;
+    --veil-at: 26cqi 14cqi at 4cqi 9cqi;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 720px;
+  }
+
+  .whisper-giving__form {
+    grid-area: 2 / paper;
+    padding: 20px 80px 0 var(--column);
+  }
+}
