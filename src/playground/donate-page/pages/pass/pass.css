@@ -1,0 +1,87 @@
+/* The top of the Donate page: the giving stays (Pass.jsx).
+   One frame, the first screen's, holds the photograph and, once more, what is cut out of it: both lie in it in the same place and size, whatever the window.
+   The photograph's own measures, in parts of its width: the leaf begins at .132, the pots end at .741; the hands begin at .24 of its height, the leaf ends at .89 */
+.pass {
+  /* The first screen: the window, and never so low that its words would lie on the food. Where it is taller than the window one first comes to its foot */
+  --tall: max(100svh, 600px);
+  --pin: calc(100svh - var(--tall));
+  /* The photograph: a little wider than the window, moved to the left: for the words, and so that somebody's head at its left edge, out of focus, is outside */
+  --wide: max(110vw, min(112vw, 1.86 * var(--tall)), 1.5 * var(--tall));
+  --left: max(100vw - var(--wide), 2.6vw - 0.132 * var(--wide));
+  --up: max(var(--tall) - 0.6669 * var(--wide), min(0px, (16px + var(--tall) - 0.736 * var(--wide)) / 2));
+  /* Where the words stand, on the photograph and then on the paper: beside the pots */
+  --beside: calc(var(--left) + 0.741 * var(--wide) + 2vw);
+  position: relative;
+  background: var(--paper);
+}
+
+.pass-frame {
+  position: sticky;
+  top: var(--pin);
+  height: var(--tall);
+  overflow: clip;
+}
+
+/* It settles once, slowly; what is cut out of it does so with it, so that the two are always one */
+.pass-frame__serving {
+  position: absolute;
+  left: var(--left);
+  top: var(--up);
+  width: var(--wide);
+  max-width: none;
+  height: auto;
+  transform-origin: 40% 50%;
+  animation: pass-settles 7s var(--ease) both;
+}
+
+@keyframes pass-settles {
+  from {
+    transform: scale(calc(1 + 0.05 * var(--motion)));
+  }
+}
+
+/* ---------- The paper ----------
+   It comes up over the photograph by the page's own scrolling. What is cut out of the photograph hangs in a frame that begins where the first screen does
+   and holds as that does, and is only seen where the paper is: so it takes the photograph's place exactly at the paper's edge */
+.pass-dana {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: clip;
+}
+
+.pass-dana__first {
+  position: relative;
+  min-height: var(--tall);
+}
+
+.pass-dana__hold {
+  position: absolute;
+  inset: calc(-1 * var(--tall)) 0 auto;
+  height: calc(2 * var(--tall));
+  pointer-events: none;
+}
+
+/* ---------- Two parts under one another, where nothing is to travel ---------- */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .pass-dana__hold {
+    inset: 0 0 auto;
+    height: var(--tall);
+  }
+
+  .pass-frame {
+    position: relative;
+    top: 0;
+  }
+}
+
+/* ---------- Upright windows: the giving fills the width, the words stand under it ---------- */
+@media (width < 1000px) {
+  .pass {
+    --tall: max(100svh, 700px);
+    /* (so high that the leaf ends where the words begin) */
+    --wide: max(118vw, min(191vw, 0.93 * var(--tall), 1.68 * (var(--tall) - 365px)));
+    --left: max(100vw - var(--wide), min(-0.1 * var(--wide), 50vw - 0.387 * var(--wide)));
+    --up: 0px;
+  }
+}
