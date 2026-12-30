@@ -2,6 +2,7 @@ import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { headingId } from '#sections/parts/SectionHead.jsx';
 import cloth from './cuts/blanket-cloth.webp?url';
 import garden from './cuts/embrace-wide.webp?url';
+import ground from './cuts/blanket-ground.webp?url';
 import people from './cuts/embrace-people.webp?url';
 import blanket from './cuts/blanket-open.webp?url';
 import { BLANKET } from './cuts/shapes.js';
@@ -21,8 +22,10 @@ const GARDEN = [620, 900, 620, 60];
 const IN_THE_CLOTH = [[338, 480, 648, 878]];
 // All of it
 const CLOTH = [298, 332, 941, 911];
-// The blanket and the volunteer; between the two faces of the embrace, and the middle of both who embrace
-const SPREAD = [612, 640];
+// The blanket and the volunteer who opens it [left, top, right, bottom], which stand whole between the header and the words; between the two faces of the
+// embrace, and the middle of both who embrace
+const SPREAD = [298, 296, 948, 916];
+const HEADER = 62;
 const FACES = [955, 555];
 const AMONG = [1120, 620];
 // From here on the words stand beside the photograph (inside-open.css)
@@ -32,8 +35,14 @@ const BESIDE = 1000;
 function laid(layer, view) {
   const [W, H] = view;
   const isWide = W >= BESIDE;
-  const near = Math.max(W / NIGHT_SIZE[0], H / NIGHT_SIZE[1]) * 1.015;
-  const night = covering(NIGHT_SIZE, place(SPREAD, isWide ? [0.4, 0.52] : [0.5, 0.52], near), view);
+  // Below the photograph its ground goes on into the dark (.inside-open__ground), so it may be as small as they need it
+  const words = layer('words');
+  const [left, top, right, bottom] = SPREAD;
+  const room = words.offsetTop - HEADER;
+  const near = Math.max((W / NIGHT_SIZE[0]) * 1.01, Math.min((W * 0.96) / (right - left), room / (bottom - top)));
+  const up = Math.min(0, HEADER + Math.max(0, room - (bottom - top) * near) * 0.5 - top * near);
+  const { x } = covering(NIGHT_SIZE, place([(left + right) / 2, 0], [isWide ? 0.4 : 0.5, 0], near), view);
+  const night = { x, y: up, k: near };
   const past = through(IN_THE_CLOTH, view);
   const out = { from: night, to: place(past.at, [0.5, 0.5], past.k), soft: 1.15 };
   lay(layer('night'), NIGHT_SIZE, out.from, out.to, view, { size: 'from', soft: out.soft });
@@ -68,15 +77,16 @@ export function InsideOpen({ hero, name, power, onGift, firstRef }) {
             <div className="inside-layer inside-open__night" data-layer="night">
               <img src={blanket} alt={NIGHT.alt} width={NIGHT.width} height={NIGHT.height} fetchPriority="high" />
               <img className="inside-open__cloth" src={cloth} alt="" />
+              <img className="inside-open__ground" src={ground} alt="" />
             </div>
           </div>
         </div>
         <div className="inside-open__foot" />
         <div className="inside-open__first">
           <div className="container inside-open__words">
-            <h1 className="inside-open__name" id="inside-name">
+            <h1 className="inside-open__name" id="inside-name" data-layer="words">
               <span className="inside-open__dana t-display">{first}</span>{' '}
-              <span className="inside-open__rest t-title">{rest}</span>
+              <span className="inside-open__rest t-title-s">{rest}</span>
             </h1>
             <div className="inside-open__ways">
               <ul className="inside-open__list" aria-label={hero.label}>
