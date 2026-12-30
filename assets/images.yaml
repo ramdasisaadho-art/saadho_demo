@@ -616,6 +616,10 @@ sangha-greeting:
   alt: 'Two people greet each other with folded hands in the ashram’s courtyard, others smiling behind them'
   position: '50% 40%'
 
+sangha-open-arms:
+  file: photos/sangha/open-arms.jpg
+  alt: 'A man in a white kurta opens his arms to one who greets him with folded hands, a third smiling beside them'
+
 # Upright, 1334 × 2000 px
 sangha-tilak:
   file: photos/sangha/tilak.jpg

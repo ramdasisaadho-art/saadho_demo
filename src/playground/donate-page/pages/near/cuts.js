@@ -38,3 +38,13 @@ export const WALKERS = {
   // …and with the night going on to the left, where the lamp doesn't reach: for a wide window. It begins at -1.25 of the photograph's width
   wide: { ...picture('walk-night-wide'), box: [-1.25, 0.15, 1, 0.95] },
 };
+
+/* Who stands for each cause, by its key (given/giving.js): on the page, and at the giving, where their photograph comes back round them (photos.js, WORLDS). Whoever stands together here
+   stood together there: each is one cut of one photograph. */
+export const GROUPS = {
+  winter: cut('group-winter', 1.5, [0.21, 0.28, 0.716, 1]),
+  annadanam: cut('group-annadanam', 1, [0.2, 0.03, 1, 1]),
+  // (a hanging drum that hid the man's shoulder is out of it)
+  ashram: cut('group-ashram', 0.667, [0.205, 0.12, 0.96, 1]),
+  general: cut('group-monthly', 1.5, [0, 0.078, 0.932, 1]),
+};

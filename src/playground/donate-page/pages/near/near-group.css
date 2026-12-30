@@ -1,0 +1,47 @@
+/* Those who stand for a cause, and their photograph (NearGroup.jsx) */
+@property --near-world {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.near-group {
+  position: absolute;
+  aspect-ratio: var(--ratio);
+  transform-origin: 0 0;
+  visibility: hidden;
+}
+
+.near-group[data-here] {
+  visibility: visible;
+}
+
+.near-group__world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  opacity: min(1, var(--near-world) * 100);
+  mask-image: radial-gradient(farthest-corner at var(--near-world-at, 50%) 66%, #000 calc(var(--near-world) * 190% - 70%), transparent calc(var(--near-world) * 190%));
+}
+
+/* As on the page: they go out softly where the photograph ends (near-causes.css), at its foot and where someone stands at its side. Once it is round them it has them too, and they are the photograph's again */
+.near-group .near-cut {
+  opacity: calc((1 - var(--near-world)) * 6);
+  --side: linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000 84%, transparent 99%), var(--side);
+  mask-composite: intersect;
+}
+
+.near-group:is([data-key='annadanam'], [data-key='ashram']) {
+  --near-world-at: 78%;
+}
+
+.near-group:is([data-key='annadanam'], [data-key='ashram']) .near-cut {
+  --side: linear-gradient(to left, transparent, #000 5%);
+}
+
+.near-group[data-key='general'] .near-cut {
+  --side: linear-gradient(to right, transparent, #000 3%);
+}
