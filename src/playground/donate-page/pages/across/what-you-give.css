@@ -1,0 +1,35 @@
+/* What for and how much (WhatYouGive.jsx) */
+.across-choice__label {
+  color: var(--ink-2);
+}
+
+.across-choice__all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.across-choice__note {
+  margin-top: 12px;
+  color: var(--ink-3);
+}
+
+.across-own {
+  max-width: 340px;
+  margin-top: var(--section-text-gap);
+}
+
+.across-own__sign {
+  margin-right: 8px;
+  color: var(--ink-3);
+}
+
+.across-own__wrong {
+  margin-top: var(--line-gap);
+  color: var(--clay-500);
+}
+
+.across-own__wrong:empty {
+  display: none;
+}

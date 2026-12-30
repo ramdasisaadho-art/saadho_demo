@@ -1,0 +1,92 @@
+.glow-streams {
+  padding-block: var(--section-y-half) var(--section-y);
+}
+
+.glow-streams__head {
+  position: relative;
+  z-index: 1;
+}
+
+.glow-streams__head > * {
+  max-width: 36rem;
+}
+
+.glow-stream__light {
+  --dark-top: 34%;
+  --dark-bottom: 40%;
+  height: 440px;
+}
+
+.glow-stream--teachings .glow-stream__light {
+  --px: 0.72;
+  --look: saturate(1.1) contrast(1.05);
+}
+
+/* Taken by day: brought down to evening, so that its lamp and its marigolds are what gives light */
+.glow-stream--ashram .glow-stream__light {
+  --look: brightness(0.62) sepia(0.42) saturate(1.35) contrast(1.12);
+  --px: 0.42;
+  --dark-top: 50%;
+  --dark-right: 26%;
+  --lamp-rest: 0.85;
+}
+
+.glow-stream__words {
+  position: relative;
+  margin-top: -72px;
+  padding-inline: var(--gutter);
+}
+
+.glow-stream__title {
+  color: var(--section-accent);
+}
+
+.glow-stream__item {
+  max-width: 28rem;
+  margin-top: var(--section-flow-gap);
+}
+
+.glow-stream__name {
+  color: var(--section-ink);
+}
+
+.glow-stream__text {
+  margin-top: 4px;
+  color: var(--section-ink-2);
+}
+
+@media (max-width: 860px) {
+  .glow-stream + .glow-stream {
+    margin-top: var(--section-item-gap);
+  }
+}
+
+@media (min-width: 861px) {
+  .glow-streams__head {
+    text-align: center;
+  }
+
+  .glow-streams__head > * {
+    margin-inline: auto;
+  }
+
+  .glow-streams__two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: calc(var(--container) + 2 * var(--gutter) + 160px);
+    margin: -24px auto 0;
+  }
+
+  .glow-stream .glow-stream__light {
+    --dark-left: 30%;
+    --dark-right: 32%;
+    height: min(46vw, 640px);
+  }
+
+  .glow-stream__words {
+    width: 100%;
+    max-width: 30rem;
+    margin-top: -96px;
+    margin-inline: auto;
+  }
+}

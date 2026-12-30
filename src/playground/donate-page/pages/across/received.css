@@ -1,0 +1,68 @@
+/* The thank-you (Received.jsx). Here the word stays and the edge moves: the window that holds the photograph and the word in cream opens from the right */
+.across-received__ground {
+  --edge: 0px;
+  --margin: 16px;
+  --wide: calc(100cqi - 2 * var(--margin));
+  --tallest: 40cqi;
+  --by: 0px;
+  --round: 0px;
+  --word-block: 0 28px;
+  grid-template-rows: clamp(380px, 116cqi, 62svh);
+}
+
+.across-received .across-word--ink {
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) both;
+}
+
+.across-received .across-window {
+  animation: across-received-goes-over 3.2s var(--ease-calm) 0.7s backwards;
+}
+
+@keyframes across-received-goes-over {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+.across-received__says {
+  display: grid;
+  justify-items: center;
+  gap: var(--section-text-gap);
+  padding-top: var(--section-item-gap);
+  text-align: center;
+}
+
+.across-received__says > * {
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 2.4s backwards;
+}
+
+.across-received__says .t-title {
+  max-width: 20em;
+  outline: none;
+}
+
+.across-received__says .t-lede {
+  max-width: var(--measure-letter);
+  color: var(--ink-2);
+}
+
+.across-received__what {
+  color: var(--clay-600);
+}
+
+@container across (min-width: 900px) {
+  .across-received__ground {
+    --margin: max(var(--gutter), (100cqi - var(--container)) / 2 - 16px);
+    --wide: 74cqi;
+    --tallest: 40svh;
+    --word-block: 0 56px;
+    grid-template-rows: min(76svh, 56cqi);
+  }
+}
+
+/* Reduced motion: the photograph comes up by its light, over the word */
+@media (prefers-reduced-motion: reduce) {
+  .across-received .across-window {
+    animation-name: comes-lit;
+  }
+}

@@ -1,0 +1,30 @@
+/* Taken by day on a white cloth: brought down to evening, as if one lamp stood by the leaf */
+.glow-meal {
+  --scene-h: 500px;
+  --scene-over: 56px;
+}
+
+.glow-meal .glow-light {
+  --look: brightness(0.6) sepia(0.4) saturate(1.3) contrast(1.15);
+  --px: 0.36;
+  --dark-top: 34%;
+  --dark-bottom: 46%;
+  --dark-right: 14%;
+  --lamp-rest: 0.55;
+}
+
+@media (min-width: 861px) {
+  .glow-meal {
+    --scene-h: min(76svh, 720px);
+    --scene-over: 72px;
+  }
+
+  /* As wide as lets the leaf and the pots stand on the axis */
+  .glow-meal .glow-light {
+    --px: 0.4;
+    --dark-left: 34%;
+    --dark-right: 34%;
+    width: min(100%, 1200px);
+    margin-inline: auto;
+  }
+}

@@ -1,0 +1,82 @@
+/* The one who gives (Giver.jsx): a row that snaps from turn to turn. The word goes with the finger, a little faster than its photograph */
+.across-giver {
+  --section-accent: var(--clay-600);
+  --section-ink-2: var(--ink-2);
+}
+
+.across-giver__hindi {
+  font: var(--type-hindi-weight) var(--type-body-size) / 1 var(--font-devanagari);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.across-part__name .across-giver__hindi {
+  margin-left: 0.3em;
+  color: var(--ink-3);
+}
+
+.section-head__eyebrow .across-giver__hindi {
+  display: block;
+  margin-top: 12px;
+}
+
+.across-giver__row {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.across-giver__row:focus-visible {
+  outline-offset: -4px;
+}
+
+.across-giver__turn {
+  flex: none;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.across-giver__turn > .across-part {
+  --axis: inline;
+  --goes: cover 0% cover 100%;
+  /* It comes from further away, and is at its place as the turn is */
+  --from: -0.9;
+  --until: 1.9;
+  height: 100%;
+}
+
+/* To the right it goes less far, or a turn's word would look into the one beside it */
+.across-giver__turn > [data-side='right'] {
+  --from: -0.3;
+  --until: 1.3;
+}
+
+/* (its photograph goes up and down with the page only) */
+.across-giver__turn .across-window__photo .photo {
+  animation: none;
+}
+
+.across-giver__leaf {
+  margin-top: var(--section-title-gap);
+}
+
+@container across (min-width: 900px) {
+  .across-giver__turn > .across-part {
+    --tallest: min(21cqi, 36svh);
+    --from: -0.6;
+    --until: 2.2;
+    min-height: min(80svh, 52cqi);
+  }
+
+  .across-giver__turn > [data-side='right'] {
+    --from: -0.3;
+    --until: 1.9;
+  }
+
+  /* Clear of a g over it */
+  .across-giver__turn .across-part__says {
+    padding-top: 64px;
+  }
+}

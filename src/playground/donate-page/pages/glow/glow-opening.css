@@ -1,0 +1,75 @@
+.glow-opening {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+}
+
+.glow-opening__light {
+  --px: 0.6;
+  --py: 0.4;
+  --dark-top: 22%;
+  --dark-bottom: 52%;
+  position: absolute;
+  inset: 0 0 20%;
+}
+
+.glow-opening__stand {
+  position: relative;
+  padding-bottom: calc(var(--section-item-gap) + var(--tabbar-room, 0px));
+}
+
+.glow-opening__name {
+  width: fit-content;
+  font-size: var(--glow-word);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  animation: comes-into-focus 1.6s var(--ease-calm) 0.3s backwards;
+}
+
+/* Set in under the name, as on the Seva page */
+.glow-opening__line {
+  display: block;
+  margin: 2px 0 0 1.9em;
+  color: var(--section-accent);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 1.3s backwards;
+}
+
+.glow-opening__words {
+  max-width: 24rem;
+  margin-top: var(--section-title-gap);
+  color: var(--on-dark);
+}
+
+.glow-opening__words .btn {
+  margin-top: var(--section-flow-gap);
+}
+
+.glow-opening__note {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+}
+
+@media (min-width: 861px) {
+  .glow-opening {
+    max-height: 1100px;
+  }
+
+  .glow-opening__light {
+    --px: 0.7;
+    --py: 0.3;
+    --dark-top: 24%;
+    --dark-bottom: 34%;
+    --dark-left: 34%;
+    --dark-right: 18%;
+    inset: 0 0 0 20%;
+  }
+
+  .glow-opening__stand {
+    padding-bottom: 72px;
+  }
+
+  .glow-opening__line {
+    margin-left: 4.2em;
+  }
+}

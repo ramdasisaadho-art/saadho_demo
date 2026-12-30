@@ -1,0 +1,56 @@
+/* The page (Glow.jsx): one warm night from its head to its foot. The parts take their colours from here. */
+.glow {
+  /* The night, and its fall into the clear: the stops of every edge of light on this page, eased, so that no band is seen */
+  --glow-night: var(--night-deep);
+  --glow-fall:
+    transparent 0%,
+    color-mix(in srgb, var(--glow-night) 3%, transparent) 10%,
+    color-mix(in srgb, var(--glow-night) 10%, transparent) 20%,
+    color-mix(in srgb, var(--glow-night) 22%, transparent) 30%,
+    color-mix(in srgb, var(--glow-night) 35%, transparent) 40%,
+    color-mix(in srgb, var(--glow-night) 50%, transparent) 50%,
+    color-mix(in srgb, var(--glow-night) 65%, transparent) 60%,
+    color-mix(in srgb, var(--glow-night) 78%, transparent) 70%,
+    color-mix(in srgb, var(--glow-night) 90%, transparent) 80%,
+    color-mix(in srgb, var(--glow-night) 97%, transparent) 90%,
+    var(--glow-night) 100%;
+  --glow-gold: color-mix(in srgb, var(--pigment-gold), var(--cream-light) 14%);
+  /* How long a light takes to spread */
+  --spread: 2.6s;
+  /* The page's name, and an amount: larger than any role (IDEAS: one property for them) */
+  --glow-word: clamp(6rem, 6rem + 96 * var(--type-grow), 12rem);
+
+  --ochre: var(--pigment-gold);
+  --section-ink: var(--cream-light);
+  --section-ink-2: var(--on-dark-2);
+  --section-accent: var(--glow-gold);
+  --section-line: var(--line-dark);
+  background: var(--glow-night);
+  color: var(--section-ink);
+}
+
+/* The words of a part follow its light, one after another */
+.glow-words > * {
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone),
+    translate var(--dur-bloom) var(--ease);
+  transition-delay: calc(var(--spread) * 0.34 + var(--i, 0) * 110ms);
+}
+
+.glow-words:not(.is-lit) > * {
+  opacity: 0;
+  translate: 0 calc(14px * var(--motion));
+}
+
+.glow-words > :nth-child(2) { --i: 1; }
+.glow-words > :nth-child(3) { --i: 2; }
+.glow-words > :nth-child(4) { --i: 3; }
+.glow-words > :nth-child(5) { --i: 4; }
+.glow-words > :nth-child(n + 6) { --i: 5; }
+
+@media (scripting: none) {
+  .glow-words > * {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}

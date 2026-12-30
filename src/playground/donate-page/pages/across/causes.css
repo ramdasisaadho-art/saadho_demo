@@ -1,0 +1,21 @@
+/* What one can give to, part by part (Causes.jsx) */
+.across-causes__facts {
+  margin-top: var(--section-title-gap);
+  color: var(--ink);
+}
+
+.across-causes__last {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}
+
+.across-causes__items {
+  display: grid;
+  gap: var(--section-title-gap);
+  margin-top: var(--section-flow-gap);
+}
+
+.across-causes__items .t-body-s {
+  margin-top: 4px;
+  color: var(--ink-2);
+}

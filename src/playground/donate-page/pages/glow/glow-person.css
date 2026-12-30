@@ -1,0 +1,59 @@
+/* The site's own fields, written in light: their inks are given this page's (the palette's own names, for them alone) */
+.glow-person {
+  --form-row-gap: var(--section-flow-gap);
+  --form-part-gap: 0px;
+  --ink: var(--cream-light);
+  --ink-2: var(--on-dark-2);
+  --ink-3: color-mix(in srgb, var(--on-dark-2) 80%, transparent);
+  --line-strong: var(--line-dark);
+  --clay-500: var(--glow-gold);
+  --clay-600: var(--glow-gold);
+  --paper-sheet: var(--glow-night);
+  color-scheme: dark;
+  display: grid;
+  gap: var(--form-row-gap);
+}
+
+.glow-person option {
+  background: var(--bark);
+  color: var(--cream-light);
+}
+
+.glow-person__receipt {
+  outline: none;
+}
+
+.glow-person__fault {
+  color: var(--glow-gold);
+}
+
+.glow-person__fault:empty {
+  display: none;
+}
+
+.glow-person__details {
+  display: grid;
+}
+
+.glow-person__why {
+  margin-top: 12px;
+  color: var(--ink-3);
+}
+
+.glow-person__why:not(:last-child) {
+  margin-bottom: var(--form-row-gap);
+}
+
+.glow-person textarea {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}

@@ -1,0 +1,41 @@
+/* The five fires (Fires.jsx) */
+.across-fires {
+  --section-ink-2: var(--ink-2);
+}
+
+.across-fires__five {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 36px 20px;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.across-fires__five li {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  flex: 0 0 calc((100% - 40px) / 3);
+  color: var(--clay-600);
+}
+
+.across-fires__five .emblem {
+  width: 76px;
+  height: 76px;
+}
+
+.across-fires__five .t-heading {
+  color: var(--ink);
+}
+
+@container across (min-width: 700px) {
+  .across-fires__five li {
+    flex: 1 1 0;
+  }
+
+  .across-fires__five .emblem {
+    width: 96px;
+    height: 96px;
+  }
+}

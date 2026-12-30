@@ -1,0 +1,26 @@
+.glow-monthly {
+  --scene-h: 560px;
+}
+
+.glow-monthly .glow-light {
+  --look: sepia(0.22) saturate(1.1) contrast(1.06);
+  --py: 0.9;
+  --dark-top: 28%;
+  --dark-bottom: 30%;
+  --lamp-rest: 0.35;
+}
+
+.glow-monthly__quote {
+  --quote-name: var(--section-accent);
+  margin-top: var(--section-flow-gap);
+}
+
+@media (min-width: 861px) {
+  .glow-monthly.glow-scene .glow-light {
+    --py: 0.2;
+    --dark-top: 17%;
+    --dark-bottom: 22%;
+    --dark-left: 40%;
+    left: 40%;
+  }
+}

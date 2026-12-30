@@ -1,0 +1,65 @@
+/* The giving (Giving.jsx): the form on the paper, and the amount going over into the photograph */
+.across-giving {
+  --section-accent: var(--clay-600);
+  --section-ink-2: var(--ink-2);
+  --form-row-gap: var(--section-title-gap);
+  --form-part-gap: var(--section-flow-gap);
+  --section-head-gap: var(--section-item-gap);
+  --tabs-gap: var(--section-item-gap);
+}
+
+.across-giving__tabs {
+  --side: 8px;
+  --type-label-track: 0.09em;
+  padding-inline: var(--side);
+}
+
+.across-giving__ground {
+  margin-inline: calc(-1 * var(--side));
+  --shade-by: 62%;
+  --shade-until: 74%;
+  --tallest: 30cqi;
+  --word-block: 0 18px;
+  grid-template-rows: clamp(230px, 34svh, 320px) auto;
+  transition: grid-template-rows var(--unfold);
+}
+
+.across-giving[data-step='details'] .across-giving__ground {
+  grid-template-rows: 180px auto;
+}
+
+.across-giving__to {
+  color: var(--clay-600);
+}
+
+.across-giving__to .t-body {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.across-giving__form > * + * {
+  margin-top: var(--section-flow-gap);
+}
+
+@container across (min-width: 900px) {
+  .across-giving__ground {
+    --edge: round(46cqi, 1px);
+    --tallest: min(17cqi, 30svh);
+    --wide: 50cqi;
+    /* The person's fields may make it long: its photograph stays as tall as a screen */
+    --tall: min(100%, 860px);
+    --word-block: 48px 12px;
+    --shade-until: 60%;
+  }
+
+  .across-giving .across-giving__ground,
+  .across-giving[data-step='details'] .across-giving__ground {
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 720px;
+  }
+
+  .across-giving__form {
+    padding-right: 72px;
+  }
+}

@@ -1,0 +1,22 @@
+/* A word that crosses over anew (CrossingAnew.jsx). The whole of it comes up by light, paper and photograph as one; the last one's word is gone first */
+.across-crossing--anew {
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) backwards;
+}
+
+.across-crossing--anew .across-word__in {
+  animation: across-comes-over 1.5s var(--ease) backwards;
+}
+
+.across-crossing .across-word {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.across-crossing[data-goes] .across-word {
+  opacity: 0;
+}
+
+@keyframes across-comes-over {
+  from {
+    transform: translateX(calc(-1 * var(--comes-from, 14cqi) * var(--to) * var(--motion)));
+  }
+}
