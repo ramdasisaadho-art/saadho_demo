@@ -8,6 +8,6 @@ const FILES = import.meta.glob('../pages/*/*.jsx');
 /** The pages there are, as a piece's versions: { plain: draw }: those named come first, then any other, and `plain` last. A page is given `{ words, giving }`, with or without Winter Seva (README.md). */
 export const PAGES = pageVersions(FILES, {
   // First the designs of the first screen and the section after it, then the whole pages
-  order: ['pass', 'stream', 'within', 'rest', 'apart', 'lens', 'focus', 'wall', 'clear', 'eyes', 'round', 'branch', 'sun', 'thread', 'brush', 'names', 'day', 'across', 'whisper', 'beside', 'glow', 'bright', 'bright-drawn', 'line', 'places', 'gold', 'fold', 'sankalp', 'walk'],
+  order: ['pass', 'stream', 'ease', 'within', 'rest', 'apart', 'lens', 'focus', 'wall', 'clear', 'eyes', 'round', 'branch', 'sun', 'thread', 'brush', 'names', 'day', 'across', 'whisper', 'beside', 'glow', 'bright', 'bright-drawn', 'line', 'places', 'gold', 'fold', 'sankalp', 'walk'],
   given: ({ winter = true }) => ({ words: wordsOf(winter), giving: givingOf(winter) }),
 });

@@ -1,0 +1,158 @@
+/* The top of the Donate page: the first screen, what follows it, and the way from one to the other (Ease.jsx) */
+.ease {
+  /* The first screen's height, the page's margin at each side, and the column between */
+  --high: max(100svh, 540px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --column: calc(100cqw - 2 * var(--margin));
+  /* The large word of the first screen, as the Seva page's */
+  --name-size: clamp(4.5rem, 6.7vw, 6rem);
+
+  /* The picture that opens: its place in the window, and its size */
+  --picture-w: min(0.633 * var(--column), var(--column) - 372px);
+  --picture-h: min(0.842 * var(--picture-w), 100svh - var(--nav-h) - 72px);
+  --picture-x: calc(var(--margin) + var(--column) - var(--picture-w));
+  --picture-y: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--picture-h)) / 2);
+  /* …and the piece of its photograph: how wide, and from where across, in the photograph's own pixels */
+  --crop: 760;
+  --crop-x: 40;
+  /* Narrow: how far under the photograph it hangs */
+  --hangs: 20px;
+  container-type: inline-size;
+}
+
+@media (width < 1000px) {
+  .ease {
+    --high: max(100svh, 736px);
+    --name-size: calc(min(100cqw - 2 * var(--gutter), 30rem) / 4);
+    --picture-w: var(--column);
+    --picture-h: calc(0.92 * var(--picture-w));
+    --picture-x: var(--margin);
+    --crop: 640;
+    --crop-x: 80;
+  }
+}
+
+/* ---------- The gift opens ----------
+   The page goes on as ever. The photograph with the gift passes up; as its words go, its dark foot goes with them, up to the hands. Right under them, as wide
+   as the gift they hold, wool comes to light and opens to both sides: the cloth, the hands that lay it round someone, then their two faces.
+   Wide: the picture waits in its place in the window, behind the photograph, which is drawn off it. Narrow: it hangs under the hands and goes with them. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) {
+    .ease {
+      --opens: cubic-bezier(0.35, 0, 0.3, 1);
+      --words-gone: 24svh;
+      --foot-gone: 30svh;
+      /* The picture is opened from here on, to here */
+      --seen: 4svh;
+      --is-open: 74svh;
+    }
+
+    .ease-first {
+      animation: ease-foot-goes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--foot-gone);
+    }
+
+    .ease-first__words,
+    .ease-first__shade {
+      animation: ease-words-go linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--words-gone);
+    }
+
+    .ease-first__shade {
+      --left: 0.24;
+    }
+
+    /* What the keyboard is at stays to be seen */
+    .ease-first:has(:focus-visible),
+    .ease-first:has(:focus-visible) > :is(.ease-first__words, .ease-first__shade) {
+      animation-name: none;
+    }
+
+    .ease-gifts {
+      margin-top: calc(-1 * var(--high));
+    }
+
+    .ease-gifts__beside {
+      padding-top: 0;
+    }
+
+    .ease-gifts__says {
+      padding-top: calc(var(--high) + 12svh);
+    }
+
+    .ease-gifts__picture {
+      animation: ease-opens var(--opens) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--seen) var(--is-open);
+    }
+
+    .ease-gifts__photo {
+      animation: ease-rises var(--opens) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--seen) var(--is-open);
+    }
+
+    @media (width < 1000px) {
+      .ease {
+        --words-gone: 14svh;
+        --foot-gone: 18svh;
+        --seen: 5svh;
+        --is-open: 38svh;
+      }
+
+      .ease-first__shade {
+        --left: 0;
+      }
+
+      .ease-gifts__way {
+        padding-top: calc(var(--line) + var(--hangs));
+      }
+
+      .ease-gifts__says {
+        padding-top: var(--section-item-gap);
+      }
+    }
+  }
+}
+
+@keyframes ease-foot-goes {
+  from {
+    clip-path: inset(0px 0px 0px 0px);
+  }
+
+  to {
+    clip-path: inset(0px 0px calc(var(--high) - var(--line)) 0px);
+  }
+}
+
+/* Once they are gone they can't be pressed either */
+@keyframes ease-words-go {
+  98% {
+    pointer-events: auto;
+  }
+
+  to {
+    opacity: var(--left, 0);
+    pointer-events: none;
+  }
+}
+
+@keyframes ease-opens {
+  from {
+    clip-path: inset(0px max(0px, var(--picture-x) + var(--picture-w) - var(--x) - var(--to) * var(--w)) 0px max(0px, var(--x) + var(--from) * var(--w) - var(--picture-x)) round var(--r-md));
+  }
+
+  to {
+    clip-path: inset(0px 0px 0px 0px round var(--r-md));
+  }
+}
+
+/* The cloth is seen first: it lies at the picture's foot, in the middle of what is open */
+@keyframes ease-rises {
+  from {
+    --middle: calc(var(--x) + (var(--from) + var(--to)) / 2 * var(--w) - var(--picture-x) - var(--picture-w) / 2);
+    transform: translate(clamp(-0.15 * var(--picture-w), var(--middle), 0.05 * var(--picture-w)), calc(0.125 * var(--picture-h)));
+  }
+}

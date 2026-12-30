@@ -704,3 +704,10 @@ sangha-eyes-closed-light:
 seva-serving-hands:
   file: photos/seva/serving-hands.webp
   alt: 'Two hands serve dal from steel pots onto a plate of leaves with rice'
+
+# seva-winter-drive, a little lighter and gentler in its colours, without its lowest part (930 × 960 px): what the gift opens into on the Donate page
+# (playground/donate-page/pages/ease)
+seva-shawl-light:
+  file: photos/seva/shawl-light.jpg
+  alt: 'A young person laying a grey shawl round the shoulders of an old woman, in a camp of tents'
+  position: '50% 40%'
