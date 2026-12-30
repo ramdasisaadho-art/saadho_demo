@@ -8,8 +8,7 @@
   display: none;
 }
 
-.search-one__more,
-.search-one__chosen {
+.search-one__more {
   --pen: 14px;
   display: flex;
   align-items: center;

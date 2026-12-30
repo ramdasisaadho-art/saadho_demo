@@ -39,6 +39,19 @@
   height: 20px;
 }
 
+/* The play button of the film itself, small: the same drawing, with its colours (film.css) */
+.film-bar__ring {
+  --runs: running;
+  --at: 0;
+  --line: var(--clay-600);
+  --drawn: var(--clay-700);
+  --light: color-mix(in oklab, var(--line), var(--drawn) 38%);
+  --lamp: var(--ochre);
+  position: relative;
+  width: 34px;
+  height: 34px;
+}
+
 /* The signs after the time stand close, as one group: narrower than a finger across, as high as one */
 .film-bar__sign {
   width: 34px;

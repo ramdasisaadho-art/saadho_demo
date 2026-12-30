@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useIconDesign } from '#components/icons/iconDesign.jsx';
 import { PlayIcon } from '#components/icons/PenIcon.jsx';
+import { StampCircle } from '#components/icons/stamp/StampCircle.jsx';
 import { timeOf } from '#lib/talks/tell.js';
 import { useTalksContext } from './TalksContext.js';
 import { TheaterIcon } from './theater/TheaterIcon.jsx';
 import './film-bar.css';
 
 /**
- * The site's own controls for a talk's film, in place of YouTube's bar: play and pause, how far it is, its sound, its subtitles
- * and full screen. They stand under the picture, never on it: YouTube lets nothing cover its player. How loud is the device's own; a phone has its keys for silence too.
+ * The site's own controls for a talk's film, in place of YouTube's bar: play and pause, the theater, how far it is, its sound, its
+ * subtitles and full screen. They stand under the picture, never on it: YouTube lets nothing cover its player. How loud is the device's own; a phone has its keys for silence too.
  * film:    useFilm's;  language: the talk's, for its subtitles
  * onWords: (event) goes into the theater, where the words stand large; without it there is no button for that
  * In the theater (read/sheet/Room.jsx) it stands before the film has begun too, and has neither button, the words being there:
@@ -17,6 +19,9 @@ import './film-bar.css';
 export function FilmBar({ film, language, onWords, isBare = false, onPlay, playRef, second = 0, of = 0 }) {
   const all = useTalksContext()?.words;
   const words = all?.card;
+  // The play button that lies on the film before it begins (Film.jsx), so that it is one sign all along
+  const Own = useIconDesign('playButton');
+  const Ring = !Own ? StampCircle : Own.onCard ? Own : null;
   const [{ currentTime = second, duration = of, muted = false }, hear] = useState({});
   // Where the hand holds the line, before it lets go
   const [held, setHeld] = useState(null);
@@ -50,8 +55,22 @@ export function FilmBar({ film, language, onWords, isBare = false, onPlay, playR
         aria-label={isPlaying ? words?.pause : words?.play}
         onClick={onPlay ?? (() => (isPlaying ? film.pause() : film.play()))}
       >
-        {isPlaying ? <Lines d="M9 6v12M15 6v12" /> : <PlayIcon />}
+        {Ring ? (
+          <span className="film-bar__ring">
+            <Ring mode={isPlaying ? 'playing' : film.begun ? 'paused' : 'ready'} isRound={film.isWaiting} />
+          </span>
+        ) : isPlaying ? (
+          <Lines d="M9 6v12M15 6v12" />
+        ) : (
+          <PlayIcon />
+        )}
       </button>
+      {/* On the full screen nothing else is seen, the theater neither */}
+      {onWords && !isFull && (
+        <button type="button" className="film-bar__button film-bar__sign film-bar__theater" aria-label={all?.theater?.watch} onClick={onWords}>
+          <TheaterIcon />
+        </button>
+      )}
       <input
         type="range"
         className="film-bar__line"
@@ -90,12 +109,6 @@ export function FilmBar({ film, language, onWords, isBare = false, onPlay, playR
           onClick={() => film.captions(isTitled ? null : language)}
         >
           CC
-        </button>
-      )}
-      {/* On the full screen nothing else is seen, the theater neither */}
-      {onWords && !isFull && (
-        <button type="button" className="film-bar__button film-bar__sign film-bar__theater" aria-label={all?.theater?.watch} onClick={onWords}>
-          <TheaterIcon />
         </button>
       )}
       {/* An iPhone gives a page's frame no full screen */}

@@ -10,13 +10,14 @@ import './search-one-box.css';
 
 /**
  * One box for both: pressed, the subjects open under the page's own search pill, with the cursor in the field; once
- * something is written they give way to what is found. A chosen subject stands in the pill with its ×. It is SearchRise,
+ * something is written they give way to what is found. A chosen subject stands in the field with its ×, before the words, at rest
+ * and in use alike. It is SearchRise,
  * with its own words in the field, and without "Every subject" and the words in the mist. The sheet of subjects is drawn
  * as SearchFiltered's dropdown is, with its classes, so it looks the same.
  * What it is given: README.md, "Its parts".
  */
 export function SearchOneBox(props) {
-  const { words, search, topics, everything, choose, field, held, finding } = props;
+  const { words, search, topics, field, held, finding } = props;
   // Where the pill is, and where "Every subject" stood in it
   const anchor = useRef(null);
   const [slots, setSlots] = useState(null);
@@ -32,7 +33,6 @@ export function SearchOneBox(props) {
   // The one lit: under the pointer or the keyboard, else the chosen one
   const [active, setActive] = useState(null);
   const lit = active ?? choice.value;
-  const leave = () => choose({ ...everything.change, q: search.q });
   const pick = (key) => {
     field.current.blur();
     setActive(null);
@@ -58,21 +58,13 @@ export function SearchOneBox(props) {
 
   return (
     <>
-      <SearchRise {...props} words={said} one={topic} />
+      <SearchRise {...props} words={said} one={topic} stands={Boolean(topic)} />
       <span hidden ref={anchor} />
       {slots &&
         createPortal(
-          topic ? (
-            <button type="button" className="search-one__chosen t-body-s" onClick={leave}>
-              {topic.name}
-              <PenIcon name="close" />
-              <span className="visually-hidden">: {words.search.leave}</span>
-            </button>
-          ) : (
-            <button type="button" className="search-one__more" aria-label={words.heads.topics} onClick={() => field.current.click()}>
-              <PenIcon name="down" />
-            </button>
-          ),
+          <button type="button" className="search-one__more" aria-label={words.heads.topics} onClick={() => field.current.click()}>
+            <PenIcon name="down" />
+          </button>,
           slots.end,
         )}
       {slots &&
