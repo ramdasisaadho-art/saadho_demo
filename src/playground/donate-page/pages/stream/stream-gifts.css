@@ -1,0 +1,99 @@
+/* The four gifts of giving (StreamGifts.jsx) */
+.stream-gifts {
+  margin-top: auto;
+}
+
+.stream-gifts__one {
+  border-top: 1px solid var(--line);
+}
+
+.stream-gifts__one:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.stream-gifts__ask {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 60px;
+  text-align: left;
+}
+
+.stream-gifts__hindi {
+  color: var(--clay-600);
+  font: var(--type-hindi-weight) var(--type-heading-size) / var(--type-hindi-line-lh) var(--font-devanagari);
+  /* Its letters stand high in their line: so they are level with the name */
+  transform: translateY(0.18em);
+}
+
+.stream-gifts__name {
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.stream-gifts__sign {
+  --pen: 16px;
+  color: var(--ink-3);
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+.stream-gifts__ask[aria-expanded='true'] > .stream-gifts__name {
+  color: var(--ink);
+}
+
+.stream-gifts__ask[aria-expanded='true'] > .stream-gifts__sign {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .stream-gifts__ask:hover > .stream-gifts__name {
+    color: var(--ink);
+  }
+}
+
+.stream-gifts__told {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-slow) var(--ease),
+    opacity var(--dur) var(--ease-tone);
+}
+
+.stream-gifts__told > p {
+  min-height: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+}
+
+/* (room that folds away with it) */
+.stream-gifts__told > p::after {
+  content: '';
+  display: block;
+  height: 20px;
+}
+
+.stream-gifts__one:has([aria-expanded='true']) > .stream-gifts__told {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (scripting: none) {
+  .stream-gifts__told {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .stream-gifts {
+    margin-top: var(--section-flow-gap);
+  }
+
+  .stream-gifts__ask {
+    grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+}

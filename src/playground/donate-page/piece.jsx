@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    stream: 'The photograph pours into the next one',
     pass: 'Everything goes, the giving stays',
     lens: 'A photograph for each gift, and the sharpness goes to the one who gives',
     clear: 'The photograph has another side',
@@ -44,6 +45,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    stream: 'Scroll slowly from the top. Gurudev pours an offering, and the photograph itself runs together to a stream just there, falls, and becomes the picture of the one who gives. Then the last of it falls and all is still. Before that, press one of the four things at the foot of the first screen: each brings its own photograph, words and button; pressed again, it goes back. On a phone it is a hand that lets golden dust fall. Only the first screen and the section after it are here.',
     pass: 'Hands serve a meal, seen from above, and beside them stands “Donate to Saadho”. Scroll slowly: our cream paper comes up over the photograph and everything in it goes, only the hands, the pots and the full leaf stay, and now lie on the paper beside “Dāna transforms the one who gives”. On the first screen press one of the four things you can give to, each with its small photograph; further down press one of the four words in Hindi. Only the first screen and the section after it are here.',
     lens: 'A boy is given warm clothes, and only he is sharp. Scroll slowly: the sharpness passes over the gift to the one who gives, and that is all that moves. Then press one of the four names on the paper: the photograph goes out of focus and comes back as another one, with its own words and button. Press the same name again for the first one. Further down, press one of the four words in Hindi for its text. Only the first screen and the section after it are here.',
     clear: 'Our light paper lies open like a book: “Donate to Saadho” on the left page, and on the right a gift going from hand to hand. Press one of the four names below: its own photograph is drawn over the first, with its line and its button. Then scroll slowly: the photograph turns over like a page, and on its other side is the one who gives, her eyes closed. Where it lay stand “Dāna transforms the one who gives” and four small names: press one, and only that one is there to read. On a phone the page turns upwards. Only the first screen and the section after it are here.',

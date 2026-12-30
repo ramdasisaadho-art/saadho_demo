@@ -1,0 +1,27 @@
+/* What is said of giving (StreamSays.jsx) */
+.stream-says {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--section-y) * 1.25);
+  padding-block: calc(var(--section-y) * 1.25) calc(var(--section-y) * 1.5);
+  text-align: center;
+}
+
+.stream-says__small {
+  color: var(--clay-600);
+}
+
+.stream-says__verse {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--ink-3);
+}
+
+.stream-says__intro {
+  max-width: 24em;
+  margin-top: var(--section-item-gap);
+  text-wrap: balance;
+}
+
+.stream-says__quote {
+  max-width: 34rem;
+}
