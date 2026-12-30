@@ -1,0 +1,33 @@
+/* What hangs in the tree (HandsSwing.jsx), each where it is in the photograph, 2400 by 1600, and turning about where it is tied, a little above the picture */
+.hands-swing {
+  --px: calc(100% / 2400);
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * var(--px));
+  width: calc(var(--w) * var(--px));
+  transform-origin: calc((var(--tied) - var(--x)) / var(--w) * 100%) -2%;
+}
+
+.hands-swing--bare {
+  --x: 0;
+  --w: 1600;
+  --tied: 0;
+}
+
+.hands-swing--bell {
+  --x: 540;
+  --w: 144;
+  --tied: 661;
+}
+
+.hands-swing--bell-small {
+  --x: 1436;
+  --w: 120;
+  --tied: 1493;
+}
+
+.hands-swing--drum {
+  --x: 180;
+  --w: 392;
+  --tied: 393;
+}

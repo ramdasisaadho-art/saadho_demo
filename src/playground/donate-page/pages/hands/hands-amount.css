@@ -1,0 +1,56 @@
+/* How much (HandsAmount.jsx) */
+.hands-amount__label {
+  margin-bottom: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.hands-amount__label.is-wrong {
+  color: var(--clay-500);
+}
+
+.hands-amount__own {
+  position: relative;
+  margin-top: var(--form-row-gap);
+}
+
+.hands-amount__line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 52px;
+}
+
+.hands-amount__rupee {
+  flex: none;
+  margin-right: 0.12em;
+  color: var(--ink-3);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.hands-amount__line:has(.hands-amount__figure, input:not([value=''])) > .hands-amount__rupee {
+  color: var(--ink);
+}
+
+.hands-amount__line > input {
+  height: 100%;
+  font: inherit;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: inherit;
+}
+
+/* The figures of a pressed amount lie where one would write it */
+.hands-amount__figure {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: flex;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hands-amount__figure::before {
+  content: '₹';
+  margin-right: 0.12em;
+  visibility: hidden;
+}

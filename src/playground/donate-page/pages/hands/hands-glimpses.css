@@ -1,0 +1,56 @@
+/* A few moments more (HandsGlimpses.jsx) */
+.hands-glimpses {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  margin-top: 8px;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+}
+
+.hands-glimpses__one {
+  flex: none;
+  height: 250px;
+  overflow: clip;
+  border-radius: var(--r-md);
+  scroll-snap-align: start;
+}
+
+.hands-glimpses__one:nth-child(1) {
+  width: 218px;
+}
+
+.hands-glimpses__one:nth-child(2) {
+  width: 292px;
+  height: 206px;
+}
+
+.hands-glimpses__one:nth-child(3) {
+  width: 262px;
+  height: 232px;
+}
+
+@media (min-width: 861px) {
+  .hands-glimpses {
+    gap: 20px;
+    justify-content: safe center;
+    margin-top: 48px;
+  }
+
+  .hands-glimpses__one:nth-child(1) {
+    width: 330px;
+    height: 372px;
+  }
+
+  .hands-glimpses__one:nth-child(2) {
+    width: 460px;
+    height: 306px;
+  }
+
+  .hands-glimpses__one:nth-child(3) {
+    width: 372px;
+    height: 340px;
+  }
+}
