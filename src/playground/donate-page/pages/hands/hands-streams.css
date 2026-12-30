@@ -1,4 +1,7 @@
 /* Where it flows (HandsStreams.jsx) */
+.hands-streams {
+  --section-accent: var(--clay-600);
+}
 
 /* ---------- Those who listen, from edge to edge ---------- */
 .hands-streams__satsang {
@@ -22,6 +25,10 @@
 
 .hands-streams__says--teachings {
   margin-top: 24px;
+}
+
+.hands-streams__title {
+  color: var(--clay-600);
 }
 
 .hands-streams__one {

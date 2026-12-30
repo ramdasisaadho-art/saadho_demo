@@ -21,7 +21,9 @@
   --bhy: 40cqh;
   --near: 1.75;
   height: 78svh;
+  /* (what flows over its neighbours is not to be pressed in their stead) */
   overflow: visible;
+  pointer-events: none;
 }
 
 /* Four waters: from the hands, up to his face, and to both sides. Nowhere does it end in a line */

@@ -146,11 +146,11 @@
   /* One over the other, each a little to its side */
   .hands-winter__card {
     --from-side: 130%;
-    width: 72%;
+    width: min(72%, 24svh);
   }
 
   .hands-winter__card:last-child {
-    width: 60%;
+    width: min(60%, 21svh);
     margin: 0 0 0 auto;
   }
 }

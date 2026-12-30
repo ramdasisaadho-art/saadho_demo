@@ -5,8 +5,8 @@ import told from '/assets/images.yaml?raw';
   WHICH PHOTOGRAPH STANDS WHERE: none twice, but where one goes on looking at the same one.
 
     First screen, and the giving   seva-serving, seva-moment-8520, seva-cloth, pouring (WORLDS); at the thank-you sangha-greeting
-    What Dāna does                 sangha-tilak
-    Two streams                    satsang-hero, seva-tree
+    What Dāna does                 sangha-tilak (she who gives cut out of it: tilak-giver.webp, and tilak-leaves.webp for what is behind her)
+    Two streams                    satsang-hero, seva-tree (what hangs in it cut out: tree-bell.webp, …)
     Winter Seva                    seva-winter-drive; the two cards winter-caps, winter-socks
     Nitya Dāna                     seva-moment-ghat-shawl
     The five fires                 seva-circle; the glimpses flow-kirtan, seva-field, flow-celebration

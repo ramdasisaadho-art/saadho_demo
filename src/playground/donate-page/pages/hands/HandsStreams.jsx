@@ -13,7 +13,7 @@ export function HandsStreams({ words }) {
   const [teachings, ashram] = words.groups;
   const says = ({ title, items }, name) => (
     <div className={`hands-streams__says hands-streams__says--${name}`}>
-      <h3 className="hands-streams__title t-title-s">{title}</h3>
+      <h3 className="hands-streams__title t-heading">{title}</h3>
       <dl>
         {items.map((item) => (
           <div key={item.title} className="hands-streams__one" ref={arrives}>

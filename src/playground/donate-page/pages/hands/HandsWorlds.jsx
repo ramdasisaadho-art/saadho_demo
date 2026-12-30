@@ -125,7 +125,9 @@ export function HandsWorlds({ places, opens = false, eager = false, className, r
         const world = WORLDS[name];
         return { name, at: lie.place ? lie.at : boxes[lie], ratio: world.photo.width / world.photo.height, low: world.low ?? 1, hand: world[hand] ?? world.comes };
       };
-      const [a, b] = [one(from, 'goes'), one(to, 'comes')];
+      // (the same photograph from another place is held by the same hand)
+      const isSame = worldOf[nameOf(from)] === worldOf[nameOf(to)];
+      const [a, b] = [one(from, isSame ? 'comes' : 'goes'), one(to, 'comes')];
       const way = onTheWay(a, b, come, near);
       const [c, d] = [way.hand.c, way.hand.d];
       const far = Math.max(...[[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => Math.hypot(x - c[0], y - c[1])));

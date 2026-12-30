@@ -10,12 +10,12 @@ import './hands-swing.css';
 
 /** What hangs in the tree, cut out where it hangs (hands-swing.css). Each swings in its own time, in seconds, and as far as it goes, in degrees; a minus: first to the other side. */
 const THINGS = [
-  { name: 'bell', src: bell, takes: 2.5, goes: 3.6 },
-  { name: 'bell-small', src: bellSmall, takes: 1.6, goes: -7 },
-  { name: 'drum', src: drum, takes: 1.9, goes: 5.5 },
+  { name: 'bell', src: bell, takes: 2.5, goes: 5 },
+  { name: 'bell-small', src: bellSmall, takes: 1.6, goes: -10 },
+  { name: 'drum', src: drum, takes: 1.9, goes: 8 },
 ];
 /** So quick the page goes by, in px a second, when they hang as far to the side as they go. */
-const QUICK = 1100;
+const QUICK = 700;
 /** They come to rest after about so long, in seconds. */
 const RESTS = 2.4;
 

@@ -137,11 +137,8 @@
   flex: none;
 }
 
-/* The way to more, where a gift has one: on a phone at the end of its words, for beside the button there is no room */
+/* The way to more, where a gift has one */
 .hands-first__more {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% - 4px);
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
@@ -162,6 +159,36 @@
   justify-content: space-between;
   margin-top: 8px;
   color: var(--ink-2);
+}
+
+/* (on a phone it is at the end of the gift's words: beside the button there is no room) */
+@media (max-width: 439px) {
+  .hands-first__more {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 4px);
+  }
+
+  .hands-first__one > .facts {
+    text-wrap: wrap;
+  }
+}
+
+/* The smallest phones: the hands need the room more than the letters do */
+@media (max-width: 375px) {
+  .hands-first__name {
+    font: var(--type-heading-weight) var(--type-heading-size) / var(--type-heading-lh) var(--font-serif);
+    letter-spacing: var(--type-heading-track);
+  }
+
+  .hands-first__one > p {
+    font: var(--type-meta-weight) var(--type-meta-size) / var(--type-meta-lh) var(--font-sans);
+    letter-spacing: var(--type-meta-track);
+  }
+
+  .hands-first__hint {
+    display: none;
+  }
 }
 
 /* ---------- A laptop: the words at the left, and the photograph goes into the paper beside them ---------- */
@@ -256,12 +283,29 @@
     margin-top: 22px;
   }
 
-  .hands-first__more {
-    position: static;
-  }
-
   .hands-first__foot {
     margin-top: 14px;
+  }
+
+  /* (a low window) */
+  @media (max-height: 740px) {
+    .hands-first__name {
+      font: var(--type-title-weight) var(--type-title-size) / var(--type-title-lh) var(--font-serif);
+      letter-spacing: var(--type-title-track);
+    }
+
+    .hands-first__names {
+      margin-top: 18px;
+    }
+
+    .hands-first__says,
+    .hands-first__gives {
+      margin-top: 14px;
+    }
+
+    .hands-first__foot {
+      margin-top: 8px;
+    }
   }
 
   .hands-first__hint {

@@ -15,6 +15,7 @@ export function HandsFires({ words }) {
         <div className="hands-fires__stage">
           <div className="hands-fires__circle" data-nav="picture"><Photo photo={CIRCLE} sizes="(min-width: 861px) 80vw, 300vw" /></div>
           <span className="hands-edge" aria-hidden="true" />
+          <span className="hands-fires__foot" aria-hidden="true" />
           <div className="hands-fires__words">
             <h2 className="t-title" id={headingId('fires')}>{words.heading}</h2>
             <p className="hands-fires__text t-body">{words.text}</p>

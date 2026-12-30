@@ -33,6 +33,11 @@
   mask: url('./fires-mask.webp') 0 0 / 100% 100% no-repeat;
 }
 
+/* On a laptop the photograph is higher than the window: as one goes on, it ends softly */
+.hands-fires__foot {
+  display: none;
+}
+
 .hands-fires__words {
   position: relative;
   padding: 0 var(--gutter) calc(max(62px, var(--tabbar-room, 0px)) + 14px);
@@ -63,6 +68,14 @@
     --near: 2.6;
   }
 
+  .hands-fires__foot {
+    position: absolute;
+    inset: auto 0 0;
+    display: block;
+    height: 150px;
+    background: linear-gradient(transparent, var(--paper));
+  }
+
   .hands-fires__words {
     box-sizing: border-box;
     width: 35%;
@@ -86,6 +99,7 @@
     }
 
     .hands-fires__circle,
+    .hands-fires__foot,
     .hands-fires__words {
       animation-timing-function: linear;
       animation-fill-mode: both;
@@ -96,6 +110,11 @@
       animation-name: hands-fires-back;
       animation-timing-function: cubic-bezier(0.3, 0.3, 0.42, 1);
       animation-range: contain 0% contain 96%;
+    }
+
+    .hands-fires__foot {
+      animation-name: hands-fires-ends;
+      animation-range: contain 58% contain 92%;
     }
 
     .hands-fires__words {
@@ -112,6 +131,12 @@
 
   to {
     transform: none;
+  }
+}
+
+@keyframes hands-fires-ends {
+  from {
+    opacity: 0;
   }
 }
 
