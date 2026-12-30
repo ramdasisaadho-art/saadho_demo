@@ -1,0 +1,143 @@
+/* What giving does to the one who gives (HandsPower.jsx) */
+.hands-power {
+  timeline-scope: --hands-power;
+}
+
+.hands-power__head {
+  padding: 0 var(--gutter) 34px;
+}
+
+.hands-power__eyebrow {
+  color: var(--clay-600);
+}
+
+.hands-power__sanskrit {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.hands-power__title {
+  margin-top: var(--section-eyebrow-gap);
+  text-wrap: balance;
+}
+
+.hands-power__quote {
+  margin-top: var(--section-flow-gap);
+}
+
+.hands-power__intro {
+  margin-top: var(--section-flow-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* It stays at the top of the window, and the words go away under it */
+.hands-power__view {
+  --ax: 0.565;
+  --ay: 0.425;
+  --wide: 114cqw;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: 54svh;
+}
+
+.hands-power__view::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 96px;
+  background: linear-gradient(transparent, var(--paper) 84%);
+}
+
+.hands-power__list {
+  padding: 8px var(--gutter) 12svh;
+  view-timeline: --hands-power block;
+}
+
+.hands-power__one + .hands-power__one {
+  margin-top: 40px;
+}
+
+.hands-power__hindi {
+  margin-left: 0.4em;
+  color: var(--clay-600);
+  white-space: nowrap;
+}
+
+.hands-power__text {
+  max-width: 32em;
+  margin-top: 8px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  .hands-power {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .hands-power__head,
+  .hands-power__list {
+    grid-column: 1;
+    padding-inline: max(var(--gutter), (100vw - var(--container)) / 2) 56px;
+  }
+
+  .hands-power__head {
+    padding-top: 12svh;
+  }
+
+  .hands-power__view {
+    --ax: 0.6;
+    --ay: 0.43;
+    --wide: max(104cqw, 70cqh);
+    --hx: 53cqw;
+    grid-area: 1 / 2 / 3;
+    height: 100svh;
+  }
+
+  .hands-power__view::after {
+    inset: 0 auto 0 0;
+    width: 24%;
+    height: auto;
+    background: linear-gradient(to left, transparent, var(--paper) 96%);
+  }
+
+  .hands-power__one + .hands-power__one {
+    margin-top: 48px;
+  }
+}
+
+/* ---------- Along the arm ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .hands-power__view > .hands-view__photo {
+      animation: hands-power-along linear both;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+      animation-timeline: --hands-power;
+      animation-range: entry 0% exit 45%;
+    }
+  }
+}
+
+/* The flowers; the bangles; the fingers on the forehead; and both of them */
+@keyframes hands-power-along {
+  0%,
+  8% {
+    transform: translate(calc((var(--ax) - 0.62 * 1.9) * var(--wide)), calc((var(--ay) - 0.755 * 1.9) * var(--high) * var(--wide))) scale(1.9);
+  }
+
+  36% {
+    transform: translate(calc((var(--ax) - 0.64 * 1.9) * var(--wide)), calc((var(--ay) - 0.545 * 1.9) * var(--high) * var(--wide))) scale(1.9);
+  }
+
+  66% {
+    transform: translate(calc((var(--ax) - 0.52 * 2.1) * var(--wide)), calc((var(--ay) - 0.42 * 2.1) * var(--high) * var(--wide))) scale(2.1);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}

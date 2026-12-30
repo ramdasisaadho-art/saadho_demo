@@ -150,7 +150,7 @@
 .hands-giving__says,
 .hands-giving__note {
   margin-top: 8px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 

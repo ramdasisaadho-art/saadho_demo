@@ -9,7 +9,7 @@
 .hands-names__one {
   min-height: var(--tap);
   padding: 4px 0 9px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-align: left;
   text-wrap: balance;
   transition: color var(--dur) var(--ease-tone);

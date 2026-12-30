@@ -5,7 +5,17 @@
   /* The site's bottom bar, whether or not it is there */
   --bar: max(62px, var(--tabbar-room, 0px));
   position: relative;
+  height: calc(200svh + var(--steps) * var(--step));
+  /* It stays while what follows comes over it */
+  margin-bottom: -100svh;
+}
+
+/* What one scrolls through (useWorldsWay.js) */
+.hands-first__room {
+  position: absolute;
+  inset: 0 0 auto;
   height: calc(100svh + var(--steps) * var(--step));
+  visibility: hidden;
 }
 
 .hands-first__stage {
@@ -99,12 +109,12 @@
 
 .hands-first__hint {
   grid-area: 1 / 2;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .hands-first__foot {
   margin-top: 8px;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 /* ---------- A laptop: the words at the left, and the photograph goes into the paper beside them ---------- */

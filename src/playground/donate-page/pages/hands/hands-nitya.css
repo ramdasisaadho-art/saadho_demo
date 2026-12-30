@@ -1,0 +1,64 @@
+/* The monthly offering (HandsNitya.jsx) */
+.hands-nitya {
+  padding-top: var(--section-y);
+}
+
+.hands-nitya__view {
+  /* It rests near, and begins further away */
+  --wide: 182cqw;
+  --ax: 0.545;
+  --ay: 0.52;
+  --hy: 52cqh;
+  --near: 0.62;
+  --bx: 0.5;
+  --by: 0.52;
+  height: 62svh;
+  mask-image: linear-gradient(transparent, #000 60px, #000 calc(100% - 90px), transparent);
+}
+
+.hands-nitya__says {
+  padding: 6px var(--gutter) 0;
+}
+
+.hands-nitya__eyebrow {
+  color: var(--clay-600);
+}
+
+.hands-nitya__title {
+  margin-top: var(--section-eyebrow-gap);
+  text-wrap: balance;
+}
+
+.hands-nitya__quote {
+  margin-top: var(--section-flow-gap);
+}
+
+.hands-nitya__text {
+  max-width: 34em;
+  margin: var(--section-flow-gap) 0 24px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  .hands-nitya {
+    display: grid;
+    grid-template-columns: 46fr 54fr;
+    align-items: center;
+  }
+
+  .hands-nitya__view {
+    --wide: max(150cqw, 108cqh);
+    --ax: 0.5;
+    --ay: 0.52;
+    --near: 0.7;
+    grid-area: 1 / 2;
+    height: 100svh;
+    mask-image: linear-gradient(to right, transparent, #000 24%), linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent);
+    mask-composite: intersect;
+  }
+
+  .hands-nitya__says {
+    padding: 0 48px 0 max(var(--gutter), (100vw - var(--container)) / 2);
+  }
+}

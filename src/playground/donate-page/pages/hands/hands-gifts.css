@@ -1,0 +1,80 @@
+/* What each of the gifts is (HandsGifts.jsx) */
+.hands-gifts {
+  position: relative;
+  padding: 26px 0 var(--section-y);
+  background: var(--paper);
+}
+
+/* The paper has no edge as it comes over the hands */
+.hands-gifts::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: 110px;
+  background: linear-gradient(transparent, var(--paper));
+  pointer-events: none;
+}
+
+.hands-gifts__list {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.hands-gifts__one {
+  position: relative;
+  padding: 26px 0 30px;
+}
+
+.hands-gifts__one > .brush-line {
+  position: absolute;
+  inset: 0 0 auto;
+  --near: 1;
+}
+
+/* It is drawn as its words come */
+.hands-gifts__one[data-below] > .brush-line {
+  --near: 0;
+}
+
+.hands-gifts__title {
+  text-wrap: balance;
+}
+
+.hands-gifts__line {
+  max-width: 34em;
+  margin-top: 10px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.hands-gifts__last {
+  margin-top: 12px;
+  color: var(--clay-600);
+}
+
+.hands-gifts__facts {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.hands-gifts .hands-buttons {
+  margin-top: 14px;
+}
+
+@media (min-width: 861px) {
+  .hands-gifts {
+    padding-top: 60px;
+  }
+
+  .hands-gifts__one {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: 40px;
+    padding: 34px 0 38px;
+  }
+
+  .hands-gifts__line {
+    margin-top: 6px;
+  }
+}

@@ -7,14 +7,14 @@ import told from '/assets/images.yaml?raw';
     First screen, and the giving   seva-serving, seva-moment-8520, seva-cloth, pouring (WORLDS); at the thank-you sangha-greeting
     What Dāna does                 sangha-tilak
     Two streams                    satsang-hero, seva-tree
-    Winter Seva                    seva-winter-drive; the two cards seva-kit-caps, seva-moment-settlement
+    Winter Seva                    seva-winter-drive; the two cards winter-caps, winter-socks
     Nitya Dāna                     seva-moment-ghat-shawl
-    The five fires                 seva-circle; the glimpses flow-kirtan, …
+    The five fires                 seva-circle; the glimpses flow-kirtan, seva-field, flow-celebration
     The prayer                     sangha-elder-greeting
 */
 const ABOUT = parse(told);
 const FILES = import.meta.glob(
-  ['/assets/photos/{pouring,satsang-hero}.jpg', '/assets/photos/sangha/{greeting,tilak,elder-greeting}.jpg', '/assets/photos/flow/{kirtan,celebration}.jpg', '/assets/photos/seva/{seva-serving,moment-8520,seva-cloth,seva-tree,hero-winter-drive-1,kit-caps,moment-settlement,moment-ghat-shawl,seva-circle,seva-field}.{jpg,webp}'],
+  ['/assets/photos/{pouring,satsang-hero}.jpg', '/assets/photos/sangha/{greeting,tilak,elder-greeting}.jpg', '/assets/photos/flow/{kirtan,celebration}.jpg', '/assets/photos/seva/{seva-serving,moment-8520,seva-cloth,seva-tree,hero-winter-drive-1,winter-caps,winter-socks,moment-ghat-shawl,seva-circle,seva-field}.{jpg,webp}'],
   { eager: true, import: 'default' },
 );
 
@@ -46,5 +46,14 @@ export const WORLDS = {
   thanks: { photo: photo('sangha-greeting'), comes: [0.386, 0.595, 0.362, 0.492] },
 };
 
-/** The five fires: many hands in one fire, and who they are. */
+export const TILAK = photo('sangha-tilak');
+export const SATSANG = photo('satsang-hero');
+export const TREE = photo('seva-tree');
+export const DRIVE = photo('seva-winter-drive');
+export const CAPS = photo('winter-caps', '40% 50%');
+export const SOCKS = photo('winter-socks', '50% 50%');
+export const GHAT = photo('seva-moment-ghat-shawl');
+/** Many hands in one fire, and who they are. */
 export const CIRCLE = photo('seva-circle');
+export const GLIMPSES = [photo('flow-kirtan', '62% 50%'), photo('seva-field'), photo('flow-celebration')];
+export const ELDER = photo('sangha-elder-greeting');

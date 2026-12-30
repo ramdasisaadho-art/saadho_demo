@@ -15,9 +15,9 @@
   --x: 0.555;
   --y: 0.47;
   --high: 1.0256;
-  --wide: min(119cqw, 76cqh);
+  --wide: min(119cqw, 70cqh);
   --left: calc(50cqw - 0.557 * var(--wide));
-  --top: 6px;
+  --top: 0px;
   --near: 3.1;
   position: absolute;
   left: var(--left);
@@ -30,7 +30,7 @@
 
 .hands-fires__words {
   position: relative;
-  padding: 0 var(--gutter) calc(max(62px, var(--tabbar-room, 0px)) + 14px);
+  padding: 0 var(--gutter) calc(max(62px, var(--tabbar-room, 0px)) + 4px);
 }
 
 .hands-fires__text {

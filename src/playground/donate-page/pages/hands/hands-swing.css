@@ -1,0 +1,13 @@
+/* What hangs in the tree swings (HandsSwing.jsx): drawn over the photograph, where it lies (hands-view.css) */
+.hands-swing {
+  position: absolute;
+  left: calc(var(--hx) - var(--ax) * var(--wide));
+  top: calc(var(--hy) - var(--ay) * var(--high) * var(--wide));
+  width: var(--wide);
+  aspect-ratio: var(--ratio);
+  visibility: hidden;
+}
+
+.hands-swing[data-swings] {
+  visibility: visible;
+}

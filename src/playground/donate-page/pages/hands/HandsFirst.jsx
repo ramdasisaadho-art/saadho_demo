@@ -34,7 +34,7 @@ export function HandsFirst({ words, name, onGift, buttonRef, ref }) {
   });
   // Where the hands on show are in the window, for what takes them on from here
   useImperativeHandle(ref, () => ({
-    contains: (el) => room.current.contains(el),
+    contains: (el) => stage.current.contains(el),
     lies() {
       const { top, bottom } = stage.current.getBoundingClientRect();
       return top > -window.innerHeight * 0.4 && bottom > window.innerHeight * 0.6 ? { key: slides[on].key, ...worlds.current.lies(slides[on].key) } : null;
@@ -42,7 +42,8 @@ export function HandsFirst({ words, name, onGift, buttonRef, ref }) {
   }));
 
   return (
-    <section ref={room} className="hands-first" style={{ '--steps': slides.length - 1 }} aria-label={name}>
+    <section className="hands-first" style={{ '--steps': slides.length - 1 }} aria-label={name}>
+      <div ref={room} className="hands-first__room" />
       <div ref={stage} className="hands-first__stage" {...swipe}>
         <div className="hands-first__picture" data-nav="picture">
           <HandsWorlds ref={worlds} places={slides.map(({ key }) => ({ place: key, world: key }))} opens eager />

@@ -1,5 +1,6 @@
 import { Photo } from '#components/Photo.jsx';
 import { headingId } from '#sections/parts/SectionHead.jsx';
+import { HandsGlimpses } from './HandsGlimpses.jsx';
 import { CIRCLE } from './photos.js';
 import './hands-fires.css';
 
@@ -9,14 +10,17 @@ import './hands-fires.css';
  */
 export function HandsFires({ words }) {
   return (
-    <section id="fires" className="hands-fires" aria-labelledby={headingId('fires')}>
-      <div className="hands-fires__stage">
-        <div className="hands-fires__circle" data-nav="picture"><Photo photo={CIRCLE} sizes="(min-width: 861px) 80vw, 300vw" /></div>
-        <div className="hands-fires__words">
-          <h2 className="t-title" id={headingId('fires')}>{words.heading}</h2>
-          <p className="hands-fires__text t-body">{words.text}</p>
+    <section id="fires" aria-labelledby={headingId('fires')}>
+      <div className="hands-fires">
+        <div className="hands-fires__stage">
+          <div className="hands-fires__circle" data-nav="picture"><Photo photo={CIRCLE} sizes="(min-width: 861px) 80vw, 300vw" /></div>
+          <div className="hands-fires__words">
+            <h2 className="t-title" id={headingId('fires')}>{words.heading}</h2>
+            <p className="hands-fires__text t-body">{words.text}</p>
+          </div>
         </div>
       </div>
+      <HandsGlimpses label={words.heading} />
     </section>
   );
 }
