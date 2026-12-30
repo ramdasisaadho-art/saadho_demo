@@ -15,7 +15,7 @@
   position: absolute;
   inset: calc(50% - 2.5px) 0 auto;
   height: 5px;
-  background: var(--light-stroke) 0 0 / 100% 100% no-repeat;
+  background: var(--glow-stroke, var(--light-stroke)) 0 0 / 100% 100% no-repeat;
   opacity: 0.3;
 }
 
@@ -32,7 +32,7 @@
   height: var(--bead);
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle at 42% 38%, var(--cream-light), var(--glow-gold) 52%, color-mix(in srgb, var(--pigment-ember) 70%, var(--pigment-gold)));
+  background: radial-gradient(circle at 42% 38%, var(--cream-light), var(--glow-bead, var(--glow-gold)) 52%, color-mix(in srgb, var(--pigment-ember) 70%, var(--pigment-gold)));
   box-shadow:
     0 0 14px 2px color-mix(in srgb, var(--pigment-gold) 60%, transparent),
     0 0 44px 12px color-mix(in srgb, var(--pigment-ember) 38%, transparent);

@@ -1,0 +1,36 @@
+/* Words that come into their ink as the light reaches them (BrightWords.jsx) */
+.bright-words > * {
+  --i: 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dur-bloom) var(--ease);
+  transition-delay: calc(var(--bright-follows) + var(--i) * var(--bright-step));
+}
+
+.bright-words:not(.is-lit) > * {
+  opacity: 0.2;
+  translate: 0 calc(10px * var(--motion));
+}
+
+.bright-words > :nth-child(2) { --i: 1; }
+.bright-words > :nth-child(3) { --i: 2; }
+.bright-words > :nth-child(4) { --i: 3; }
+.bright-words > :nth-child(n + 5) { --i: 4; }
+
+/* On a phone words stand under their picture, and are reached after it: they wait for nothing more */
+.bright-words {
+  --bright-follows: 60ms;
+}
+
+@media (min-width: 861px) {
+  .bright-words--beside {
+    --bright-follows: var(--dur-fold);
+  }
+}
+
+@media (scripting: none) {
+  .bright-words > * {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}

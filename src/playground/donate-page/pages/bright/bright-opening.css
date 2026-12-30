@@ -1,0 +1,74 @@
+.bright-opening {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* From edge to edge, under the header: the light behind him is the paper's */
+.bright-opening .bright-opening__light {
+  --px: 0.36;
+  flex: 1 1 380px;
+  border-radius: 0;
+}
+
+.bright-opening__stand {
+  padding-block: var(--section-title-gap) calc(var(--section-item-gap) + var(--tabbar-room, 0px));
+}
+
+.bright-opening__name {
+  width: fit-content;
+  font-size: var(--glow-word);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) backwards;
+}
+
+/* Set in under the name, as on the Seva page */
+.bright-opening__line {
+  display: block;
+  margin: 2px 0 0 1.9em;
+  color: var(--section-accent);
+}
+
+.bright-opening__words {
+  max-width: 24rem;
+  margin-top: var(--section-title-gap);
+  color: var(--section-ink-2);
+}
+
+.bright-opening__words .btn {
+  margin-top: var(--section-title-gap);
+}
+
+.bright-opening__note {
+  margin-top: var(--section-text-gap);
+}
+
+@media (min-width: 861px) {
+  .bright-opening {
+    justify-content: flex-end;
+    min-height: min(100svh, 940px);
+  }
+
+  .bright-opening .bright-opening__light {
+    --px: 0.5;
+    --py: 0.7;
+    position: absolute;
+    inset: 0 0 0 41%;
+    border-radius: 0 0 0 var(--r-md);
+  }
+
+  .bright-opening__stand {
+    padding-block: var(--nav-h) var(--section-y-half);
+  }
+
+  .bright-opening__words {
+    max-width: min(20rem, 25vw);
+    margin-top: var(--section-item-gap);
+  }
+
+  .bright-opening__line {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,62 @@
+.bright-streams__two {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.bright-stream .bright-stream__light {
+  aspect-ratio: 1.2;
+}
+
+.bright-stream--teachings {
+  margin-top: var(--section-item-gap);
+}
+
+.bright-stream--teachings .bright-stream__light {
+  --px: 0.36;
+}
+
+.bright-stream--ashram .bright-stream__light {
+  --px: 0.62;
+  aspect-ratio: 0.92;
+}
+
+.bright-stream__words {
+  padding-top: var(--section-flow-gap);
+}
+
+.bright-stream__title {
+  color: var(--section-accent);
+}
+
+.bright-stream__item {
+  max-width: 28rem;
+  margin-top: var(--section-title-gap);
+}
+
+.bright-stream__item .bright-text {
+  margin-top: 4px;
+}
+
+@media (min-width: 861px) {
+  .bright-streams__two {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+  }
+
+  .bright-streams__head > * {
+    max-width: 30rem;
+  }
+
+  .bright-stream--teachings {
+    margin-top: var(--section-head-gap);
+  }
+
+  .bright-stream--teachings .bright-stream__light {
+    aspect-ratio: 1.5;
+  }
+
+  .bright-stream--ashram .bright-stream__light {
+    --px: 0.55;
+    aspect-ratio: 0.8;
+  }
+}

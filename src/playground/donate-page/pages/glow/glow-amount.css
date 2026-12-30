@@ -1,3 +1,4 @@
+/* A light page sets --glow-figure, --glow-figure-shadow and --glow-halo; without them it is the night's */
 .glow-amount {
   position: relative;
   isolation: isolate;
@@ -13,8 +14,8 @@
   line-height: 1.1;
   letter-spacing: -0.04em;
   font-variant-numeric: lining-nums tabular-nums;
-  color: color-mix(in srgb, var(--cream-light) 70%, var(--pigment-gold));
-  text-shadow: 0 0 0.5em color-mix(in srgb, var(--pigment-ember) 55%, transparent);
+  color: var(--glow-figure, color-mix(in srgb, var(--cream-light) 70%, var(--pigment-gold)));
+  text-shadow: var(--glow-figure-shadow, 0 0 0.5em color-mix(in srgb, var(--pigment-ember) 55%, transparent));
   white-space: nowrap;
   cursor: text;
 }
@@ -47,7 +48,7 @@
   line-height: inherit;
   letter-spacing: inherit;
   font-variant-numeric: inherit;
-  color: color-mix(in srgb, var(--cream-light) 70%, var(--pigment-gold));
+  color: var(--glow-figure, color-mix(in srgb, var(--cream-light) 70%, var(--pigment-gold)));
   text-shadow: none;
   outline: none;
   caret-color: var(--glow-gold);
@@ -74,10 +75,10 @@
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--pigment-ember) 34%, transparent),
-    color-mix(in srgb, var(--pigment-ember) 25%, transparent) 22%,
-    color-mix(in srgb, var(--pigment-ember) 13%, transparent) 46%,
-    color-mix(in srgb, var(--pigment-ember) 4%, transparent) 74%,
+    color-mix(in srgb, var(--glow-halo, var(--pigment-ember)) 34%, transparent),
+    color-mix(in srgb, var(--glow-halo, var(--pigment-ember)) 25%, transparent) 22%,
+    color-mix(in srgb, var(--glow-halo, var(--pigment-ember)) 13%, transparent) 46%,
+    color-mix(in srgb, var(--glow-halo, var(--pigment-ember)) 4%, transparent) 74%,
     transparent
   );
   pointer-events: none;

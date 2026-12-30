@@ -1,0 +1,64 @@
+/* The page's one band of sand */
+.bright-within {
+  --bright-waits: color-mix(in srgb, var(--paper-3) 55%, var(--paper-2));
+  --section-line: var(--line-strong);
+  margin-top: var(--section-y);
+  padding-block: var(--section-y);
+  background: var(--paper-2);
+}
+
+.bright-within__head {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+.bright-within .bright-within__light {
+  --px: 0.3;
+  aspect-ratio: 1.2;
+}
+
+.bright-within__four {
+  display: grid;
+  gap: var(--section-item-gap) clamp(24px, 3vw, 44px);
+  margin-top: var(--section-head-gap);
+}
+
+.bright-within__hindi {
+  margin-top: 2px;
+  color: var(--section-accent);
+}
+
+.bright-within__one .bright-text {
+  margin-top: var(--line-gap);
+}
+
+@media (min-width: 861px) {
+  .bright-within__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    align-items: end;
+    gap: clamp(40px, 5.5vw, 80px);
+  }
+
+  .bright-within__words {
+    grid-row: 1;
+  }
+
+  .bright-within .bright-within__light {
+    aspect-ratio: 1.5;
+  }
+
+  .bright-within__four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Side by side, they come from the first to the last */
+  .bright-within__one--2 { --bright-follows: 200ms; }
+  .bright-within__one--3 { --bright-follows: 340ms; }
+  .bright-within__one--4 { --bright-follows: 480ms; }
+}
+
+@media (min-width: 1100px) {
+  .bright-within__four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

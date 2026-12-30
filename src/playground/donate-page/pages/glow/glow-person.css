@@ -1,7 +1,12 @@
-/* The site's own fields, written in light: their inks are given this page's (the palette's own names, for them alone) */
 .glow-person {
   --form-row-gap: var(--section-flow-gap);
   --form-part-gap: 0px;
+  display: grid;
+  gap: var(--form-row-gap);
+}
+
+/* On the dark page the site's own fields are written in light: their inks are given the night's (the palette's own names, for them alone) */
+:where(.glow) .glow-person {
   --ink: var(--cream-light);
   --ink-2: var(--on-dark-2);
   --ink-3: color-mix(in srgb, var(--on-dark-2) 80%, transparent);
@@ -10,11 +15,9 @@
   --clay-600: var(--glow-gold);
   --paper-sheet: var(--glow-night);
   color-scheme: dark;
-  display: grid;
-  gap: var(--form-row-gap);
 }
 
-.glow-person option {
+:where(.glow) .glow-person option {
   background: var(--bark);
   color: var(--cream-light);
 }

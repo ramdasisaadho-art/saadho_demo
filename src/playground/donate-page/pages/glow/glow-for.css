@@ -14,7 +14,7 @@
 .glow-for__one {
   position: relative;
   padding-bottom: 5px;
-  background: var(--light-stroke) 0 100% / 100% 5px no-repeat;
+  background: var(--glow-stroke, var(--light-stroke)) 0 100% / 100% 5px no-repeat;
   transition: color var(--dur) var(--ease-tone);
 }
 
