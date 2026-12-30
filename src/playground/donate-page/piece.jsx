@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    'ease-told': 'The gift opens, and its words are told one by one',
     ease: 'The gift opens, and is a shawl round two',
     stream: 'The photograph pours into the next one',
     pass: 'Everything goes, the giving stays',
@@ -46,6 +47,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    'ease-told': 'From “The gift opens, and is a shawl round two”, with another first screen and another way to read. Now you see both the one who gives and the one who receives: a warm shawl is laid round an old woman’s shoulders. “Donate” is the largest word on the site, and what one can give to stands in four clear names at the foot. Press one: the whole photograph changes, with its words and button; press it again and it goes. Then scroll slowly: right under the hands warm wool comes to light and opens, until you see friends in one embrace. That picture stays, and nothing needs to be pressed to read: the title, the quotation, the sentence and the four gifts come beside it one after another, each alone and large. Four small dots say which gift you are at, and lead there. On a phone the picture stands above and the words come under it. Only the first screen and the section after it are here.',
     ease: 'One bright photograph fills the first screen: a gift goes from hand to hand, and “Donate” stands beside it. Then scroll: the dark at its foot goes up to the hands, and right under them, as wide as the gift, warm cloth comes to light and opens to both sides, until it is a shawl laid round two people. That picture stays while the title and the four gifts come beside it, then the sentence. On a phone it hangs under the hands and goes along. On the line at the foot press Winter Seva, Annadanam, the ashram or the monthly offering: each brings its own photograph, words and button, and pressed again it goes. Only the first screen and the section after it are here.',
     stream: 'Scroll slowly from the top. Gurudev pours an offering, and the photograph itself runs together to a stream just there, falls, and becomes the picture of the one who gives. Then the last of it falls and all is still. Before that, press one of the four things at the foot of the first screen: each brings its own photograph, words and button; pressed again, it goes back. On a phone it is a hand that lets golden dust fall. Only the first screen and the section after it are here.',
     pass: 'Hands serve a meal, seen from above, and beside them stands “Donate to Saadho”. Scroll slowly: our cream paper comes up over the photograph and everything in it goes, only the hands, the pots and the full leaf stay, and now lie on the paper beside “Dāna transforms the one who gives”. On the first screen press one of the four things you can give to, each with its small photograph; further down press one of the four words in Hindi. Only the first screen and the section after it are here.',

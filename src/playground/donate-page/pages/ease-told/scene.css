@@ -1,0 +1,100 @@
+/*
+  How each photograph of the first screen stands in the window. The page itself (EaseTold.jsx, data-gives) has the same numbers of the one that is there:
+  what opens under it begins as wide as the cloth in it, right under the hands (ease-told.css).
+
+  Said of each, in parts of the photograph:
+    --r              its width by its height
+    --keep, --till   wide: its subject begins here, right beside the words, and may be cut at the window's edge from there on
+    --top            wide: this height of it stands right under the header
+    --under          the hands are over this: there the photograph is cut as the words go, through what is given
+    --from, --to     the two sides of what is given, there
+    --tall, --mid    narrow: how high it is, by the window's height;  what stands in the middle
+    --above          narrow: how much of its head is left out
+*/
+:is(.ease-told-first__picture, .ease-told-page) {
+  &:is([data-given='page'], [data-gives='page']) {
+    --r: 0.9688;
+    --keep: 0.17;
+    --till: 0.9;
+    --top: 0.115;
+    --under: 0.73;
+    --from: 0.35;
+    --to: 0.58;
+    --tall: 0.8;
+    --mid: 0.445;
+    --above: 0.1;
+  }
+
+  &:is([data-given='winter'], [data-gives='winter']) {
+    --r: 1.4995;
+    --keep: 0.215;
+    --till: 0.725;
+    --top: 0.06;
+    --under: 0.8;
+    --from: 0.5;
+    --to: 0.735;
+    --tall: 0.61;
+    --mid: 0.6;
+    --above: 0.05;
+  }
+
+  &:is([data-given='annadanam'], [data-gives='annadanam']) {
+    --r: 1.4995;
+    --keep: 0.205;
+    --till: 0.86;
+    --top: 0;
+    --under: 0.86;
+    --from: 0.23;
+    --to: 0.73;
+    --tall: 0.53;
+    --mid: 0.47;
+    --above: 0;
+  }
+
+  &:is([data-given='ashram'], [data-gives='ashram']) {
+    --r: 1.4997;
+    --keep: 0.32;
+    --till: 0.93;
+    --top: 0.1;
+    --under: 0.9;
+    --from: 0.35;
+    --to: 0.82;
+    --tall: 0.56;
+    --mid: 0.58;
+    --above: 0.1;
+  }
+
+  &:is([data-given='monthly'], [data-gives='monthly']) {
+    --r: 1.4997;
+    --keep: 0.22;
+    --till: 0.9;
+    --top: 0.06;
+    --under: 0.87;
+    --from: 0.53;
+    --to: 0.83;
+    --tall: 0.62;
+    --mid: 0.55;
+    --above: 0;
+  }
+}
+
+/* ---------- Wide: the subject begins where the words end, and the photograph goes to the window's other edge ---------- */
+.ease-told-first__picture,
+.ease-told-page {
+  --w: max(var(--r) * var(--high), (100cqw - var(--words-end)) / (var(--till) - var(--keep)));
+  --h: calc(var(--w) / var(--r));
+  --x: calc(var(--words-end) - var(--keep) * var(--w));
+  --y: clamp(var(--high) - var(--h), var(--nav-h) - 8px - var(--top) * var(--h), 0px);
+  --cut: calc(var(--y) + var(--under) * var(--h));
+}
+
+/* ---------- Narrow: over the whole width, the faces and the hands over the words ---------- */
+@media (width < 1000px) {
+  .ease-told-first__picture,
+  .ease-told-page {
+    --h: max(var(--tall) * var(--high), 100cqw / var(--r));
+    --w: calc(var(--r) * var(--h));
+    --x: clamp(100cqw - var(--w), 50cqw - var(--mid) * var(--w), 0px);
+    --y: calc(-1 * var(--above) * var(--h));
+  }
+}

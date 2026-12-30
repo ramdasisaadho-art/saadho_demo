@@ -1,0 +1,122 @@
+/* What one can give to (EaseToldCauses.jsx), on the hairline the other pages' facts stand on (components/fact-strip.css) */
+.ease-told-causes {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: auto;
+  padding-block: 14px 24px;
+}
+
+.ease-told-causes::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.5px;
+  background: color-mix(in srgb, var(--pigment-gold) 40%, transparent);
+  transform-origin: 0 50%;
+  animation: ease-told-causes-draws var(--dur-bloom) var(--ease-calm) 0.75s both;
+}
+
+@keyframes ease-told-causes-draws {
+  from {
+    opacity: 0;
+    transform: scaleX(calc(1 - var(--motion)));
+  }
+}
+
+.ease-told-cause {
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) calc(0.9s + var(--i) * 0.12s) both;
+}
+
+.ease-told-cause__press {
+  --near: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.4em;
+  min-height: var(--tap);
+  padding-block: 8px 12px;
+  color: var(--on-dark);
+  text-align: start;
+}
+
+.ease-told-cause__name {
+  position: relative;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.ease-told-cause__what {
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+}
+
+/* The brush's stroke lies faint under each, and is drawn over in gold under the one that is chosen, or near */
+.ease-told-cause__stroke {
+  position: absolute;
+  inset: auto 0 -8px;
+  height: 6px;
+}
+
+.ease-told-cause__stroke::before,
+.ease-told-cause__stroke::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--light-stroke) 0 0 / 100% 100% no-repeat;
+}
+
+.ease-told-cause__stroke::before {
+  opacity: 0.34;
+}
+
+.ease-told-cause__stroke::after {
+  clip-path: inset(0 calc(100% * (1 - var(--near)) * var(--motion)) 0 0);
+  opacity: var(--near);
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    clip-path calc(var(--dur-slow) * var(--near)) var(--ease-calm) calc(var(--dur) * (1 - var(--near)));
+}
+
+.ease-told-cause__press[aria-pressed='true'] {
+  --near: 1;
+
+  .ease-told-cause__name { color: var(--pigment-gold); }
+}
+
+@media (hover: hover) {
+  .ease-told-cause__press:hover {
+    --near: 1;
+  }
+}
+
+@media (width < 1000px) {
+  .ease-told-causes {
+    gap: 4px 16px;
+    margin-top: 16px;
+    padding-block: 8px 0;
+  }
+
+  .ease-told-cause__press {
+    display: block;
+    padding-block: 7px 9px;
+  }
+
+  .ease-told-cause__name {
+    --type-heading-size: min(1.0625rem, 4.3cqw);
+    display: inline-block;
+  }
+
+  .ease-told-cause__what {
+    --type-meta-size: 0.8125rem;
+    display: block;
+    margin-top: 5px;
+  }
+}
+
+/* On a phone two in a row */
+@media (width < 700px) {
+  .ease-told-causes {
+    display: grid;
+    grid-template-columns: max-content max-content;
+  }
+}
