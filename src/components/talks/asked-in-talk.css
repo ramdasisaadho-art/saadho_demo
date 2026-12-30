@@ -11,6 +11,14 @@
   color: var(--clay-600);
 }
 
+/* In the sans and at the description's size, as on the talk's card: the serif is what it is about */
+.asked-in-talk__list .talk-question {
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+  font-size: var(--type-body-s-size);
+  line-height: var(--type-body-s-lh);
+}
+
 .asked-in-talk__other {
   margin-top: var(--section-text-gap);
 }
@@ -67,5 +75,18 @@
 
   .asked-in-talk__turn {
     display: none;
+  }
+}
+
+/* The full width of the box for the questions: lines fill it rather than being balanced. Justified from a tablet on;
+   on a phone, so narrow a line would open wide gaps */
+.asked-in-talk .asked-in-talk__list .talk-question {
+  text-wrap: wrap;
+}
+
+@media (min-width: 700px) {
+  .asked-in-talk .asked-in-talk__list .talk-question {
+    text-align: justify;
+    hyphens: auto;
   }
 }

@@ -279,11 +279,15 @@
   position: absolute;
   right: 12px;
   bottom: 12px;
-  padding: 3px 10px;
+  padding: 5px 10px;
+  /* The label's voice (--type-label-*): the small label's size and weight, with the digits at a fixed width */
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-lh);
+  font-variant-numeric: tabular-nums;
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--shade) 66%, transparent);
   color: var(--cream-light);
-  font-variant-numeric: tabular-nums;
   pointer-events: none;
   /* It goes with the sign (film.css) */
   opacity: var(--sign-light, 1);
@@ -296,20 +300,13 @@
 
 .talk-page__asked {
   grid-area: asked;
-  margin-top: var(--part-space);
+  /* Close under the way into what is said: they belong to the same talk */
+  margin-top: 24px;
 }
 
 .talk-page__next {
   /* What moves in it goes over its neighbours, but under what stays at the page's head */
   isolation: isolate;
-}
-
-.talk-page__ask {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  margin-top: 72px;
-  text-align: center;
 }
 
 @media (min-width: 1024px) {

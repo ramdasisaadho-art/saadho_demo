@@ -3,8 +3,9 @@ import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { ClaySun } from '../../ClaySun.jsx';
+import { StampCircle } from '#components/icons/stamp/StampCircle.jsx';
 import { useTalksContext } from '../../TalksContext.js';
+import { FilmBar } from '../../FilmBar.jsx';
 import { FindIn } from '../FindIn.jsx';
 import { ValleyNight } from '../valley/ValleyNight.jsx';
 import { Hold, Leave, Other, ReadingSheet, ToNow } from './ReadingSheet.jsx';
@@ -24,19 +25,20 @@ import './room.css';
  * flows:    they flow through it (useFlow), and are lost at its ends
  * labels:   { before, next }, read aloud: where the arrows go, if not to the sentence before and after
  * over:     what stands over the words, under the row (the talk's sections)
+ * bar:      the film's own controls (FilmBar.jsx) in the row, in place of the ring between its arrows; then no word is looked for here
  */
-export function Room({ name, open, isAway, onBack, room, flows, labels, over, children }) {
+export function Room({ name, open, isAway, onBack, room, flows, labels, over, bar, children }) {
   const { reading, here } = open;
   const { words, find } = reading.given;
   const { sky, valley } = useRoomLight(reading);
   return (
-    <ReadingSheet reading={reading} isAway={isAway} sky={sky} className={cx('reading-sky', `reading-sky--${name}`)}>
+    <ReadingSheet reading={reading} isAway={isAway} sky={sky} className={cx('reading-sky', `reading-sky--${name}`, bar && 'reading-sky--bar')}>
       <ValleyNight {...valley} className="reading-sky__valley" />
       <div className="reading-sky__all">
         <div className="reading-sky__film" ref={reading.place} />
-        <Row open={open} labels={labels ?? words} />
-        <ForWords reading={reading} />
-        <Field {...reading.given} />
+        {bar ? <BarRow reading={reading} /> : <Row open={open} labels={labels ?? words} />}
+        <ForWords reading={reading} hasFind={!bar} />
+        {!bar && <Field {...reading.given} />}
         {over}
         <div className="reading-sky__words" data-share-in="screen">
           <div className={cx('reading-sky__room', flows && 'reading-sky__room--flows no-bar')} ref={room} data-said-room>
@@ -56,7 +58,7 @@ export function Room({ name, open, isAway, onBack, room, flows, labels, over, ch
 /** What is for the film: sharing the talk, the ring between its arrows, and how far he has come. The ring is in the middle; where the rest
     stands is the stylesheet's, and what changes its length grows into the room between. */
 function Row({ open: { reading, step, canStep }, labels }) {
-  const { shareTalk, PlayFace = ClaySun } = reading.given;
+  const { shareTalk, PlayFace = StampCircle } = reading.given;
   return (
     <div className="reading-sky__row reading__hand" data-share-in="screen">
       <div className="reading-sky__for-film">
@@ -72,15 +74,30 @@ function Row({ open: { reading, step, canStep }, labels }) {
   );
 }
 
+/** The film's controls, and sharing the talk under them. */
+function BarRow({ reading }) {
+  const { shareTalk, film, talk } = reading.given;
+  return (
+    <div className="reading-sky__row reading__hand" data-share-in="screen">
+      <div className="reading-sky__bar">
+        <FilmBar film={film.film.film} language={talk.language} isBare onPlay={reading.goOn} playRef={reading.hold} second={film.isOver ? talk.seconds : (film.second ?? 0)} of={talk.seconds} />
+      </div>
+      <div className="reading-sky__under">{shareTalk && <ShareTalk onPress={shareTalk} />}</div>
+    </div>
+  );
+}
+
 /** What is for his words: finding one, and the other language. Beside the film it is the head of their column; where they run under the film
     it stands in the row, right over them. The field opens in the same line, and the magnifier goes along as its sign. */
-function ForWords({ reading }) {
+function ForWords({ reading, hasFind }) {
   const { words, find } = reading.given;
   return (
     <div className="reading-sky__for-words reading__hand" data-yields>
-      <WordButton className="reading-sky__find" ref={find.button} icon={<PenIcon name="search" />} aria-expanded={find.isOpen} onClick={find.isOpen ? find.close : find.open}>
-        {words.find}
-      </WordButton>
+      {hasFind && (
+        <WordButton className="reading-sky__find" ref={find.button} icon={<PenIcon name="search" />} aria-expanded={find.isOpen} onClick={find.isOpen ? find.close : find.open}>
+          {words.find}
+        </WordButton>
+      )}
       <Other reading={reading} />
     </div>
   );

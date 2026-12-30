@@ -82,7 +82,7 @@
 }
 
 .more-years__name .pen-icon {
-  opacity: 0.5;
+  opacity: 0.8;
   transition:
     opacity var(--dur) var(--ease-tone),
     rotate var(--dur-release) var(--ease);
@@ -92,10 +92,6 @@
   .more-years__name:not(:has(button:is(:hover, :focus-visible, [aria-expanded='true']))) {
     .time-head__rule {
       clip-path: inset(0);
-    }
-
-    .pen-icon {
-      opacity: 0;
     }
   }
 }
@@ -110,8 +106,10 @@
   position: absolute;
   z-index: 2;
   top: 100%;
-  right: 0;
-  left: 0;
+  /* Its years stand under the name that opened it, letter under letter */
+  --year-inset: 10px;
+  left: calc(-1 * var(--year-inset));
+  width: 96px;
 }
 
 /* ---------- The year in the bar under the header ---------- */

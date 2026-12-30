@@ -16,10 +16,11 @@
 }
 
 .flow-sheet {
-  /* It is read for many minutes: a little more air between its lines than on a page */
-  --type-highlight-lh: 1.48;
-  --between: 0.5em;
-  --apart: 1.15em;
+  /* In the paragraph's size, in the serif. It is read for many minutes: more air between its lines than on a page */
+  --type-highlight-size: var(--type-body-size);
+  --type-highlight-lh: 1.7;
+  --between: 0.6em;
+  --apart: 1.3em;
   /* A word that was searched for has the brush's line, in the colour he says it in, which is legible at every hour of the valley. The one
      being looked at has some light behind it too */
   --word-line: var(--light-stroke) 0 96% / 100% 5px no-repeat;
@@ -30,7 +31,7 @@
 }
 
 .flow-sheet:lang(hi) {
-  --type-highlight-lh: 1.6;
+  --type-highlight-lh: 1.8;
 }
 
 /* In his words' place, as long as they aren't there: where the lit one would rest. Mostly they are there before it is seen */
@@ -63,15 +64,12 @@
 @media (min-width: 600px) and (max-width: 1099px) and (min-height: 620px) {
   .reading-sky--flow {
     --words: 184px;
-    --words-w: max(var(--film-w), min(100vw - 48px, 620px));
+    --words-w: max(var(--film-w), min(100vw - 48px, 700px));
   }
 }
 
 @media (max-width: 599px), (max-width: 1099px) and (min-height: 620px) {
   .flow-sheet {
-    /* So much that a time has room there, and no line moves as it comes */
-    --between: 1em;
-    --apart: 1em;
     text-align: center;
   }
 
@@ -80,30 +78,12 @@
     text-align: center;
     text-wrap: balance;
   }
+}
 
-  /* A time beside a line that is in the middle would stand anywhere: it stands over it, in the middle as well. One that stays has a little
-     more room; one that comes and goes is between the lines as they are */
-  .flow-sheet > .said__timed {
-    margin-top: 1.9em;
-  }
-
-  /* The first one's has come up to full ink where the words begin */
-  .reading-sky--flow .reading-sky__room--flows {
-    --head-room: calc(clamp(8px, var(--rest) * 100cqh - var(--line-over), 28px) + 22px);
-  }
-
-  .flow-sheet .sentence__time {
-    inset-inline: 0;
-    translate: 0 -1.35em;
-    pointer-events: none;
-  }
-
-  .flow-sheet .sentence__time--near {
-    translate: 0 -1.28em;
-  }
-
-  .flow-sheet :is(.sentence__time:not(.sentence__time--near), [data-tells] .sentence__time) .sentence__figures {
-    pointer-events: auto;
+@media (max-width: 599px) {
+  /* A phone's words have all its width, but for a margin */
+  .reading-sky--flow {
+    --words-w: calc(100vw - 32px);
   }
 }
 
@@ -117,9 +97,9 @@
     --land: clamp(26dvh, 20vw, 36dvh);
     --top: max(28px, 4dvh);
     --words: calc(100dvh - var(--top) - var(--land) - var(--clear));
-    --film-w: min(50vw, 760px, (var(--words) - var(--row) - 24px) * 16 / 9);
+    --film-w: min(44vw, 760px, (var(--words) - var(--row) - 24px) * 16 / 9);
     --film-h: calc(9 / 16 * var(--film-w));
-    --words-w: min(100vw - var(--film-w) - var(--between-them) - 2 * var(--aside), 500px);
+    --words-w: min(100vw - var(--film-w) - var(--between-them) - 2 * var(--aside), 660px);
     --peaks: var(--land);
     --rest: 0.36;
     --over-film: calc((var(--words) + var(--clear) - var(--film-h) - var(--row)) / 2);
@@ -254,48 +234,5 @@
 
   .reading-sky--flow :is(.reading-sky__hold, .reading-sky__find) {
     animation: none;
-  }
-}
-
-/* ---------- With their times ----------
-   Beside the film they stand in the words' margin (sentence.css), which is wide enough for them, and wider in a talk of more than an hour */
-.flow-sheet {
-  --time-off: 13px;
-}
-
-/* In his words' own face, small, as the numbers of verses are */
-.flow-sheet .sentence__figures {
-  font-family: inherit;
-  font-variant-numeric: oldstyle-nums tabular-nums;
-}
-
-@media (min-width: 1100px) and (min-height: 620px), (min-width: 600px) and (max-height: 619px) {
-  /* So many lines are in sight that not every one of them is needed */
-  .flow-sheet .sentence:not([data-tells], :has(mark.is-at)) .sentence__time--often {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* The one under the pointer has its own too */
-  :where(.reading:not(.is-at-rest)) .flow-sheet .sentence:has(.sentence__words:hover) .sentence__time--often {
-    opacity: 1;
-  }
-
-  .reading-sky--flow {
-    --between-them: clamp(70px, 6vw, 88px);
-    --between: 70px;
-  }
-
-  .reading-sky--flow:has(.flow-sheet--hours) {
-    --between-them: clamp(86px, 7.2vw, 104px);
-    --between: 86px;
-  }
-
-  .reading-sky--flow .reading-sky__room--flows {
-    --bleed: 62px;
-  }
-
-  .reading-sky--flow:has(.flow-sheet--hours) .reading-sky__room--flows {
-    --bleed: 80px;
   }
 }
