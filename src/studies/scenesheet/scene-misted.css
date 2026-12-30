@@ -8,13 +8,13 @@
     coming          the photograph once more, over the mist where the faces are: with each line that has cleared they are seen a little better
     paper           into which the mist thickens where the page's own words stand, and those words
 
-  How far each line has cleared, and the whole, is --gone-1 to --gone-3 and --gone-all, 0 to 1, written on the pane as one scrolls (useMist.js); a line has
-  its own as --gone. Only the drops have a time of their own.
+  How far each line has cleared, and the whole, is --gone-1 to --gone-3 and --gone-all, 0 to 1, written on the pane as one scrolls down (useMist.js) and never
+  less again; a line has its own as --gone. Only the drops have a time of their own.
 */
 .scene-misted {
   /* How dark the letters in the mist are over what is seen through them */
   --through: color-mix(in srgb, var(--shade) 66%, transparent);
-  /* For so long the section stays in the window as one scrolls, once its lines are all there */
+  /* For so long the section stays in the window as one scrolls, once its lines are all there. Gone once all is clear (useShorter.js) */
   --stretch: min(46svh, 420px);
   /* How far the breath along the upper edge reaches up and down: clear of the last words of the part before. And how high it stands at the foot, clear of the last line */
   --breath: 112px;

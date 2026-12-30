@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 /** The first line stands so far down the window as the mist begins to go (of what a phone's bottom bar leaves of it). */
 const BEGINS = 0.8;
@@ -22,21 +22,26 @@ const soft = (v) => {
 };
 
 /**
- * Moves the mist by the page's scrolling, there and back: writes on the pane how far each line's place is clear (--gone-1 …, 0 to 1), and the whole
- * (--gone-all). And writes the lines in it, once: --written on a line, then data-written. That goes by itself, but never comes too late: who scrolls fast has
- * each line written before its mist goes.
- * What was out of sight is as it should be at once: whoever comes from below, or leaps here, finds it so without a play.
- * track: the section; what stays in the window is its only child
+ * Clears the mist by the page's scrolling, once, on the way down: writes on the pane how far each line's place is clear (--gone-1 …, 0 to 1), and the whole
+ * (--gone-all). The furthest it has come is kept, half way too: scrolling up changes nothing, and down again it goes on from there. And it writes the lines in
+ * the mist: --written on a line, then data-written. That goes by itself, but never comes too late: who scrolls fast has each line written before its mist goes.
+ * What was out of sight is as it should be at once: whoever comes from below, or leaps past, finds it clear without a play.
+ * Returns whether all is clear. From then on nothing listens or runs.
+ * track: the section; what stays in the window is its first child
  */
 export function useMist(track, pane) {
+  const [isClear, setClear] = useState(false);
+
   useEffect(() => {
+    if (isClear) return;
     const whole = track.current;
     const glass = pane.current;
     const [stays] = whole.children;
     const lines = [...glass.querySelectorAll('.scene-misted__lines--mist > *')];
     const written = lines.map(() => 0);
     let way = null; // where the section's top stands in the window as it begins, how long the way is, in px, and where on it each line comes into the window
-    let at = null; // how far one has come, 0 to 1; null: nobody has seen it yet
+    let most = 0; // the furthest one has come, 0 to 1
+    let at = null; // how far the mist has followed; null: it is out of sight
     let then = 0;
     let frame = 0;
     let isNear = false;
@@ -58,11 +63,16 @@ export function useMist(track, pane) {
       const here = (way.from - whole.getBoundingClientRect().top) / way.long;
       const passed = then ? now - then : FRAME;
       const isWriting = write(here, passed, at === null);
-      const left = at === null ? 0 : (within(here) - at) * Math.exp(-passed / SOFT);
-      const isThere = Math.abs(left) < 0.001;
-      at = within(here) - (isThere ? 0 : left);
+      most = Math.max(most, within(here));
+      const left = at === null ? 0 : (most - at) * Math.exp(-passed / SOFT);
+      const isThere = left < 0.001;
+      at = most - (isThere ? 0 : left);
       LINES.forEach(([from, to], i) => glass.style.setProperty(`--gone-${i + 1}`, soft((at - from) / (to - from))));
       glass.style.setProperty('--gone-all', soft((at - PANE[0]) / (PANE[1] - PANE[0])));
+      if (at >= PANE[1] && !isWriting) {
+        setClear(true);
+        return;
+      }
       const goesOn = isNear && (isWriting || !isThere);
       then = goesOn ? now : 0;
       if (goesOn) frame = requestAnimationFrame(go);
@@ -87,11 +97,12 @@ export function useMist(track, pane) {
     const sizes = new ResizeObserver(measure);
     [whole, stays, glass].forEach((el) => sizes.observe(el));
 
+    // Near from a little under the window on, and for good: who leaps past it is told of as well
     const near = new IntersectionObserver((seen) => {
       isNear = seen.at(-1).isIntersecting;
       if (!isNear) at = null;
       ask();
-    }, { rootMargin: '100px' });
+    }, { rootMargin: '1000000px 0px 100px' });
     near.observe(whole);
     window.addEventListener('scroll', ask, { passive: true });
     return () => {
@@ -100,5 +111,7 @@ export function useMist(track, pane) {
       window.removeEventListener('scroll', ask);
       cancelAnimationFrame(frame);
     };
-  }, [track, pane]);
+  }, [track, pane, isClear]);
+
+  return isClear;
 }
