@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    rest: 'The photograph comes to rest on the paper',
     apart: 'One photograph in two halves',
     wall: 'Beside Gurudev, on his warm wall',
     within: 'The photograph gathers into a circle',
@@ -32,6 +33,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    rest: 'A changed copy of the one before: no circle and no ring, a light page, and far fewer words at once. The first screen says “Donate to Saadho” on one photograph, with one button; the four things you can give to are names at its foot: press one for its photograph, its line and its button. Scroll slowly: the words go, and the photograph draws in and comes to rest on the cream paper as an upright picture beside “Dāna transforms the one who gives”. The four gifts are only their Hindi word and their name: press one to read it. Only the first screen and the section after it are here.',
     apart: 'The one who gives stands at one edge of the screen, the one who receives at the other, and the words between them. Scroll slowly: the two halves come together until the hand arrives, and it is one photograph. Press one of the four names under the button: both halves change, and so does the button. Further down press one of the four gifts. Only the first screen and the section after it are here.',
     wall: 'Gurudev sits with closed eyes before an ochre wall, and that wall is the page: “Donate to Saadho” stands on it beside him, and under it what you can give to. Press a name and it opens in its place. Then scroll slowly: he stays with you for a while beside his own sentence, and the wall and his shawl grow lighter until they are our cream paper. Of each of the four gifts there you see only its name; press one to read more. Only the first screen and the section after it are here.',
     within: 'One photograph fills the first screen, with the four things you can give to on a fine line at its foot. Scroll slowly: the photograph closes into a circle round the place where the giving happens, and comes to rest beside “Dāna transforms the one who gives”. Choose another of the four and watch both change. Only the first screen and the section after it are here.',
