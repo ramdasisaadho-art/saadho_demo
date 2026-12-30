@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    focus: 'The sharpness goes to the one who gives',
     round: 'What you give comes round',
     rest: 'The photograph comes to rest on the paper',
     apart: 'One photograph in two halves',
@@ -34,6 +35,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    focus: 'A man bows his head and is given a tilak. First only he is sharp. Scroll slowly: as in a film the sharpness passes over the hand to the woman who gives, and the few words change sides, always to where the photograph is soft. Press an amount, or one of the four names at the foot: its line and its own button come. Further down, press one of the four words in Hindi. Only the first screen and the section after it are here.',
     round: '“Donate to Saadho” stands inside one great circle, painted with a single stroke of the brush, with a few amounts and one button. What one can give to are photographs lying on the stroke. Press a small one: all of them go round the circle, it becomes the large one, and its own words and button come. Then scroll slowly: the brush goes on with you, down and round to the one who gives, and there the circle closes. Further down, press one of the four Hindi words. Only the first screen and the section after it are here.',
     rest: 'A changed copy of the one before: no circle and no ring, a light page, and far fewer words at once. The first screen says “Donate to Saadho” on one photograph, with one button; the four things you can give to are names at its foot: press one for its photograph, its line and its button. Scroll slowly: the words go, and the photograph draws in and comes to rest on the cream paper as an upright picture beside “Dāna transforms the one who gives”. The four gifts are only their Hindi word and their name: press one to read it. Only the first screen and the section after it are here.',
     apart: 'The one who gives stands at one edge of the screen, the one who receives at the other, and the words between them. Scroll slowly: the two halves come together until the hand arrives, and it is one photograph. Press one of the four names under the button: both halves change, and so does the button. Further down press one of the four gifts. Only the first screen and the section after it are here.',

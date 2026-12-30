@@ -1,0 +1,161 @@
+/* The first screen's words, and the names at its foot (FocusHero.jsx) */
+.focus-hero {
+  position: relative;
+  min-height: max(100svh, 540px);
+}
+
+.focus-hero__in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: calc(var(--nav-h) + max(20px, 13svh));
+  padding-bottom: var(--tabbar-room-top, 0px);
+}
+
+/* From her hand to the margin */
+.focus-hero__words {
+  max-width: 27rem;
+  margin-left: calc(50% + 13vw);
+}
+
+.focus-hero__one {
+  /* Only the one that is there has room; another goes where it stood */
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.focus-hero__one[data-on] {
+  position: static;
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--dur-quick);
+}
+
+.focus-hero__title {
+  color: var(--cream-light);
+  text-wrap: balance;
+  animation: comes-into-focus 1.2s var(--ease-calm) 0.25s backwards;
+}
+
+.focus-hero__second {
+  color: var(--pigment-gold);
+}
+
+.focus-hero__place {
+  position: relative;
+  margin-top: 14px;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.6s backwards;
+}
+
+.focus-hero__line {
+  margin-top: 22px;
+  color: color-mix(in srgb, var(--on-dark) 92%, transparent);
+  text-wrap: pretty;
+}
+
+.focus-hero__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(20px, 2vw, 30px);
+  margin-top: 22px;
+}
+
+.focus-hero__calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  margin-top: 16px;
+}
+
+.focus-hero__note {
+  margin-top: 18px;
+  color: color-mix(in srgb, var(--on-dark) 76%, transparent);
+}
+
+/* ---------- The names, on the site's line of facts (components/fact-strip.css) ---------- */
+.focus-hero__names {
+  /* (a ground, so that it stays as the row is swiped) */
+  --line-in: 0px;
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 14px 0 20px;
+  background: linear-gradient(color-mix(in srgb, var(--pigment-gold) 24%, transparent) 0 0) var(--line-in) 0 / calc(100% - 2 * var(--line-in)) 1px no-repeat;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 1.05s backwards;
+}
+
+/* ---------- On a phone: on the picture's lower half, the button always at one height ---------- */
+@media (width < 1000px) {
+  .focus-hero__in {
+    justify-content: end;
+    gap: 18px;
+  }
+
+  .focus-hero__words {
+    max-width: 32rem;
+    margin-left: 0;
+  }
+
+  .focus-hero__place {
+    margin-top: 6px;
+  }
+
+  .focus-hero__one {
+    inset: auto 0 0;
+  }
+
+  .focus-hero__line {
+    margin-top: 12px;
+    font: var(--font-body-s);
+  }
+
+  .focus-hero__amounts {
+    gap: 0 20px;
+    margin-top: 10px;
+  }
+
+  .focus-hero__calls {
+    margin-top: 10px;
+  }
+
+  .focus-hero__note {
+    margin-top: 12px;
+  }
+
+  /* One row to swipe, from edge to edge; so close that the third is seen to begin */
+  .focus-hero__names {
+    --line-in: var(--gutter);
+    justify-content: start;
+    gap: 18px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 6px var(--gutter) 12px;
+    overflow-x: auto;
+    mask-image: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), rgb(0 0 0 / 0.3));
+  }
+}
+
+/* ---------- They go as the sharpness leaves him ---------- */
+@supports (animation-timeline: view()) {
+  @media (min-height: 540px) {
+    .focus-hero {
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+      animation: focus-hero-go linear both;
+      animation-timeline: --focus-scene;
+      animation-range: contain 2% contain 15%;
+    }
+  }
+}
+
+@keyframes focus-hero-go {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

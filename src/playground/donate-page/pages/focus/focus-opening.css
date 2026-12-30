@@ -1,0 +1,27 @@
+/* The scene (FocusOpening.jsx): the stage fills the window. Where a browser can move things by the scroll, it stays there while one goes on;
+   elsewhere the first screen has its photograph, and the words after it stand under it on the same dark. */
+.focus-opening__stage {
+  position: relative;
+  container-type: inline-size;
+  background: var(--shade);
+  color: var(--on-dark);
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-height: 540px) {
+    .focus-opening {
+      height: 265svh;
+      view-timeline: --focus-scene block;
+      /* (else the page's scroll-padding, for the header, begins it too early) */
+      view-timeline-inset: 0px;
+    }
+
+    .focus-opening__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      container-type: size;
+      overflow: clip;
+    }
+  }
+}

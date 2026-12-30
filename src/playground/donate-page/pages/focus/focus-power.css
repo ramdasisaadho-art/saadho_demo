@@ -1,0 +1,94 @@
+/* The section's name, and then Gurudev's sentence, on the photograph (FocusPower.jsx) */
+.focus-power {
+  --section-ink: var(--cream-light);
+  --section-accent: var(--pigment-gold);
+  --quote-name: var(--pigment-gold);
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.focus-power__in {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.focus-power__sanskrit {
+  margin-bottom: var(--section-flow-gap);
+  color: var(--pigment-gold);
+}
+
+.focus-power__head {
+  max-width: 24rem;
+  margin-bottom: 0;
+}
+
+.focus-power__quote {
+  max-width: 25rem;
+  color: var(--cream-light);
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-height: 540px) {
+    .focus-power {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-items: center;
+      padding-block: var(--nav-h) 6svh;
+      pointer-events: none;
+    }
+
+    /* Both in one place */
+    .focus-power__in {
+      align-items: center;
+    }
+
+    .focus-power__goes,
+    .focus-power__quote {
+      grid-area: 1 / 1;
+    }
+
+    .focus-power__name,
+    .focus-power__goes,
+    .focus-power__quote {
+      animation: focus-power-comes linear both;
+      animation-timeline: --focus-scene;
+    }
+
+    .focus-power__name { animation-range: contain 44% contain 57%; }
+    .focus-power__quote { animation-range: contain 79% contain 90%; }
+
+    .focus-power__goes {
+      animation-name: focus-power-goes;
+      animation-range: contain 72% contain 80%;
+    }
+
+    @media (width < 1000px) {
+      .focus-power,
+      .focus-power__in {
+        align-items: end;
+      }
+
+      .focus-power {
+        padding-bottom: max(11svh, var(--tabbar-room, 0px) + 28px);
+      }
+
+      .focus-power__sanskrit {
+        margin-bottom: var(--section-eyebrow-gap);
+      }
+    }
+  }
+}
+
+@keyframes focus-power-comes {
+  from {
+    opacity: 0;
+    transform: translateY(calc(18px * var(--motion)));
+  }
+}
+
+@keyframes focus-power-goes {
+  to {
+    opacity: 0;
+  }
+}

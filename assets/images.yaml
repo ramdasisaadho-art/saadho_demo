@@ -671,3 +671,8 @@ seva-night-walk:
 seva-winter-hand:
   file: photos/seva/winter-hand.jpg
   alt: 'A hand holds out a bag of woollens to a girl in a blue spotted dress, who looks up, smiling'
+# Upright, 1707 × 2560 px: all of the sangha-tilak photograph, the leaves behind the two as a wide open lens would show them (`focus`)
+sangha-tilak-near:
+  file: photos/sangha/tilak-near.jpg
+  alt: 'A man bows his head with closed eyes as a woman reaches out and puts a tilak on his forehead'
+  position: '50% 40%'

@@ -1,0 +1,218 @@
+/* The photograph and its lens (FocusPicture.jsx). It is measured by the stage it lies in (cqw, cqh: focus-opening.css).
+   His brow, where her finger is, is what the picture is held by: 52% across it and 38.3% down (57.5% of its width). */
+.focus-picture {
+  /* How wide the picture is drawn, and where his brow stands in the window: first, and at the end */
+  --w: max(100cqw, 84cqh);
+  --brow-from: 42cqh;
+  --brow-to: 29cqh;
+  --x-from: 0px;
+  --x-to: 0px;
+  --y-from: min(0px, var(--brow-from) - 0.575 * var(--w));
+  --y-to: min(0px, var(--brow-to) - 0.575 * var(--w));
+  --dark: color-mix(in oklab, var(--shade), var(--bark) 22%);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.focus-picture__moves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w);
+  aspect-ratio: 2 / 3;
+  transform: translate3d(var(--x-from), var(--y-from), 0);
+}
+
+.focus-picture__settles {
+  position: absolute;
+  inset: 0;
+  transform-origin: 52% 38%;
+}
+
+.focus-picture__whole {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.focus-picture__layer {
+  position: absolute;
+  max-width: none;
+}
+
+/* Before anything has moved he is sharp, and she is soft */
+[class*='focus-picture__layer--him'],
+.focus-picture__shade--his {
+  opacity: 0;
+}
+
+/* ---------- It comes into focus, as the page opens ---------- */
+.focus-picture__first {
+  transition: opacity 1.7s var(--ease-tone);
+}
+
+.is-there .focus-picture__first {
+  opacity: 0;
+}
+
+.is-there .focus-picture__settles {
+  animation: focus-settles 7s var(--ease) both;
+}
+
+@keyframes focus-settles {
+  from {
+    transform: scale(calc(1 + 0.045 * var(--motion)));
+  }
+}
+
+/* ---------- The light on it: only as dark as the header and the words need ---------- */
+.focus-picture__shade {
+  position: absolute;
+  /* (a little past the foot, so that no bright row of pixels is left there) */
+  inset: 0 0 -2px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--dark) 56%, transparent), color-mix(in srgb, var(--dark) 20%, transparent) 11%, transparent 23%),
+    linear-gradient(to top, var(--dark), color-mix(in srgb, var(--dark) 86%, transparent) 4%, color-mix(in srgb, var(--dark) 58%, transparent) 12%, color-mix(in srgb, var(--dark) 27%, transparent) 22%, color-mix(in srgb, var(--dark) 8%, transparent) 32%, transparent 42%);
+}
+
+/* …for the first screen, whose names stand on the picture's foot */
+.focus-picture__shade--hers {
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--dark) 60%, transparent), color-mix(in srgb, var(--dark) 42%, transparent) 12%, transparent 28%),
+    radial-gradient(56% 62% at 84% 36%, color-mix(in srgb, var(--dark) 46%, transparent), color-mix(in srgb, var(--dark) 32%, transparent) 45%, transparent);
+}
+
+.focus-picture__shade--his {
+  background: linear-gradient(to right, color-mix(in srgb, var(--dark) 54%, transparent), color-mix(in srgb, var(--dark) 52%, transparent) 26%, color-mix(in srgb, var(--dark) 22%, transparent) 38%, transparent 50%);
+}
+
+.focus-picture__hush {
+  display: none;
+}
+
+/* ---------- On a phone, and wherever the window is narrower than the two of them ----------
+   The picture is wider than the window: first his face and her hand, then her hand and her face */
+@media (width < 1000px) {
+  .focus-picture {
+    --w: max(164cqw, 78cqh);
+    --brow-from: clamp(180px, 48cqh - 118px, 40cqh);
+    --brow-to: 27cqh;
+    --x-from: calc(70cqw - 0.521 * var(--w));
+    --x-to: calc(100cqw - var(--w));
+  }
+
+  .focus-picture__hush {
+    display: block;
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(transparent 44%, #000 62%);
+  }
+
+  .focus-picture__shade {
+    background:
+      linear-gradient(color-mix(in srgb, var(--dark) 55%, transparent), transparent 18%),
+      linear-gradient(to top, var(--dark), color-mix(in srgb, var(--dark) 74%, transparent) 7%, color-mix(in srgb, var(--dark) 34%, transparent) 24%, transparent 44%);
+  }
+
+  .focus-picture__shade--hers,
+  .focus-picture__shade--his {
+    background: linear-gradient(to top, color-mix(in srgb, var(--dark) 62%, transparent) 32%, color-mix(in srgb, var(--dark) 34%, transparent) 50%, transparent 68%);
+  }
+
+  .focus-picture__shade--his {
+    background: linear-gradient(to top, color-mix(in srgb, var(--dark) 56%, transparent) 26%, transparent 48%);
+  }
+}
+
+/* Reduced motion: the picture stays where it is, on a phone with both of them in it; only light and sharpness change */
+@media (prefers-reduced-motion: reduce) {
+  .focus-picture {
+    --brow-to: var(--brow-from);
+  }
+
+  @media (width < 1000px) {
+    .focus-picture {
+      --x-from: calc(26cqw - 0.521 * var(--w));
+      --x-to: var(--x-from);
+    }
+  }
+}
+
+/* ---------- The sharpness goes from him to her, by the scroll (the scene: focus-opening.css) ----------
+   First she comes, from all soft to sharp, each layer giving way to the one under it. There is a moment when both are clear. Then he goes, the same way back. */
+@supports (animation-timeline: view()) {
+  @media (min-height: 540px) {
+    .focus-picture__moves,
+    .focus-picture__layer:not(.focus-picture__layer--hand),
+    .focus-picture__shade--hers,
+    .focus-picture__shade--his {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --focus-scene;
+    }
+
+    .focus-picture__moves {
+      animation-name: focus-moves;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+      animation-range: contain 3% contain 64%;
+    }
+
+    [class*='focus-picture__layer--her'] {
+      animation-name: focus-clears;
+    }
+
+    [class*='focus-picture__layer--him'] {
+      animation-name: focus-softens;
+    }
+
+    .focus-picture__layer--her-26 { animation-range: contain 6% contain 19%; }
+    .focus-picture__layer--her-12 { animation-range: contain 16% contain 27%; }
+    .focus-picture__layer--her-5 { animation-range: contain 24% contain 34%; }
+    .focus-picture__layer--him-5 { animation-range: contain 32% contain 41%; }
+    .focus-picture__layer--him-12 { animation-range: contain 38% contain 48%; }
+    .focus-picture__layer--him-26 { animation-range: contain 45% contain 59%; }
+
+    .focus-picture__shade--hers {
+      animation-name: focus-clears;
+      animation-range: contain 6% contain 30%;
+    }
+
+    .focus-picture__shade--his {
+      animation-name: focus-softens;
+      animation-range: contain 36% contain 58%;
+    }
+  }
+}
+
+@keyframes focus-moves {
+  from {
+    transform: translate3d(var(--x-from), var(--y-from), 0);
+  }
+
+  to {
+    transform: translate3d(var(--x-to), var(--y-to), 0);
+  }
+}
+
+@keyframes focus-clears {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes focus-softens {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
