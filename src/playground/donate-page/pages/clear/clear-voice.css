@@ -1,0 +1,29 @@
+/* Gurudev's sentence (ClearVoice.jsx), alone on the paper */
+.clear-voice {
+  display: grid;
+  align-items: center;
+  min-height: 92svh;
+  padding-block: var(--section-y);
+}
+
+.clear-voice__in {
+  --quote-name: var(--clay-600);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.clear-voice__label {
+  margin-bottom: var(--section-item-gap);
+  color: var(--clay-600);
+}
+
+.clear-voice .quote {
+  max-width: 24em;
+  color: var(--ink);
+}
+
+.clear-voice__sanskrit {
+  margin-top: var(--section-head-gap);
+  color: var(--clay-600);
+}
