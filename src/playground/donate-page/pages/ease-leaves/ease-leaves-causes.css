@@ -68,182 +68,212 @@
 }
 
 /* ---------- On the stage: in one place beside the screen, one at a time ---------- */
-@media (scripting: enabled) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (width < 1000px) and (height >= 600px) {
-  .ease-leaves-causes {
-    height: calc(var(--opens-at) + 100svh);
-    padding: 0;
-  }
+@supports (animation-timeline: scroll()) {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width < 1000px) and (height >= 600px) {
+    .ease-leaves-causes {
+      height: calc(var(--parts-at) + var(--parts) + 100svh);
+      padding: 0;
+    }
 
-  .ease-leaves-causes__stay {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
+    .ease-leaves-causes__stay {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      /* They come once the leaves have been drawn off the paper */
+      opacity: calc((var(--ease-leaves-drawn) - 0.8) * 5);
+    }
 
-  .ease-leaves-causes__says {
-    position: absolute;
-    top: calc(var(--nav-h) + 0.19 * (100svh - var(--nav-h)));
-    left: var(--margin);
-    width: calc(var(--screen-x) - var(--margin) - clamp(36px, 4.4cqw, 60px));
-  }
-
-  .ease-leaves-causes__page {
-    display: block;
-    margin-bottom: var(--section-eyebrow-gap);
-    color: var(--clay-600);
-  }
-
-  /* (as large as "a Monthly Offering" has room for on one line) */
-  .ease-leaves-causes__one {
-    display: block;
-    container-type: inline-size;
-    position: relative;
-  }
-
-  .ease-leaves-cause__title {
-    --type-title-size: min(2.625rem, 11.2cqi);
-  }
-
-  .ease-leaves-cause {
-    display: block;
-    position: absolute;
-    inset: 0 0 auto;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity var(--dur-quick) var(--ease-tone),
-      visibility 0s var(--dur-quick);
-  }
-
-  /* What stood there gives way first, and it comes as its leaf opens */
-  .ease-leaves-cause[data-on] {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity var(--dur-unfold) var(--ease-tone) var(--dur-draw);
-  }
-
-  .ease-leaves-cause__photo {
-    display: none;
-  }
-
-  .ease-leaves-causes__onward {
-    display: inline-flex;
-    position: absolute;
-    bottom: calc(100svh - var(--screen-y) - var(--screen-h));
-    left: var(--margin);
-    align-items: end;
-  }
-
-  .ease-leaves-causes__onward > .icon {
-    margin-bottom: 1px;
-  }
-
-  /* As it comes up with the page, over the title, it is a label and leads nowhere */
-  .ease-leaves-causes__onward[data-past] > .icon {
-    opacity: 0;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    /* The last of them goes by its light on its way up, as the next title comes */
     .ease-leaves-causes__says {
-      animation: ease-leaves-goes linear forwards;
-      animation-timeline: scroll(root block);
-      animation-range: calc(var(--opens-at) + 16svh) calc(var(--opens-at) + 40svh);
+      position: absolute;
+      /* (in a low window higher, so that the longest of them ends well over the way on) */
+      top: max(var(--screen-y), min(var(--nav-h) + 0.19 * (100svh - var(--nav-h)), var(--screen-y) + var(--screen-h) - 520px));
+      left: var(--margin);
+      width: calc(var(--screen-x) - var(--margin) - clamp(36px, 4.4cqw, 60px));
     }
 
-    /* The words are under the screen, on the paper, and are there as it is drawn aside */
-    @media (prefers-reduced-motion: no-preference) {
-      .ease-leaves-causes__stay {
-        animation: ease-leaves-comes linear both;
-        animation-timeline: scroll(root block);
-        animation-range: calc(0.42 * var(--in)) calc(0.9 * var(--in));
-      }
+    .ease-leaves-causes__page {
+      display: block;
+      margin-bottom: var(--section-eyebrow-gap);
+      color: var(--clay-600);
     }
-  }
-}
 
-@keyframes ease-leaves-comes {
-  from {
-    opacity: 0;
-  }
-}
+    /* (as large as "a Monthly Offering" has room for on one line) */
+    .ease-leaves-causes__one {
+      display: block;
+      container-type: inline-size;
+      position: relative;
+    }
 
-@media (scripting: enabled) and (width < 1000px) and (height >= 600px) {
-  .ease-leaves-causes__says {
-    top: calc(var(--screen-y) + var(--screen-h) + 18px);
-    bottom: calc(var(--bar) + 6px);
-    width: var(--column);
-  }
+    .ease-leaves-cause__title {
+      --type-title-size: min(2.625rem, 11.2cqi);
+    }
 
-  .ease-leaves-causes__page {
-    display: none;
-  }
+    .ease-leaves-cause {
+      /* Whether it is there before its own leaf opens, and once the next one has: only the first is, and only the last */
+      --before: 0;
+      --after: 0;
+      display: block;
+      position: absolute;
+      inset: 0 0 auto;
+    }
 
-  .ease-leaves-causes__one {
-    height: 100%;
-  }
+    .ease-leaves-cause:first-child {
+      --before: 1;
+    }
 
-  .ease-leaves-cause {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
+    .ease-leaves-cause:last-child {
+      --after: 1;
+    }
 
-  .ease-leaves-cause__title {
-    --type-title-size: clamp(1.6rem, 8.2cqi, 2rem);
-    align-self: start;
-    margin-top: 0;
-  }
+    .ease-leaves-cause__photo {
+      display: none;
+    }
 
-  .ease-leaves-cause__words {
-    --type-lede-size: 1rem;
-    --type-lede-lh: 1.45;
-    margin-top: 8px;
-  }
-
-  .ease-leaves-cause__words > * + * {
-    margin-top: 4px;
-  }
-
-  /* The button always at one place, beside the arrow; a second one over it */
-  .ease-leaves-cause__calls {
-    flex-wrap: wrap-reverse;
-    gap: 6px 20px;
-    margin-top: auto;
-    padding-right: calc(var(--tap) + 12px);
-  }
-
-  .ease-leaves-causes__onward {
-    right: calc(var(--margin) - 14px);
-    bottom: calc(var(--bar) + 8px);
-    left: auto;
-    justify-content: center;
-    align-items: center;
-    width: var(--tap);
-  }
-
-  .ease-leaves-causes__onward > .icon {
-    width: 24px;
-    height: 16px;
-    margin: 0;
-  }
-
-  .ease-leaves-causes__onward > .ease-leaves-onward__name {
-    position: absolute;
-    overflow: hidden;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  /* …and they go before they come under the screen */
-  @supports (animation-timeline: scroll()) {
-    .ease-leaves-causes__says,
     .ease-leaves-causes__onward {
-      animation: ease-leaves-goes linear forwards;
+      display: inline-flex;
+      position: absolute;
+      bottom: calc(100svh - var(--screen-y) - var(--screen-h));
+      left: var(--margin);
+      align-items: end;
+    }
+
+    .ease-leaves-causes__onward > .icon {
+      margin-bottom: 1px;
+    }
+
+    /* ----- With the scroll ----- */
+    .ease-leaves-causes__says,
+    .ease-leaves-causes__onward,
+    .ease-leaves-causes__onward > .icon,
+    .ease-leaves-cause {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root block);
-      animation-range: var(--opens-at) calc(var(--opens-at) + 13svh);
+    }
+
+    /* The words of a cause change in the middle of the change of leaves: the old ones have hardly gone when the new ones are there */
+    .ease-leaves-cause {
+      --turns: calc(var(--in) + var(--i) * (var(--rest) + var(--change)) - var(--change));
+      animation-name: ease-leaves-cause-is-said;
+      animation-range: var(--turns) calc(var(--turns) + var(--rest) + 2 * var(--change));
+    }
+
+    /* The last ones go as the screen parts */
+    .ease-leaves-causes__says {
+      animation-name: ease-leaves-goes;
+      animation-range: var(--parts-at) calc(var(--parts-at) + 0.34 * var(--parts));
+    }
+
+    /* The way on is a name over the next title from here on: that one comes by at this very moment, and takes its place (ease-leaves-giver.css) */
+    .ease-leaves-causes__onward {
+      animation-name: ease-leaves-goes;
+      animation-range: calc(var(--parts-at) - 1px) var(--parts-at);
+    }
+
+    .ease-leaves-causes__onward > .icon {
+      animation-name: ease-leaves-goes;
+      animation-range: calc(var(--parts-at) - 8svh) var(--parts-at);
+    }
+  }
+}
+
+/* (12.5% and 87.5% are the middle of a change: the old words are gone there, and the new ones come at once) */
+@keyframes ease-leaves-cause-is-said {
+  0%,
+  12.5% {
+    opacity: var(--before);
+    translate: 0 calc((1 - var(--before)) * 8px);
+    animation-timing-function: ease-out;
+  }
+
+  15.5%,
+  84.5% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+
+  87.5%,
+  100% {
+    opacity: var(--after);
+    translate: 0 calc((var(--after) - 1) * 8px);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width < 1000px) and (height >= 600px) {
+    .ease-leaves-causes__says {
+      top: calc(var(--screen-y) + var(--screen-h) + 18px);
+      bottom: calc(var(--bar) + 6px);
+      width: var(--column);
+    }
+
+    .ease-leaves-causes__page {
+      display: none;
+    }
+
+    .ease-leaves-causes__one {
+      height: 100%;
+    }
+
+    .ease-leaves-cause {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .ease-leaves-cause__title {
+      --type-title-size: clamp(1.6rem, 8.2cqi, 2rem);
+      align-self: start;
+      margin-top: 0;
+    }
+
+    .ease-leaves-cause__words {
+      --type-lede-size: 1rem;
+      --type-lede-lh: 1.45;
+      margin-top: 8px;
+    }
+
+    .ease-leaves-cause__words > * + * {
+      margin-top: 4px;
+    }
+
+    /* (as large as the first two facts have room for on one line) */
+    .ease-leaves-cause__words > .facts {
+      --type-body-s-size: min(0.9375rem, 4.4cqi);
+    }
+
+    /* The button always at one place, beside the arrow; a second one over it */
+    .ease-leaves-cause__calls {
+      flex-wrap: wrap-reverse;
+      gap: 6px 20px;
+      margin-top: auto;
+      padding-right: calc(var(--tap) + 12px);
+    }
+
+    /* Only the arrow */
+    .ease-leaves-causes__onward {
+      right: calc(var(--margin) - 14px);
+      bottom: calc(var(--bar) + 8px);
+      left: auto;
+      justify-content: center;
+      align-items: center;
+      width: var(--tap);
+    }
+
+    .ease-leaves-causes__onward > .icon {
+      width: 24px;
+      height: 16px;
+      margin: 0;
+    }
+
+    .ease-leaves-causes__onward > .ease-leaves-onward__name {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 }

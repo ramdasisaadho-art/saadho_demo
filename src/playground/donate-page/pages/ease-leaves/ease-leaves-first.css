@@ -8,6 +8,10 @@
   pointer-events: none;
 }
 
+.ease-leaves-first :focus-visible {
+  outline-color: var(--pigment-gold);
+}
+
 /* On one line at the foot, over the names: the page's name at the left, the button at the right; the way on under it, beside the names */
 .ease-leaves-first__words {
   position: absolute;
@@ -98,58 +102,19 @@
   }
 }
 
-/* ---------- On the stage ----------
-   They go up and away with the page, and by their light, before the leaves have left the place where they are. The dark ends for the header with them */
-@media (scripting: enabled) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (width < 1000px) and (height >= 600px) {
-  .ease-leaves-first {
-    align-self: start;
-    height: calc(0.7 * var(--in));
-  }
-
-  .ease-leaves-first__words {
-    transition:
-      opacity var(--dur-slow) var(--ease-tone),
-      visibility 0s var(--dur-slow);
-  }
-
-  [data-in] .ease-leaves-first__words {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .ease-leaves-first__words,
-      [data-in] .ease-leaves-first__words {
-        opacity: 1;
-        visibility: visible;
-        transition: none;
-        animation: ease-leaves-words-go linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 13svh;
-      }
+/* ---------- On the stage: they stay where they are, and go by their light before anything moves ---------- */
+@supports (animation-timeline: scroll()) {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 1000px) and (height >= 540px), (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width < 1000px) and (height >= 600px) {
+    .ease-leaves-first {
+      position: sticky;
+      top: 0;
+      align-self: start;
     }
 
-    /* Reduced motion: they stay where they are, as the leaves do, until all of it changes by its light */
-    @media (prefers-reduced-motion: reduce) {
-      .ease-leaves-first__words {
-        animation: ease-leaves-words-stay linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 calc(0.5 * var(--in));
-      }
+    .ease-leaves-first__words {
+      animation: ease-leaves-goes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px calc(0.24 * var(--in));
     }
-  }
-}
-
-@keyframes ease-leaves-words-go {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes ease-leaves-words-stay {
-  to {
-    translate: 0 calc(0.5 * var(--in));
   }
 }

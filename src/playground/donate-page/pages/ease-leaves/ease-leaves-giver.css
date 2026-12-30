@@ -68,79 +68,53 @@
 }
 
 /* ---------- On the stage: the picture is there already (ease-leaves-screen.css) ---------- */
-@media (scripting: enabled) and (width >= 1000px) and (height >= 540px) {
-  .ease-leaves-giver {
-    display: block;
-    width: calc(var(--screen-x) - clamp(36px, 4.4cqw, 60px));
-    /* The title stands right under its label, which was the way on until now (ease-leaves-causes.css) */
-    margin-top: calc(-1 * (100svh - var(--screen-y) - var(--screen-h)) + var(--section-eyebrow-gap));
-    padding: 0 0 0 var(--margin);
-  }
+@supports (animation-timeline: scroll()) {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 1000px) and (height >= 540px) {
+    .ease-leaves-giver {
+      display: block;
+      width: calc(var(--screen-x) - clamp(36px, 4.4cqw, 60px));
+      /* As the screen begins to part, its small name lies exactly on the way on, at the foot of the causes (ease-leaves-causes.css) */
+      margin-top: calc(var(--screen-y) + var(--screen-h) - 100svh - var(--parts));
+      padding: 0 0 0 var(--margin);
+    }
 
-  .ease-leaves-giver__photo {
-    display: none;
-  }
+    .ease-leaves-giver__photo {
+      display: none;
+    }
 
-  .ease-leaves-giver__eyebrow {
-    position: absolute;
-    overflow: hidden;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-  }
+    .ease-leaves-giver__eyebrow {
+      margin-top: -1lh;
+    }
 
-  .ease-leaves-thought {
-    padding: 0;
-  }
+    .ease-leaves-thought {
+      padding: 0;
+    }
 
-  .ease-leaves-thought:first-of-type {
-    align-content: start;
-    min-height: 64svh;
-  }
+    .ease-leaves-thought:first-of-type {
+      align-content: start;
+      min-height: 64svh;
+    }
 
-  /* They stand still beside the picture for a while, so that one can go through them, and the two leave together */
-  .ease-leaves-thought--gifts {
-    align-content: start;
-    min-height: calc(var(--screen-h) + 34svh);
-    margin-bottom: calc(100svh - var(--screen-y) - var(--screen-h));
-  }
+    /* They stand still beside the picture for a while, so that one can go through them, and the two leave together */
+    .ease-leaves-thought--gifts {
+      align-content: start;
+      min-height: calc(var(--screen-h) + 34svh);
+      margin-bottom: calc(100svh - var(--screen-y) - var(--screen-h));
+    }
 
-  .ease-leaves-thought--gifts > .ease-leaves-gifts {
-    position: sticky;
-    top: var(--screen-y);
-    display: grid;
-    align-content: center;
-    min-height: var(--screen-h);
-  }
-}
+    .ease-leaves-thought--gifts > .ease-leaves-gifts {
+      position: sticky;
+      top: var(--screen-y);
+      display: grid;
+      align-content: center;
+      min-height: var(--screen-h);
+    }
 
-@media (scripting: enabled) and (width < 1000px) and (height >= 600px) {
-  .ease-leaves-giver {
-    --under: calc(var(--screen-y) + var(--screen-h) + 24px);
-    --room: calc(100svh - var(--under));
-    padding-top: 0;
-  }
-
-  .ease-leaves-giver__photo {
-    display: none;
-  }
-
-  .ease-leaves-thought {
-    padding-top: 0;
-  }
-}
-
-/* One thought at a time: each comes by its light, and is gone before it leaves the window, or goes behind the picture */
-@supports (animation-timeline: view()) {
-  @media (scripting: enabled) and (width >= 1000px) and (height >= 540px) {
+    /* One thought at a time: each comes by its light, and is gone before it leaves the window */
     .ease-leaves-thought > div {
       animation: ease-leaves-comes linear both, ease-leaves-goes linear forwards;
       animation-timeline: view(block var(--nav-h) 0px);
       animation-range: entry 5% entry 90%, exit -50px exit 120px;
-    }
-
-    .ease-leaves-thought:first-of-type > div {
-      animation-name: none, ease-leaves-goes;
     }
 
     .ease-leaves-thought--gifts > div {
@@ -150,9 +124,39 @@
     .ease-leaves-thought:has(:focus-visible) > div {
       animation-name: none;
     }
+
+    /* The first comes with the screen's parting: its small name at once, for it was there already */
+    .ease-leaves-thought:first-of-type > div {
+      animation-name: none, ease-leaves-goes;
+    }
+
+    .ease-leaves-thought:first-of-type > div > * {
+      animation: ease-leaves-comes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: calc(var(--parts-at) + 2svh) calc(var(--parts-at) + 0.6 * var(--parts));
+    }
+
+    .ease-leaves-thought:first-of-type > div > .ease-leaves-giver__eyebrow {
+      animation-range: calc(var(--parts-at) - 1px) var(--parts-at);
+    }
   }
 
-  @media (scripting: enabled) and (width < 1000px) and (height >= 600px) {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width < 1000px) and (height >= 600px) {
+    .ease-leaves-giver {
+      --under: calc(var(--screen-y) + var(--screen-h) + 24px);
+      --room: calc(100svh - var(--under));
+      margin-top: calc(-1 * var(--parts));
+      padding-top: 0;
+    }
+
+    .ease-leaves-giver__photo {
+      display: none;
+    }
+
+    .ease-leaves-thought {
+      padding-top: 0;
+    }
+
     /* Each of the first two comes to rest right under the picture, and goes by its light where it stands, before the next one comes: none goes behind it */
     .ease-leaves-thought:not(.ease-leaves-thought--gifts) {
       view-timeline: --ease-leaves-thought block;
@@ -167,5 +171,11 @@
       animation-timeline: --ease-leaves-thought;
       animation-range: entry 0px entry 200px, cover calc(100% - var(--room) - 60px) cover calc(100% - var(--room) + 50px);
     }
+  }
+}
+
+@keyframes ease-leaves-comes {
+  from {
+    opacity: 0;
   }
 }

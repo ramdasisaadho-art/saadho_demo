@@ -1,13 +1,14 @@
 /*
-  How each photograph stands in its leaf (EaseLeavesScreen.jsx). Its size is always the same; only how much of it is seen changes, and which piece.
+  How each photograph stands in its leaf (EaseLeavesScreen.jsx).
 
   Said of each, in parts of the photograph:
     --r         its width by its height
-    --c-first   what stands in the middle of its leaf on the first screen; --c-open: once it is open; --c-narrow, --c-beside: as it is narrow, and side by side with all
+    --c-first   what stands in the middle of its leaf on the first screen; --c-open: once it is open; --c-narrow: as it is narrow
     --c-off     which piece is kept the other way, where the photograph is larger than its leaf
     --p-first   narrow: where in its leaf that stands, if not in the middle; --p-open: once it is open. (Low down, so that a low leaf keeps the faces too)
     --c-aside   narrow: moved to one side as the screen's edges come in, by so much of the page's margin (1: its right edge stays in sight)
-    --rise      how much higher than the window's top it lies on the first screen, so that what it is about is over the words
+    --k         how much larger it is on the first screen, where it is as high as the window; --rise: how far over the window's top it begins there, so that what it is about
+                is over the words
     --light     the four in one light: a whole photograph a little warmer, or darker
 */
 [data-leaf='winter'] {
@@ -15,8 +16,8 @@
   --c-first: 0.36;
   --c-open: 0.5;
   --c-narrow: 0.49;
-  --c-beside: 0.27;
   --c-off: 0.35;
+  --k: 1.06;
   --rise: 0svh;
   --light: brightness(0.88) saturate(0.88) sepia(0.14);
 }
@@ -26,7 +27,7 @@
   --c-first: 0.49;
   --c-open: 0.4;
   --c-narrow: 0.47;
-  --c-beside: 0.5;
+  --k: 1.24;
   --rise: -5svh;
   --light: brightness(0.95);
 }
@@ -36,7 +37,7 @@
   --c-first: 0.6;
   --c-open: 0.6;
   --c-narrow: 0.59;
-  --c-beside: 0.59;
+  --k: 1.2;
   --rise: 0svh;
   --light: brightness(0.9) sepia(0.2);
 }
@@ -46,7 +47,7 @@
   --c-first: 0.665;
   --c-open: 0.548;
   --c-narrow: 0.72;
-  --c-beside: 0.7;
+  --k: 1.24;
   --rise: -3svh;
   --light: brightness(1.06);
 }
@@ -59,7 +60,6 @@
     --c-open: 0.491;
     --p-open: 0.765;
     --c-narrow: 0.3;
-    --c-beside: 0.32;
     --c-off: 0.5;
     --c-aside: 1;
   }
@@ -68,20 +68,17 @@
     --c-first: 0.56;
     --c-open: 0.5;
     --c-narrow: 0.62;
-    --c-beside: 0.58;
   }
 
   [data-leaf='ashram'] {
     --c-first: 0.5;
     --c-open: 0.5;
     --c-narrow: 0.5;
-    --c-beside: 0.5;
   }
 
   [data-leaf='monthly'] {
     --c-first: 0.44;
     --c-open: 0.5;
     --c-narrow: 0.36;
-    --c-beside: 0.38;
   }
 }
