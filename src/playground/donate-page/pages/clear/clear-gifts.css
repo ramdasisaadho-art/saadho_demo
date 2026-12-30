@@ -1,0 +1,133 @@
+/* The four gifts (ClearGifts.jsx): two and two, all of one size, so that the one that is pressed finds its way to the head of them by its place alone */
+.clear-gifts {
+  --beside: 32px;
+  --under: 30px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--under) var(--beside);
+}
+
+.clear-gift {
+  --col: mod(var(--i), 2);
+  --row: round(down, var(--i) / 2, 1);
+}
+
+.clear-gift__head {
+  height: 100%;
+  transition:
+    opacity var(--dur-slow) var(--ease-calm) var(--dur),
+    transform var(--dur-unfold) var(--ease-unfold);
+}
+
+/* The others step back… */
+.clear-gifts[data-open] .clear-gift__head {
+  opacity: 0;
+  transition-duration: var(--dur), var(--dur-unfold);
+  transition-delay: 0s;
+}
+
+/* …and the one goes to the head of them (at once, where nothing is to travel) */
+.clear-gifts .clear-gift[data-on] .clear-gift__head {
+  opacity: 1;
+  transform: translate(calc(-1 * var(--col) * (100% + var(--beside))), calc(-1 * var(--row) * (100% + var(--under))));
+}
+
+.clear-gift__name {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  text-align: start;
+}
+
+.clear-gift__hindi {
+  --type-heading-lh: var(--type-hindi-line-lh);
+  position: relative;
+  justify-self: start;
+  color: var(--clay-600);
+}
+
+.clear-gift__title {
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+.clear-gift__sign {
+  --pen: 16px;
+  display: inline-block;
+  margin-left: 7px;
+  vertical-align: -0.12em;
+  color: var(--clay-600);
+  opacity: 0.6;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    rotate var(--unfold);
+}
+
+.clear-gift[data-on] .clear-gift__sign {
+  rotate: x 180deg;
+}
+
+@media (hover: hover) {
+  .clear-gift__name:hover {
+    --near: 1;
+  }
+
+  .clear-gift__name:hover .clear-gift__sign {
+    opacity: 1;
+  }
+}
+
+/* Under the first row, over the place of the second */
+.clear-gift__text {
+  position: absolute;
+  inset: calc((100% - var(--under)) / 2 + var(--section-text-gap)) 0 auto;
+  max-width: 28em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s linear var(--dur-go);
+}
+
+.clear-gift[data-on] .clear-gift__text {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-slow) var(--ease-calm) var(--dur-draw),
+    visibility 0s linear var(--dur-draw);
+}
+
+@media (width < 1000px) {
+  .clear-gifts {
+    --beside: 20px;
+    --under: 18px;
+    --type-body-size: var(--type-body-s-size);
+    --type-body-lh: 1.4;
+  }
+
+  .clear-gift__title {
+    margin-top: 0;
+  }
+
+  .clear-gift__text {
+    --type-body-lh: var(--type-body-s-lh);
+    inset-block-start: calc((100% - var(--under)) / 2 + 8px);
+  }
+}
+
+@media (scripting: none) {
+  .clear-gift__text {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .clear-gift__sign {
+    display: none;
+  }
+}

@@ -1,0 +1,193 @@
+/* The section after the first screen (BrushGiver.jsx). The paint lies across the whole window, its words in the page's column */
+.brush-giver {
+  overflow: clip;
+}
+
+.brush-giver__verse {
+  margin-bottom: var(--section-flow-gap);
+  text-align: center;
+  color: var(--clay-600);
+  --type-hindi-size: var(--type-heading-l-size);
+}
+
+.brush-giver__pass {
+  position: relative;
+}
+
+.brush-giver__paint {
+  inset: 0 0 auto;
+  height: 210px;
+}
+
+.brush-giver__gifts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 40px;
+}
+
+.brush-giver__ask {
+  display: block;
+  width: 100%;
+  text-align: start;
+}
+
+.brush-giver__hindi {
+  display: flex;
+  align-items: center;
+  height: 150px;
+  color: var(--clay-600);
+  --type-hindi-size: calc(var(--type-title-size) * 1.3);
+  --type-hindi-lh: 1.4;
+}
+
+@media (min-width: 861px) {
+  .brush-giver:not([data-bare]) .brush-giver__gift:nth-child(-n + 2) .brush-giver__hindi {
+    color: var(--cream-light);
+  }
+}
+
+.brush-giver__name {
+  display: block;
+  margin-top: 56px;
+  color: var(--ink);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.brush-giver__sign {
+  --pen: 15px;
+  display: inline-block;
+  margin-left: 9px;
+  color: var(--clay-600);
+  opacity: .75;
+  transition: rotate var(--dur-release) var(--ease), opacity var(--dur) var(--ease-tone);
+}
+
+[data-open] .brush-giver__sign {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .brush-giver__ask:hover .brush-giver__name {
+    color: var(--clay-600);
+  }
+}
+
+.brush-giver__says {
+  color: var(--ink-2);
+  opacity: 0;
+  translate: 0 calc(8px * var(--motion));
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate 0s var(--dur),
+    visibility 0s var(--dur);
+}
+
+.brush-giver__says p {
+  padding-top: var(--section-text-gap);
+}
+
+[data-open] > .brush-giver__says {
+  opacity: 1;
+  translate: 0;
+  visibility: visible;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
+    translate var(--dur-slow) var(--ease) var(--dur-quick);
+}
+
+/* Each word comes as the brush goes by, its name just after it */
+.brush-giver__hindi > span,
+.brush-giver__name {
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone), color var(--dur) var(--ease-tone);
+}
+
+.brush-giver__name {
+  transition-delay: var(--dur-quick), 0s;
+}
+
+[data-on] .brush-giver__hindi > span,
+[data-on] .brush-giver__name {
+  opacity: 1;
+}
+
+/* From the window's edge, as the first screen's photograph goes to the other */
+.brush-giver__voice {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: center;
+  margin-top: var(--section-y-half);
+}
+
+.brush-giver__speaker {
+  height: auto;
+  aspect-ratio: 1.42;
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+}
+
+.brush-giver__quote {
+  max-width: 580px;
+  padding-inline: clamp(40px, 7vw, 104px) 0;
+}
+
+@media (max-width: 860px) {
+  .brush-giver__paint {
+    inset: 0 auto 0 0;
+    width: 92px;
+    height: auto;
+  }
+
+  .brush-giver__gifts {
+    display: block;
+    padding-left: 104px;
+  }
+
+  .brush-giver__gift + .brush-giver__gift {
+    margin-top: 40px;
+  }
+
+  .brush-giver__hindi {
+    height: auto;
+  }
+
+  .brush-giver__name {
+    margin-top: 4px;
+  }
+
+  .brush-giver__voice {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  .brush-giver__speaker {
+    width: calc(100% - var(--gutter));
+  }
+
+  .brush-giver__quote {
+    padding-inline: calc(var(--gutter) + 14px) var(--gutter);
+  }
+
+  .brush-giver__says {
+    display: grid;
+    grid-template-rows: 0fr;
+    translate: none;
+    transition:
+      grid-template-rows var(--fold),
+      opacity var(--dur) var(--ease-tone),
+      visibility 0s var(--dur-fold);
+  }
+
+  .brush-giver__says > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  [data-open] > .brush-giver__says {
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--unfold),
+      opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+  }
+}

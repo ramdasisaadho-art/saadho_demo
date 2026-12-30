@@ -1,15 +1,15 @@
 /* What one can give to (ApartCauses.jsx) */
-.apart-causes__names {
-  display: grid;
-  justify-items: center;
-  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.85s both;
+.apart-causes {
+  display: flex;
+  justify-content: center;
 }
 
 .apart-causes__name {
   display: grid;
-  align-items: center;
+  flex: 0 1 9.5rem;
+  place-items: center;
   min-height: var(--tap);
-  padding-inline: 12px;
+  padding: 4px 6px 10px;
   color: var(--ink-2);
   transition: color var(--dur-slow) var(--ease-tone);
 }
@@ -26,65 +26,20 @@
 }
 
 .apart-causes__name:focus-visible {
-  outline-offset: -4px;
+  outline-offset: -2px;
 }
 
 .apart-causes__word {
-  white-space: nowrap;
-  --line-at: 5px;
+  --line-at: 6px;
   position: relative;
-}
-
-/* The one goes, then the next comes, by light alone */
-.apart-causes__lines {
-  display: grid;
-  max-width: 25rem;
-  margin: 10px auto 0;
-}
-
-.apart-causes__line {
-  grid-area: 1 / 1;
-  color: var(--ink-2);
+  max-width: 7rem;
   text-align: center;
   text-wrap: balance;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity var(--dur) var(--ease-tone),
-    visibility 0s var(--dur);
 }
 
-.apart-causes__line[data-on] {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur);
-}
-
-@media (width < 1000px) {
-  .apart-causes {
-    min-width: 0;
-  }
-
-  .apart-causes__names {
-    --out: var(--gutter);
-    grid-auto-flow: column;
-    justify-content: safe center;
-    margin-inline: calc(-1 * var(--out));
-    padding-inline: calc(var(--out) - 8px);
-    overflow: auto hidden;
-    mask: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
-  }
-
+/* So that no name takes a third line */
+@media (width < 380px) {
   .apart-causes__name {
-    padding-inline: 8px;
-  }
-}
-
-/* Without script nothing can be chosen: each line stands */
-@media (scripting: none) {
-  .apart-causes__line {
-    grid-area: auto;
-    opacity: 1;
-    visibility: visible;
+    padding-inline: 2px;
   }
 }

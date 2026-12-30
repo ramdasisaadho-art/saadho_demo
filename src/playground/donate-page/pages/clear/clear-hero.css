@@ -1,0 +1,264 @@
+/* The first page (ClearHero.jsx): the group that says how one gives above, the names of what one can give to at its foot */
+.clear-hero__page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.clear-hero__title {
+  max-width: 6.6em;
+  margin-top: 11svh;
+  color: var(--ink);
+  text-wrap: balance;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.1s backwards;
+}
+
+/* ---------- Under the title: all that may stand there in one place, so that the title never moves ---------- */
+.clear-calls {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 12px 20px;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.3s backwards;
+}
+
+.clear-call {
+  grid-area: 1 / 1;
+  place-self: start;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s linear var(--dur-go);
+}
+
+/* (it takes no room under the one that is there) */
+.clear-call:not([data-on]) {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.clear-call[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-slow) var(--ease-calm) var(--dur-go),
+    visibility 0s linear var(--dur-go);
+}
+
+.clear-call__second {
+  color: var(--clay-600);
+}
+
+.clear-call__line {
+  max-width: 27em;
+  margin-top: 12px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.clear-call__small {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}
+
+.clear-call__small + .clear-call__small {
+  margin-top: 0;
+}
+
+.clear-call__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+  margin-top: var(--section-item-gap);
+}
+
+.clear-call__note {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-3);
+}
+
+/* ---------- The names ---------- */
+.clear-names {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 2px clamp(20px, 3vw, 56px);
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 0.5px solid var(--line-strong);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.5s backwards;
+}
+
+.clear-names__name {
+  --line-at: 3px;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  text-align: start;
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.clear-names__name > span {
+  position: relative;
+}
+
+.clear-names__name[aria-pressed='true'] {
+  --near: 1;
+  color: var(--clay-600);
+}
+
+/* As after the names on the Seva page: it says that there is more, and goes once that is there */
+.clear-names__arrow {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--clay-600);
+  opacity: 0.8;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.clear-names__name[aria-pressed='true'] .clear-names__arrow {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .clear-names__name:hover {
+    --near: 1;
+    color: var(--clay-600);
+  }
+}
+
+/* ---------- On a phone, and a tablet held upright: the page over the leaf ---------- */
+@media (width < 1000px) {
+  .clear-hero__title {
+    max-width: none;
+    margin-top: clamp(6px, 2.4svh, 28px);
+  }
+
+  .clear-calls {
+    --type-body-size: var(--type-body-s-size);
+    --type-body-lh: var(--type-body-s-lh);
+    margin-block: 6px 8px;
+  }
+
+  .clear-call__line {
+    max-width: 36em;
+    margin-top: 2px;
+  }
+
+  .clear-call__small {
+    margin-top: 2px;
+  }
+
+  .clear-call__buttons {
+    margin-top: 18px;
+  }
+
+  .clear-call__buttons {
+    position: relative;
+  }
+
+  .clear-call:not(:first-child) .clear-call__buttons {
+    margin-top: 14px;
+  }
+
+  /* At the end of the facts, whose last line is short: a line of its own would take the photograph's room */
+  .clear-call__more {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+  }
+
+  .clear-call__note {
+    margin-top: 10px;
+  }
+
+  /* The row runs out of the screen at the right, so one sees that there is more */
+  .clear-names {
+    display: flex;
+    flex: none;
+    gap: 24px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 6px var(--gutter) 4px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+  }
+}
+
+/* …so it is wider than the leaf, and has gone by the time that lies on it */
+@supports (animation-timeline: view()) {
+  /* What is under the leaf once it lies there is put out as well, so that nothing of it looks out beside it (it can still be reached by the keyboard: useTurned.js) */
+  @media (scripting: enabled) and (min-height: 560px) {
+    .clear-hero {
+      animation: clear-dims linear both;
+      animation-timeline: --clear-way;
+      animation-range: contain 88svh contain 92svh;
+    }
+  }
+
+  @media (scripting: enabled) and (min-height: 560px) and (width < 1000px) {
+    .clear-names {
+      animation:
+        comes-softly var(--dur-bloom) var(--ease-calm) 0.5s backwards,
+        clear-dims linear forwards;
+      animation-timeline: auto, --clear-way;
+      animation-range: normal, contain 40svh contain 64svh;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clear-hero {
+    animation-range: contain 10svh contain 40svh;
+  }
+}
+
+@keyframes clear-dims {
+  to {
+    opacity: 0;
+  }
+}
+
+/* A low phone: all of it closer, and the note under the page's own button only */
+@media (width < 1000px) and (height < 760px) {
+  .clear-hero__title {
+    margin-top: 0;
+  }
+
+  .clear-calls {
+    --type-body-lh: 1.45;
+    margin-top: 4px;
+  }
+
+  .clear-call:not(:first-child) .clear-call__buttons {
+    margin-top: 10px;
+  }
+
+  .clear-names {
+    padding-block: 2px 0;
+  }
+
+  .clear-call:not(:first-child) .clear-call__note {
+    display: none;
+  }
+}
+
+/* Without script all that one can give to stands under each other */
+@media (scripting: none) {
+  .clear-calls {
+    gap: var(--section-item-gap);
+  }
+
+  .clear-call:not([data-on]),
+  .clear-call {
+    position: static;
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .clear-names {
+    display: none;
+  }
+}
