@@ -8,7 +8,7 @@ import sharedWords from '/content/forms/shared.yaml?raw';
   used somewhere") are not words of the page. One slip of the document is mended: "Loosens the grip of the mind (मुक्ति)." stood twice.
 
     meta        title, description: for the head of the page
-    hero        label, hint, note, slides [{ key, title, line, … , buttons }]
+    hero        title, second, label, hint, note, slides [{ key, title, line, … , buttons }]   (`title` and `second` are the page's own title, cut from `meta.title`: the first thing one reads)
     dana        sanskrit, eyebrow, heading, quote, intro, items [{ title, hindi, text }]
     streams     eyebrow, heading, intro, groups [{ title, items [{ title, text }] }]
     winter      pill, heading, text, cards, facts, buttons        (the campaign: only while it runs, see below)
@@ -43,14 +43,21 @@ const { edit } = parse(intentWords);
 const PRAYER = 'Before you give, pause for a moment. Offer it with a quiet wish for the well-being of whoever it reaches. Given this way, your offering becomes a prayer.';
 const WISH = PRAYER.match(/with a quiet wish[^.]*/)[0];
 
+// The document's title of the page, "Donate to Saadho | Dāna, a Sacred Offering". Its first screen begins with Winter Seva, and one didn't see that this is
+// where one gives: so the first screen says it, in these words (the owner, 2026-12-30)
+const TITLE = 'Donate to Saadho | Dāna, a Sacred Offering';
+const [donate, offering] = TITLE.split(' | ');
+
 /** The whole of it, while the campaign runs. A page is given `wordsOf(winter)`: the same, or without the campaign. */
 export const words = {
   meta: {
-    title: 'Donate to Saadho | Dāna, a Sacred Offering',
+    title: TITLE,
     description: 'With each offering, the heart grows a little fuller, and the mind relaxes its hold on "mine". In our tradition, Dāna walks beside seva and sadhana as a path of inner growth. Offer yours, of any size and from anywhere in the world. Your offering may bring warm caps and socks to thousands through Saadho Winter Seva, serve meals cooked in prayer through Annadanam, carry Gurudev Sri Anish\'s teachings to hearts across the world, and support many more of Saadho\'s seva initiatives. Offer it once or let it become a monthly offering.',
   },
 
   hero: {
+    title: donate,
+    second: offering,
     // DRAFT: what the row of slides is called, read out only
     label: 'What you can give to',
     hint: 'Swipe →',
