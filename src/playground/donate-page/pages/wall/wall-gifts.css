@@ -1,0 +1,131 @@
+/* What giving does (WallGifts.jsx) */
+.wall-gifts {
+  --section-ink-2: var(--ink-2);
+  padding-bottom: var(--section-y-half);
+}
+
+.wall-gifts__intro {
+  max-width: 31em;
+  margin-top: 0;
+}
+
+.wall-gifts__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 40px;
+}
+
+.wall-gifts__all {
+  margin-top: var(--section-head-gap);
+}
+
+.wall-gift__press {
+  --pen: 16px;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-bottom: 18px;
+  text-align: start;
+}
+
+.wall-gift__hindi {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--clay-600);
+  line-height: var(--type-hindi-line-lh);
+}
+
+/* As tall as the longest of them, two lines, so that the brush's lines lie in one row */
+.wall-gift__name {
+  display: block;
+  max-width: 9em;
+  min-height: 2lh;
+  color: var(--ink);
+}
+
+.wall-gift__press > .pen-icon {
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  color: var(--clay-600);
+  opacity: 0.6;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform var(--unfold);
+}
+
+.wall-gift[data-open] .pen-icon {
+  opacity: 1;
+  transform: rotate(calc(180deg * var(--motion)));
+}
+
+.wall-gift__press > .brush-line {
+  --near: 0.4;
+}
+
+.wall-gift[data-open] .brush-line {
+  --near: 1;
+}
+
+@media (hover: hover) {
+  .wall-gift__press:hover > .brush-line {
+    --near: 1;
+  }
+
+  .wall-gift__press:hover > .pen-icon {
+    opacity: 1;
+  }
+}
+
+.wall-gift__text {
+  display: none;
+  padding-top: 20px;
+  color: var(--ink-2);
+}
+
+.wall-gift[data-open] .wall-gift__text {
+  display: block;
+}
+
+@media (scripting: none) {
+  .wall-gift .wall-gift__text {
+    display: block;
+  }
+}
+
+@media (width < 1024px) {
+  .wall-gifts__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On a phone the word stands before its name, one to a line */
+@media (width < 560px) {
+  .wall-gifts__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .wall-gift__press {
+    padding-block: 14px 16px;
+  }
+
+  .wall-gift__hindi {
+    margin-bottom: 2px;
+  }
+
+  .wall-gift__name {
+    max-width: none;
+    min-height: 0;
+    padding-right: 32px;
+  }
+
+  .wall-gift__press > .pen-icon {
+    bottom: 22px;
+  }
+
+  .wall-gift__text {
+    padding-block: 14px 12px;
+  }
+}

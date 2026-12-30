@@ -1,0 +1,117 @@
+/* The four on the wall (WallCauses.jsx). What differs in the open one hangs on data-open alone (useOpensInPlace.js) */
+.wall-cause {
+  position: relative;
+}
+
+.wall-cause__press {
+  display: block;
+  width: 100%;
+  text-align: start;
+}
+
+.wall-cause__press[aria-disabled] {
+  cursor: default;
+}
+
+/* ---------- Shut: a name between two lines ---------- */
+.wall-cause__name {
+  --pen: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--tap);
+  padding-block: 15px;
+}
+
+.wall-cause__name .pen-icon {
+  opacity: 0.5;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.wall-cause__title,
+.wall-cause__more {
+  display: none;
+}
+
+/* The brush's line under each, faint, and firm as one is near the name over it */
+.wall-cause > .brush-line {
+  --near: 0.3;
+}
+
+.wall-cause:last-child > .brush-line {
+  display: none;
+}
+
+@media (hover: hover) {
+  .wall-cause:not([data-open]):hover > .brush-line {
+    --near: 0.8;
+  }
+
+  .wall-cause__press:hover .pen-icon {
+    opacity: 1;
+  }
+}
+
+/* ---------- Open ---------- */
+.wall-cause[data-open] {
+  padding-block: 30px 34px;
+}
+
+.wall-cause[data-open]:first-child {
+  padding-top: 0;
+}
+
+.wall-cause[data-open] .wall-cause__name {
+  display: none;
+}
+
+.wall-cause[data-open] :is(.wall-cause__title, .wall-cause__more) {
+  display: block;
+}
+
+.wall-cause__line {
+  margin-top: var(--section-title-gap);
+}
+
+.wall-cause__way {
+  margin-top: 28px;
+}
+
+.wall-causes__note {
+  margin-top: 22px;
+}
+
+/* ---------- They come by light, one after another, as he does ---------- */
+@media (scripting: enabled) {
+  .wall-cause,
+  .wall-causes__note {
+    animation: wall-comes 1.1s var(--ease-tone) 300ms backwards;
+  }
+
+  .wall-cause:nth-child(2) { animation-delay: 450ms; }
+  .wall-cause:nth-child(3) { animation-delay: 560ms; }
+  .wall-cause:nth-child(n + 4) { animation-delay: 670ms; }
+  .wall-causes__note { animation-delay: 800ms; }
+}
+
+@keyframes wall-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Without script all four stand open, under one another */
+@media (scripting: none) {
+  .wall-cause {
+    padding-block: 0 34px;
+  }
+
+  .wall-cause .wall-cause__name {
+    display: none;
+  }
+
+  .wall-cause :is(.wall-cause__title, .wall-cause__more) {
+    display: block;
+  }
+}

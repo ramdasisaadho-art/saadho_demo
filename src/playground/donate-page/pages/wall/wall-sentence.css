@@ -1,0 +1,19 @@
+/* His sentence, beside him (WallSentence.jsx) */
+.wall-sentence {
+  padding-top: 72px;
+}
+
+.wall-sentence__sanskrit {
+  margin-bottom: var(--section-title-gap);
+}
+
+/* A breath before he speaks */
+.wall-sentence__head {
+  margin-bottom: var(--section-head-gap);
+}
+
+@media (width < 760px) {
+  .wall-sentence {
+    padding-top: var(--section-y);
+  }
+}
