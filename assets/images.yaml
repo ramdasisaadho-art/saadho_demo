@@ -602,6 +602,11 @@ seva-moment-8509:
   file: photos/seva/moment-8509.jpg
   alt: 'A girl in a blue spotted dress looks up, smiling, as a volunteer’s hands hold out a bag of woollens to her'
 
+# 1318 × 1067 px, a cut of seva-moment-8520 without the child at its left (`brush`)
+seva-packet-given:
+  file: photos/seva/packet-given.jpg
+  alt: 'A child in a striped shirt smiles at the packet of woollens a volunteer has just given'
+
 # 1038 × 1033 px, a cut (`warm-food`)
 food-seva:
   file: photos/sangha/food-seva.jpg

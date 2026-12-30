@@ -1,0 +1,4 @@
+/* Room after the last section, so that the page can be scrolled through to its end; its ground is the page's own paper */
+.brush-page {
+  padding-bottom: 28svh;
+}
