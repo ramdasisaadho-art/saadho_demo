@@ -80,16 +80,18 @@ export function createScene(canvas, band) {
     ctx.globalAlpha = 1;
   }
 
-  function figures(target, string, turned, comes, other) {
+  function figures(target, string, turned, comes, other, isStill) {
     const { size, items, y } = setFigures(target, string, font, { W, H: B, ...room });
     target.font = font(size);
     for (const { sign, x, from } of items) {
       const stays = other[other.length - from] === sign;
       // One after another, the last figure first
       const t = stays ? 1 : smooth(0, 1, Math.min(1, Math.max(0, turned * 1.5 - from * 0.09)));
-      if (comes) target.fillText(sign, x, y + (1 - t) * size);
-      else if (!stays && t < 1) target.fillText(sign, x, y - t * size);
+      if (!comes && (stays || t === 1)) continue;
+      if (isStill) target.globalAlpha = comes ? t : 1 - t;
+      target.fillText(sign, x, isStill ? y : y + (comes ? 1 - t : -t) * size);
     }
+    target.globalAlpha = 1;
   }
 
   function draw() {
@@ -154,9 +156,9 @@ export function createScene(canvas, band) {
       over.beginPath();
       over.rect(0, 0, W, B);
       over.clip();
-      figures(over, was, now.roll, false, text);
+      figures(over, was, now.roll, false, text, isStill);
     }
-    figures(over, text, isStill ? 1 : now.roll, true, was);
+    figures(over, text, now.roll, true, was, isStill);
     over.restore();
     over.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = isStill ? inFigures : 1;
