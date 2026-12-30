@@ -693,3 +693,14 @@ seva-tree-thread:
   file: photos/seva/seva-tree-thread.jpg
   alt: 'A man tying a red and yellow thread round a tree, a small bell and a coconut hanging beside him'
   position: '0% 40%'
+# 1060 × 1033 px: `sangha-eyes-closed` without the one who sits behind her, the whole of it a little lighter, for light paper (`clear`)
+sangha-eyes-closed-light:
+  file: photos/sangha/eyes-closed-light.jpg
+  alt: 'A woman in a blue shawl sits on brick steps among ferns in daylight, her eyes closed'
+  position: '78% 40%'
+
+# 1549 × 1033 px (`pass`): only the giving of seva-serving, cut out of it, with a soft shadow on whatever it lies on. In the same frame, so that the one lies
+# exactly over the other
+seva-serving-hands:
+  file: photos/seva/serving-hands.webp
+  alt: 'Two hands serve dal from steel pots onto a plate of leaves with rice'

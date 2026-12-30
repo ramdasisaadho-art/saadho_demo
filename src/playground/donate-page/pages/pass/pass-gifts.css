@@ -1,0 +1,153 @@
+/* What giving does, beside the hands and the food (PassGifts.jsx).
+   --comes  how far under the paper's edge the words come;  --rests  how far under it they stand in the end. They hold there as the food does (pass.css), and
+   are let go together with it: what follows them is as high as the way they were held */
+.pass-gifts {
+  --comes: 64px;
+  --rests: calc(var(--nav-h) + 15svh);
+  display: flow-root;
+  margin-left: var(--beside);
+  margin-right: var(--gutter);
+  max-width: 23rem;
+  padding-bottom: var(--section-item-gap);
+}
+
+.pass-gifts__says {
+  position: sticky;
+  top: calc(var(--pin) + var(--rests));
+  margin-top: var(--comes);
+}
+
+.pass-gifts::after {
+  content: '';
+  display: block;
+  height: calc(var(--rests) - var(--comes));
+}
+
+.pass-gifts__eyebrow {
+  color: var(--clay-600);
+}
+
+.pass-gifts__title {
+  /* Two lines, also on a small laptop */
+  --type-title-size: min(2.65vw, 2.625rem);
+  margin-top: var(--section-eyebrow-gap);
+}
+
+.pass-gifts ul {
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pass-gifts button {
+  position: relative;
+  display: grid;
+  width: 100%;
+  padding: 9px 36px 9px 0;
+  text-align: left;
+  color: inherit;
+}
+
+.pass-gifts__hindi {
+  color: var(--clay-600);
+}
+
+.pass-gifts__name {
+  color: var(--ink-2);
+}
+
+.pass-gifts .pen-icon {
+  position: absolute;
+  inset: 50% 0 auto auto;
+  translate: 0 -50%;
+  color: var(--clay-500);
+  opacity: 0.7;
+  transition: rotate var(--dur-slow) var(--ease);
+}
+
+.pass-gifts [data-open] .pen-icon {
+  rotate: 180deg;
+}
+
+.pass-gifts__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-slow) var(--ease),
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur-slow);
+}
+
+.pass-gifts__more > div {
+  overflow: hidden;
+}
+
+.pass-gifts__more p {
+  padding-bottom: 14px;
+  color: var(--ink-2);
+}
+
+.pass-gifts [data-open] .pass-gifts__more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--dur-slow) var(--ease),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
+    visibility 0s;
+}
+
+/* ---------- Upright windows: under the food, a word and its name on one line ---------- */
+@media (width < 1000px) {
+  .pass-gifts {
+    --comes: 40px;
+    --rests: calc(0.593 * var(--wide) + 28px);
+    margin-inline: var(--gutter);
+    max-width: 30rem;
+  }
+
+  .pass-gifts__title {
+    --type-title-size: clamp(1.75rem, 7.6vw, 2.625rem);
+  }
+
+  .pass-gifts ul {
+    margin-top: var(--section-text-gap);
+  }
+
+  .pass-gifts button {
+    grid-template-columns: 6.2rem minmax(0, 1fr);
+    align-items: center;
+    min-height: var(--tap);
+    padding-block: 2px;
+  }
+
+  .pass-gifts__more p {
+    padding-left: 6.2rem;
+  }
+}
+
+/* Where nothing is to travel they simply stand there */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .pass-gifts {
+    --comes: var(--rests);
+  }
+
+  .pass-gifts__says {
+    position: static;
+  }
+}
+
+/* Without script what each word means simply stands under it */
+@media (scripting: none) {
+  .pass-gifts__more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .pass-gifts .pen-icon {
+    display: none;
+  }
+}

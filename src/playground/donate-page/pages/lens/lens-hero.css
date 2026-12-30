@@ -1,0 +1,250 @@
+/* The first screen's words, and what one can give to (LensHero.jsx). Where words stand on the photograph is one for these and for the section's name after them */
+.lens-hero__words,
+.lens-gifts__head {
+  --edge: max(var(--gutter), (100cqw - var(--container)) / 2);
+  position: absolute;
+  top: 0;
+  width: min(26rem, 38cqw);
+  height: var(--lens-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--nav-h) * 0.6);
+  color: var(--ink);
+
+  &[data-side='start'] {
+    left: var(--edge);
+  }
+
+  &[data-side='end'] {
+    right: var(--edge);
+    /* (no wider than its lines, so that it stands well off who is in the middle) */
+    width: max-content;
+    max-width: min(24.5rem, 34cqw);
+  }
+
+  &[data-height='top'] {
+    justify-content: start;
+    padding-top: calc(var(--nav-h) + 1.2svh);
+  }
+
+  &[data-height='low'] {
+    justify-content: end;
+    padding-bottom: 13svh;
+  }
+
+  &[data-tone='cream'] {
+    color: var(--cream-light);
+  }
+}
+
+.lens-hero__words {
+  opacity: 1;
+  transition: opacity 800ms var(--ease-tone) 260ms;
+
+  &[data-away] {
+    opacity: 0;
+    transition: opacity var(--dur-fold) var(--ease-tone);
+  }
+}
+
+.lens-hero__title {
+  text-wrap: balance;
+  animation: comes-into-focus 1.2s var(--ease-calm) 0.25s backwards;
+}
+
+.lens-hero__ones {
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.6s backwards;
+}
+
+@media (scripting: none) {
+  .lens-hero__one[hidden] {
+    display: block;
+  }
+}
+
+.lens-hero__second {
+  margin-top: 12px;
+  color: var(--clay-600);
+
+  [data-tone='cream'] & {
+    color: var(--pigment-gold);
+  }
+}
+
+.lens-hero__line {
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+
+.lens-hero__last {
+  margin-top: 10px;
+}
+
+.lens-hero__calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin-top: 24px;
+}
+
+.lens-hero__small {
+  margin-top: 14px;
+  color: color-mix(in srgb, currentcolor 86%, transparent);
+
+  & + & {
+    margin-top: 4px;
+  }
+}
+
+/* ---------- What one can give to, on the paper ---------- */
+.lens-hero__causes {
+  align-self: end;
+}
+
+.lens-hero__row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  min-height: var(--lens-foot);
+}
+
+.lens-hero__cause {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  text-align: left;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.lens-hero__small-photo {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+}
+
+.lens-hero__name {
+  position: relative;
+  padding-bottom: 5px;
+  text-wrap: balance;
+}
+
+.lens-hero__cause[aria-pressed='true'] {
+  --near: 1;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .lens-hero__cause:hover {
+    --near: 1;
+    color: var(--ink);
+  }
+}
+
+@media (width < 900px) {
+  .lens-hero__words,
+  .lens-gifts__head {
+    position: static;
+    height: auto;
+    margin-inline: auto;
+
+    &:is([data-side], [data-height], [data-tone]) {
+      width: 100%;
+      max-width: 34rem;
+      padding: 26px var(--gutter) 0;
+      color: var(--ink);
+    }
+  }
+
+  .lens-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .lens-hero__second[class] {
+    margin-top: 6px;
+    color: var(--clay-600);
+  }
+
+  .lens-hero__line {
+    margin-top: 12px;
+    font: var(--font-body-s);
+  }
+
+  .lens-hero__last {
+    margin-top: 6px;
+  }
+
+  /* (the quiet way to more stands beside the facts, so that the photograph keeps its room) */
+  .lens-hero__one:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+
+    & > *,
+    .btn {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .lens-hero__facts {
+      grid-column: 1;
+    }
+
+    .lens-hero__more {
+      grid-column: 2;
+      order: 1;
+    }
+
+    .lens-hero__small:last-child {
+      order: 2;
+    }
+  }
+
+  .lens-hero__calls {
+    display: contents;
+  }
+
+  .lens-hero__calls > .btn:first-child {
+    margin-top: 18px;
+  }
+
+  .lens-hero__small {
+    margin-top: 10px;
+  }
+
+  /* One row to swipe, from edge to edge */
+  .lens-hero__causes {
+    align-self: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lens-hero__row {
+    grid-auto-columns: max-content;
+    gap: 22px;
+    width: max-content;
+    min-height: 84px;
+  }
+
+  .lens-hero__cause {
+    gap: 12px;
+  }
+
+  .lens-hero__small-photo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .lens-hero__name {
+    max-width: 9.5rem;
+  }
+}
