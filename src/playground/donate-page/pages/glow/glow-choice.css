@@ -1,0 +1,25 @@
+.glow-choice {
+  text-align: center;
+}
+
+.glow-choice__label {
+  margin-bottom: var(--line-gap);
+  color: var(--section-ink-2);
+}
+
+.glow-choice__one {
+  min-height: calc(var(--tap) + 4px);
+  padding-inline: 20px;
+  color: var(--section-ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.glow-choice__one.is-chosen {
+  color: var(--section-accent);
+}
+
+@media (hover: hover) {
+  .glow-choice__one:hover {
+    color: var(--section-ink);
+  }
+}

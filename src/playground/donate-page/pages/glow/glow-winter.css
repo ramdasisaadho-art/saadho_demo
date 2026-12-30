@@ -1,0 +1,31 @@
+/* The green of the lamps on the leaves is brought nearer to the page's gold */
+.glow-winter .glow-light {
+  --scene-h: 540px;
+  --look: sepia(0.35) hue-rotate(-8deg) saturate(1.1);
+  --px: 0.43;
+  --py: 0.6;
+  --lamp-rest: 0.25;
+}
+
+.glow-winter {
+  --scene-over: 88px;
+}
+
+.glow-winter__facts {
+  margin-top: var(--section-title-gap);
+  color: var(--on-dark);
+}
+
+@media (min-width: 861px) {
+  .glow-winter.glow-scene .glow-light {
+    --px: 0.42;
+    --dark-bottom: 44%;
+    --dark-left: 38%;
+    --dark-right: 16%;
+    left: 34%;
+  }
+
+  .glow-winter.glow-scene .glow-scene__words {
+    max-width: min(25rem, 33vw);
+  }
+}

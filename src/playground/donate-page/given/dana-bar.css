@@ -34,6 +34,18 @@
     visibility 0s;
 }
 
+/* Over the night (dark) */
+.dana-bar--dark {
+  background: color-mix(in srgb, var(--glass-smoky) 72%, transparent);
+  backdrop-filter: var(--glass-smoky-filter);
+  box-shadow: 0 -1px 0 var(--line-dark);
+  color: var(--on-dark);
+}
+
+.dana-bar--dark .dana-bar__label {
+  color: var(--ochre);
+}
+
 /* Only where the site has its bottom bar: up to 1023 px, or the header's compact layout (useNavLayout) */
 @media (max-width: 1023px) {
   :root:not([data-nav-layout='full']) .dana-bar {

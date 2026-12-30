@@ -1,0 +1,35 @@
+.glow-for {
+  margin-top: var(--line-gap);
+  color: var(--section-ink);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.glow-for__one,
+.glow-for__said {
+  color: var(--section-accent);
+}
+
+/* The brush's line under it, each line of the words its own; its reach is a finger's, though it stands in a line of text */
+.glow-for__one {
+  position: relative;
+  padding-bottom: 5px;
+  background: var(--light-stroke) 0 100% / 100% 5px no-repeat;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.glow-for__one::after {
+  content: '';
+  position: absolute;
+  inset: -8px -6px;
+}
+
+@media (hover: hover) {
+  .glow-for__one:hover {
+    color: var(--section-ink);
+  }
+}
+
+.glow-for__one.is-open {
+  color: var(--section-ink);
+}
