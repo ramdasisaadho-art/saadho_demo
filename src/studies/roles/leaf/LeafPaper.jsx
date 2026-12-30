@@ -88,7 +88,7 @@ export function LeafPaper({ id, roles, at, was, words, places, form, refs, back 
           </SoftScroll>
         </Tabs>
         <div className="roles-leaf-paper__apply">
-          <FormButton key={role.key} form={formFor(form, role)} label={detail.apply} />
+          <FormButton key={role.key} form={formFor(form, role)} label={detail.apply} column={heads} />
         </div>
       </div>
     </div>

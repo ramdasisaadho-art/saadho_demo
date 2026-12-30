@@ -12,11 +12,11 @@
   --leaf-gap-intro: 20px;
   --leaf-gap-line: 24px;
   --leaf-gap-list: 20px;
-  /* A leaf turning: the old words lift away quickly, then the new ones rise, their head first (as the questions' card) */
+  /* A leaf turning: the old words lift away quickly, and the new ones rise before they have gone, their head first: it is never empty */
   --leaf-rise: 10px;
   --leaf-out: var(--dur) var(--ease-tone);
-  --leaf-head-at: calc(var(--dur) * 0.6);
-  --leaf-list-at: calc(var(--leaf-head-at) + var(--stagger) * 3);
+  --leaf-head-at: calc(var(--dur) * 0.3);
+  --leaf-list-at: calc(var(--leaf-head-at) + var(--stagger));
   position: relative;
   isolation: isolate;
   padding: var(--leaf-pad);
@@ -161,14 +161,14 @@
   visibility: hidden;
   opacity: 0;
   transition:
-    opacity var(--dur-go) var(--ease-tone),
-    visibility 0s var(--dur-go);
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
 }
 
 .roles-leaf-paper__points[data-on] {
   visibility: inherit;
   opacity: 1;
-  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
+  transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
 .roles-leaf-paper__points > li {
@@ -292,8 +292,45 @@
   }
 }
 
-/* As wide as the leaf, at the screen's foot over the bottom bar and its circle, as long as one reads */
 @media (width < 560px) {
+  /* The tag stands before the time, as on the card: beside a long department there is no room for it */
+  .roles-leaf-paper__head {
+    flex-flow: row wrap;
+    align-items: center;
+    column-gap: 12px;
+  }
+
+  .roles-leaf-paper__label,
+  .roles-leaf-paper__facts {
+    display: contents;
+  }
+
+  .roles-leaf-paper__label > .t-label,
+  .roles-leaf-paper__title,
+  .roles-leaf-paper__facts > :last-child,
+  .roles-leaf-paper__intro {
+    flex: 0 0 100%;
+  }
+
+  .roles-leaf-paper__title {
+    order: 1;
+    margin-block: 8px;
+  }
+
+  .roles-leaf-paper__label > .roles-leaf-tag {
+    order: 2;
+    margin-block: 2px;
+  }
+
+  .roles-leaf-paper__facts > * {
+    order: 3;
+  }
+
+  .roles-leaf-paper__intro {
+    order: 4;
+  }
+
+  /* As wide as the leaf, at the screen's foot over the bottom bar and its circle, as long as one reads */
   .roles-leaf-paper {
     padding-bottom: 0;
   }
@@ -332,9 +369,9 @@
     z-index: 1;
     display: grid;
     margin-inline: calc(var(--leaf-pad) * -1);
-    padding: calc(var(--over) + 28px) var(--leaf-pad) var(--leaf-pad);
+    padding: calc(var(--over) + 16px) var(--leaf-pad) var(--leaf-pad);
     border-radius: 0 0 var(--r-lg) var(--r-lg);
-    background: linear-gradient(transparent var(--over), var(--paper-sheet) calc(var(--over) + 24px));
+    background: linear-gradient(transparent var(--over), var(--paper-sheet) calc(var(--over) + 14px));
     pointer-events: none;
   }
 }

@@ -22,7 +22,7 @@ const AIR = 12;
  *   arrive(key, change) one comes by the role's address: it is there, in sight, and nothing moves
  */
 export function useLeafInPlace({ side, leaf, back }) {
-  // Which role is open, and where the page was as it opened (null: one came by its address)
+  // { key, y }: which role is open, and where the page was as it opened (no y: one came by its address)
   const from = useRef(null);
   const onTheirWay = useRef([]);
   const isBeside = () => isDrawn(leaf.current) && isDrawn(side.current);
@@ -36,13 +36,15 @@ export function useLeafInPlace({ side, leaf, back }) {
   const open = (key, change, byKeys) => {
     settle();
     if (isDrawn(leaf.current)) {
-      from.current = { ...from.current, key };
+      from.current = isBeside() ? { key } : { ...from.current, key };
       change();
       return;
     }
     const card = boxOf(cardOf(side.current, key));
     const sideWas = boxOf(side.current).top;
     from.current = { key, y: window.scrollY };
+    // (Before it is told to go: it would be drawn anew, and its words come once more)
+    side.current.setAttribute('data-leaves', '');
     flushSync(change);
     // Its beginning is never above the screen; where it is low on it, the page goes on to it
     const lands = px('--nav-h') + AIR;
@@ -62,7 +64,7 @@ export function useLeafInPlace({ side, leaf, back }) {
     }
     // The words go first
     const words = [...paper.children].map((el) => el.animate({ opacity: 0 }, { duration: ms('--dur-go'), easing: token('--ease-tone'), fill: 'forwards' }));
-    const motions = words;
+    const motions = [...words];
     onTheirWay.current = motions;
     await Promise.allSettled(words.map(({ finished }) => finished));
     if (onTheirWay.current !== motions) return;
@@ -122,7 +124,6 @@ function goesAndStays(far) {
 
 /** The list goes by its light, where it was seen. */
 function goes(side, was) {
-  side.setAttribute('data-leaves', '');
   const by = `translateY(${was - boxOf(side).top}px)`;
   const light = side.animate({ opacity: [1, 0], transform: [by, by] }, { duration: ms('--dur-quick'), easing: token('--ease-tone'), fill: 'forwards' });
   light.finished.then(() => {
@@ -144,15 +145,15 @@ function flies(leaf, from, to, { takes, eases, fill }) {
 function folds(leaf, from, to) {
   leaf.setAttribute('data-leaves', '');
   return [
-    leaf.animate({ opacity: [1, 1, 0], offset: [0, 0.7, 1] }, { duration: ms('--dur-fold'), fill: 'forwards', pseudoElement: '::before' }),
+    leaf.animate({ opacity: [1, 1, 0], offset: [0, 0.4, 1] }, { duration: ms('--dur-fold'), fill: 'forwards', pseudoElement: '::before' }),
     flies(leaf, from, to, { takes: '--dur-fold', eases: '--ease-fold', fill: 'forwards' }),
   ];
 }
 
-/** Its words, once there is paper under them. */
+/** Its words, as soon as there is paper under them. */
 const wordsCome = (leaf) =>
   prefersReducedMotion()
     ? []
     : [...leaf.children].map((el) =>
-        el.animate({ opacity: [0, 1], translate: ['0 10px', '0 0'] }, { duration: ms('--dur-slow'), delay: ms('--dur-draw'), easing: token('--ease'), fill: 'backwards' }),
+        el.animate({ opacity: [0, 1], translate: ['0 10px', '0 0'] }, { duration: ms('--dur-slow'), delay: ms('--dur'), easing: token('--ease-tone'), fill: 'backwards' }),
       );
