@@ -12,7 +12,7 @@
   --high: calc(var(--wide) / 1.5);
   --top: calc(var(--name-at) + 0.2 * var(--name-size));
   /* …and once he has stepped out: how large he still is, and how far down he goes, to the window's foot */
-  --small: 0.88;
+  --small: 0.83;
   --down: calc(100svh - 14px - var(--top) - var(--small) * var(--high));
 }
 
