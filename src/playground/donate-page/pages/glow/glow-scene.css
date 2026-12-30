@@ -1,0 +1,81 @@
+.glow-scene {
+  position: relative;
+  padding-bottom: var(--section-y);
+}
+
+.glow-scene__light {
+  --dark-top: 26%;
+  --dark-bottom: 40%;
+  height: var(--scene-h, 520px);
+}
+
+/* The words begin in the picture's dark foot */
+.glow-scene__stand {
+  position: relative;
+  margin-top: calc(-1 * var(--scene-over, 64px));
+}
+
+.glow-scene__words {
+  max-width: 30rem;
+}
+
+.glow-scene--middle .glow-scene__words {
+  max-width: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* What the words are made of, in every part of the page */
+.glow-scene__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.glow-scene__title {
+  color: var(--section-ink);
+}
+
+.glow-scene__text {
+  margin-top: var(--section-title-gap);
+  color: var(--section-ink-2);
+}
+
+.glow-scene__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 30px;
+  margin-top: var(--cta-gap-above);
+}
+
+.glow-scene--middle .glow-scene__acts {
+  justify-content: center;
+}
+
+@media (min-width: 861px) {
+  .glow-scene:not(.glow-scene--middle) {
+    display: flex;
+    align-items: center;
+    min-height: min(100svh, 1000px);
+    padding-block: var(--section-y-half);
+  }
+
+  .glow-scene:not(.glow-scene--middle) .glow-scene__light {
+    --dark-bottom: 30%;
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .glow-scene:not(.glow-scene--middle) .glow-scene__stand {
+    margin-top: 0;
+  }
+
+  .glow-scene:not(.glow-scene--middle) .glow-scene__words {
+    max-width: min(27rem, 38vw);
+  }
+
+  .glow-scene--right .glow-scene__words {
+    margin-left: auto;
+  }
+}

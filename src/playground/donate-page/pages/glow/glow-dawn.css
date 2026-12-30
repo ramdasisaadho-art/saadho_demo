@@ -1,0 +1,155 @@
+/* Day breaks (GlowDawn.jsx). The painting is the upper half; under it lies the paper the page ends in. The dark sheets of its light (GlowLight)
+   reach down over the paper too, so that from the sun it grows light over all of it. */
+.glow-dawn {
+  --sky: min(62svh, 640px);
+  /* The dark's edge here is the red before a sunrise: over the paper the night's own would be grey */
+  --red: color-mix(in oklab, var(--pigment-ember) 62%, var(--valley-violet));
+  --glow-dawn-fall:
+    transparent 0%,
+    color-mix(in srgb, var(--red) 6%, transparent) 14%,
+    color-mix(in srgb, var(--red) 22%, transparent) 28%,
+    color-mix(in srgb, color-mix(in oklab, var(--red) 80%, var(--glow-night)) 46%, transparent) 42%,
+    color-mix(in srgb, color-mix(in oklab, var(--red) 52%, var(--glow-night)) 70%, transparent) 56%,
+    color-mix(in srgb, color-mix(in oklab, var(--red) 25%, var(--glow-night)) 88%, transparent) 72%,
+    color-mix(in srgb, color-mix(in oklab, var(--red) 7%, var(--glow-night)) 98%, transparent) 88%,
+    var(--glow-night) 100%;
+  position: relative;
+  overflow: clip;
+  min-height: 100svh;
+  background: var(--paper-painted);
+  color: var(--ink);
+  text-align: center;
+}
+
+.glow-dawn__sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--sky) * 0.4);
+}
+
+.glow-dawn__light {
+  --spread: 4.4s;
+  --px: 0.7;
+  --wide: 1.35;
+  --dark-top: 46%;
+  --lamp-rest: 0.75;
+  height: var(--sky);
+  overflow: visible;
+}
+
+.glow-dawn__light .glow-light__in {
+  --far: max(100cqw, 100svh);
+}
+
+.glow-dawn__light .glow-light__dark {
+  bottom: auto;
+  height: 220svh;
+  --glow-fall: var(--glow-dawn-fall);
+}
+
+.glow-dawn__light .glow-light__dark--close {
+  --hole: 0.13;
+}
+
+.glow-dawn__light .glow-light__dark--far {
+  --hole: 1.1;
+}
+
+/* And the paper is rose, then peach, before it is paper */
+.glow-dawn__blush {
+  position: absolute;
+  inset: 70% 0 auto;
+  height: 160svh;
+  background: linear-gradient(transparent, var(--valley-late) 22svh, var(--valley-rose) 90svh);
+  transition: opacity calc(var(--spread) * 0.62) var(--ease-tone) calc(var(--spread) * 0.44);
+}
+
+.is-lit .glow-dawn__blush {
+  opacity: 0;
+}
+
+/* The first light comes up by itself, out of the whole dark */
+.glow-dawn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glow-night);
+  opacity: 0;
+  pointer-events: none;
+  animation: glow-dawn-opens 1.3s var(--ease-tone);
+}
+
+@keyframes glow-dawn-opens {
+  from {
+    opacity: 1;
+  }
+}
+
+/* The sun comes up: the hills with it, a little */
+.glow-dawn__light .glow-light__picture {
+  translate: 0 calc(6% * var(--motion));
+  transition: translate calc(var(--spread) * 1.2) var(--ease-calm);
+}
+
+.glow-dawn__light.is-lit .glow-light__picture {
+  translate: 0 0;
+}
+
+/* The painting's foot runs out into the paper */
+.glow-dawn__foot {
+  position: absolute;
+  inset: 55% 0 -10%;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--paper-painted) 50%, transparent) 42%, var(--paper-painted) 76%);
+}
+
+.glow-dawn__stand {
+  position: relative;
+  margin-top: -12px;
+  padding-bottom: calc(var(--section-y-half) + var(--tabbar-room, 0px));
+}
+
+.glow-dawn__stand > * {
+  opacity: 0;
+  translate: 0 calc(14px * var(--motion));
+}
+
+.glow-dawn.is-day .glow-dawn__stand > * {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 1.2s var(--ease-tone),
+    translate 1.2s var(--ease);
+  transition-delay: calc(3s + var(--i, 0) * 220ms);
+}
+
+.glow-dawn__title {
+  --i: 1;
+  max-width: 13em;
+  margin: var(--section-eyebrow-gap) auto 0;
+  outline: none;
+}
+
+.glow-dawn__sum {
+  color: var(--clay-600);
+}
+
+.glow-dawn__text {
+  --i: 2;
+  max-width: 26rem;
+  margin: var(--section-title-gap) auto 0;
+  color: var(--ink-2);
+}
+
+.glow-dawn__again {
+  --i: 3;
+  min-height: var(--tap);
+  align-items: center;
+  margin-top: var(--section-text-gap);
+}
+
+@media (min-width: 861px) {
+  .glow-dawn__light {
+    --px: 1;
+    --wide: 1.7;
+  }
+}

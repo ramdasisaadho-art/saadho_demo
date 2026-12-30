@@ -37,14 +37,15 @@ function useSeen(refs) {
  * after: a ref to the page's first button. With it the bar rises only once that has gone out of sight; without, the bar is there from the start
  * last: a ref (or a list of them) to the page's last button, or buttons to give: the bar goes while one of them is in sight
  * open: true while a form is open: the bar goes
+ * dark: smoky glass and light words, for a page that is dark
  * It leaves by sliding down and fading (`--motion`), and is `inert` while it is gone.
  */
-export function DanaBar({ bar, onGift, after, last, open = false }) {
+export function DanaBar({ bar, onGift, after, last, open = false, dark = false }) {
   const afterSeen = useSeen(after);
   const lastSeen = useSeen(last);
   const isShown = !open && !lastSeen && (!after || afterSeen === false);
   return (
-    <div className={cx('dana-bar', isShown && 'is-shown')} inert={!isShown}>
+    <div className={cx('dana-bar', dark && 'dana-bar--dark', isShown && 'is-shown')} inert={!isShown}>
       <p className="dana-bar__words">
         <span className="dana-bar__label t-label">{bar.label}</span>
         <span className="dana-bar__line t-statement-s">{bar.line}</span>

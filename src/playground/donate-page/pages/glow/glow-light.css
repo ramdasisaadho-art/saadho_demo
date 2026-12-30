@@ -1,0 +1,148 @@
+/* A picture that comes out of its own light (GlowLight.jsx).
+
+   Over the picture lie three sheets of the page's own dark, each with a soft hole where the light burns: a small one, a wider one, a wide one.
+   They go one after another, the closest first, and grow a little as they go: so the light reaches ever further, and nothing but
+   opacity and scale is moved. Once gone they are taken off the page. A fourth, the edges, stays.
+
+   The parent sets
+     its size, and --px, --py    which part of the picture is seen where it is cut (0 to 1, as object-position)
+     --dark-top … --dark-left    how far the dark reaches in from each side, for good
+     --look                      a filter for a picture taken by day
+     --wide                      a light that lies wider than high: how much
+     --spread                    how long the light takes
+   Where the light lies in the box follows from the crop: --lx, --ly. --dw and --dh are the drawn picture's width and height, for what is placed in it. */
+.glow-light {
+  container-type: size;
+  position: relative;
+  overflow: clip;
+}
+
+.glow-light__in {
+  --dw: max(100cqw, 100cqh * var(--ratio));
+  --dh: max(100cqh, 100cqw / var(--ratio));
+  --lx: calc((100cqw - var(--dw)) * var(--px, 0.5) + var(--dw) * var(--sx));
+  --ly: calc((100cqh - var(--dh)) * var(--py, 0.5) + var(--dh) * var(--sy));
+  --far: max(100cqw, 100cqh);
+  position: absolute;
+  inset: 0;
+}
+
+.glow-light__picture {
+  position: absolute;
+  inset: 0;
+  object-position: calc(var(--px, 0.5) * 100%) calc(var(--py, 0.5) * 100%) !important;
+  filter: var(--look, none);
+}
+
+.glow-light__dark {
+  --after: 0s;
+  --takes: calc(var(--spread) * 0.5);
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(calc(var(--far) * var(--hole) * var(--wide, 1)) calc(var(--far) * var(--hole)) at var(--lx) var(--ly), var(--glow-fall));
+  transform-origin: var(--lx) var(--ly);
+}
+
+.glow-light__dark--close {
+  --hole: 0.2;
+}
+
+.glow-light__dark--mid {
+  --hole: 0.5;
+}
+
+.glow-light__dark--far {
+  --hole: 0.95;
+}
+
+.is-lit > * > .glow-light__dark {
+  opacity: 0;
+  visibility: hidden;
+  scale: calc(1 + 0.7 * var(--motion));
+  transition:
+    opacity var(--takes) var(--ease-tone) var(--after),
+    scale var(--takes) var(--ease-tone) var(--after),
+    visibility 0s linear calc(var(--takes) + var(--after));
+}
+
+.is-lit > * > .glow-light__dark--mid {
+  --after: calc(var(--spread) * 0.16);
+  --takes: calc(var(--spread) * 0.6);
+}
+
+.is-lit > * > .glow-light__dark--far {
+  --after: calc(var(--spread) * 0.3);
+  --takes: calc(var(--spread) * 0.7);
+}
+
+/* The dark that stays, from each side as far as the parent says */
+.glow-light__edges {
+  position: absolute;
+  /* (a pixel over, or a hairline of the picture shows where the screen rounds) */
+  inset: -1px;
+  background:
+    linear-gradient(to top, var(--glow-fall)) top / 100% var(--dark-top, 0%) no-repeat,
+    linear-gradient(to bottom, var(--glow-fall)) bottom / 100% var(--dark-bottom, 0%) no-repeat,
+    linear-gradient(to left, var(--glow-fall)) left / var(--dark-left, 0%) 100% no-repeat,
+    linear-gradient(to right, var(--glow-fall)) right / var(--dark-right, 0%) 100% no-repeat;
+}
+
+/* The flame's own glow: there from the first, small; with the light it opens, and breathes (Lamplight) */
+.glow-light__lamp {
+  --lamp-x: var(--lx);
+  --lamp-at: var(--ly);
+  --lamp-shape: 1;
+  --lamp-reach: calc(var(--far) * 0.5);
+  --lamp-heart: var(--pigment-gold);
+  --lamp-tone: var(--pigment-ember);
+  --lamp-glow: 46%;
+  --lamp-glow-mid: 15%;
+  --lamp-mid-at: 45%;
+  --lamp-play: paused;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  pointer-events: none;
+  transform-origin: var(--lx) var(--ly);
+  scale: 0.5;
+  transition:
+    scale var(--spread) var(--ease-tone),
+    opacity var(--spread) var(--ease-tone);
+}
+
+.is-near > * > .glow-light__lamp {
+  --lamp-play: running;
+}
+
+.is-lit > * > .glow-light__lamp {
+  opacity: var(--lamp-rest, 0.4);
+  scale: 1.5;
+}
+
+.glow-light__source {
+  position: absolute;
+  /* (kept in the box: beside it, it would never be seen to come) */
+  left: clamp(0px, var(--lx), 100cqw - 1px);
+  top: clamp(0px, var(--ly), 100cqh - 1px);
+}
+
+/* Reduced motion: the light comes all at once, by light alone (the sheets don't grow, --motion) */
+@media (prefers-reduced-motion: reduce) {
+  .is-lit > * > .glow-light__dark {
+    --after: 0s;
+    --takes: var(--dur-bloom);
+  }
+
+  .glow-light__lamp,
+  .is-lit > * > .glow-light__lamp {
+    scale: 1;
+  }
+}
+
+@media (scripting: none) {
+  .glow-light__dark {
+    display: none;
+  }
+}

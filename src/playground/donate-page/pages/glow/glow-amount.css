@@ -1,0 +1,101 @@
+.glow-amount {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+}
+
+.glow-amount__figure {
+  display: inline-flex;
+  font-family: var(--font-serif);
+  font-size: calc(var(--glow-word) * var(--fit));
+  font-weight: var(--type-display-weight);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: color-mix(in srgb, var(--cream-light) 70%, var(--pigment-gold));
+  text-shadow: 0 0 0.5em color-mix(in srgb, var(--pigment-ember) 55%, transparent);
+  white-space: nowrap;
+  cursor: text;
+}
+
+/* At its own size, to be measured */
+.glow-amount__measure {
+  --fit: 1;
+  position: absolute;
+  visibility: hidden;
+}
+
+/* The field is as wide as what stands in it: the same figures lie under it, unseen, and give it their place and their glow (a field cuts its own off) */
+.glow-amount__own {
+  position: relative;
+}
+
+.glow-amount__own > span {
+  color: transparent;
+}
+
+.glow-amount input {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% + 0.1em);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: inherit;
+  color: color-mix(in srgb, var(--cream-light) 70%, var(--pigment-gold));
+  text-shadow: none;
+  outline: none;
+  caret-color: var(--glow-gold);
+}
+
+.glow-amount input::selection {
+  background: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
+  color: inherit;
+}
+
+.glow-amount__figure:has(:focus-visible) {
+  border-radius: var(--r-md);
+}
+
+/* Its light: a full one for every amount, and a wider one that opens as the amount grows */
+.glow-amount__light {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(1100px, 190vw);
+  aspect-ratio: 1.35;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--pigment-ember) 34%, transparent),
+    color-mix(in srgb, var(--pigment-ember) 25%, transparent) 22%,
+    color-mix(in srgb, var(--pigment-ember) 13%, transparent) 46%,
+    color-mix(in srgb, var(--pigment-ember) 4%, transparent) 74%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.glow-amount__light--more {
+  opacity: calc(0.15 + 0.6 * var(--light));
+  scale: calc(0.8 + 0.5 * var(--light) * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    scale var(--dur-slow) var(--ease);
+}
+
+.glow-amount.is-still .glow-amount__figure:not(.glow-amount__measure) {
+  font-size: calc(var(--glow-word) * var(--fit) * 0.6);
+  cursor: default;
+}
+
+.glow-amount.is-still input {
+  pointer-events: none;
+}

@@ -1,0 +1,118 @@
+/* The line and its bead (GlowBead.jsx). --place, 0 to 1, is where the bead is. The browser's own slider lies over it unseen, a bead's half
+   wider at each end, so that its thumb is where the bead is. */
+.glow-bead {
+  --bead: 28px;
+}
+
+.glow-bead__way {
+  position: relative;
+  height: var(--tap);
+  margin-inline: calc(var(--bead) / 2);
+}
+
+/* The brush's own line, pale, and in gold as far as the bead has gone */
+.glow-bead__line {
+  position: absolute;
+  inset: calc(50% - 2.5px) 0 auto;
+  height: 5px;
+  background: var(--light-stroke) 0 0 / 100% 100% no-repeat;
+  opacity: 0.3;
+}
+
+.glow-bead__line--gone {
+  opacity: 1;
+  clip-path: inset(-2px calc(100% * (1 - var(--place))) -2px 0);
+}
+
+.glow-bead__bead {
+  position: absolute;
+  left: calc(100% * var(--place));
+  top: 50%;
+  width: var(--bead);
+  height: var(--bead);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, var(--cream-light), var(--glow-gold) 52%, color-mix(in srgb, var(--pigment-ember) 70%, var(--pigment-gold)));
+  box-shadow:
+    0 0 14px 2px color-mix(in srgb, var(--pigment-gold) 60%, transparent),
+    0 0 44px 12px color-mix(in srgb, var(--pigment-ember) 38%, transparent);
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.glow-bead__way:has(:active) .glow-bead__bead {
+  scale: 1.18;
+  transition-duration: var(--dur-press);
+}
+
+.glow-bead__draw {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0 calc(var(--tap) / -2);
+  width: calc(100% + var(--tap));
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+}
+
+.glow-bead__draw:active {
+  cursor: grabbing;
+}
+
+.glow-bead__draw::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--tap);
+  height: var(--tap);
+}
+
+.glow-bead__draw::-moz-range-thumb {
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+}
+
+.glow-bead__way:has(:focus-visible) .glow-bead__bead {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* Each amount under its place on the line; the first and the last keep to the ends */
+.glow-bead__amounts {
+  position: relative;
+  height: var(--tap);
+}
+
+.glow-bead__amount {
+  position: absolute;
+  left: calc(var(--bead) / 2 + (100% - var(--bead)) * var(--at));
+  min-width: var(--tap);
+  height: var(--tap);
+  translate: -50% 0;
+  color: var(--section-ink-2);
+  font-variant-numeric: lining-nums;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.glow-bead__amount:first-child {
+  left: 0;
+  translate: none;
+  text-align: left;
+}
+
+.glow-bead__amount:last-child {
+  left: auto;
+  right: 0;
+  translate: none;
+  text-align: right;
+}
+
+.glow-bead__amount.is-chosen {
+  color: var(--section-accent);
+}
+
+@media (hover: hover) {
+  .glow-bead__amount:hover {
+    color: var(--section-ink);
+  }
+}
