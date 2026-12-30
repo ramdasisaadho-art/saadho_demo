@@ -1,0 +1,328 @@
+/* The top of the Donate page: the first screen, what follows it, and the way from one to the other (EaseFirst.jsx) */
+.ease-first {
+  /* The first screen's height, the page's margin at each side, and the column between */
+  --high: max(100svh, 600px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --column: calc(100cqw - 2 * var(--margin));
+  --name-size: clamp(4.25rem, 6.4vw, 6.25rem);
+  /* The first screen's words: their breadth, a row of the list, and its small picture */
+  --words-w: min(27rem, 34cqw);
+  --row: 58px;
+  --view: 58px;
+
+  /* The picture that opens: its place in the window, and its size */
+  --picture-w: min(0.585 * var(--column), 800px);
+  --picture-h: min(0.96 * var(--picture-w), 100svh - var(--nav-h) - 72px);
+  --picture-x: calc(var(--margin) + var(--column) - var(--picture-w));
+  --picture-y: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--picture-h)) / 2);
+  /* Where, from the window's top, a thought is to be gone, and how far before and after its own edge comes there */
+  --thoughts-end: var(--nav-h);
+  --goes-from: -50px;
+  --goes-to: 120px;
+  container-type: inline-size;
+}
+
+@media (width >= 1000px) and (height < 720px) {
+  .ease-first {
+    --row: 50px;
+    --view: 50px;
+  }
+}
+
+@media (width < 1000px) {
+  .ease-first {
+    --high: max(100svh, 700px);
+    /* The page's name on one line */
+    --name-size: min((100cqw - 2 * var(--gutter)) / 8.25, 4rem);
+    --words-w: min(100%, 30rem);
+    --row: 46px;
+    --view: 46px;
+    /* Under the words: the phone's bar, which isn't in the playground */
+    --words-foot: max(var(--tabbar-room-top, 0px), var(--tabbar-h) + 16px);
+    --picture-w: var(--column);
+    --picture-h: min(0.8 * var(--picture-w), 36svh);
+    --picture-x: var(--margin);
+    --picture-y: calc(var(--nav-h) + 8px);
+    --thoughts-end: calc(var(--picture-y) + var(--picture-h));
+  }
+
+}
+
+/* ---------- The gift is left, and opens ----------
+   The first screen waits in the window for one screen of scrolling. Its words go up with the page. Then the photograph pales, all of it but the gift in the
+   two hands: that is left on the paper, alone, and beside it stands what follows, which lay under the photograph all along. Between the two hands the gift
+   parts, and there is wool in a hand, as wide as the gift was; and that opens, as far as the picture: a shawl laid round two people.
+   One frame all the way: the gift is cut out of the first photograph where it lies; the picture begins as a line in its middle, is cut to the gift, and from
+   there to its own place, and its photograph steps back as it does.
+   Reduced motion: none of it. The first screen goes up with the page, and the picture stands in its place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 600px) {
+    .ease-first {
+      --opens: cubic-bezier(0.4, 0, 0.25, 1);
+      --travel: 100svh;
+      --high: 100svh;
+      timeline-scope: --ease-first-stage;
+    }
+
+    .ease-first-stage {
+      position: relative;
+      z-index: 2;
+      height: calc(var(--high) + var(--travel));
+      pointer-events: none;
+      view-timeline: --ease-first-stage block;
+      /* (else the page's scroll-padding, for the header, begins it too early) */
+      view-timeline-inset: 0px;
+    }
+
+    .ease-first-top {
+      position: sticky;
+      top: 0;
+    }
+
+    .ease-first-top__scene,
+    .ease-first-top__gift,
+    .ease-first-top__words,
+    .ease-first-top__scene > .ease-first-top__picture::before,
+    .ease-first-top__scene > .ease-first-top__picture::after,
+    .ease-first-giver__picture,
+    .ease-first-giver__photo {
+      /* (each by its own name: the build makes `none` of an `animation` that has no name yet, and all else in it is lost) */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --ease-first-stage;
+    }
+
+    .ease-first-top__words {
+      animation-name: ease-first-words-go;
+      animation-range: contain 0% contain 11%;
+    }
+
+    .ease-first-top__scene > .ease-first-top__picture::before,
+    .ease-first-top__scene > .ease-first-top__picture::after {
+      animation-name: ease-first-goes;
+      animation-range: contain 0% contain 15%;
+    }
+
+    .ease-first-top__scene {
+      animation-name: ease-first-goes;
+      animation-range: contain 14% contain 44%;
+    }
+
+    .ease-first-top__gift {
+      visibility: visible;
+      animation-name: ease-first-gift;
+      animation-range: contain 0% contain 64%;
+    }
+
+    /* What the keyboard is at stays to be seen */
+    .ease-first-top:has(:focus-visible) :is(.ease-first-top__scene, .ease-first-top__words, .ease-first-top__picture::before, .ease-first-top__picture::after) {
+      animation-name: none;
+    }
+
+    /* The picture lies in the window from the first, under the first screen, cut to the gift */
+    .ease-first-giver {
+      margin-top: calc(-1 * (var(--high) + var(--travel)));
+    }
+
+    .ease-first-giver__beside {
+      padding-top: 0;
+    }
+
+    .ease-first-giver__way {
+      grid-area: 1 / 1 / 2 / 3;
+      margin-inline: calc(-1 * var(--margin));
+      /* (it leaves as its own foot does, not the window's) */
+      margin-bottom: calc(var(--picture-y) + var(--picture-h) - 100svh);
+      pointer-events: none;
+      /* (over the first screen: it opens in the gift that is left of it) */
+      z-index: 3;
+    }
+
+    .ease-first-giver__picture {
+      top: 0;
+      width: 100cqw;
+      height: 100svh;
+      animation-name: ease-first-opens;
+      animation-range: contain 42% contain 100%;
+    }
+
+    .ease-first-giver__photo {
+      top: calc(var(--picture-y) + var(--py));
+      left: calc(var(--picture-x) + var(--px));
+      transform-origin: calc(100% * var(--hand-x)) calc(100% * var(--hand-y));
+      animation-name: ease-first-steps-back;
+      animation-range: contain 42% contain 100%;
+    }
+
+    .ease-first-giver__says {
+      position: relative;
+      z-index: 1;
+      padding-top: var(--picture-y);
+    }
+
+    /* The first lies under the photograph from the beginning, beside the picture's place, and is seen as that pales. It stays while the picture opens */
+    @media (width >= 1000px) {
+      .ease-first-thought:nth-child(1) {
+        align-content: start;
+        min-height: calc(var(--picture-h) + var(--travel) + 26svh);
+      }
+
+      .ease-first-thought:nth-child(1) > div {
+        position: sticky;
+        top: var(--picture-y);
+        display: grid;
+        align-content: center;
+        min-height: var(--picture-h);
+      }
+    }
+
+    /* One thought at a time: each comes by its light, and is gone before it leaves the window, or goes behind the picture */
+    .ease-first-thought > div {
+      animation: ease-first-comes linear both, ease-first-goes linear forwards;
+      animation-timeline: view(block var(--thoughts-end) 0px);
+      animation-range: entry 5% entry 90%, exit var(--goes-from) exit var(--goes-to);
+    }
+
+    /* The gifts leave with the picture */
+    .ease-first-thought--gifts > div {
+      animation-name: ease-first-comes;
+    }
+
+    .ease-first-thought:has(:focus-visible) > div {
+      animation-name: none;
+    }
+
+    @media (width < 1000px) {
+      .ease-first {
+        --travel: 80svh;
+      }
+
+      .ease-first-giver__way {
+        grid-area: 1 / 1 / 3 / 2;
+        margin-bottom: 0;
+        padding-top: 0;
+      }
+
+      .ease-first-giver__picture {
+        position: sticky;
+      }
+
+      /* The first lies under the photograph from the beginning, under the picture's place */
+      .ease-first-thought:nth-child(1) {
+        margin-top: var(--thoughts-end);
+      }
+
+      .ease-first-giver__says > .ease-first-thought {
+        padding-top: 26px;
+      }
+
+      .ease-first-giver__says > .ease-first-thought:nth-child(1) {
+        min-height: calc(620px + var(--travel));
+      }
+
+      .ease-first-giver__says > .ease-first-thought:nth-child(2) {
+        min-height: 560px;
+      }
+
+      /* Each of the first two comes to rest right under the picture, and goes by its light where it stands, before the next one comes: none goes behind it */
+      .ease-first-thought:nth-child(-n + 2) {
+        view-timeline: --ease-first-thought block;
+        view-timeline-inset: var(--thoughts-end) 0px;
+      }
+
+      .ease-first-thought:nth-child(-n + 2) > div {
+        position: sticky;
+        top: calc(var(--thoughts-end) + 26px);
+        animation-timeline: --ease-first-thought;
+        animation-range: entry 0px entry 200px, cover calc(100% - 420px) cover calc(100% - 320px);
+      }
+    }
+  }
+}
+
+/* They go up as the page does, and once they are gone they can't be pressed either */
+@keyframes ease-first-words-go {
+  from {
+    pointer-events: auto;
+  }
+
+  98% {
+    pointer-events: auto;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(calc(-0.11 * var(--travel)));
+    pointer-events: none;
+  }
+}
+
+/* The gift: there before the photograph pales, and alone for a while; once the wool has opened over all of it, it has gone */
+@keyframes ease-first-gift {
+  from {
+    opacity: 0;
+  }
+
+  /* (the shade has lifted: it is the same as what it lies on) */
+  23.5% {
+    opacity: 0;
+  }
+
+  24% {
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 1;
+  }
+
+  88% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* A line in the gift, between the two hands; the gift's own breadth; the picture's place */
+@keyframes ease-first-opens {
+  from {
+    clip-path: inset(var(--gift-top) calc(100cqw - var(--gift-parts)) var(--gift-bottom) var(--gift-parts) round 0px);
+    animation-timing-function: var(--ease-tone);
+  }
+
+  26% {
+    clip-path: inset(var(--gift-top) var(--gift-right) var(--gift-bottom) var(--gift-left) round var(--r-md));
+    animation-timing-function: var(--opens);
+  }
+
+  to {
+    clip-path: inset(var(--picture-y) calc(100cqw - var(--picture-x) - var(--picture-w)) calc(100svh - var(--picture-y) - var(--picture-h)) var(--picture-x) round var(--r-md));
+  }
+}
+
+/* The hand with the wool lies where the gift was, a little closer; the photograph steps back to its place as its frame opens */
+@keyframes ease-first-steps-back {
+  from {
+    transform: translate(var(--hand-to-gift)) scale(var(--close));
+  }
+
+  26% {
+    transform: translate(var(--hand-to-gift)) scale(var(--close));
+    animation-timing-function: var(--opens);
+  }
+}
+
+@keyframes ease-first-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ease-first-goes {
+  to {
+    opacity: 0;
+  }
+}

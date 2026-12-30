@@ -1,0 +1,166 @@
+/* What giving does in the one who gives (EaseFirstGiver.jsx) */
+.ease-first-giver__beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--picture-w);
+  padding: var(--section-y) var(--margin) 0;
+}
+
+/* ---------- The picture: it waits in the window while the words go by beside it ---------- */
+.ease-first-giver__way {
+  grid-area: 1 / 2;
+}
+
+.ease-first-giver__picture {
+  /* A little more of the photograph on every side than its frame, so that it can move behind it: the piece of it that is seen, of its 930 px, and where
+     that begins; then its size and its place from the frame's corner; and where in it the hand with the wool is, in parts of it */
+  --piece: 700;
+  --left: 70;
+  --top: 104;
+  --pw: calc(930 / var(--piece) * var(--picture-w));
+  --ph: calc(var(--pw) * 960 / 930);
+  --px: calc(-1 * var(--left) / var(--piece) * var(--picture-w));
+  --py: calc(-1 * var(--top) / var(--piece) * var(--picture-w));
+  --hand-x: 0.4;
+  --hand-y: 0.635;
+  --close: 1.4;
+  /* From where that hand lies in the window to the middle of the gift */
+  --hand-to-gift:
+    calc((var(--gift-left) + 100cqw - var(--gift-right)) / 2 - var(--picture-x) - var(--px) - var(--hand-x) * var(--pw)),
+    calc((var(--gift-top) + 100svh - var(--gift-bottom)) / 2 - var(--picture-y) - var(--py) - var(--hand-y) * var(--ph));
+  position: sticky;
+  top: var(--picture-y);
+  width: var(--picture-w);
+  height: var(--picture-h);
+  overflow: hidden;
+  clip-path: inset(0px 0px 0px 0px round var(--r-md));
+}
+
+.ease-first-giver__photo {
+  position: absolute;
+  top: var(--py);
+  left: var(--px);
+  width: var(--pw);
+  max-width: none;
+  height: auto;
+}
+
+/* ---------- One thought at a time ---------- */
+.ease-first-giver__says {
+  grid-area: 1 / 1;
+  padding-right: clamp(36px, 4.4cqw, 64px);
+}
+
+.ease-first-thought {
+  display: grid;
+  align-content: center;
+  min-height: 80svh;
+}
+
+/* The sentence leads on to the gifts: they come right after it */
+.ease-first-thought:nth-child(2) {
+  min-height: 62svh;
+}
+
+/* They stand still beside the picture for a while, so that one can go through them, and the two leave together */
+@media (width >= 1000px) {
+  .ease-first-thought--gifts {
+    align-content: start;
+    min-height: calc(var(--picture-h) + 34svh);
+  }
+
+  .ease-first-thought--gifts > .ease-first-gifts {
+    position: sticky;
+    top: var(--picture-y);
+    display: grid;
+    align-content: center;
+    min-height: var(--picture-h);
+  }
+}
+
+.ease-first-giver__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.ease-first-giver__title {
+  --type-title-size: clamp(2rem, 2rem + 18 * var(--type-grow), 3.125rem);
+  text-wrap: balance;
+}
+
+.ease-first-giver__quote {
+  --quote-name: var(--clay-600);
+  margin-top: var(--section-head-gap);
+  color: var(--ink-2);
+}
+
+.ease-first-giver__intro {
+  --type-statement-l-size: clamp(1.5rem, 1.5rem + 11 * var(--type-grow), 2.1875rem);
+  --type-statement-l-lh: 1.36;
+  text-wrap: pretty;
+}
+
+.ease-first-giver__sanskrit {
+  padding-block: var(--section-y) calc(1.4 * var(--section-y));
+  color: var(--clay-600);
+  text-align: center;
+}
+
+@media (width < 1000px) {
+  /* The picture, and the thoughts under it. (Where they come one at a time the picture waits over the first two: ease-first.css) */
+  .ease-first-giver__beside {
+    --picture-from: 0px;
+    grid-template: auto auto auto / minmax(0, 1fr);
+    padding-top: var(--section-y-half);
+  }
+
+  .ease-first-giver__way {
+    z-index: 1;
+    grid-area: 1 / 1 / 3 / 2;
+    padding-top: var(--picture-from);
+    pointer-events: none;
+  }
+
+  .ease-first-giver__picture {
+    position: relative;
+    top: 0;
+  }
+
+  .ease-first-giver__says {
+    display: contents;
+  }
+
+  .ease-first-giver__picture {
+    --piece: 680;
+    --left: 60;
+    --top: 160;
+  }
+
+  .ease-first-thought,
+  .ease-first-thought:nth-child(2) {
+    grid-column: 1;
+    align-content: start;
+    min-height: 0;
+    padding-top: var(--section-head-gap);
+  }
+
+  .ease-first-thought:nth-child(1) {
+    grid-row: 1;
+    margin-top: calc(var(--picture-from) + var(--picture-h));
+  }
+
+  .ease-first-thought:nth-child(2) {
+    grid-row: 2;
+  }
+
+  .ease-first-thought:nth-child(3) {
+    grid-row: 3;
+  }
+
+  .ease-first-giver__quote {
+    margin-top: var(--section-item-gap);
+  }
+
+  .ease-first-giver__sanskrit {
+    padding-top: calc(1.4 * var(--section-y));
+  }
+}
