@@ -1,0 +1,79 @@
+/* The open roles (RolesLines.jsx) */
+.roles-lines__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+/* The stroke under the title, in gold as the departments' lines */
+.roles-lines__mark {
+  color: var(--ochre);
+}
+
+.roles-lines__list {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.roles-lines-department {
+  padding-top: var(--section-head-gap);
+}
+
+.roles-lines-department:first-child {
+  padding-top: var(--section-item-gap);
+}
+
+/* Room for the sheet of the first, under the department's name */
+.roles-lines-department__first {
+  margin-top: 10px;
+}
+
+/* The first of the others follows on a role */
+.roles-lines-department__others .roles-lines-role:first-child:not(.is-open) {
+  border-color: var(--line);
+}
+
+.roles-lines-department:not(.is-open) > .roles-lines-department__others:not([data-folds]) > ul {
+  display: none;
+}
+
+.roles-lines-department__turn {
+  --pen: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap);
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  text-align: left;
+}
+
+.roles-lines-department__turn > span {
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.roles-lines-department__turn > .pen-icon {
+  color: var(--clay-600);
+  transition: rotate var(--unfold);
+}
+
+.is-open > .roles-lines-department__turn > .pen-icon {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .roles-lines-department__turn:hover > span {
+    color: var(--clay-700);
+  }
+}
+
+@media (scripting: none) {
+  .roles-lines-department.roles-lines-department > .roles-lines-department__others > ul {
+    display: block;
+  }
+
+  .roles-lines-department__turn {
+    display: none;
+  }
+}
