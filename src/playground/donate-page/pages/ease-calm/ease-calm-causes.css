@@ -1,0 +1,149 @@
+/* What one can give to (EaseCalmCauses.jsx), on the hairline the other pages' facts stand on (components/fact-strip.css) */
+.ease-calm-causes {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 30px;
+}
+
+.ease-calm-causes::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.5px;
+  background: color-mix(in srgb, var(--pigment-gold) 40%, transparent);
+  transform-origin: 0 50%;
+  animation: ease-calm-causes-draws var(--dur-bloom) var(--ease-calm) 0.75s both;
+}
+
+@keyframes ease-calm-causes-draws {
+  from {
+    opacity: 0;
+    transform: scaleX(calc(1 - var(--motion)));
+  }
+}
+
+.ease-calm-cause {
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) calc(0.9s + var(--i) * 0.12s) both;
+}
+
+.ease-calm-cause__press {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: var(--tap);
+  padding-top: 22px;
+  color: var(--on-dark);
+  text-align: start;
+}
+
+/* The line over the one chosen, or near, is painted over by the brush */
+.ease-calm-cause__press::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: min(100%, 15rem);
+  height: 6px;
+  background: var(--light-stroke) 0 0 / 100% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 40%, transparent 60%) calc(100% * (1 - var(--lit, 0)) * var(--motion)) 0 / 250% 100% no-repeat;
+  opacity: var(--lit, 0);
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    mask-position var(--dur-slow) var(--ease-calm);
+}
+
+.ease-calm-cause__view {
+  position: relative;
+  flex: none;
+  --shape: 1.12;
+  width: 76px;
+  aspect-ratio: var(--shape);
+  overflow: hidden;
+  border-radius: var(--r-sm);
+}
+
+.ease-calm-cause__picture {
+  --s: 1;
+  position: absolute;
+  width: calc(100% * var(--s));
+  max-width: none;
+  left: calc(50% - 100% * var(--s) * var(--cx));
+  top: calc(50% - 100% * var(--shape) * var(--s) / var(--r) * var(--cy));
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+/* The small piece of each that says what it is */
+[data-scene='winter'] > .ease-calm-cause__picture { --s: 4.6; --cx: 0.755; --cy: 0.52; }
+[data-scene='annadanam'] > .ease-calm-cause__picture { --s: 3.6; --cx: 0.6486; --cy: 0.67; }
+[data-scene='ashram'] > .ease-calm-cause__picture { --s: 2.68; --cx: 0.757; --cy: 0.52; }
+[data-scene='monthly'] > .ease-calm-cause__picture { --s: 3.6; --cx: 0.85; --cy: 0.7; }
+
+.ease-calm-cause__name {
+  --type-statement-s-size: clamp(1.0625rem, 1.0625rem + 2 * var(--type-grow), 1.1875rem);
+  --type-statement-s-lh: 1.3;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* (the name on two lines) */
+.ease-calm-cause__name:not(:has(.ease-calm-cause__what)) {
+  max-width: 6em;
+}
+
+.ease-calm-cause__what {
+  display: block;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--on-dark) 72%, transparent);
+}
+
+.ease-calm-cause__press[aria-pressed='true'] {
+  --lit: 1;
+  color: var(--pigment-gold);
+}
+
+@media (hover: hover) {
+  .ease-calm-cause__press:hover {
+    --lit: 1;
+  }
+
+  .ease-calm-cause__press:hover .ease-calm-cause__picture {
+    transform: scale(calc(1 + 0.05 * var(--motion)));
+  }
+}
+
+@media (width < 1000px) {
+  .ease-calm-causes {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 16px 0;
+  }
+
+  .ease-calm-cause__press {
+    gap: 10px;
+    padding-top: 0;
+  }
+
+  .ease-calm-cause__press::before {
+    content: none;
+  }
+
+  .ease-calm-cause__view {
+    --shape: 1;
+    width: 44px;
+  }
+
+  .ease-calm-cause__name {
+    --type-statement-s-size: 1rem;
+    --type-meta-size: 0.8125rem;
+  }
+
+  @container (width < 380px) {
+    .ease-calm-cause__what {
+      white-space: normal;
+    }
+  }
+}
