@@ -1,0 +1,235 @@
+/* The top of the Donate page: where its one photograph stands at first and at last, and the way from one to the other (EaseThird.jsx) */
+.ease-third {
+  /* The first screen's height, and the page's margin at each side */
+  --high: max(100svh, 600px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --name-size: clamp(4.25rem, 6.4vw, 6.25rem);
+
+  /*
+    The photograph (840 × 1200, in parts of its own width `w`): the gift lies 0.752 w down, the faces of the two children begin 0.524 w down, the hands end
+    0.887 w down; the one who gives begins 0.69 w across.
+
+    At first (0): close to the gift. The window ends at the right just before the one who gives; the gift lies about in the window's middle, and no
+    child's face goes under the header. What is left free beside it is the dusk the words stand on.
+  */
+  --w0: min(104cqw, 2000px);
+  --x0: calc(100cqw - 0.6905 * var(--w0));
+  --y0: max(0.54 * var(--high) - 0.7524 * var(--w0), var(--nav-h) + 24px - 0.5238 * var(--w0));
+  /* At last (1): all of it, at the window's right, from its top to its foot (a tall window has it as wide as it needs for that, up to 58 in 100) */
+  --w1: min(93.3svh, max(50cqw, min(70svh, 58cqw)));
+  --x1: calc(100cqw - var(--w1));
+  --y1: 0px;
+  /* As much of it as the window has room for */
+  --picture-h: min(100svh, 1.4286 * var(--w1));
+
+  /* Where, from the window's top, a thought is to be gone, and how far before and after its own edge comes there */
+  --thoughts-end: var(--nav-h);
+  --goes-from: -50px;
+  --goes-to: 120px;
+  container-type: inline-size;
+}
+
+@media (width < 1000px) {
+  .ease-third {
+    --high: max(100svh, 740px);
+    /* The page's name on one line */
+    --name-size: min((100cqw - 2 * var(--gutter)) / 8.25, 4rem);
+    /* The room the words take: the hands end right over them */
+    --words: 392px;
+    --over: calc(var(--high) - var(--words));
+    /* At first: the two children and the gift, as wide as the window. At last: all of it across the window's top, down to the hands */
+    --w0: 178.7cqw;
+    --x0: -14.9cqw;
+    --y0: max(var(--over) - 0.8869 * var(--w0), var(--nav-h) + 8px - 0.5238 * var(--w0));
+    --picture-h: min(88.7cqw, 48svh);
+    --w1: min(100cqw, 1.1274 * var(--picture-h));
+    --x1: calc((100cqw - var(--w1)) / 2);
+    --thoughts-end: var(--picture-h);
+  }
+}
+
+/* ---------- The camera draws back ----------
+   The photograph waits in the window while the page goes on. As the first screen's words go, its dusk lifts; the camera draws back from the gift, and up
+   along the arm that holds it out: the one who gives comes into the picture, from above. The photograph is whole then, and smaller: where it was is the paper,
+   and on it the next thought comes. Nothing is cut and nothing slides over anyone: the edges that come into the window are the photograph's own.
+   Wide: it ends at the window's right, and the paper is beside it. Narrow: it ends across the window's top, and the paper comes up from below, as the
+   page itself does. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) {
+    .ease-third {
+      --draws-back: cubic-bezier(0.4, 0, 0.3, 1);
+      --words-gone: 16svh;
+      --dusk-gone: 26svh;
+      /* The camera has drawn back by here */
+      --arrived: 88svh;
+    }
+
+    /* The first screen's words, and the photograph of what was chosen, go as the page begins to move */
+    .ease-third-first__in,
+    .ease-third-camera__causes {
+      animation: ease-third-goes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--words-gone);
+    }
+
+    /* What the keyboard is at stays to be seen */
+    .ease-third-first:has(:focus-visible) > .ease-third-first__in {
+      animation-name: none;
+    }
+
+    .ease-third-camera__dusk {
+      animation: ease-third-goes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--dusk-gone);
+    }
+
+    /* The dusk at the photograph's side lifts as it goes along with its edge */
+    .ease-third-camera__side {
+      animation: ease-third-goes linear both, ease-third-goes-along var(--draws-back) both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--dusk-gone), 0 var(--arrived);
+    }
+
+    .ease-third-camera {
+      height: auto;
+    }
+
+    .ease-third-camera__window {
+      position: sticky;
+    }
+
+    /* Beside the photograph is its own sand at first, so that its edge isn't seen as the dusk lifts; it is the paper once the photograph has gone from there */
+    .ease-third-camera__window {
+      animation: ease-third-is-paper linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 8svh 46svh;
+    }
+
+    .ease-third-camera__photo {
+      animation: ease-third-draws-back var(--draws-back) both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--arrived);
+    }
+
+    /* The photograph has come here itself: this one only keeps its place */
+    .ease-third-giver__picture {
+      visibility: hidden;
+    }
+
+    /* One thought at a time: each comes by its light, and is gone before it leaves the window */
+    .ease-third-thought > div {
+      animation: ease-third-comes linear both, ease-third-goes linear forwards;
+      animation-timeline: view(block var(--thoughts-end) 0px);
+      animation-range: entry 5% entry 90%, exit var(--goes-from) exit var(--goes-to);
+    }
+
+    /* The first waits until the photograph has made room for it */
+    .ease-third-thought:first-child > div {
+      animation-range: entry 50% entry 105%, exit var(--goes-from) exit var(--goes-to);
+    }
+
+    /* The gifts leave with the picture */
+    .ease-third-thought--gifts > div {
+      animation-name: ease-third-comes;
+    }
+
+    .ease-third-thought:has(:focus-visible) > div {
+      animation-name: none;
+    }
+
+    @media (width < 1000px) {
+      .ease-third {
+        --words-gone: 14svh;
+        --dusk-gone: 32svh;
+        /* (as far as the paper has to come up) */
+        --arrived: calc(var(--high) - var(--picture-h));
+      }
+
+      /* The paper comes up over the photograph's foot, as fast as the page goes */
+      .ease-third-camera__window {
+        animation: ease-third-paper-comes linear both, ease-third-is-paper linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 var(--arrived);
+      }
+
+      .ease-third-giver__way {
+        display: none;
+      }
+
+      .ease-third-giver__beside {
+        padding-top: 0;
+      }
+
+      .ease-third-thought:nth-child(1) {
+        min-height: 620px;
+      }
+
+      .ease-third-thought:nth-child(2) {
+        min-height: 560px;
+      }
+
+      /* Each of the first two comes to rest right under the picture, and goes by its light where it stands, before the next one comes: none goes behind it */
+      .ease-third-thought:nth-child(-n + 2) {
+        view-timeline: --ease-third-thought block;
+        view-timeline-inset: var(--thoughts-end) 0px;
+      }
+
+      .ease-third-thought:nth-child(-n + 2) > div {
+        position: sticky;
+        top: calc(var(--thoughts-end) + 26px);
+        animation-timeline: --ease-third-thought;
+        animation-range: entry 0px entry 200px, cover calc(100% - 420px) cover calc(100% - 320px);
+      }
+
+      .ease-third-thought:first-child > div {
+        animation-range: entry 40px entry 240px, cover calc(100% - 420px) cover calc(100% - 320px);
+      }
+    }
+  }
+}
+
+@keyframes ease-third-draws-back {
+  to {
+    transform: translate(calc(var(--x1) - var(--x0)), calc(var(--y1) - var(--y0))) scale(tan(atan2(var(--w1), var(--w0))));
+  }
+}
+
+@keyframes ease-third-goes-along {
+  to {
+    transform: translateX(calc(var(--x1) - var(--x0)));
+  }
+}
+
+@keyframes ease-third-is-paper {
+  to {
+    background-color: var(--paper);
+  }
+}
+
+@keyframes ease-third-paper-comes {
+  from {
+    clip-path: inset(0px 0px 0px 0px);
+  }
+
+  to {
+    clip-path: inset(0px 0px calc(var(--high) - var(--picture-h)) 0px);
+  }
+}
+
+@keyframes ease-third-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Once it is gone it can't be pressed either */
+@keyframes ease-third-goes {
+  98% {
+    pointer-events: auto;
+  }
+
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

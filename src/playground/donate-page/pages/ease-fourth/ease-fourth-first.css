@@ -1,0 +1,238 @@
+/* The first screen (EaseFourthFirst.jsx) */
+.ease-fourth-first {
+  --dark: var(--shade);
+  position: relative;
+  z-index: 2;
+  height: var(--high);
+  overflow: hidden;
+  color: var(--on-dark);
+}
+
+.ease-fourth-first__scene,
+.ease-fourth-first__words {
+  position: absolute;
+  inset: 0;
+}
+
+.ease-fourth-first__scene {
+  isolation: isolate;
+  background: var(--dark);
+}
+
+/* ---------- The photographs ---------- */
+/* One goes over the other as slowly as a breath: the new one comes by its light, and the old one stays under it until it is there */
+.ease-fourth-first__picture {
+  --breath: calc(1.5 * var(--dur-bloom));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0s var(--breath);
+}
+
+.ease-fourth-first__picture[data-on] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--breath) var(--ease-tone);
+}
+
+.ease-fourth-first__photo {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  max-width: none;
+  height: var(--h);
+  transform-origin: 70% 50%;
+  /* It comes a little nearer while it is there, and steps back as it goes */
+  transform: scale(calc(1 + 0.035 * var(--motion)));
+  transition: transform calc(4 * var(--dur-bloom)) var(--ease-calm);
+}
+
+[data-on] > .ease-fourth-first__photo {
+  transform: none;
+}
+
+/* The shade of the family's first screens, lighter: behind the words, and at the head under the header. It is each photograph's own */
+.ease-fourth-first__picture::before,
+.ease-fourth-first__picture::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.ease-fourth-first__picture::before {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--dark) var(--side), transparent), color-mix(in srgb, var(--dark) calc(0.82 * var(--side)), transparent) 26%, transparent 60%);
+}
+
+.ease-fourth-first__picture::after {
+  background: linear-gradient(color-mix(in srgb, var(--dark) 46%, transparent), color-mix(in srgb, var(--dark) 14%, transparent) 13%, transparent 25%);
+}
+
+/* ---------- The words: one column, from the word down ---------- */
+.ease-fourth-first__in {
+  height: 100%;
+  padding: var(--word-y) var(--margin) 0;
+}
+
+.ease-fourth-first__head {
+  position: relative;
+  width: fit-content;
+}
+
+.ease-fourth-first .ease-fourth-name {
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) both;
+}
+
+.ease-fourth-first .ease-fourth-name__more {
+  --type-statement-l-size: clamp(1.5rem, 0.36 * var(--name-size), 2.375rem);
+  --type-statement-l-lh: 1.2;
+  margin-top: 0.1em;
+  color: var(--pigment-gold);
+}
+
+/* The small words over it */
+.ease-fourth-first__second {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--on-dark) 86%, transparent);
+}
+
+.ease-fourth-first__second > span {
+  display: block;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.3s both;
+}
+
+.ease-fourth-first__rest {
+  margin-top: clamp(18px, 3.6svh, 38px);
+}
+
+.ease-fourth-first__calls {
+  display: grid;
+  margin-top: clamp(14px, 2.8svh, 26px);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.95s both;
+}
+
+.ease-fourth-calls {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.ease-fourth-calls[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.ease-fourth-calls > * {
+  flex: none;
+}
+
+.ease-fourth-first__note {
+  margin-top: 14px;
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 1.05s both;
+}
+
+/* ---------- Narrow: what the photograph is about stands over the words, and its shade is under them ---------- */
+@media (width < 1000px) {
+  .ease-fourth-first__photo {
+    transform-origin: 50% 30%;
+  }
+
+  .ease-fourth-first__picture::before {
+    content: none;
+  }
+
+  .ease-fourth-first__picture::after {
+    background:
+      linear-gradient(transparent calc(var(--word-y) - 150px), color-mix(in srgb, var(--dark) 58%, transparent) calc(var(--word-y) - 24px), color-mix(in srgb, var(--dark) 84%, transparent) calc(var(--word-y) + 96px), color-mix(in srgb, var(--dark) 95%, transparent) 72%, var(--dark) 80%),
+      linear-gradient(color-mix(in srgb, var(--dark) 45%, transparent), transparent 15%);
+  }
+
+  .ease-fourth-first__in {
+    /* The phone's bar, which isn't in the playground */
+    padding-bottom: max(var(--tabbar-room-top, 0px), var(--tabbar-h) + 16px);
+  }
+
+  .ease-fourth-first__rest {
+    margin-top: 14px;
+  }
+
+  .ease-fourth-calls {
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+
+  .ease-fourth-calls:not([data-on]) {
+    height: 0;
+  }
+
+  .ease-fourth-first__note {
+    margin-top: 10px;
+  }
+
+  /* What is said of the one chosen takes the room of the smaller words */
+  .ease-fourth-first .ease-fourth-name__more,
+  .ease-fourth-first__note {
+    max-height: 3em;
+    transition:
+      max-height var(--unfold),
+      margin-top var(--unfold),
+      opacity var(--dur) var(--ease-tone);
+  }
+
+  .ease-fourth-first[data-open] :is(.ease-fourth-name__more, .ease-fourth-first__note) {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+  }
+}
+
+/* A low window: what is said of the one chosen takes the room of the last small line */
+@media (width >= 1000px) and (height < 800px) {
+  .ease-fourth-first__note {
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+
+  .ease-fourth-first[data-open] .ease-fourth-first__note {
+    opacity: 0;
+  }
+}
+
+/* With no script none can be chosen: all that is said of them stands there to read */
+@media (scripting: none) {
+  .ease-fourth-first {
+    height: auto;
+    min-height: var(--high);
+  }
+
+  .ease-fourth-first__words {
+    position: relative;
+  }
+
+  .ease-fourth-first__in {
+    padding-bottom: 40px;
+  }
+
+  .ease-fourth-first__calls {
+    gap: 12px;
+  }
+
+  .ease-fourth-calls:not([data-on]) {
+    grid-area: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+}

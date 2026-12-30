@@ -1,0 +1,189 @@
+/* The top of the Donate page: the first screen, what follows it, and the way from one to the other (EaseFifth.jsx) */
+.ease-fifth {
+  /* The first screen's height, the page's margin at each side, and where the shade ends and the light begins: she is at its left, what is given at its right */
+  --high: max(100svh, 600px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --seam: min(max(40cqw, 100cqw - 1.5 * var(--high)), 0.86 * var(--high));
+  /* The words of the first screen begin at the page's margin, where there is room for them before the seam */
+  --words-x: max(var(--gutter), min(var(--margin), var(--seam) - 27.5rem));
+  /* From the seam to what stands at its right: the names of the first screen, and the thoughts after it */
+  --beside: clamp(36px, 5.6cqw, 88px);
+  --name-size: clamp(4rem, 5.6vw, 5.25rem);
+  --dark: var(--shade);
+  /* How deep the shade is that she sits in: one sees that someone is there. Deeper while one reads of a thing to give to */
+  --in-shade: 0.8;
+  /* Where, from the window's top, a thought is to be gone, and how far before and after its own edge comes there */
+  --thoughts-end: var(--nav-h);
+  --goes-from: -50px;
+  --goes-to: 120px;
+  container-type: inline-size;
+}
+
+.ease-fifth:not([data-shown='page']) {
+  --in-shade: 0.95;
+}
+
+@media (width < 1000px) {
+  .ease-fifth {
+    --high: max(100svh, 660px);
+    /* The page's name on one line */
+    --name-size: min((100cqw - 2 * var(--gutter)) / 8.25, 4rem);
+    /* What is given, above, and she under it */
+    --lit-h: clamp(0.42 * var(--high), var(--high) - 422px, 0.5 * var(--high));
+    --giver-h: calc(var(--high) - var(--lit-h));
+    /* How much of her picture goes up out of the window before it waits: her face stays clear of the header */
+    --giver-up: calc(0.3 * var(--giver-h) - var(--nav-h) - 16px);
+    --thoughts-end: calc(var(--giver-h) - var(--giver-up));
+  }
+
+  /* All the words lie on her here, so she isn't seen until they go */
+  .ease-fifth,
+  .ease-fifth:not([data-shown='page']) {
+    --in-shade: 1;
+  }
+}
+
+/* ---------- The shade lifts ----------
+   The one who gives is in the first screen all along: she is the next section's picture, which lies under that screen's shaded side. The page goes on as
+   ever, and nothing else moves: as its words go, the shade lifts off her, and where “Donate to Saadho” stood she sits in the light, beside what was given.
+   That passes up with the page; she stays, and the thoughts come by beside her.
+   Narrow: she lies under the words, below what is given, and goes up with the page as the shade lifts, until she has come to the window's top.
+   Reduced motion: nothing here travels. Only light changes, so it is the same. */
+@supports (animation-timeline: scroll()) {
+  @media (scripting: enabled) and (min-height: 540px) {
+    .ease-fifth {
+      /* The words are gone before she is seen any more than at rest: nothing half gone lies on her */
+      --words-gone: 9svh;
+      --lifts-from: 6svh;
+      --lifts-to: 32svh;
+    }
+
+    .ease-fifth-first {
+      background: none;
+    }
+
+    .ease-fifth-first__words {
+      animation: ease-fifth-goes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--words-gone);
+    }
+
+    /* (the shade at the photograph's side is hers, and lifts with hers) */
+    .ease-fifth-first__picture::before {
+      animation: ease-fifth-goes var(--ease-calm) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--lifts-from) var(--lifts-to);
+    }
+
+    .ease-fifth-giver__shade {
+      display: block;
+      animation: ease-fifth-goes var(--ease-calm) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--lifts-from) var(--lifts-to);
+    }
+
+    /* What the keyboard is at stays to be seen. (The shade lifts all the same: she isn't kept in it by a button that was pressed) */
+    .ease-fifth-first:has(:focus-visible) .ease-fifth-first__words {
+      animation-name: none;
+    }
+
+    .ease-fifth-giver {
+      margin-top: calc(-1 * var(--high));
+    }
+
+    .ease-fifth-giver__says {
+      padding-top: var(--high);
+    }
+
+    /* One thought at a time: each comes by its light, and is gone before it leaves the window */
+    .ease-fifth-thought > div {
+      animation: ease-fifth-comes linear both, ease-fifth-goes linear forwards;
+      animation-timeline: view(block var(--thoughts-end) 0px);
+      animation-range: entry 5% entry 90%, exit var(--goes-from) exit var(--goes-to);
+    }
+
+    /* The gifts leave with her */
+    .ease-fifth-thought--gifts > div {
+      animation-name: ease-fifth-comes;
+    }
+
+    .ease-fifth-thought:has(:focus-visible) > div {
+      animation-name: none;
+    }
+
+    @media (width < 1000px) {
+      /* All the words lie on her: they are gone before she is seen */
+      .ease-fifth {
+        --words-gone: 7svh;
+        --lifts-from: 5svh;
+        --lifts-to: 34svh;
+      }
+
+      .ease-fifth-causes {
+        animation: ease-fifth-goes linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 var(--words-gone);
+      }
+
+      .ease-fifth-first:has(:focus-visible) .ease-fifth-causes {
+        animation-name: none;
+      }
+
+      .ease-fifth-giver__beside {
+        --from: var(--lit-h);
+      }
+
+      .ease-fifth-giver__says {
+        padding-top: 0;
+      }
+
+      .ease-fifth-giver__picture {
+        position: sticky;
+        top: calc(-1 * var(--giver-up));
+      }
+
+      .ease-fifth-giver__says > .ease-fifth-thought {
+        padding-top: 26px;
+      }
+
+      .ease-fifth-giver__says > .ease-fifth-thought:nth-child(1) {
+        min-height: 620px;
+      }
+
+      .ease-fifth-giver__says > .ease-fifth-thought:nth-child(2) {
+        min-height: 560px;
+      }
+
+      /* Each of the first two comes to rest right under her, and goes by its light where it stands, before the next one comes: none goes behind her */
+      .ease-fifth-thought:nth-child(-n + 2) {
+        view-timeline: --ease-fifth-thought block;
+        view-timeline-inset: var(--thoughts-end) 0px;
+      }
+
+      .ease-fifth-thought:nth-child(-n + 2) > div {
+        position: sticky;
+        top: calc(var(--thoughts-end) + 26px);
+        animation-timeline: --ease-fifth-thought;
+        animation-range: entry 0px entry 200px, cover calc(100% - 420px) cover calc(100% - 320px);
+      }
+    }
+  }
+}
+
+/* Once they are gone they can't be pressed either */
+@keyframes ease-fifth-goes {
+  98% {
+    pointer-events: auto;
+  }
+
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes ease-fifth-comes {
+  from {
+    opacity: 0;
+  }
+}
