@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    within: 'The photograph gathers into a circle',
     day: 'One day in the valley',
     across: 'The word that crosses over',
     whisper: 'The word that crosses over: the quiet one',
@@ -29,6 +30,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    within: 'One photograph fills the first screen, with the four things you can give to on a fine line at its foot. Scroll slowly: the photograph closes into a circle round the place where the giving happens, and comes to rest beside “Dāna transforms the one who gives”. Choose another of the four and watch both change. Only the first screen and the section after it are here.',
     day: 'The page is one day at the ashram, from morning to night. Watch the colour of the page as you scroll, then give, and see the lamp being lit in the hall.',
     across: 'One very large word in each part begins on the paper and crosses over into a photograph. Scroll slowly and watch the letters change at the edge, and swipe through the four under “Dāna transforms the one who gives”. When you give, the great word is your amount: choose another cause or another sum and it crosses over anew. At the thank-you the photograph goes over the whole word.',
     whisper: 'The same idea, much quieter. No large word is added: the name of a part itself begins on the paper and goes slowly over into its photograph, once, and then rests. Between these stand photographs where nothing moves. Scroll slowly to “Let your giving flow like the Ganga”, then give: your amount goes over in the same way, and at the thank-you the photograph comes over the whole line.',
