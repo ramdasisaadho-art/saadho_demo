@@ -1,0 +1,140 @@
+/* The photograph in the window (EaseThirdCamera.jsx). It is laid out as the first screen has it; where the page goes with the scroll, ease-third.css moves it */
+.ease-third-camera {
+  position: relative;
+  z-index: 0;
+  /* It lies in the grid of what follows, and reaches up over the first screen */
+  grid-area: 1 / 1 / 2 / -1;
+  height: 0;
+  margin-top: calc(-1 * var(--high));
+  pointer-events: none;
+}
+
+.ease-third-camera__window {
+  position: relative;
+  top: 0;
+  height: var(--high);
+  overflow: hidden;
+  /* (the sand at the photograph's left edge) */
+  background: var(--paper-3);
+}
+
+.ease-third-camera__photo {
+  position: absolute;
+  top: var(--y0);
+  left: var(--x0);
+  width: var(--w0);
+  max-width: none;
+  height: auto;
+  transform-origin: 0 0;
+}
+
+/* ---------- What one has chosen to give to: its photograph lies over the page's own ---------- */
+.ease-third-camera__causes {
+  position: absolute;
+  inset: 0;
+}
+
+.ease-third-camera__cause {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.ease-third-camera__cause[data-on] {
+  opacity: 1;
+}
+
+.ease-third-camera__cause > .photo {
+  object-position: 100% 50%;
+}
+
+/* ---------- The dusk the first screen's words stand on: the family's shade, at the foot and at the head, and at the left ----------
+   The photograph begins a little inside the window. Up to there the dusk at its side is whole, so that its edge isn't seen, and it goes along with that edge
+   as the photograph moves (ease-third.css) */
+.ease-third-camera__dusk,
+.ease-third-camera__side {
+  --dark: var(--shade);
+  position: absolute;
+  inset: 0;
+}
+
+.ease-third-camera__dusk {
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--dark) 90%, transparent), color-mix(in srgb, var(--dark) 72%, transparent) 11%, color-mix(in srgb, var(--dark) 24%, transparent) 26%, transparent 44%),
+    linear-gradient(color-mix(in srgb, var(--dark) 52%, transparent), color-mix(in srgb, var(--dark) 18%, transparent) 12%, transparent 24%);
+}
+
+.ease-third-camera__side {
+  --from: calc(100cqw + var(--x0) + 1.5cqw);
+  left: -100cqw;
+  background: linear-gradient(90deg, var(--dark) var(--from), color-mix(in srgb, var(--dark) 82%, transparent) calc(var(--from) + 7cqw), color-mix(in srgb, var(--dark) 46%, transparent) calc(var(--from) + 16cqw), color-mix(in srgb, var(--dark) 12%, transparent) calc(var(--from) + 25cqw), transparent calc(var(--from) + 33cqw));
+}
+
+/* It comes out of a deeper dusk, as the other pages' first photographs come out of a little closeness */
+.ease-third-camera__dusk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+  opacity: 0;
+  animation: ease-third-dawns 3.2s var(--ease-tone) backwards;
+}
+
+@keyframes ease-third-dawns {
+  from {
+    opacity: 0.5;
+  }
+}
+
+@media (width < 1000px) {
+  .ease-third-camera {
+    grid-area: 1 / 1 / 4 / 2;
+    margin-inline: calc(-1 * var(--margin));
+  }
+
+  /* Over its words, with the things at its right in the middle; under it there is only the dusk. Its words take more room than the page's own: so much */
+  .ease-third-camera__cause {
+    --over: calc(var(--high) - var(--words));
+    background: var(--shade);
+  }
+
+  .ease-third-camera__cause[data-scene='winter'] {
+    --words: 540px;
+  }
+
+  .ease-third-camera__cause[data-scene='annadanam'] {
+    --words: 486px;
+  }
+
+  .ease-third-camera__cause[data-scene='ashram'] {
+    --words: 474px;
+  }
+
+  .ease-third-camera__cause[data-scene='monthly'] {
+    --words: 424px;
+  }
+
+  .ease-third-camera__cause > .photo {
+    height: calc(var(--over) + 72px);
+    object-position: 77% 50%;
+  }
+
+  .ease-third-camera__cause::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent calc(var(--over) - 90px), color-mix(in srgb, var(--shade) 50%, transparent) var(--over), var(--shade) calc(var(--over) + 72px));
+  }
+
+  .ease-third-camera__side {
+    display: none;
+  }
+
+  .ease-third-camera__dusk {
+    background:
+      linear-gradient(transparent calc(var(--over) - 90px), color-mix(in srgb, var(--dark) 50%, transparent) var(--over), color-mix(in srgb, var(--dark) 76%, transparent) calc(var(--over) + 70px), color-mix(in srgb, var(--dark) 93%, transparent) calc(var(--over) + 200px), var(--dark) calc(100% - 60px)),
+      linear-gradient(color-mix(in srgb, var(--dark) 45%, transparent), transparent 16%);
+  }
+
+}
