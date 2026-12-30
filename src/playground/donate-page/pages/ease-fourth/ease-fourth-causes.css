@@ -1,0 +1,147 @@
+/* What one can give to, as four large lines (EaseFourthCauses.jsx) */
+.ease-fourth-causes {
+  --cause-size: clamp(1.75rem, min(3vw, 5.2svh), 2.75rem);
+  display: grid;
+  width: fit-content;
+}
+
+.ease-fourth-cause {
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) calc(0.5s + var(--i) * 0.11s) both;
+}
+
+.ease-fourth-cause__press {
+  display: flex;
+  align-items: baseline;
+  gap: 0 14px;
+  min-height: var(--tap);
+  padding-block: clamp(1px, 0.55svh, 6px);
+  color: color-mix(in srgb, var(--on-dark) 60%, transparent);
+  text-align: start;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.ease-fourth-cause__name {
+  --type-title-size: var(--cause-size);
+  --type-title-lh: 1.2;
+}
+
+.ease-fourth-cause__what {
+  white-space: nowrap;
+}
+
+/* The brush's arrow, at the one in the light: here one can go on */
+.ease-fourth-cause__arrow {
+  flex: none;
+  align-self: center;
+  opacity: 0;
+  transform: translateX(calc(-10px * var(--motion)));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform var(--dur-slow) var(--ease-calm);
+}
+
+/* The one whose photograph is there */
+.ease-fourth-cause[data-lit] > .ease-fourth-cause__press {
+  color: var(--on-dark);
+}
+
+.ease-fourth-cause[data-lit]:not([data-open]) .ease-fourth-cause__arrow {
+  opacity: 0.9;
+  transform: none;
+}
+
+/* …and the one that is chosen: in the gold */
+.ease-fourth-cause[data-open] > .ease-fourth-cause__press {
+  color: var(--pigment-gold);
+}
+
+/* ---------- What is said of the one chosen unfolds under its name ---------- */
+.ease-fourth-told {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: min(27rem, 36cqw);
+  opacity: 0;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+[data-open] > .ease-fourth-told {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+.ease-fourth-told > div {
+  overflow: hidden;
+  color: color-mix(in srgb, var(--on-dark) 90%, transparent);
+}
+
+.ease-fourth-told > div > :first-child {
+  padding-top: 4px;
+}
+
+.ease-fourth-told > div > :last-child {
+  padding-bottom: 12px;
+}
+
+.ease-fourth-told .t-lede + * {
+  margin-top: var(--line-gap);
+}
+
+@media (width < 1000px) {
+  .ease-fourth-causes {
+    --cause-size: clamp(1.5rem, 7.4cqw, 2rem);
+    width: auto;
+  }
+
+  .ease-fourth-cause__press {
+    flex-wrap: wrap;
+    width: 100%;
+    padding-block: 0;
+  }
+
+  .ease-fourth-cause__name {
+    white-space: nowrap;
+  }
+
+  /* While one is open the others step aside, and what is said of it has their room. Pressed again, they are back */
+  .ease-fourth-cause {
+    max-height: 26rem;
+    transition:
+      max-height var(--unfold),
+      opacity var(--dur-slow) var(--ease-tone),
+      visibility 0s;
+  }
+
+  .ease-fourth-causes:has([data-open]) > .ease-fourth-cause:not([data-open]) {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      max-height var(--unfold),
+      opacity var(--dur-quick) var(--ease-tone),
+      visibility 0s var(--dur-unfold);
+  }
+
+  .ease-fourth-told {
+    width: min(30rem, 100%);
+  }
+
+  .ease-fourth-told .t-lede {
+    --type-lede-size: 1rem;
+    --type-lede-lh: 1.42;
+  }
+}
+
+/* With no script all of it stands there to read */
+@media (scripting: none) {
+  .ease-fourth-told,
+  [data-open] > .ease-fourth-told {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}

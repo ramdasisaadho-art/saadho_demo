@@ -1,0 +1,203 @@
+/* The top of the Donate page: the first screen, what follows it, and the way from one to the other (EaseFourth.jsx) */
+.ease-fourth {
+  /* The first screen's height, the page's margin at each side, and the column between */
+  --high: max(100svh, 700px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --column: calc(100cqw - 2 * var(--margin));
+  /* The word, “Donate” and then “Dāna”: how far from the window's top it stands, and its size. The same in both sections */
+  --word-y: calc(var(--nav-h) + 11svh);
+  --name-size: clamp(4.5rem, min(7.2vw, 12.5svh), 6.75rem);
+  /* The picture of those who give: it stands at the word's height */
+  --plate-w: clamp(280px, 0.38 * var(--column), 480px);
+  --plate-h: min(1.42 * var(--plate-w), 100svh - var(--word-y) - 8svh);
+  /* Where, from the window's top, a thought is to be gone, and how far before and after its own edge comes there */
+  --thoughts-end: var(--nav-h);
+  --goes-from: -50px;
+  --goes-to: 120px;
+  container-type: inline-size;
+}
+
+@media (width < 1000px) {
+  .ease-fourth {
+    --high: max(100svh, 720px);
+    --word-y: max(40svh, 300px);
+    --name-size: clamp(3.5rem, 17cqw, 4.5rem);
+    --plate-w: var(--column);
+    /* (between the header and the small words over the word) */
+    --plate-h: calc(var(--word-y) - var(--nav-h) - 50px);
+  }
+}
+
+/* The word and what follows it, in both sections */
+.ease-fourth-name {
+  --type-display-size: var(--name-size);
+  --type-display-lh: 1;
+  margin-left: -0.045em;
+}
+
+.ease-fourth-name__more {
+  display: block;
+  margin-left: 0.045em;
+}
+
+/* ---------- Three letters go with the gift ----------
+   The page goes on as ever, and the photograph leaves as any page does. But the next section doesn't come after it: it stands under it, still, and is laid
+   bare from its foot upward. The words of the first screen stay where they are in the window and go by their light, all but one: of “Donate” the letters
+   that “Dāna” doesn't have go up with the photograph, and where one of them stood the other word's letter comes. So the word that the photograph's lower
+   edge passes is already the one under it, white above the edge and ink below, and nothing has moved but what was given away.
+   Narrow: the next section goes on by itself once the photograph has left. Wide: its word and its picture stay while the thoughts go by. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) {
+    .ease-fourth {
+      --words-gone: 20svh;
+      --letters-gone: 46svh;
+    }
+
+    .ease-fourth-first__words {
+      animation: ease-fourth-stays linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--high);
+    }
+
+    .ease-fourth-first__second,
+    .ease-fourth-first__rest,
+    .ease-fourth-first .ease-fourth-name__more {
+      animation: ease-fourth-words-go linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--words-gone);
+    }
+
+    .ease-fourth-first .ease-fourth-word__goes {
+      animation: ease-fourth-leaves linear both, ease-fourth-goes var(--ease-tone) both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--high), 6svh var(--letters-gone);
+    }
+
+    .ease-fourth-first .ease-fourth-word__comes {
+      animation: ease-fourth-comes var(--ease-tone) both;
+      animation-timeline: scroll(root block);
+      animation-range: 3svh 30svh;
+    }
+
+    /* What the keyboard is at stays to be seen */
+    .ease-fourth-first:has(:focus-visible) :is(.ease-fourth-first__second, .ease-fourth-first__rest, .ease-fourth-name__more) {
+      animation-name: none;
+    }
+
+    .ease-fourth-giver {
+      margin-top: calc(-1 * var(--high));
+    }
+
+    /* The picture comes a little nearer as it is laid bare */
+    .ease-fourth-giver__photo {
+      animation: ease-fourth-nears linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--high);
+    }
+
+    @media (width >= 1000px) {
+      /* The quotation waits beside the picture until the photograph has gone, and then goes on */
+      .ease-fourth-thought--first {
+        min-height: calc(var(--high) + var(--word-y) + var(--plate-h));
+      }
+
+      .ease-fourth-thought--first > div {
+        position: sticky;
+        top: var(--word-y);
+        animation: ease-fourth-goes linear both;
+        animation-timeline: scroll(root block);
+        animation-range: calc(var(--high) + 0.1 * var(--plate-h)) calc(var(--high) + 0.62 * var(--plate-h));
+      }
+
+      /* One thought at a time: each comes by its light, and is gone before it leaves the window */
+      .ease-fourth-thought:not(.ease-fourth-thought--first) > div {
+        animation: ease-fourth-comes linear both, ease-fourth-goes linear forwards;
+        animation-timeline: view(block var(--thoughts-end) 0px);
+        animation-range: entry 5% entry 90%, exit var(--goes-from) exit var(--goes-to);
+      }
+
+      /* The gifts leave with the picture */
+      .ease-fourth-thought--gifts > div {
+        animation-name: ease-fourth-comes;
+      }
+
+      .ease-fourth-thought:has(:focus-visible) > div {
+        animation-name: none;
+      }
+    }
+
+    @media (width < 1000px) {
+      /* The shade under the words lifts as they go: the photograph leaves in its own light */
+      .ease-fourth-first__picture::after {
+        animation: ease-fourth-lifts linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 4svh 34svh;
+      }
+
+      .ease-fourth-giver__beside {
+        margin-bottom: var(--high);
+        animation: ease-fourth-stays linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 var(--high);
+      }
+    }
+  }
+}
+
+/* It stays where it is in the window, while what it lies in goes up with the page */
+@keyframes ease-fourth-stays {
+  to {
+    transform: translateY(var(--high));
+  }
+}
+
+/* …and this, in what stays, goes with the page after all */
+@keyframes ease-fourth-leaves {
+  to {
+    transform: translateY(calc(-1 * var(--high)));
+  }
+}
+
+/* Once they are gone they can't be pressed either */
+@keyframes ease-fourth-words-go {
+  98% {
+    pointer-events: auto;
+  }
+
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes ease-fourth-comes {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ease-fourth-goes {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ease-fourth-lifts {
+  to {
+    opacity: 0.36;
+  }
+}
+
+@keyframes ease-fourth-nears {
+  from {
+    transform: scale(1.07);
+  }
+}
