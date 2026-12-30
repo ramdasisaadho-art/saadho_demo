@@ -274,8 +274,9 @@
    sheet's own paper, into which the words go */
 .roles-lines-role__needs-name,
 .roles-lines-role__foot {
-  /* (The coin in the phone's bar reaches up between them) */
-  bottom: max(var(--tabbar-room, 0px) - 8px, 18px);
+  /* Over the phone's bar and the circle on it, as the wall's own (sections/Roles/role-foot.css): its light may touch the paper */
+  --up: calc(max(0px, var(--tabbar-room, 0px) - 18px) + 26px);
+  bottom: var(--up);
 }
 
 .is-long > .roles-lines-role__needs-name {
@@ -293,7 +294,8 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * var(--melts)) 0 -100px;
+  /* (Down to the window's end) */
+  inset: calc(-1 * var(--melts)) 0 calc(-1 * var(--up) - 1px);
   background: linear-gradient(transparent, var(--paper-sheet) var(--melts));
 }
 
@@ -328,8 +330,12 @@
    their own place, over a line that is Close's and Apply's */
 @media (max-width: 480px) {
   .roles-lines-role {
-    /* (and its first words over the bar) */
     scroll-margin-top: 24px;
+  }
+
+  /* So that its first words are over the bar */
+  .roles-lines-role.is-open {
+    scroll-margin-top: 0;
   }
 
   .roles-lines-role__in {
@@ -365,6 +371,18 @@
 
 /* …and a small one hardly for two */
 @media (max-width: 389px) {
+  .roles-lines-role__facts {
+    gap: 4px;
+  }
+
+  .roles-lines-role__in {
+    padding-top: var(--line-gap);
+  }
+
+  .is-long > .roles-lines-role__foot::before {
+    --melts: 12px;
+  }
+
   .roles-lines-role__turn {
     --type-highlight-size: var(--type-body-size);
     gap: 8px;
