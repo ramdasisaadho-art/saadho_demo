@@ -27,7 +27,11 @@ const print = (d, name) => stroke(d, { name });
 /** Where the colour lay thicker: a little gold along an edge. */
 const edge = (d) => stroke(d, { fill: GOLD, name: 'texture', light: 0.85 });
 
-export const BLOCK = stroke('M15.6 1C24.4 .6 31.2 7.2 31 15.8C30.8 24.6 24.6 31.2 16 31C7.2 30.8 .8 24.4 1 16C1.2 7.6 7.4 1.4 15.6 1Z', { fill: 'var(--clay-600)' }) + edge('M2.8 14Q4.4 4.4 14 2.6Q6.4 6 2.8 14Z');
+const BLOCK_PATH = 'M15.6 1C24.4 .6 31.2 7.2 31 15.8C30.8 24.6 24.6 31.2 16 31C7.2 30.8 .8 24.4 1 16C1.2 7.6 7.4 1.4 15.6 1Z';
+const BLOCK_EDGE = 'M2.8 14Q4.4 4.4 14 2.6Q6.4 6 2.8 14Z';
+export const BLOCK = stroke(BLOCK_PATH, { fill: 'var(--clay-600)' }) + edge(BLOCK_EDGE);
+// The same block under the footer's signs: their square is 40, and their light moves along the edge named `glaze`
+const SOCIAL_GROUND = `<g transform="scale(1.25)">${stroke(BLOCK_PATH, { fill: 'var(--clay-600)' }) + stroke(BLOCK_EDGE, { fill: GOLD, name: 'glaze', light: 0.8 })}</g>`;
 const RIBBON = 'M7 4.4Q7.2 2.6 9 2.6L23.2 2.8Q25 3 25 4.8L24.8 28.6Q24.4 30 23 29L16 23.2L8.8 29.2Q7.2 30 7 28.4Z';
 const HOOK = 'M10.7 11.5C10.9 5.5 21.1 5.4 21.2 11.3C21.2 14.6 17.8 14.6 17.7 17.5L14.2 17.5C14.2 13.3 17.5 13.5 17.5 11.4C17.4 8.9 14.4 8.9 14.2 11.6Z';
 const POINT = 'M16 18.9C18.7 18.9 18.7 22.8 16 22.8C13.3 22.8 13.3 18.9 16 18.9Z';
@@ -68,12 +72,12 @@ export const ICON_SET = {
   time: like(brush.clock, print('M16 2.2C24 2 30 8 29.8 16C29.6 24 23.8 30 15.8 29.8C7.8 29.6 2 23.6 2.2 15.8C2.4 8 8.2 2.4 16 2.2ZM14.4 8.2L14.3 17.4L20.8 21.6Q21.8 22 22.4 21L23 20Q23.4 19 22.6 18.4L17.7 15.4L17.6 8.2Q16 7 14.4 8.2Z') + edge('M4 15Q5 5.6 14 4Q7.4 7 4 15Z')),
   picture: like(brush.picture, print('M2.4 6.6Q2.6 5 4.4 5Q16 4.2 27.6 4.8Q29.4 5 29.6 6.6Q30.2 16 29.6 25.4Q29.4 27 27.6 27.2Q16 27.8 4.4 27.2Q2.6 27 2.4 25.4Q1.8 16 2.4 6.6ZM6 8.4L6 20.6L11.6 14L18 20.4L21.2 17.2L26 21.4L26 8.2Z') + group('sun', dot(20.8, 12, 2.4, GOLD))),
 
-  // The footer's keep the brush's prints: the clay's colours, and the sign written again as a hand comes near
-  youtube: brush.youtubePrint,
-  instagram: brush.instagramPrint,
-  facebook: brush.facebookPrint,
-  linkedin: brush.linkedinPrint,
-  email: brush.emailPrint,
+  // The footer's stand on the stamp's block, and move as the brush's prints do: the sign written again as a hand comes near
+  youtube: brush.inPrint('youtube', SOCIAL_GROUND),
+  instagram: brush.inPrint('instagram', SOCIAL_GROUND),
+  facebook: brush.inPrint('facebook', SOCIAL_GROUND),
+  linkedin: brush.inPrint('linkedin', SOCIAL_GROUND),
+  email: brush.inPrint('email', SOCIAL_GROUND),
 
   // Hollow, and full once it is chosen
   choice: answer(
