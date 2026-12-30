@@ -1,0 +1,312 @@
+/* One photograph and its words (BesideScene.jsx) */
+.beside-scene {
+  position: sticky;
+  top: var(--beside-top);
+  height: var(--beside-h);
+  overflow: clip;
+  border-radius: var(--beside-round);
+  background: var(--bark);
+  color: var(--on-dark);
+  pointer-events: auto;
+}
+
+.beside-scene__picture,
+.beside-scene__picture > .photo,
+.beside-scene__dusk {
+  position: absolute;
+  inset: 0;
+}
+
+.beside-scene__picture > .photo {
+  --frame: var(--pos-narrow);
+}
+
+/* The dark its words stand on: deep at the foot, gone by the middle */
+.beside-scene__picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--shade) 84%, transparent), color-mix(in srgb, var(--shade) 66%, transparent) 26%, color-mix(in srgb, var(--shade) 26%, transparent) 48%, transparent 66%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--shade) 34%, transparent), transparent 18%);
+}
+
+.beside-scene__words {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 var(--gutter) var(--beside-words-foot);
+  text-shadow: var(--glow-on-photo);
+}
+
+.beside-scene__label {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--pigment-gold);
+}
+
+.beside-scene__text,
+.beside-items {
+  max-width: 30em;
+  margin-top: var(--section-text-gap);
+}
+
+.beside-scene__facts {
+  margin-top: var(--section-text-gap);
+  color: var(--pigment-ash);
+}
+
+.beside-scene__quote {
+  max-width: 24em;
+  margin-top: var(--section-title-gap);
+}
+
+.beside-scene__ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: var(--section-title-gap);
+  text-shadow: none;
+}
+
+.beside-scene__give {
+  animation: comes-softly var(--dur-slow) var(--ease-calm) both;
+}
+
+.beside-scene__dusk {
+  background: var(--shade);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Those who walk by night have the dark sky over them: the words are up there, and on a phone what is said at length is at their feet */
+.beside-scene--quote > .beside-scene__words {
+  inset: 0;
+}
+
+.beside-scene--quote .beside-scene__text {
+  margin-top: var(--section-title-gap);
+}
+
+@media (width < 1024px) {
+  .beside-scene--quote > .beside-scene__words {
+    padding-top: calc(var(--nav-h) + 20px);
+  }
+
+  .beside-scene--quote .beside-scene__text {
+    margin-top: auto;
+  }
+
+  .beside-scene--quote > .beside-scene__picture::after {
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--shade) 62%, transparent) 30%, transparent 52%),
+      linear-gradient(to top, color-mix(in srgb, var(--shade) 90%, transparent) 26%, transparent 50%);
+  }
+
+  .beside-scene--long {
+    background: var(--shade);
+  }
+
+  .beside-scene--long > .beside-scene__picture > .photo {
+    height: 64%;
+  }
+
+  .beside-scene--long > .beside-scene__picture::after {
+    background:
+      linear-gradient(to top, var(--shade) 37%, color-mix(in srgb, var(--shade) 72%, transparent) 46%, transparent 64%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--shade) 34%, transparent), transparent 18%);
+  }
+}
+
+@media (width >= 1024px) {
+  .beside-scene__picture > .photo {
+    --frame: var(--pos);
+  }
+
+  .beside-scene__words {
+    padding: 0 clamp(32px, 4vw, 56px) clamp(32px, 5vh, 52px);
+  }
+
+  .beside-scene--quote > .beside-scene__words {
+    padding-top: clamp(28px, 5vh, 52px);
+  }
+
+  .beside-scene--quote > .beside-scene__picture::after {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--shade) 56%, transparent) 34%, transparent 62%);
+  }
+
+  .beside-scene--long > .beside-scene__picture::after {
+    background:
+      linear-gradient(to top, color-mix(in srgb, var(--shade) 90%, transparent), color-mix(in srgb, var(--shade) 80%, transparent) 42%, transparent 72%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--shade) 34%, transparent), transparent 18%);
+  }
+}
+
+/* ---------- Several things in one place ---------- */
+.beside-items__names {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -10px;
+}
+
+.beside-items__name {
+  position: relative;
+  min-height: var(--tap);
+  padding-inline: 10px;
+  color: color-mix(in srgb, var(--on-dark) 72%, transparent);
+  text-shadow: inherit;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.beside-items__name::after {
+  content: '';
+  position: absolute;
+  inset: auto 10px 6px;
+  height: 7px;
+  background: var(--light-stroke) center / 100% 100% no-repeat;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.beside-items__name[aria-pressed='true'] {
+  color: var(--on-dark);
+}
+
+.beside-items__name[aria-pressed='true']::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .beside-items__name:hover {
+    color: var(--on-dark);
+  }
+}
+
+.beside-items__all {
+  display: grid;
+  margin-top: var(--line-gap);
+}
+
+.beside-items__text {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.beside-items__text.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+/* ---------- One comes over the other ----------
+   Its picture comes up more slowly than its frame, so that it is laid open from its top as much as it is carried in; the one under it goes up
+   a little, as slowly, and into dusk. Both follow the scrolling, on the way of the photograph (beside-scenes.css). */
+/* A low phone: the words need nearly all of it, so no face lies under them, and the dusk goes higher */
+@media (width < 1024px) and (height < 740px) {
+  .beside-scene--long:has(.beside-scene__facts) > .beside-scene__picture > .photo {
+    --frame: 78% 50%;
+    height: 100%;
+  }
+
+  .beside-scene--long:has(.beside-scene__facts) > .beside-scene__picture::after,
+  .beside-scene--quote > .beside-scene__picture::after {
+    background: linear-gradient(to top, color-mix(in srgb, var(--shade) 92%, transparent) 30%, color-mix(in srgb, var(--shade) 70%, transparent) 82%, color-mix(in srgb, var(--shade) 40%, transparent));
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .beside-scene {
+    animation: beside-scene-widens linear both, beside-scene-is-under linear both;
+    animation-timeline: --beside-way;
+    animation-range:
+      cover calc(0.7 * var(--beside-h)) cover calc(0.98 * var(--beside-h)),
+      cover calc(var(--way) + 0.99 * var(--beside-h)) cover calc(var(--way) + var(--beside-h));
+  }
+
+  .beside-scene__dusk,
+  .beside-scene__words,
+  .beside-scene__picture {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --beside-way;
+  }
+
+  .beside-scene__dusk {
+    animation-name: beside-scene-dims;
+    animation-range: cover calc(var(--way) + 0.1 * var(--beside-h)) cover calc(var(--way) + 0.95 * var(--beside-h));
+  }
+
+  .beside-scene__words {
+    animation-name: beside-scene-is-said, beside-scene-is-over;
+    animation-range:
+      cover calc(0.5 * var(--beside-h)) cover calc(0.92 * var(--beside-h)),
+      cover var(--way) cover calc(var(--way) + 0.32 * var(--beside-h));
+  }
+
+  .beside-scene__picture {
+    animation-name: beside-scene-comes, beside-scene-goes;
+    animation-range:
+      cover 0px cover var(--beside-h),
+      cover var(--way) cover calc(var(--way) + var(--beside-h));
+    animation-composition: add;
+  }
+
+  /* The first is there as the page opens */
+  .beside-scenes__way:first-child .beside-scene__words {
+    animation-name: none, beside-scene-is-over;
+  }
+
+  .beside-scenes__way:first-child .beside-scene__picture {
+    animation-name: none, beside-scene-goes;
+  }
+}
+
+@keyframes beside-scene-comes {
+  from {
+    transform: translateY(calc(-38% * var(--motion)));
+  }
+}
+
+@keyframes beside-scene-goes {
+  to {
+    transform: translateY(calc(-12% * var(--motion)));
+  }
+}
+
+@keyframes beside-scene-dims {
+  to {
+    opacity: 0.62;
+  }
+}
+
+@keyframes beside-scene-is-said {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes beside-scene-is-over {
+  to {
+    opacity: 0;
+  }
+}
+
+/* On a phone it fills the screen, and its corners go as it does */
+@keyframes beside-scene-widens {
+  to {
+    border-radius: var(--beside-round-full);
+  }
+}
+
+/* Quite covered it isn't there: it would be seen over the next one as it goes on up */
+@keyframes beside-scene-is-under {
+  to {
+    visibility: hidden;
+  }
+}

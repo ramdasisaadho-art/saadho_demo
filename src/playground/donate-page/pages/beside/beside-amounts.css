@@ -1,0 +1,108 @@
+/* How much (BesideAmounts.jsx) */
+.beside-amounts {
+  position: relative;
+  margin-top: var(--beside-gap, 20px);
+}
+
+.beside-amounts__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.beside-amounts__row,
+.beside-amounts__own {
+  height: 48px;
+  animation: comes-lit var(--dur-slow) var(--ease-tone) both;
+}
+
+.beside-amounts__one {
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    border-color var(--dur-slow) var(--ease-tone),
+    color var(--dur-slow) var(--ease-tone);
+}
+
+.beside-amounts__one--other {
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .beside-amounts__one:hover {
+    border-color: var(--clay-600);
+  }
+}
+
+.beside-amounts__one[aria-pressed='true'] {
+  border-color: var(--clay-600);
+  background: var(--clay-glaze) var(--clay-600);
+  color: var(--on-clay);
+}
+
+/* ---------- One's own ---------- */
+.beside-amounts__own {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.beside-amounts__sign {
+  color: var(--ink-2);
+}
+
+.beside-amounts__field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.beside-amounts__field > input {
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  appearance: none;
+}
+
+.beside-amounts__most {
+  min-height: 36px;
+  padding-inline: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+}
+
+.beside-amounts__back {
+  --pen: 16px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: -12px;
+  color: var(--ink-2);
+}
+
+/* What is missing takes the place of the quiet line under it (beside-gift.css), so that nothing moves */
+.beside-amounts__fault {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
+  align-items: center;
+  color: var(--clay-500);
+}
+
+.beside-amounts__fault:not(:empty) {
+  min-height: var(--tap);
+}
+
+.beside-amounts:has(.beside-amounts__fault:not(:empty)) + .beside-gift__line {
+  visibility: hidden;
+}

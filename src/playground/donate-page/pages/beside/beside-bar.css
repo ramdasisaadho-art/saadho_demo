@@ -1,0 +1,95 @@
+/* The giving on a phone, over the bottom bar (BesideBar.jsx) */
+.beside-bar {
+  position: fixed;
+  inset: auto 12px calc(max(0px, var(--tabbar-room, 0px)) + max(12px, env(safe-area-inset-bottom)));
+  z-index: calc(var(--z-tabbar) - 1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--glass-milky-sheen), color-mix(in srgb, var(--glass-milky) 80%, transparent);
+  backdrop-filter: var(--glass-milky-filter);
+  box-shadow: var(--glass-milky-edges), var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(140% * var(--motion));
+  transition:
+    translate var(--fold),
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s linear var(--dur-fold);
+}
+
+.beside-bar.is-shown {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    translate var(--unfold),
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s;
+}
+
+@media (width >= 1024px) {
+  .beside-bar {
+    display: none;
+  }
+}
+
+.beside-bar__picture {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 48px;
+  border-radius: 13px;
+  overflow: clip;
+}
+
+/* The one that comes slides up over the last, which waits until it is covered */
+.beside-bar__one {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0);
+  transition: clip-path 0s linear var(--dur-unfold);
+}
+
+.beside-bar__one[data-is] {
+  z-index: 1;
+  clip-path: inset(0);
+  transition: clip-path calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
+.beside-bar__words {
+  flex: 1;
+  min-width: 0;
+}
+
+.beside-bar__words > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.beside-bar__name {
+  color: var(--ink);
+}
+
+.beside-bar__amount {
+  color: var(--ink-2);
+}
+
+.beside-bar__offer {
+  flex: none;
+  margin-right: 2px;
+}
+
+@media (width < 380px) {
+  .beside-bar {
+    gap: 10px;
+  }
+
+  .beside-bar__offer {
+    padding-inline: 16px;
+  }
+}

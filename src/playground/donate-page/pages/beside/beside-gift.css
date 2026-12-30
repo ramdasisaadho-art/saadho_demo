@@ -1,0 +1,47 @@
+/* What one gives (BesideGift.jsx) */
+.beside-gift {
+  --tabs-width: 100%;
+  --tabs-gap: var(--beside-gap, 20px);
+  --tabs-line: var(--line-strong);
+  --tabs-current: var(--on-clay);
+  --tabs-current-fill: var(--clay-600);
+  --tabs-current-glaze: var(--clay-glaze);
+}
+
+.beside-gift__line {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink-2);
+}
+
+.beside-gift__one {
+  display: flex;
+  align-items: center;
+  animation: comes-lit var(--dur-slow) var(--ease-tone) both;
+}
+
+/* How long: the words of the one chosen, over the browser's own list */
+.beside-gift__months {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding-inline: 6px 24px;
+  color: var(--clay-600);
+}
+
+.beside-gift__months > select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.beside-gift__months:has(:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: -4px;
+  border-radius: var(--r-sm);
+}
