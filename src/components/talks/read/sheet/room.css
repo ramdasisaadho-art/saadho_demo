@@ -682,6 +682,32 @@
   --film-bar-ink: var(--sign);
   --film-bar-rest: color-mix(in srgb, var(--quiet) 45%, transparent);
   --film-bar-quiet: var(--quiet);
+  /* By evening the clay is the sign's gold here (skies.css): the play button keeps its rust, a step lighter against the dark,
+     or it and its bead are one yellow */
+  --stamp-clay: var(--clay-500);
+}
+
+/* The languages it can be read in, each by its name, the one being read underlined */
+.reading-sky__tongues {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reading-sky__tongues > .t-meta {
+  color: var(--quiet);
+}
+
+.reading-sky__tongues button[aria-pressed='true'] {
+  --reading-sky-near: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+@container (width < 260px) {
+  .reading-sky__tongues > .t-meta {
+    display: none;
+  }
 }
 
 /* Where the film goes from edge to edge, so do they */
@@ -701,4 +727,9 @@
 .reading-sky--bar :is(.reading-sky__for-words, .reading-sky__field) {
   align-self: end;
   margin-bottom: 0;
+}
+
+/* Two names are wider than one: they stay within the row (the rule for a short side, above, lets one name out) */
+.reading-sky .reading-sky__for-words .reading-sky__tongues {
+  margin-right: 0;
 }

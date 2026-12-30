@@ -11,7 +11,7 @@ const cut = (d) => <path d={d} fill="var(--paper-painted)" />;
 export const StampCircle = drawnAs({
   strokes: (
     <>
-      <path d="M49 6C74 5 94 25 94 50C93 75 74 94 50 94C25 93 6 74 6 50C7 26 25 7 49 6Z" fill="var(--clay-600)" />
+      <path d="M49 6C74 5 94 25 94 50C93 75 74 94 50 94C25 93 6 74 6 50C7 26 25 7 49 6Z" fill="var(--stamp-clay, var(--clay-600))" />
       <path d="M12 44Q17 18 44 11Q22 22 12 44Z" fill="var(--pigment-gold)" opacity=".85" />
     </>
   ),

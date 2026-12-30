@@ -8,7 +8,7 @@ import { useTalksContext } from '../../TalksContext.js';
 import { FilmBar } from '../../FilmBar.jsx';
 import { FindIn } from '../FindIn.jsx';
 import { ValleyNight } from '../valley/ValleyNight.jsx';
-import { Hold, Leave, Other, ReadingSheet, ToNow } from './ReadingSheet.jsx';
+import { Hold, Leave, ReadingSheet, ToNow } from './ReadingSheet.jsx';
 import { useRoomLight } from './useRoomLight.js';
 import { WordButton } from './WordButton.jsx';
 import './room.css';
@@ -98,8 +98,25 @@ function ForWords({ reading, hasFind }) {
           {words.find}
         </WordButton>
       )}
-      <Other reading={reading} />
+      <Tongues reading={reading} />
     </div>
+  );
+}
+
+/** The language of what is said: all there are, side by side, so that the other's name alone is not a riddle. Nothing where there is one. */
+function Tongues({ reading }) {
+  const { words, text } = reading.given;
+  return (
+    text.languages.length > 1 && (
+      <div className="reading__other reading-sky__tongues" role="group" aria-label={words.readIn}>
+        <span className="t-meta" aria-hidden="true">{words.readIn}</span>
+        {text.languages.map(({ key, name, isOn, choose }) => (
+          <WordButton key={key} aria-pressed={isOn} onClick={choose}>
+            <span lang={key}>{name}</span>
+          </WordButton>
+        ))}
+      </div>
+    )
   );
 }
 

@@ -9,6 +9,9 @@
 }
 
 .about-book {
+  /* What it tells and what is asked, at one size (tokens.css) */
+  --type-body-s-size: var(--type-told-size);
+  --type-body-s-lh: var(--type-body-lh);
   padding-top: 24px;
   /* The words at its foot stand in the middle of that line: what is under them is as far from them as from any other words */
   margin-bottom: -10px;
@@ -76,7 +79,6 @@
 }
 
 .about-book__told {
-  max-width: var(--measure);
   margin-bottom: 10px;
   color: var(--ink-2);
 }

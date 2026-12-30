@@ -1,5 +1,8 @@
 /* A talk's card, whose words open below its film (CardBelow.jsx) */
 .card-below {
+  /* A card's words are read, not glanced at (tokens.css) */
+  --type-body-s-size: var(--type-told-size);
+  --type-body-s-lh: var(--type-body-lh);
   --first-lines: 2;
   --first-line: calc(var(--type-body-s-size) * var(--type-body-s-lh));
   --first-least: calc(2 * var(--first-line));

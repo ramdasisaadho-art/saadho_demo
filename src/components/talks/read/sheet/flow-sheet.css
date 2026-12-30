@@ -16,10 +16,10 @@
 }
 
 .flow-sheet {
-  /* In the paragraph's size, in the serif. It is read for many minutes: more air between its lines than on a page */
+  /* In the paragraph's size and at its line height, in the serif */
   --type-highlight-size: var(--type-body-size);
-  --type-highlight-lh: 1.7;
-  --between: 0.6em;
+  --type-highlight-lh: var(--type-body-lh);
+  --between: 0.5em;
   --apart: 1.3em;
   /* A word that was searched for has the brush's line, in the colour he says it in, which is legible at every hour of the valley. The one
      being looked at has some light behind it too */
@@ -31,7 +31,7 @@
 }
 
 .flow-sheet:lang(hi) {
-  --type-highlight-lh: 1.8;
+  --type-highlight-lh: var(--type-hindi-line-lh);
 }
 
 /* In his words' place, as long as they aren't there: where the lit one would rest. Mostly they are there before it is seen */
@@ -88,30 +88,27 @@
 }
 
 /* ---------- Beside it ----------
-   The film stands in the middle of the height his words go through, which end over the peaks. The first of them begins level with its
-   upper edge, and what goes on up is lost over that */
+   The film stands at the window's head with its row under it, and the words beside it, from its upper edge to its lower one and no
+   further. Under them the hills stand as high as ever, the lit hut among them */
 @media (min-width: 1100px) and (min-height: 620px) {
   .reading-sky--flow {
-    --aside: clamp(44px, 5vw, 88px);
-    --between-them: clamp(44px, 5vw, 80px);
-    --land: clamp(26dvh, 20vw, 36dvh);
-    --top: max(28px, 4dvh);
-    --words: calc(100dvh - var(--top) - var(--land) - var(--clear));
-    --film-w: min(44vw, 760px, (var(--words) - var(--row) - 24px) * 16 / 9);
+    --aside: clamp(58px, 4vw, 72px);
+    --between-them: clamp(32px, 3vw, 48px);
+    --land: 28dvh;
+    --top: max(20px, 3dvh);
+    --words-w: clamp(380px, 30vw, 580px);
+    --film-w: min(100vw - var(--words-w) - var(--between-them) - 2 * var(--aside), (100dvh - var(--top) - var(--row) - var(--land)) * 16 / 9);
     --film-h: calc(9 / 16 * var(--film-w));
-    --words-w: min(100vw - var(--film-w) - var(--between-them) - 2 * var(--aside), 660px);
-    --peaks: var(--land);
+    --words: var(--film-h);
+    --peaks: clamp(26dvh, 20vw, 36dvh);
     --rest: 0.36;
-    --over-film: calc((var(--words) + var(--clear) - var(--film-h) - var(--row)) / 2);
-    --gone: 91%;
+    --gone: 100%;
   }
 
   .reading-sky--flow .reading-sky__all {
-    grid-template: '. words' 1fr 'film words' var(--film-h) 'row words' var(--row) '. words' 1fr / auto auto;
+    grid-template: 'film words' var(--film-h) 'row .' var(--row) / auto auto;
     column-gap: var(--between-them);
     justify-content: center;
-    align-content: stretch;
-    padding-bottom: var(--land);
   }
 
   .reading-sky--flow .reading-sky__room--flows {
@@ -187,7 +184,7 @@
   }
 
   .reading-sky--flow .reading-sky__room--flows {
-    --fades: max(var(--over-film, 0px), var(--head-foot) + 22px);
+    --fades: calc(var(--head-foot) + 22px);
     --head-room: calc(var(--fades) - 6px);
     mask-image: linear-gradient(transparent var(--head-foot), #000 var(--fades), #000 var(--goes), transparent var(--gone));
   }
@@ -234,5 +231,11 @@
 
   .reading-sky--flow :is(.reading-sky__hold, .reading-sky__find) {
     animation: none;
+  }
+}
+
+@media (min-width: 1100px) and (min-height: 620px) {
+  .reading-sky--flow {
+    --head-at: 0px;
   }
 }
