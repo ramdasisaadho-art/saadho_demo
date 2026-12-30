@@ -89,85 +89,113 @@
   color: var(--ochre);
 }
 
-/* The page's own button and each thing's line and button lie on one another: the longest keeps the room */
+/* What comes with a choice (once or monthly; a thing's line) opens over the button as a sheet does, and closes */
+.rest__with {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-width: 30rem;
+  opacity: 0;
+  transition: grid-template-rows var(--dur-fold) var(--ease-fold), opacity var(--dur-go) var(--ease-tone);
+}
+.rest__with.is-on {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows var(--dur-unfold) var(--ease-unfold), opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+.rest__with-in {
+  min-height: 0;
+  overflow: hidden;
+}
+.rest__line {
+  padding-top: var(--section-title-gap);
+  text-wrap: pretty;
+}
+.rest__last {
+  margin-top: var(--line-gap);
+  color: var(--ochre);
+}
+.rest__facts {
+  color: var(--on-dark-2);
+}
+/* Once or each month: two quiet words on one line, the chosen one over the brush's line */
+.rest__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--section-flow-gap);
+  padding-top: var(--section-text-gap);
+}
+.rest__way {
+  --line-h: 4px;
+  --line-at: -6px;
+  position: relative;
+  min-height: var(--tap);
+  color: var(--on-dark-2);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-tone);
+}
+.rest__way:hover {
+  color: var(--on-dark);
+}
+.rest__way[aria-pressed='true'] {
+  color: var(--cream-light);
+}
+/* The page's own button and each thing's lie on one another */
 .rest__calls {
   display: grid;
-  max-width: 30rem;
-  margin-top: var(--section-item-gap);
+  margin-top: var(--section-flow-gap);
 }
 .rest__call {
   grid-area: 1 / 1;
-  align-self: start;
-  opacity: 0;
-  transform: translateY(calc(8px * var(--motion)));
-  transition: opacity var(--dur-go) var(--ease-tone), transform 0s var(--dur-go);
-}
-.rest__call.is-on {
-  opacity: 1;
-  transform: none;
-  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go), transform var(--dur-settle) var(--ease) var(--dur-go);
-}
-.rest__line {
-  margin-bottom: var(--section-flow-gap);
-  text-wrap: pretty;
-}
-.rest__buttons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--section-flow-gap);
+  opacity: 0;
+  transition: opacity var(--dur-go) var(--ease-tone);
+}
+.rest__call.is-on {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
 }
 .rest__more {
   color: var(--on-dark);
 }
-
-.rest__foot {
-  margin-top: var(--section-item-gap);
-  padding-bottom: var(--section-flow-gap);
-}
-.rest__label {
-  margin-bottom: var(--section-eyebrow-gap);
+/* Under the button, one group with it */
+.rest__note {
+  margin-top: var(--section-text-gap);
   color: var(--on-dark-2);
 }
-/* The four names on one fine line, as the facts of a program stand at the foot of its first screen */
+
+.rest__foot {
+  margin-top: var(--section-head-gap);
+  padding-bottom: var(--section-item-gap);
+}
+.rest__label {
+  color: var(--on-dark-2);
+}
+/* The four names, clearly second: one row, the chosen one over the brush's line */
 .rest__causes {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  column-gap: var(--section-flow-gap);
-  border-top: 1px solid var(--line-dark);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--section-head-gap);
 }
 .rest__cause {
-  position: relative;
-  width: 100%;
+  --line-h: 4px;
+  --line-at: 6px;
   min-height: var(--tap);
-  padding: var(--section-text-gap) 0 var(--line-gap);
+  padding-block: var(--line-gap);
   color: var(--on-dark);
   text-align: start;
-  text-wrap: balance;
   cursor: pointer;
   transition: color var(--dur) var(--ease-tone);
 }
-.rest__cause::before {
-  content: '';
-  position: absolute;
-  inset: -1px 0 auto;
-  height: 1px;
-  background: var(--ochre);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur-slow) var(--ease-calm);
+.rest__cause-name {
+  position: relative;
+  display: inline-block;
 }
 .rest__cause:hover,
 .rest__cause[aria-pressed='true'] {
   color: var(--cream-light);
-}
-.rest__cause[aria-pressed='true']::before {
-  transform: scaleX(1);
-}
-.rest__note {
-  margin-top: var(--line-gap);
-  color: var(--on-dark-2);
 }
 
 /* The page opens: the words come up one after another, softly */
@@ -179,14 +207,14 @@
 }
 .rest__title,
 .rest__second,
-.rest__calls,
+.rest__top-in > [aria-live],
 .rest__foot {
   animation: rest-come var(--dur-settle) var(--ease) 0.3s backwards;
 }
 .rest__second {
   animation-delay: 0.45s;
 }
-.rest__calls {
+.rest__top-in > [aria-live] {
   animation-delay: 0.6s;
 }
 .rest__foot {
@@ -241,9 +269,10 @@
 .rest__frame {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  border-radius: var(--r-md);
-  background: var(--paper-3);
+  /* Cut as one shape, so the corners stay round while it is still a little larger than at rest */
+  clip-path: inset(0 round var(--r-md));
+  /* What a lifted photograph leaves bare at its foot, under the first screen's words */
+  background: var(--rest-dark);
   will-change: transform;
 }
 .rest__view {
@@ -366,27 +395,37 @@
   }
   /* The names in one row, drawn along with a finger; it runs out to the window's edge, and thins there */
   .rest__causes {
-    display: flex;
-    column-gap: 0;
+    flex-wrap: nowrap;
+    column-gap: var(--section-item-gap);
     margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
+    padding-inline: var(--gutter) calc(var(--gutter) * 2);
     overflow-x: auto;
-    border-top: 0;
     mask-image: linear-gradient(90deg, #000 calc(100% - var(--gutter) * 3), transparent);
   }
   .rest__cause-row {
     flex: none;
   }
+  .rest__ways {
+    column-gap: var(--line-gap);
+    justify-content: space-between;
+  }
   .rest__cause {
-    padding-inline-end: var(--section-item-gap);
-    border-top: 1px solid var(--line-dark);
     white-space: nowrap;
   }
-  .rest__cause-row:last-child .rest__cause {
-    padding-inline-end: calc(var(--gutter) * 2);
+  .rest__foot {
+    margin-top: var(--section-item-gap);
+    padding-bottom: var(--section-flow-gap);
   }
-  .rest__cause::before {
-    inset-inline-end: var(--section-item-gap);
+  /* A tall window's photograph stands behind all the words: darker from the foot, further up */
+  .rest__shade {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--rest-dark) 50%, transparent), color-mix(in srgb, var(--rest-dark) 16%, transparent) 12%, transparent 24%),
+      linear-gradient(0deg, color-mix(in srgb, var(--rest-dark) 94%, transparent), color-mix(in srgb, var(--rest-dark) 86%, transparent) 30%, color-mix(in srgb, var(--rest-dark) 66%, transparent) 52%, transparent 76%);
+  }
+  .rest__slot .rest__shade {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--rest-dark) 50%, transparent) 33.33%, color-mix(in srgb, var(--rest-dark) 16%, transparent) 37.33%, transparent 41.33%),
+      linear-gradient(0deg, color-mix(in srgb, var(--rest-dark) 94%, transparent) 33.33%, color-mix(in srgb, var(--rest-dark) 86%, transparent) 43.33%, color-mix(in srgb, var(--rest-dark) 66%, transparent) 50.67%, transparent 58.67%);
   }
   .rest__dana-in {
     grid-template-columns: minmax(0, 1fr);
