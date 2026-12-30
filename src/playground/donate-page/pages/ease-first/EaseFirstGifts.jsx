@@ -26,7 +26,7 @@ export function EaseFirstGifts({ items, label, hint }) {
     large.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.height / to.height})` }, { transform: 'none' }], {
       duration: ms('--dur-bloom'),
       delay: ms('--dur-go'),
-      easing: token('--ease-first'),
+      easing: token('--ease-calm'),
       fill: 'backwards',
     });
   }, [one.at]);
