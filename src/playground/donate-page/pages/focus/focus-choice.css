@@ -1,0 +1,34 @@
+/* One of a row, on the photograph (FocusChoice.jsx) */
+.focus-choice {
+  min-height: var(--tap);
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.focus-choice.is-on {
+  color: var(--cream-light);
+}
+
+@media (hover: hover) {
+  .focus-choice:hover {
+    color: var(--cream-light);
+  }
+}
+
+.focus-choice__word {
+  position: relative;
+  display: inline-block;
+  padding-block: 4px 6px;
+}
+
+.focus-choice__stroke {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 5px;
+  color: var(--pigment-gold);
+}
+
+.is-on .focus-choice__stroke {
+  --near: 1;
+}

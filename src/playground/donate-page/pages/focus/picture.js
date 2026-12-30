@@ -3,7 +3,7 @@ import told from '/assets/images.yaml?raw';
 import sharp from '/assets/photos/sangha/tilak-near.jpg?url';
 
 /*
-  The photograph as a lens sees it, in layers which all lie on the one sharp picture (made by soft/make.py):
+  The photograph as a lens sees it, in layers which all lie on the one sharp picture (made by make/make.py):
     sharp       both of them sharp, the leaves behind them soft: the moment in the middle
     her, him    she, and he, going out of focus, a little (5), more (12), all (26: the blur's radius, of the picture's 1707 px). Each lies over the one before
     hand        her hand, which is sharp all the time and lies over all of it

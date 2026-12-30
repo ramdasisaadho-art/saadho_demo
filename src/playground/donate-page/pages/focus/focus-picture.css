@@ -3,13 +3,13 @@
 .focus-picture {
   /* How wide the picture is drawn, and where his brow stands in the window: first, and at the end */
   --w: max(100cqw, 84cqh);
-  --brow-from: 46cqh;
+  --brow-from: 42cqh;
   --brow-to: 29cqh;
   --x-from: 0px;
   --x-to: 0px;
   --y-from: min(0px, var(--brow-from) - 0.575 * var(--w));
   --y-to: min(0px, var(--brow-to) - 0.575 * var(--w));
-  --dark: color-mix(in oklab, var(--shade), var(--bark) 45%);
+  --dark: color-mix(in oklab, var(--shade), var(--bark) 22%);
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -74,16 +74,19 @@
   /* (a little past the foot, so that no bright row of pixels is left there) */
   inset: 0 0 -2px;
   background:
-    linear-gradient(color-mix(in srgb, var(--dark) 58%, transparent), color-mix(in srgb, var(--dark) 22%, transparent) 11%, transparent 23%),
-    linear-gradient(to top, var(--dark), color-mix(in srgb, var(--dark) 82%, transparent) 9%, color-mix(in srgb, var(--dark) 42%, transparent) 25%, transparent 46%);
+    linear-gradient(color-mix(in srgb, var(--dark) 56%, transparent), color-mix(in srgb, var(--dark) 20%, transparent) 11%, transparent 23%),
+    linear-gradient(to top, var(--dark), color-mix(in srgb, var(--dark) 86%, transparent) 4%, color-mix(in srgb, var(--dark) 58%, transparent) 12%, color-mix(in srgb, var(--dark) 27%, transparent) 22%, color-mix(in srgb, var(--dark) 8%, transparent) 32%, transparent 42%);
 }
 
+/* …for the first screen, whose names stand on the picture's foot */
 .focus-picture__shade--hers {
-  background: radial-gradient(62% 78% at 88% 46%, color-mix(in srgb, var(--dark) 52%, transparent), color-mix(in srgb, var(--dark) 38%, transparent) 42%, transparent);
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--dark) 60%, transparent), color-mix(in srgb, var(--dark) 42%, transparent) 12%, transparent 28%),
+    radial-gradient(56% 62% at 84% 36%, color-mix(in srgb, var(--dark) 46%, transparent), color-mix(in srgb, var(--dark) 32%, transparent) 45%, transparent);
 }
 
 .focus-picture__shade--his {
-  background: linear-gradient(to right, color-mix(in srgb, var(--dark) 72%, transparent), color-mix(in srgb, var(--dark) 60%, transparent) 26%, transparent 56%);
+  background: linear-gradient(to right, color-mix(in srgb, var(--dark) 54%, transparent), color-mix(in srgb, var(--dark) 52%, transparent) 26%, color-mix(in srgb, var(--dark) 22%, transparent) 38%, transparent 50%);
 }
 
 .focus-picture__hush {
@@ -95,7 +98,7 @@
 @media (width < 1000px) {
   .focus-picture {
     --w: max(164cqw, 78cqh);
-    --brow-from: 34cqh;
+    --brow-from: clamp(180px, 48cqh - 118px, 40cqh);
     --brow-to: 27cqh;
     --x-from: calc(70cqw - 0.521 * var(--w));
     --x-to: calc(100cqw - var(--w));
@@ -111,12 +114,16 @@
   .focus-picture__shade {
     background:
       linear-gradient(color-mix(in srgb, var(--dark) 55%, transparent), transparent 18%),
-      linear-gradient(to top, var(--dark), color-mix(in srgb, var(--dark) 88%, transparent) 12%, color-mix(in srgb, var(--dark) 66%, transparent) 40%, transparent 66%);
+      linear-gradient(to top, var(--dark), color-mix(in srgb, var(--dark) 74%, transparent) 7%, color-mix(in srgb, var(--dark) 34%, transparent) 24%, transparent 44%);
   }
 
   .focus-picture__shade--hers,
   .focus-picture__shade--his {
-    display: none;
+    background: linear-gradient(to top, color-mix(in srgb, var(--dark) 62%, transparent) 32%, color-mix(in srgb, var(--dark) 34%, transparent) 50%, transparent 68%);
+  }
+
+  .focus-picture__shade--his {
+    background: linear-gradient(to top, color-mix(in srgb, var(--dark) 56%, transparent) 26%, transparent 48%);
   }
 }
 

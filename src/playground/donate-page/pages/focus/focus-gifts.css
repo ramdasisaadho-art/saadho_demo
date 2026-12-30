@@ -22,7 +22,7 @@
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  padding: 4px 8px;
+  padding: 10px 8px 12px;
   color: var(--ink-2);
 }
 
@@ -31,7 +31,7 @@
   padding-inline: 0.15em;
   font: var(--type-hindi-weight) var(--type-title-size) / var(--type-hindi-line-lh) var(--font-devanagari);
   color: var(--clay-600);
-  opacity: 0.5;
+  opacity: 0.62;
   transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
