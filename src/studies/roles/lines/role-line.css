@@ -28,7 +28,6 @@
   z-index: -1;
   inset: 4px calc(-1 * var(--out)) calc(4px - var(--sheet-more, 0px));
   border-radius: var(--r-lg);
-  background: var(--paper-sheet);
   opacity: 0;
   pointer-events: none;
   /* It goes last, as its words are folded away */
@@ -38,6 +37,10 @@
 .roles-lines-role__sheet::before {
   box-shadow: 0 0 0 1px var(--line), var(--shadow-md);
   transform-origin: 50% 0;
+}
+
+.roles-lines-role__sheet::after {
+  background: var(--paper-sheet);
 }
 
 .is-open > .roles-lines-role__sheet::before,
@@ -66,14 +69,15 @@
 
 .roles-lines-role__facts {
   display: grid;
-  gap: 2px;
+  /* (Each of them may take several lines) */
+  gap: 6px;
   align-content: start;
   justify-items: start;
   color: var(--ink-2);
 }
 
 .roles-lines-role__tag {
-  margin-bottom: 6px;
+  margin-bottom: 2px;
   padding: 2px 12px;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-pill);
@@ -92,7 +96,7 @@
   --word-comes: var(--dur-draw) var(--ease-tone) calc(var(--dur-go) * 2);
   display: inline-flex;
   align-items: center;
-  justify-self: start;
+  place-self: start;
   gap: 10px;
   min-height: var(--tap);
   margin-block: -8px -12px;
@@ -113,7 +117,7 @@
 }
 
 .is-open > * > * > .roles-lines-role__cue .pen-icon,
-.is-open > * > .roles-lines-role__turn .pen-icon {
+.shows-needs > * > .roles-lines-role__turn .pen-icon {
   rotate: 180deg;
 }
 
@@ -138,6 +142,8 @@
 /* ---------- Opened (sheetGrows.js) ---------- */
 .is-open > * > .roles-lines-role__opened {
   margin-bottom: calc(4px - var(--section-item-gap));
+  /* The paper under a long sheet's bar goes no further than the sheet, whose edge stays free */
+  clip-path: inset(0 -100vw 1px);
 }
 
 .roles-lines-role:not(.is-open) .roles-lines-role__opened:not([data-folds]) > .roles-lines-role__in {
@@ -145,12 +151,25 @@
 }
 
 .roles-lines-role__in {
+  /* The line with the requirements and Apply */
+  --row: 48px;
   /* It goes down to the sheet's own foot, so that what is uncovered is uncovered by the paper's edge */
   padding-block: calc(var(--section-item-gap) - 4px);
 }
 
 .roles-lines-role__intro {
   max-width: 34em;
+}
+
+.roles-lines-role__about {
+  max-width: 34em;
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.roles-lines-role__about > p + p {
+  margin-top: var(--section-para-gap);
 }
 
 .roles-lines-role__part {
@@ -180,55 +199,10 @@
   color: var(--clay-600);
 }
 
-/* The line with the requirements and Apply. Once they are open, Apply stands after them, still at the right */
-.roles-lines-role__foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 16px;
-  margin-top: var(--section-item-gap);
-  padding-top: var(--section-title-gap);
-  border-top: 1px solid var(--line-strong);
-}
-
-.roles-lines-role__needs-name {
-  margin: 0;
-}
-
-.roles-lines-role__turn {
-  --pen: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  color: var(--clay-600);
-  white-space: nowrap;
-  transition: color var(--dur) var(--ease-tone);
-}
-
-.roles-lines-role__count {
-  color: var(--ink-3);
-}
-
-.roles-lines-role__needs {
-  grid-area: 2 / 1 / auto / -1;
-}
-
-.roles-lines-role__apply {
-  grid-area: 1 / 2;
-}
-
-.is-open > .roles-lines-role__apply {
-  grid-row: 3;
-  margin-top: var(--section-flow-gap);
-}
-
-.roles-lines-role__needs > .roles-lines-points {
-  padding-top: 12px;
-}
-
-.roles-lines-role__foot:not(.is-open) > .roles-lines-role__needs:not([data-folds]) > .roles-lines-points {
-  display: none;
+/* What one does ends in the hairline over the requirements, which stays among the words */
+.roles-lines-role__in > .roles-lines-points {
+  padding-bottom: var(--section-item-gap);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 @media (min-width: 720px) {
@@ -241,13 +215,183 @@
   .roles-lines-points--in-two > li {
     padding-bottom: 10px;
   }
+
+  .roles-lines-role__in > .roles-lines-points--in-two {
+    padding-bottom: calc(var(--section-item-gap) - 10px);
+  }
+}
+
+/* ---------- The line with the requirements and Apply ---------- */
+.roles-lines-role__needs-name {
+  width: fit-content;
+  margin: var(--section-title-gap) 0 0;
+}
+
+.roles-lines-role__turn {
+  --pen: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--row);
+  color: var(--clay-600);
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.roles-lines-role__count {
+  color: var(--ink-3);
+}
+
+.roles-lines-role__needs > .roles-lines-points {
+  padding-top: 12px;
+}
+
+.roles-lines-role__in:not(.shows-needs) > .roles-lines-role__needs:not([data-folds]) > .roles-lines-points {
+  display: none;
+}
+
+/* Apply is at the right of that line; once the requirements are open, it stands after them */
+.roles-lines-role__foot {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  min-height: var(--row);
+  margin-top: calc(-1 * var(--row));
+  pointer-events: none;
+}
+
+.roles-lines-role__foot > * {
+  pointer-events: auto;
+}
+
+.shows-needs > .roles-lines-role__foot {
+  margin-top: var(--section-flow-gap);
+}
+
+/* On a sheet longer than the window it is a bar at the window's foot, or over the phone's own, until one comes to where it stands. Under it lies the
+   sheet's own paper, into which the words go */
+.roles-lines-role__needs-name,
+.roles-lines-role__foot {
+  /* (The coin in the phone's bar reaches up between them) */
+  bottom: max(var(--tabbar-room, 0px) - 8px, 18px);
+}
+
+.is-long > .roles-lines-role__needs-name {
+  position: sticky;
+  z-index: 2;
+}
+
+.is-long > .roles-lines-role__foot {
+  position: sticky;
+  z-index: 1;
+}
+
+.is-long > .roles-lines-role__foot::before {
+  --melts: 20px;
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--melts)) 0 -100px;
+  background: linear-gradient(transparent, var(--paper-sheet) var(--melts));
+}
+
+.roles-lines-role__close {
+  --pen: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+  opacity: 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    color var(--dur) var(--ease-tone);
+}
+
+.roles-lines-role__close.is-there {
+  opacity: 1;
+}
+
+.roles-lines-role__close > .pen-icon {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .roles-lines-role__close:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* A phone has no room for all three. While the head is in sight, the requirements stand beside Apply; after it Close stands there, and they wait in
+   their own place, over a line that is Close's and Apply's */
+@media (max-width: 480px) {
+  .roles-lines-role {
+    /* (and its first words over the bar) */
+    scroll-margin-top: 24px;
+  }
+
+  .roles-lines-role__in {
+    padding-top: var(--section-text-gap);
+  }
+
+  .is-long > .roles-lines-role__foot {
+    justify-content: space-between;
+  }
+
+  .is-long:not(.shows-needs) > .roles-lines-role__foot {
+    margin-top: var(--line-gap);
+  }
+
+  .is-long.is-past > .roles-lines-role__needs-name {
+    position: static;
+  }
+
+  .is-long.is-back > .roles-lines-role__needs-name {
+    animation: roles-lines-comes var(--dur-slow) var(--ease-tone);
+  }
+
+  .roles-lines-role__close:not(.is-there) {
+    transition-duration: var(--dur-go);
+  }
+}
+
+@keyframes roles-lines-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+/* …and a small one hardly for two */
+@media (max-width: 389px) {
+  .roles-lines-role__turn {
+    --type-highlight-size: var(--type-body-size);
+    gap: 8px;
+  }
+}
+
+/* The longer description, in two columns that end together: beside one there would be only paper */
+@media (min-width: 1000px) {
+  .roles-lines-role__about--in-two {
+    max-width: none;
+    columns: 2;
+    column-gap: 40px;
+  }
 }
 
 /* Without script all of it is there */
 @media (scripting: none) {
-  .roles-lines-role.roles-lines-role .roles-lines-role__in,
-  .roles-lines-role__foot.roles-lines-role__foot > .roles-lines-role__needs > .roles-lines-points {
+  .roles-lines-role.roles-lines-role .roles-lines-role__in {
+    display: block;
+  }
+
+  .roles-lines-role__in.roles-lines-role__in > .roles-lines-role__needs > .roles-lines-points {
     display: grid;
+  }
+
+  .roles-lines-role__foot.roles-lines-role__foot {
+    margin-top: var(--section-flow-gap);
   }
 
   .roles-lines-role__cue {
