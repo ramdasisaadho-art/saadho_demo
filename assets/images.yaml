@@ -567,6 +567,13 @@ abhishekam-kalash:
 dawn-clouds:
   file: paintings/dawn-clouds.webp
 
+# The branch of the footer's painting by itself, translucent, in its gold and in young leaf. Made with how it grows: playground/donate-page/pages/branch/maps/make.mjs
+dana-branch:
+  file: paintings/dana-branch.webp
+
+dana-branch-spring:
+  file: paintings/dana-branch-spring.webp
+
 # ---------- Icons brushed in gold ----------
 
 gold-harmony:

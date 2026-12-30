@@ -1,0 +1,166 @@
+/* The section after the first screen (BranchGifts.jsx) */
+.branch-gifts {
+  --branch-wide: 165vw;
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --section-accent: var(--clay-600);
+  padding-top: var(--section-y);
+}
+
+.branch-gifts__sanskrit {
+  margin-bottom: var(--section-flow-gap);
+  color: var(--clay-600);
+}
+
+.branch-gifts__head .section-head {
+  max-width: 25em;
+  margin-bottom: 0;
+}
+
+.branch-gifts__bough {
+  position: relative;
+}
+
+/* From the right edge of the screen: it is the first one, mirrored */
+.branch-gifts__branch {
+  position: absolute;
+  top: 0;
+  right: calc(-1 * var(--branch-edge) - 16px);
+  width: var(--branch-wide);
+}
+
+.branch-gifts__all {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 20px;
+  margin: 0;
+  padding: calc(var(--branch-wide) * 0.33) 0 0;
+  list-style: none;
+}
+
+/* On a phone the names stand two by two, and the words of the chosen one in one place under them */
+.branch-gifts__one {
+  display: contents;
+}
+
+.branch-gifts__name {
+  position: relative;
+  display: block;
+  align-self: start;
+  text-align: left;
+  color: var(--ink);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.branch-gifts__name:focus-visible {
+  outline-offset: 8px;
+}
+
+.branch-gifts__name > span {
+  display: block;
+  text-wrap: balance;
+}
+
+.branch-gifts__word {
+  color: var(--clay-600);
+}
+
+.branch-gifts__word:lang(hi) {
+  line-height: var(--type-hindi-line-lh);
+}
+
+.branch-gifts__name[aria-expanded='true'] {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .branch-gifts__name:hover {
+    color: var(--clay-600);
+  }
+}
+
+.branch-gifts__name:active {
+  color: var(--clay-700);
+  transition-duration: var(--dur-press);
+}
+
+.branch-gifts__name .fallen-leaf {
+  right: calc(100% + 4px);
+  top: 26px;
+}
+
+.branch-gifts__text {
+  grid-area: 3 / 1 / auto / -1;
+  color: var(--ink-2);
+  text-wrap: pretty;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-quick);
+}
+
+.branch-gifts__text.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+/* They come as the branch passes over them, from its trunk on */
+@media screen and (scripting: enabled) {
+  .branch-gifts__name {
+    transition:
+      color var(--dur) var(--ease-tone),
+      opacity var(--dur-settle) var(--ease-tone) calc(0.7s + (3 - var(--i)) * 0.42s),
+      translate var(--dur-settle) var(--ease) calc(0.7s + (3 - var(--i)) * 0.42s);
+  }
+
+  .branch-gifts__bough:not([data-seen]) .branch-gifts__name:not(:focus-visible) {
+    opacity: 0;
+    translate: 0 calc(10px * var(--motion));
+  }
+}
+
+.branch-gifts__quote {
+  margin: calc(var(--section-head-gap) * 1.25) auto 0;
+  max-width: 34em;
+}
+
+@media (min-width: 861px) {
+  .branch-gifts {
+    --branch-wide: calc(var(--branch-edge) + 0.93 * var(--branch-inner));
+  }
+
+  .branch-gifts__branch {
+    top: calc(var(--branch-wide) * -0.045);
+    rotate: 1.4deg;
+  }
+
+  .branch-gifts__all {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(24px, 2.6vw, 36px);
+    padding-top: calc(var(--branch-wide) * 0.165);
+  }
+
+  /* Each hangs as far down as the branch does over it */
+  .branch-gifts__one {
+    display: block;
+  }
+
+  .branch-gifts__one:nth-child(2) {
+    margin-top: calc(var(--branch-wide) * 0.06);
+  }
+
+  .branch-gifts__one:nth-child(3) {
+    margin-top: calc(var(--branch-wide) * 0.105);
+  }
+
+  .branch-gifts__one:nth-child(4) {
+    margin-top: calc(var(--branch-wide) * 0.155);
+  }
+
+  .branch-gifts__text {
+    margin-top: var(--section-text-gap);
+  }
+}
