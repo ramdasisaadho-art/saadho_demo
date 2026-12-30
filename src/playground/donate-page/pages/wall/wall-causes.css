@@ -1,0 +1,71 @@
+/* What one can give to, on the wall (WallCauses.jsx). What differs in the open one hangs on data-open alone (useOpensInPlace.js) */
+.wall-cause {
+  position: relative;
+}
+
+.wall-cause__name {
+  --pen: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: var(--tap);
+  padding-block: 13px;
+  text-align: start;
+}
+
+.wall-cause__name .pen-icon {
+  opacity: 0.55;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform var(--unfold);
+}
+
+.wall-cause[data-open] .pen-icon {
+  opacity: 1;
+  transform: rotate(calc(180deg * var(--motion)));
+}
+
+/* The brush's line under each, faint, and firm as one is near the name over it */
+.wall-cause__under {
+  --near: 1;
+  position: absolute;
+  inset: auto 0 0;
+  opacity: 0.34;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.wall-cause[data-open] > .wall-cause__under {
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .wall-cause:hover > .wall-cause__under {
+    opacity: 0.8;
+  }
+
+  .wall-cause__name:hover .pen-icon {
+    opacity: 1;
+  }
+}
+
+.wall-cause__more {
+  display: none;
+  padding-bottom: 22px;
+}
+
+.wall-cause[data-open] .wall-cause__more {
+  display: grid;
+  gap: 14px;
+}
+
+@media (scripting: none) {
+  .wall-cause .wall-cause__more {
+    display: grid;
+  }
+}
+
+.wall-causes__note {
+  margin-top: 22px;
+}

@@ -1,0 +1,74 @@
+/*
+  The page on his wall (Wall.jsx).
+
+  The photograph has the wall painted on to the right of it, in its own light and grain, and thins out at its foot as a wash of colour does, so nothing
+  has to be hidden where it ends. The ochres are the wall's own, taken from it: they are there before the photograph, and past its right end on a very
+  wide screen (--wall-down, over its height), and under it on a phone (--wall-thins, from its foot up, over --thins).
+*/
+.wall {
+  --wall-shade: #7d4c0d;
+  --wall-lit: color-mix(in srgb, #e2b45c 42%, transparent);
+  --wall-down: #a97223 0%, #b07825 3%, #b98129 6%, #bf8930 10%, #c18e34 14%, #c3933c 19%, #c6973f 25%, #c99942 33%, #c89a44 45%, #c49642 58%, #c79a47 66%, #d1a858 72%, #dcb970 77%, #e8cd91 82%, #f1dcad 86%, #f8e8c6 90%, #fdf0d7 94%, #fef2dc 98%;
+  --thins: 560px;
+  --wall-thins:
+    #fef2dc 0, #fdf0d7 calc(0.083 * var(--thins)), #f9e9c9 calc(0.167 * var(--thins)), #f3dfb5 calc(0.25 * var(--thins)), #ecd49f calc(0.333 * var(--thins)),
+    #e4c88a calc(0.417 * var(--thins)), #ddbb76 calc(0.5 * var(--thins)), #d5b065 calc(0.583 * var(--thins)), #cea558 calc(0.667 * var(--thins)),
+    #c89d4d calc(0.75 * var(--thins)), #c49646 calc(0.833 * var(--thins)), #c19241 calc(0.917 * var(--thins)), #c09140 var(--thins);
+
+  /* How wide he is (the photograph as it was taken), how far he sits out of the window's left edge where it is narrow, and out of its top */
+  --him: clamp(640px, 62.5vw, 1240px);
+  --him-out: clamp(0px, (1240px - 100vw) * 0.3, 150px);
+  --him-up: calc(var(--him) * 0.04);
+  --him-tall: calc(var(--him) * 1.4997);
+  /* How far he stays behind as the page goes on */
+  --stays: 0px;
+  /* The words beside him */
+  --beside: clamp(296px, 8px + 38vw, 460px);
+
+  isolation: isolate;
+  overflow-x: clip;
+  color: var(--ink);
+}
+
+@supports (animation-timeline: scroll()) {
+  .wall {
+    --stays: calc(var(--him) * 0.46 * var(--motion));
+  }
+}
+
+.wall__on {
+  position: relative;
+  /* On the ochre clay is too weak to be read: all is in ink */
+  --section-ink: var(--ink);
+  --section-accent: var(--ink);
+  --quote-name: var(--ink);
+}
+
+/* The foot of the photograph is paper already: what comes after may begin on it */
+.wall__beside {
+  min-height: calc(var(--him-tall) - var(--him-up) + var(--stays) - 64px);
+  padding-bottom: calc(var(--section-head-gap) * 1.25);
+}
+
+.wall__beside > * {
+  width: var(--beside);
+  margin-left: auto;
+}
+
+/* ---------- On a phone he is over the words, and the wall goes on under him ---------- */
+@media (width < 760px) {
+  .wall {
+    --him: min(100vw, 520px);
+    --beside: 100%;
+    --stays: 0px;
+  }
+
+  .wall__on {
+    padding-bottom: 148px;
+  }
+
+  .wall__beside {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+}

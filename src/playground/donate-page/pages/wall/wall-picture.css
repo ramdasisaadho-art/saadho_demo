@@ -1,0 +1,104 @@
+/* The wall, and he before it (WallPicture.jsx). Sizes and colours: wall.css */
+.wall-picture {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(var(--him-tall) - var(--him-up) + var(--stays));
+  overflow: clip;
+}
+
+.wall-picture__stays {
+  position: absolute;
+  inset: calc(-1 * var(--him-up)) 0 auto;
+  height: var(--him-tall);
+  background: linear-gradient(var(--wall-down));
+}
+
+/* The page's own grain, over the wall as over the paper it becomes */
+.wall-picture__stays::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper-grain);
+  opacity: 0.4;
+}
+
+.wall-picture__him {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--him-out));
+  width: calc(var(--him) * 1.7797);
+  max-width: none;
+  height: 100%;
+}
+
+@media (scripting: enabled) {
+  .wall-picture__him {
+    opacity: 0;
+    transition: opacity 1.8s var(--ease-tone) var(--dur-quick);
+  }
+
+  .wall-picture__him[data-here] {
+    opacity: 1;
+  }
+}
+
+/* Wider than the wall was painted: it goes over into its own colours */
+@media (width > 2100px) {
+  .wall-picture__him {
+    mask: linear-gradient(90deg, #000 82%, transparent 99%);
+  }
+}
+
+/* The way he stays behind: as fast as two thirds of the page at first, and less and less, so that there is no moment where it ends */
+@supports (animation-timeline: scroll()) {
+  @media (width >= 760px) and (prefers-reduced-motion: no-preference) {
+    .wall-picture__stays {
+      animation: wall-stays cubic-bezier(0.333, 0.667, 0.667, 1) both;
+      animation-timeline: scroll(root);
+      animation-range: 0px calc(var(--him) * 1.44);
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes wall-stays {
+  to {
+    transform: translateY(var(--stays));
+  }
+}
+
+/* ---------- On a phone ---------- */
+@media (width < 760px) {
+  .wall-picture {
+    height: 100%;
+    /* A soft light on it where the page's name stands, and its foot thinned out to the paper */
+    background:
+      radial-gradient(120% 420px at 72% 620px, var(--wall-lit), transparent),
+      linear-gradient(to top, var(--wall-thins));
+  }
+
+  .wall-picture__stays {
+    inset: 0;
+    height: auto;
+    background: linear-gradient(var(--wall-shade), transparent 150px);
+  }
+
+  .wall-picture__him {
+    left: 50%;
+    width: var(--him);
+    height: auto;
+    translate: -50%;
+    mask: linear-gradient(#000 86%, transparent);
+  }
+}
+
+/* A phone on its side, a small tablet: the wall goes on at both sides of him too */
+@media (520px < width < 760px) {
+  .wall-picture__him {
+    mask:
+      linear-gradient(#000 86%, transparent),
+      linear-gradient(90deg, transparent, #000 16% 84%, transparent);
+    mask-composite: intersect;
+  }
+}

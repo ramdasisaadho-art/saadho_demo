@@ -567,6 +567,16 @@ abhishekam-kalash:
 dawn-clouds:
   file: paintings/dawn-clouds.webp
 
+# Gurudev before his ochre wall, the wall carried on to the right and thinned out to the page's paper at its foot (`wall`): 3038 × 2560 px, he in the left 1707
+gurudev-wall:
+  file: photos/gurudev-wall.webp
+  alt: 'Gurudev sits before an ochre wall in a green shawl, his eyes closed, a microphone in his hand'
+
+# The same upright, for a phone: from his chest on there is only the wall. 1420 × 1780 px
+gurudev-wall-tall:
+  file: photos/gurudev-wall-tall.webp
+  alt: 'Gurudev sits before an ochre wall in a green shawl, his eyes closed, a microphone in his hand'
+
 # ---------- Icons brushed in gold ----------
 
 gold-harmony:
