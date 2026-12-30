@@ -1,0 +1,134 @@
+/* The four gifts (EaseHandsFour.jsx) */
+.ease-hands-four__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2cqw, 28px);
+}
+
+.ease-hands-four__dots {
+  display: none;
+}
+
+.ease-hands-gift {
+  text-align: center;
+}
+
+.ease-hands-gift__press {
+  display: block;
+  width: 100%;
+  padding-bottom: 4px;
+  color: var(--ink);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* The word itself is what is worth seeing */
+.ease-hands-gift__hindi {
+  --type-display-size: clamp(3.5rem, 5.55cqw, 5rem);
+  --type-display-weight: var(--type-hindi-weight);
+  --type-display-lh: var(--type-hindi-line-lh);
+  --type-display-track: 0;
+  --line-h: 7px;
+  --line-at: -2px;
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  color: var(--clay-600);
+  font-family: var(--font-devanagari);
+  white-space: nowrap;
+}
+
+/* The brush's line lies faint under each, and is drawn over as one is near it, or as it is open */
+.ease-hands-gift__under {
+  --near: 1;
+  opacity: 0.3;
+}
+
+.ease-hands-gift__name {
+  display: block;
+  margin-top: 18px;
+}
+
+/* On the empty paper under it. Its room is always there, so nothing moves for it */
+.ease-hands-gift__text {
+  max-width: 17.5em;
+  margin: var(--section-text-gap) auto 0;
+  color: var(--ink-2);
+  text-wrap: pretty;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(8px * var(--motion));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate 0s var(--dur),
+    visibility 0s var(--dur);
+}
+
+.ease-hands-gift[data-open] {
+  --near: 1;
+
+  .ease-hands-gift__text {
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+    transition:
+      opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
+      translate var(--dur-slow) var(--ease) var(--dur-quick);
+  }
+}
+
+.ease-hands-four__row[data-one] > :not([data-open]) .ease-hands-gift__press {
+  opacity: 0.36;
+}
+
+@media (hover: hover) {
+  .ease-hands-gift__press:hover {
+    --near: 1;
+  }
+}
+
+/* ---------- Narrow: one after another, by a swipe; the next is seen at the edge ---------- */
+@media (width < 1000px) {
+  .ease-hands-four__row {
+    --one: min(74cqw, 23rem);
+    grid-template-columns: none;
+    grid-auto-columns: var(--one);
+    grid-auto-flow: column;
+    gap: 0;
+    margin-inline: calc(-1 * var(--margin));
+    padding-inline: calc((100cqw - var(--one)) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .ease-hands-gift {
+    scroll-snap-align: center;
+    padding-inline: 10px;
+  }
+
+  .ease-hands-gift__hindi {
+    --type-display-size: clamp(3.75rem, 17cqw, 5.5rem);
+  }
+
+  .ease-hands-four__dots {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--section-item-gap);
+    color: var(--clay-500);
+
+    > * {
+      position: relative;
+      width: 26px;
+      height: 20px;
+    }
+  }
+}
+
+@media (scripting: none) {
+  .ease-hands-gift__text {
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+  }
+}

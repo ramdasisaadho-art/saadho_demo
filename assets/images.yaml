@@ -711,3 +711,16 @@ seva-shawl-light:
   file: photos/seva/shawl-light.jpg
   alt: 'A young person laying a grey shawl round the shoulders of an old woman, in a camp of tents'
   position: '50% 40%'
+
+# Upright, 1707 × 2560 px: `glimpse-offering` in a little more light, so that the hand is seen; its black is the site's own deep shade (--shade, theme.css), so
+# that a dark page goes on where it ends. The first screen of the Donate page (playground/donate-page/pages/ease-hands)
+offering-hand:
+  file: photos/offering-hand.jpg
+  alt: 'A hand lets an offering fall: golden dust streams from the fingers in the dark'
+  position: '60% 30%'
+
+# 2560 × 1707 px: all of the `abhishekam` photograph, large (`ease-hands`)
+kalash-drop:
+  file: photos/kalash-drop.jpg
+  alt: 'Drop by drop, water falls from a copper kalash onto the Shivalinga as Gurudev bows beside it'
+  position: '50% 40%'

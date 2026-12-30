@@ -1,0 +1,114 @@
+/*
+  How each photograph of the first screen stands in the window. The page itself (EaseHands.jsx, data-shown) has the same numbers of the one that is there:
+  what opens under it begins as wide as what is given in it, right under it (ease-hands.css).
+
+  Said of each, in parts of the photograph:
+    --r              its width by its height
+    --under          how far down what is given is still seen: there the photograph is cut as the words go
+    --from, --to     its two sides
+    --fx, --at       this point across the photograph stands there across the room beside the words (--free)
+    --fy, --down     this point down the photograph stands there down the window
+    --zoom           wide: how much larger than filling the window
+    --near           narrow: how wide it is, by the room over the words
+    --higher         narrow: how much higher its words begin than the others'
+*/
+[data-scene='page'],
+[data-shown='page'] {
+  --r: 0.6668;
+  --under: 0.405;
+  --from: 0.55;
+  --to: 0.76;
+}
+
+[data-scene='winter'],
+[data-shown='winter'] {
+  --r: 1.4995;
+  --under: 0.86;
+  --from: 0.17;
+  --to: 0.6;
+  --fx: 0.31;
+  --at: 0.5;
+  --fy: 0.62;
+  --down: 0.62;
+  --zoom: 1.2;
+  --near: 2;
+  --higher: 48px;
+}
+
+[data-scene='annadanam'],
+[data-shown='annadanam'] {
+  --r: 1.4995;
+  --under: 0.88;
+  --from: 0.14;
+  --to: 0.47;
+  --fx: 0.44;
+  --at: 0.56;
+  --fy: 0.165;
+  --down: 0;
+  --zoom: 1.3;
+  --near: 1.75;
+}
+
+[data-scene='ashram'],
+[data-shown='ashram'] {
+  --r: 1.4997;
+  --under: 0.86;
+  --from: 0.5;
+  --to: 0.8;
+  --fx: 0.62;
+  --at: 0.6;
+  --fy: 0.5;
+  --down: 0.46;
+  --zoom: 1.5;
+  --near: 1.9;
+}
+
+[data-scene='monthly'],
+[data-shown='monthly'] {
+  --r: 1.4997;
+  --under: 0.62;
+  --from: 0.5;
+  --to: 0.71;
+  --fx: 0.6;
+  --at: 0.72;
+  --fy: 0.4;
+  --down: 0.46;
+  --zoom: 1.42;
+  --near: 1.8;
+}
+
+/* ---------- Wide: what it is about stands in the room beside the words ---------- */
+.ease-hands-first__picture,
+.ease-hands {
+  --w: calc(max(100cqw, var(--r) * var(--high)) * var(--zoom, 1));
+  --h: calc(var(--w) / var(--r));
+  --x: clamp(100cqw - var(--w), var(--at) * var(--free) - var(--fx) * var(--w), 0px);
+  --y: clamp(var(--high) - var(--h), var(--down) * var(--high) - var(--fy) * var(--h), 0px);
+  --line: calc(var(--y) + var(--under) * var(--h));
+}
+
+/* The page's own: what falls is seen down to the foot of the window, whatever its shape, and ends beside the words. The photograph goes over into the dark
+   of the page, which is its own */
+[data-scene='page'],
+.ease-hands[data-shown='page'] {
+  --w: calc(1.48 * var(--high));
+  --x: min(0px, var(--free) - 0.78 * var(--w));
+  --y: 0px;
+}
+
+/* ---------- Narrow: over the words. What is given ends right over them ---------- */
+@media (width < 1000px) {
+  .ease-hands-first__picture,
+  .ease-hands {
+    --w: max(100cqw, var(--near) * var(--over));
+    --x: clamp(100cqw - var(--w), 50cqw - var(--fx) * var(--w), 0px);
+    --y: min(0px, var(--over) - var(--under) * var(--h));
+  }
+
+  [data-scene='page'],
+  .ease-hands[data-shown='page'] {
+    --w: max(141cqw, 1.6 * var(--over));
+    --x: calc(51cqw - 0.65 * var(--w));
+    --y: calc(var(--over) - 0.64 * var(--w));
+  }
+}

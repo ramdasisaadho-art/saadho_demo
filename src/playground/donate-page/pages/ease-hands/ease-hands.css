@@ -1,0 +1,166 @@
+/* The top of the Donate page: the first screen, what follows it, and the way from one to the other (EaseHands.jsx) */
+.ease-hands {
+  /* The first screen's height, the page's margin at each side, and the column between */
+  --high: max(100svh, 640px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --column: calc(100cqw - 2 * var(--margin));
+  /* The words of the first screen, and the room beside them, which is the photograph's */
+  --words-w: clamp(440px, 36.2cqw, 520px);
+  --free: calc(100cqw - var(--margin) - var(--words-w) - 48px);
+  /* How wide the dark is that goes with the words it is for: what is left of the photograph ends where the picture under it does */
+  --beside: calc(100cqw - max(var(--free) + 20px, var(--picture-x) + var(--picture-w)));
+  --corner: var(--r-md);
+
+  /* The picture that opens: its place in the window, and its size */
+  --picture-w: min(0.648 * var(--column), 1.24 * (100svh - var(--nav-h) - 72px));
+  --picture-h: calc(0.82 * var(--picture-w));
+  --picture-x: var(--margin);
+  --picture-y: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--picture-h)) / 2);
+  /* …and the piece of its photograph: how wide, and from where across and down, in the photograph's own pixels */
+  --crop: 770;
+  --crop-x: 66;
+  --crop-y: 126;
+  /* Narrow: how far under the photograph it hangs */
+  --hangs: 20px;
+  /* Where in the picture, from its middle, the cloth is */
+  --cloth: 0.157;
+  container-type: inline-size;
+}
+
+@media (width < 1000px) {
+  .ease-hands {
+    --high: max(100svh, 720px);
+    /* From the top of the first screen to its words at rest */
+    --over: calc(var(--high) - 520px);
+    --cloth: 0.2;
+    --beside: 0px;
+    --corner: 0px;
+    --picture-w: var(--column);
+    --picture-h: calc(0.96 * var(--picture-w));
+    --crop: 640;
+    --crop-x: 82;
+  }
+}
+
+/* ---------- What falls from the hand arrives ----------
+   The page goes on as ever. The photograph passes up; as its words go, the dark they stood on goes with them, and only the giving is left, down to where the
+   gold is falling. Right under it, as wide as what falls, wool comes to light and opens to both sides: the cloth, the hands that lay it round someone, then
+   their two faces.
+   Wide: the picture waits in its place in the window, behind the photograph, which is drawn off it. Narrow: it hangs under the photograph and goes with it. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) {
+    .ease-hands {
+      --opens: cubic-bezier(0.35, 0, 0.3, 1);
+      --words-gone: 16svh;
+      --dark-goes: 8svh;
+      --dark-gone: 36svh;
+      /* The picture is opened from here on, to here */
+      --seen: 4svh;
+      --is-open: 76svh;
+    }
+
+    .ease-hands-first {
+      animation: ease-hands-dark-goes var(--opens) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--dark-goes) var(--dark-gone);
+    }
+
+    .ease-hands-first__words,
+    .ease-hands-first__shade {
+      animation: ease-hands-words-go linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--words-gone);
+    }
+
+    /* What the keyboard is at stays to be seen */
+    .ease-hands-first:has(:focus-visible),
+    .ease-hands-first:has(:focus-visible) > :is(.ease-hands-first__words, .ease-hands-first__shade) {
+      animation-name: none;
+    }
+
+    .ease-hands-gives {
+      margin-top: calc(-1 * var(--high));
+    }
+
+    .ease-hands-gives__way {
+      height: calc(var(--high) + 112svh);
+    }
+
+    .ease-hands-gives__picture {
+      animation: ease-hands-opens var(--opens) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--seen) var(--is-open);
+    }
+
+    .ease-hands-gives__photo {
+      animation: ease-hands-rises var(--opens) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--seen) var(--is-open);
+    }
+
+    .ease-hands-gives__head {
+      animation: comes-softly linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 44svh 70svh;
+    }
+
+    @media (width < 1000px) {
+      .ease-hands {
+        --words-gone: 13svh;
+        --dark-goes: 0svh;
+        --dark-gone: 20svh;
+        --seen: 5svh;
+        --is-open: 40svh;
+      }
+
+      .ease-hands-gives__way {
+        height: auto;
+        padding-top: calc(var(--line) + var(--hangs));
+      }
+
+      .ease-hands-gives__head {
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes ease-hands-dark-goes {
+  from {
+    clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px);
+  }
+
+  to {
+    clip-path: inset(0px var(--beside) max(0px, var(--high) - var(--line)) 0px round 0px 0px var(--corner) 0px);
+  }
+}
+
+/* Once they are gone they can't be pressed either */
+@keyframes ease-hands-words-go {
+  98% {
+    pointer-events: auto;
+  }
+
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes ease-hands-opens {
+  from {
+    clip-path: inset(0px max(0px, var(--picture-x) + var(--picture-w) - var(--x) - var(--to) * var(--w)) 0px max(0px, var(--x) + var(--from) * var(--w) - var(--picture-x)) round var(--r-md));
+  }
+
+  to {
+    clip-path: inset(0px 0px 0px 0px round var(--r-md));
+  }
+}
+
+/* The cloth is seen first: it lies at the picture's foot, in the middle of what is open */
+@keyframes ease-hands-rises {
+  from {
+    --middle: calc(var(--x) + (var(--from) + var(--to)) / 2 * var(--w) - var(--picture-x) - var(--picture-w) / 2);
+    transform: translate(clamp(-0.12 * var(--picture-w), var(--middle) + var(--cloth) * var(--picture-w), 0.27 * var(--picture-w)), calc(0.125 * var(--picture-h)));
+  }
+}
