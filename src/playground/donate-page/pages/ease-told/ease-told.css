@@ -1,0 +1,190 @@
+/* The top of the Donate page: the first screen, what follows it, and the way from one to the other (EaseTold.jsx) */
+.ease-told-page {
+  /* The first screen's height, the page's margin at each side, and the column between */
+  --high: max(100svh, 560px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --column: calc(100cqw - 2 * var(--margin));
+  /* The page's name: the largest word of the site. Its letters run to 3.05 of its size, and there the words end */
+  --name-size: clamp(6rem, min(10.4cqw, 17.5svh), 12rem);
+  --words-w: calc(3.05 * var(--name-size));
+  --words-end: calc(var(--margin) + var(--words-w) + 36px);
+
+  /* The picture that opens: its size, its place in the window, and the room between it and the words */
+  --between: clamp(40px, 5cqw, 72px);
+  --picture-w: calc(0.545 * var(--column));
+  --picture-h: min(1.06 * var(--picture-w), 100svh - var(--nav-h) - 64px);
+  --picture-x: calc(var(--margin) + var(--column) - var(--picture-w));
+  --picture-y: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--picture-h)) / 2);
+
+  /* How long the title is told, and each thought after it; where the first begins (ease-told-gifts.css) */
+  --first: 104svh;
+  --each: 50svh;
+  --before: 0px;
+  container-type: inline-size;
+}
+
+@media (width < 1000px) {
+  .ease-told-page {
+    --high: max(100svh, 740px);
+    --name-size: min((100cqw - 2 * var(--gutter)) / 3.3, 9rem);
+    /* The phone's bar, which isn't in the playground */
+    --foot: calc(var(--tabbar-h) + 14px);
+    --picture-w: var(--column);
+    --picture-h: clamp(150px, 100svh - var(--nav-h) - var(--foot) - 344px, 1.12 * var(--picture-w));
+    --picture-x: var(--margin);
+    --picture-y: calc(var(--nav-h) + 6px);
+  }
+}
+
+/* ---------- The wool opens ----------
+   The page goes on as ever. The photograph passes up. Its words go, and the dark they stood on goes with them: beside the photograph, where the paper is
+   then, and at its foot, up to the hands, through the shawl they lay round someone.
+   Right under it, as wide as the wool that is cut there, warm wool comes to light and opens to both sides: a back, the hands that lie on it, then two faces.
+   The picture waits in its place in the window, behind the photograph, which is drawn off it. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) {
+    .ease-told-page {
+      /* First the words are gone, then the dark, then the light it went over into; and the foot of the photograph is at the hands */
+      --words-gone: 13svh;
+      --dark-gone: 16svh;
+      --light-gone: 20svh;
+      --foot-gone: 30svh;
+      /* The picture is opened from here on, to here; then the title comes */
+      --seen: 4svh;
+      --is-open: 74svh;
+      --title-comes: 52svh;
+      --first: 60svh;
+      --before: calc(var(--title-comes) + 50svh);
+    }
+
+    .ease-told-first {
+      animation: ease-told-foot-goes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--foot-gone);
+    }
+
+    .ease-told-first__words {
+      animation: ease-told-words-go linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--words-gone);
+    }
+
+    .ease-told-first__shade,
+    .ease-told-first__picture::after {
+      animation: ease-told-dark-goes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 4svh var(--dark-gone);
+    }
+
+    .ease-told-first__shade {
+      --left: 0.3;
+    }
+
+    .ease-told-first__scene::before {
+      animation: ease-told-dark-goes linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 9svh var(--light-gone);
+    }
+
+    /* What the keyboard is at stays to be seen */
+    .ease-told-first:has(:focus-visible),
+    .ease-told-first:has(:focus-visible) :is(.ease-told-first__words, .ease-told-first__shade),
+    .ease-told-first:has(:focus-visible) .ease-told-first__scene::before,
+    .ease-told-first:has(:focus-visible) .ease-told-first__picture::after {
+      animation-name: none;
+    }
+
+    .ease-told-gifts {
+      margin-top: calc(-1 * var(--high));
+    }
+
+    .ease-told-gifts__picture {
+      animation: ease-told-opens var(--ease-tone) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--seen) var(--is-open);
+    }
+
+    .ease-told-gifts__photo {
+      transform-origin: 36% 100%;
+      animation: ease-told-comes-to-rest var(--ease-tone) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--seen) var(--is-open);
+    }
+
+    /* From the sentence on it comes a little nearer, to her smile, as slowly as the four are told */
+    .ease-told-gifts__nearer {
+      animation: ease-told-nearer linear both;
+      animation-timeline: scroll(root block);
+      animation-range: calc(var(--title-comes) + var(--first) + var(--each)) calc(var(--title-comes) + var(--first) + 6 * var(--each));
+    }
+
+    @media (width < 1000px) {
+      .ease-told-page {
+        --foot-gone: 18svh;
+        --seen: 5svh;
+        --is-open: 44svh;
+        --title-comes: 19svh;
+      }
+
+      .ease-told-first__shade {
+        --left: 0;
+      }
+    }
+  }
+}
+
+@keyframes ease-told-foot-goes {
+  from {
+    clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px);
+  }
+
+  /* (the photograph's own side, once nothing is beside it) */
+  75% {
+    clip-path: inset(0px 0px calc(0.75 * (var(--high) - var(--cut))) 0px round 0px 0px 0px 0px);
+  }
+
+  to {
+    clip-path: inset(0px 0px calc(var(--high) - var(--cut)) max(0px, var(--x) + 2px) round 0px 0px 0px clamp(0px, var(--x), var(--r-md)));
+  }
+}
+
+/* Once they are gone they can't be pressed either */
+@keyframes ease-told-words-go {
+  98% {
+    pointer-events: auto;
+  }
+
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes ease-told-dark-goes {
+  to {
+    opacity: var(--left, 0);
+  }
+}
+
+@keyframes ease-told-opens {
+  from {
+    clip-path: inset(0px max(0px, var(--picture-x) + var(--picture-w) - var(--x) - var(--to) * var(--w)) 0px max(0px, var(--x) + var(--from) * var(--w) - var(--picture-x)) round var(--r-md));
+  }
+
+  to {
+    clip-path: inset(0px 0px 0px 0px round var(--r-md));
+  }
+}
+
+/* The wool is seen first, near, and the hands on it */
+@keyframes ease-told-comes-to-rest {
+  from {
+    transform: translateY(20%) scale(1.3);
+  }
+}
+
+@keyframes ease-told-nearer {
+  to {
+    transform: scale(1.2);
+  }
+}
