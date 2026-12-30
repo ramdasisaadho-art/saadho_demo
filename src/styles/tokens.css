@@ -233,6 +233,11 @@
   --type-syllable-size: 1.125rem;                                                     /* 18 */
   /* A word in Devanagari beside one in the serif: as much larger as makes the two one size to the eye */
   --type-hindi-beside: 1.15em;
+  /* A talk's title in Hindi among titles in the serif: its face has no weight of its own between light and bold, and at the
+     serif's 400 it is drawn light. Asked for by its axis, so that it stands as firm */
+  --type-hindi-title-axes: 'wght' 420;
+  /* Less than beside a word: a whole line of it, with its head stroke, weighs more than the serif's */
+  --type-hindi-title-scale: 1.08;
 
   /* A code's digit, one to a box: as large as the highlight, a touch firmer, so that one figure holds its box */
   --type-digit-weight: 500;

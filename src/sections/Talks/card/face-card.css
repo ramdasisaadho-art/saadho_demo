@@ -147,6 +147,12 @@
   transition: color var(--dur) var(--ease);
 }
 
+/* Hindi's letters are smaller to the eye, and its face draws them light (tokens.css) */
+.face__title a:lang(hi) {
+  font-size: calc(var(--type-hindi-title-scale) * 1em);
+  font-variation-settings: var(--type-hindi-title-axes);
+}
+
 /* A finger high where it is one line */
 .face__title a::after {
   content: '';

@@ -34,6 +34,8 @@
 
 .about-book__title:lang(hi) {
   --type-highlight-lh: 1.4;
+  font-size: calc(var(--type-highlight-size) * var(--type-hindi-title-scale));
+  font-variation-settings: var(--type-hindi-title-axes);
 }
 
 .about-book__subtitle {
