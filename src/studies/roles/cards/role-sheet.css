@@ -8,6 +8,11 @@ dialog:is([id^='roles-cards-sheet'], [id^='roles-cards-form']) {
   --hp-leave: 280ms var(--ease-tone);
 }
 
+/* The card's words go along further, and the sheet's come as they go: once the title, on its way up, has gone by where the first of them stand */
+dialog[id^='roles-cards-sheet'] {
+  --hp-rise-at: 260ms;
+}
+
 /* On a phone it takes the whole window, but for the edge every sheet leaves there */
 @media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
   dialog[id^='roles-cards-sheet'] {
@@ -32,9 +37,10 @@ dialog:is([id^='roles-cards-sheet'], [id^='roles-cards-form']) {
   transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
 }
 
+/* As it opens they stay until the sheet's own begin to be seen */
 dialog.is-on .roles-cards-sheet__own {
   opacity: 0;
-  transition: opacity var(--dur) var(--ease-tone);
+  transition: opacity var(--dur) var(--ease-tone) var(--dur);
 }
 
 .roles-cards-sheet__own-facts {
@@ -78,7 +84,7 @@ dialog.is-on .roles-cards-sheet__own {
 }
 
 .roles-cards-sheet__facts {
-  margin-top: 4px;
+  margin-bottom: var(--section-text-gap);
 }
 
 /* The title comes to rest over them: they wait until it has gone by */
@@ -92,19 +98,21 @@ dialog.is-on .roles-cards-sheet__facts {
   margin: 6px 0 0;
 }
 
-.roles-cards-sheet {
+.roles-cards-sheet__parts,
+.roles-cards-sheet__lists {
   display: grid;
   gap: var(--section-item-gap);
 }
 
-.roles-cards-sheet__what {
-  display: grid;
-  align-content: start;
-  gap: var(--section-flow-gap);
-}
-
 .roles-cards-sheet__intro {
   color: var(--ink);
+}
+
+.roles-cards-sheet__about {
+  display: grid;
+  gap: var(--section-para-gap);
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
 }
 
 .roles-cards-sheet__name {
@@ -117,16 +125,17 @@ dialog.is-on .roles-cards-sheet__facts {
   color: var(--ink-3);
 }
 
-/* A round bullet is type: it stands in the middle of the first line */
+/* A round bullet is type: it stands in the middle of the first line. The room between two is under each, so that two columns begin at one height */
 .roles-cards-sheet__points {
-  display: grid;
-  gap: 10px;
+  --between: 10px;
+  margin-bottom: calc(-1 * var(--between));
   color: var(--ink-2);
 }
 
 .roles-cards-sheet__points > li {
   position: relative;
-  padding-left: 20px;
+  padding: 0 0 var(--between) 20px;
+  break-inside: avoid;
   text-wrap: pretty;
 }
 
@@ -171,7 +180,12 @@ dialog.is-on .roles-cards-sheet__facts {
   flex: 0 1 11rem;
 }
 
-/* The sheet lies across the page: two columns, and Apply under what is asked for */
+/* Nothing to lead to: all of it is Apply's */
+.roles-cards-sheet__down[hidden] + .roles-cards-sheet__apply {
+  flex-grow: 1;
+}
+
+/* The sheet lies across the page: two columns, and Apply at the foot of the second */
 @media (min-width: 861px) {
   /* (It goes through the heading, and is room over it) */
   .roles-cards-sheet__department {
@@ -187,24 +201,68 @@ dialog.is-on .roles-cards-sheet__facts {
     margin: 0;
   }
 
-  .roles-cards-sheet,
+  .roles-cards-sheet__parts,
   .roles-cards-sheet__foot {
+    --between-columns: 48px;
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 48px;
+    column-gap: var(--between-columns);
+  }
+
+  .roles-cards-sheet__parts {
+    align-items: start;
   }
 
   .roles-cards-sheet__needs {
-    align-self: stretch;
     margin-inline: 0;
     padding: var(--section-flow-gap);
   }
 
-  .roles-cards-sheet__foot > .roles-cards-sheet__down {
+  .roles-cards-sheet__apply {
+    grid-column: 2;
+  }
+
+  /* ---------- How its parts lie: the way that leaves the least of the paper empty (layOut.js) ---------- */
+  .roles-cards-sheet__parts:not([data-laid='shared']) > .roles-cards-sheet__lists {
+    display: contents;
+  }
+
+  /* What one needs beside all the rest, down to its end */
+  .roles-cards-sheet__parts[data-laid='beside'] {
+    grid-template-rows: auto 1fr;
+  }
+
+  [data-laid='beside'] .roles-cards-sheet__needs {
+    grid-area: 1 / 2 / span 2;
+    align-self: stretch;
+  }
+
+  /* Both lists beside a long description, where they stay in sight as one reads it */
+  [data-laid='shared'] > .roles-cards-sheet__lists {
+    position: sticky;
+    /* Under where the sheet's lines fade out */
+    top: 44px;
+  }
+
+  /* What one needs is in sight from the first, or is again at once: nothing leads there, or back */
+  dialog:has([data-laid='beside']) .roles-cards-sheet__down,
+  dialog:has([data-laid='shared']) .roles-cards-sheet__down.is-there {
     display: none;
   }
 
-  .roles-cards-sheet__apply {
-    grid-column: 2;
+  /* What one needs across the sheet, or each part: long lists in two columns */
+  :is([data-laid='under'], [data-laid='across']) .roles-cards-sheet__needs,
+  [data-laid='across'] :is(.roles-cards-sheet__opening, .roles-cards-sheet__does) {
+    grid-column: 1 / -1;
+  }
+
+  [data-laid='under'] .roles-cards-sheet__needs > .roles-cards-sheet__points,
+  [data-laid='across'] .roles-cards-sheet__points {
+    columns: 2;
+    column-gap: var(--between-columns);
+  }
+
+  [data-laid='across'] .roles-cards-sheet__opening {
+    max-width: var(--measure);
   }
 }
