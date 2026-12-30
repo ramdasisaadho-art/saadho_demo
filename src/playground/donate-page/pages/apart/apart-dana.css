@@ -1,0 +1,64 @@
+/* What giving does (ApartDana.jsx) */
+.apart-dana {
+  --section-accent: var(--clay-600);
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --quote-name: var(--clay-600);
+  position: relative;
+  margin-top: calc(-1 * var(--meets));
+  padding-block: var(--section-title-gap) var(--section-y);
+}
+
+.apart-dana__says {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.apart-dana__inward {
+  display: grid;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  margin-top: var(--section-y);
+}
+
+/* From the screen's edge, as the halves stood */
+.apart-dana__photo {
+  height: clamp(560px, 82svh, 820px);
+  overflow: hidden;
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+}
+
+.apart-dana__photo > .photo {
+  object-position: 33% 40%;
+}
+
+/* From a fixed height, not the middle: the words over a gift stay where they are as it opens */
+.apart-dana__beside {
+  width: 100%;
+  max-width: 37rem;
+  margin-inline: auto;
+  padding: clamp(40px, 15svh, 150px) var(--gutter) 0;
+}
+
+.apart-dana__intro {
+  margin-bottom: var(--section-item-gap);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+@media (width < 1000px) {
+  .apart-dana__inward {
+    display: block;
+  }
+
+  .apart-dana__photo {
+    width: calc(100% - var(--gutter));
+    height: min(108vw, 60svh);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+  }
+
+  .apart-dana__beside {
+    margin-inline: 0;
+    padding-top: var(--section-head-gap);
+  }
+}
