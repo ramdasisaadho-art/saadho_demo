@@ -1,0 +1,41 @@
+/* Once, or every month (ApartOften.jsx) */
+.apart-often {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.apart-often__way {
+  display: grid;
+  align-items: center;
+  min-height: var(--tap);
+  padding-inline: 14px;
+  color: var(--ink-3);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.apart-often__way[aria-pressed='true'] {
+  --near: 1;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .apart-often__way:hover {
+    color: var(--clay-600);
+  }
+}
+
+.apart-often__way:focus-visible {
+  outline-offset: -4px;
+}
+
+.apart-often__word {
+  --line-at: 5px;
+  position: relative;
+}
+
+@media (width < 1000px) {
+  .apart-often {
+    margin-bottom: 2px;
+  }
+}
