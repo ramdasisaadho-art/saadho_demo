@@ -1,0 +1,141 @@
+/* What giving does in the one who gives (EaseThirdGiver.jsx): the thoughts at the left, the whole photograph at the right, from the window's top to its foot */
+.ease-third-giver__beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--w1);
+}
+
+/* ---------- The picture: it waits in the window while the words go by beside it ---------- */
+.ease-third-giver__way {
+  grid-area: 1 / 2;
+}
+
+.ease-third-giver__picture {
+  position: sticky;
+  top: 0;
+  height: var(--picture-h);
+  overflow: hidden;
+}
+
+.ease-third-giver__photo {
+  height: auto;
+}
+
+/* ---------- One thought at a time ---------- */
+.ease-third-giver__says {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  padding: 0 clamp(36px, 4.4cqw, 64px) 0 var(--margin);
+}
+
+.ease-third-thought {
+  display: grid;
+  align-content: center;
+  min-height: 80svh;
+}
+
+/* The sentence leads on to the gifts: they come right after it */
+.ease-third-thought:nth-child(2) {
+  min-height: 62svh;
+}
+
+/* They stand still beside the picture for a while, so that one can go through them, and the two leave together */
+@media (width >= 1000px) {
+  .ease-third-thought--gifts {
+    align-content: start;
+    min-height: calc(var(--picture-h) + 34svh);
+  }
+
+  .ease-third-thought--gifts > .ease-third-gifts {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-content: center;
+    min-height: var(--picture-h);
+  }
+}
+
+.ease-third-giver__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.ease-third-giver__title {
+  --type-title-size: clamp(2rem, 2rem + 18 * var(--type-grow), 3.125rem);
+  text-wrap: balance;
+}
+
+.ease-third-giver__quote {
+  --quote-name: var(--clay-600);
+  margin-top: var(--section-head-gap);
+  color: var(--ink-2);
+}
+
+.ease-third-giver__intro {
+  --type-statement-l-size: clamp(1.5rem, 1.5rem + 11 * var(--type-grow), 2.1875rem);
+  --type-statement-l-lh: 1.36;
+  text-wrap: pretty;
+}
+
+.ease-third-giver__sanskrit {
+  padding-block: var(--section-y) calc(1.4 * var(--section-y));
+  color: var(--clay-600);
+  text-align: center;
+}
+
+@media (width < 1000px) {
+  /* The picture across the top, and the thoughts under it. (Where they come one at a time it waits over the first two: ease-third.css) */
+  .ease-third-giver__beside {
+    grid-template: auto auto auto auto / minmax(0, 1fr);
+    padding-inline: var(--margin);
+  }
+
+  .ease-third-giver__way {
+    grid-area: 1 / 1;
+    margin-inline: calc(-1 * var(--margin));
+  }
+
+  .ease-third-giver__picture {
+    position: relative;
+  }
+
+  .ease-third-giver__photo {
+    display: block;
+    width: var(--w1);
+    margin-inline: auto;
+  }
+
+  .ease-third-giver__says {
+    display: contents;
+  }
+
+  .ease-third-thought,
+  .ease-third-thought:nth-child(2) {
+    position: relative;
+    z-index: 1;
+    grid-column: 1;
+    align-content: start;
+    min-height: 0;
+    padding-top: 26px;
+  }
+
+  .ease-third-thought:nth-child(1) {
+    grid-row: 2;
+  }
+
+  .ease-third-thought:nth-child(2) {
+    grid-row: 3;
+  }
+
+  .ease-third-thought:nth-child(3) {
+    grid-row: 4;
+  }
+
+  .ease-third-giver__quote {
+    margin-top: var(--section-item-gap);
+  }
+
+  .ease-third-giver__sanskrit {
+    padding-top: calc(1.4 * var(--section-y));
+  }
+}
