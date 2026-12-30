@@ -1,4 +1,4 @@
-.seva-brush-tag {
+.roles-leaf-tag {
   flex: none;
   padding: 1px 12px;
   border: 1px solid var(--line-strong);
@@ -7,7 +7,7 @@
   white-space: nowrap;
 }
 
-.seva-brush-tag--stipend {
+.roles-leaf-tag--stipend {
   border-color: transparent;
   background: var(--ochre-soft);
   color: var(--ink);

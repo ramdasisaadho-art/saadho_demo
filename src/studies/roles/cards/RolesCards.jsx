@@ -4,6 +4,7 @@ import { Chip } from '#components/Chip.jsx';
 import { comesUp, ms, token } from '#lib/motion.js';
 import { unfold } from '#lib/unfold.js';
 import { formFor } from '#sections/Roles/formFor.js';
+import { closeForm } from '#sections/Roles/roleForm.js';
 import { useRoleAddress } from '#sections/Roles/useRoleAddress.js';
 import { useInSight } from '#sections/parts/list/find/useInSight.js';
 import { MoreFoot } from '#sections/parts/list/more/MoreFoot.jsx';
@@ -12,7 +13,7 @@ import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import '#sections/parts/ground-grows.css';
 import { RoleCard } from './RoleCard.jsx';
-import { closeForm } from './RoleSheet.jsx';
+import { formIdOf } from './RoleSheet.jsx';
 import './roles-cards.css';
 
 /** How many stand in the list at first, and how many a press adds. */
@@ -67,7 +68,7 @@ export function RolesCards({ id, eyebrow, title, titleEm, intro, roles, words, p
   const [open, setOpen] = useState(null);
   const { read, close } = useRoleAddress(roles.map((role) => role.key), open, (key) => {
     // Back, while the form lies over the role: it is the form that goes, and the role stays
-    if (!key && closeForm(open)) return false;
+    if (!key && closeForm(formIdOf(open))) return false;
     if (key) {
       // One comes by its address: it may be further down than the list goes, or in another department
       if (!items.some((role) => role.key === key)) {

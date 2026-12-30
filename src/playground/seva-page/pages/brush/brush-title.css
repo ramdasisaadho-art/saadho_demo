@@ -1,0 +1,4 @@
+/* The stroke lies behind the words of the title, and over the ground of its section */
+.seva-brush-title {
+  isolation: isolate;
+}

@@ -17,7 +17,7 @@ const SEEN = [photo('seva-tree'), { ...photo('seva-winter-drive'), position: '50
 /** The three ways to offer seva, each under its photograph. */
 export function BrushWays({ words: { eyebrow, heading, intro, items, button } }) {
   return (
-    <Section id="ways" column={false} className="seva-brush-part">
+    <Section id="ways" column={false}>
       <SectionHead id="ways" eyebrow={eyebrow} title={<BrushTitle>{heading}</BrushTitle>} intro={intro} />
       <ul className="seva-brush-ways">
         {items.map(({ title, gloss, text, link }, i) => (

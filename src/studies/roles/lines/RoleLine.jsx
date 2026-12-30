@@ -6,6 +6,7 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Turns } from '#components/Turns.jsx';
 import { FormButton } from '#forms/FormButton.jsx';
 import { cx } from '#lib/cx.js';
+import { formIdOf } from '#sections/Roles/roleForm.js';
 import { sheetGrows } from './sheetGrows.js';
 import './role-line.css';
 
@@ -64,7 +65,7 @@ export function RoleLine({ role, words, place, form, isOpen, turn, alone = false
                 <Points of={role.requirements} inTwo={role.requirements.length > 3} />
               </div>
               <div className="roles-lines-role__apply">
-                <FormButton form={form} label={detail.apply} />
+                <FormButton id={formIdOf(role.key)} form={form} label={detail.apply} />
               </div>
             </div>
           </div>

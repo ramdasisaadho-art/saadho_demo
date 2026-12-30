@@ -14,7 +14,7 @@ const lastApart = (text) => {
 export function BrushWhy({ words: { heading, text } }) {
   const [most, last] = lastApart(text);
   return (
-    <Section id="why" column={false} className="seva-brush-part">
+    <Section id="why" column={false}>
       <div className="seva-brush-why">
         <SectionHead id="why" title={<BrushTitle>{heading}</BrushTitle>} className="seva-brush-why__head" />
         <div className="seva-brush-why__text section-text t-body-l">

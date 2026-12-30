@@ -4,6 +4,7 @@ import { Photo } from '#components/Photo.jsx';
 import { FormButton } from '#forms/FormButton.jsx';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
+import { formIdOf } from './roleForm.js';
 import './open-role.css';
 
 /** A title longer than this stands a step smaller, in letters. */
@@ -54,7 +55,7 @@ export function OpenRole({ role, words, place, form, isOpen, alone, onOpen, onCl
         </div>
         <Part name={detail.role} points={does} />
         <Part name={detail.requirements} points={requirements}>
-          {form && <div className="open-role__apply"><FormButton form={form} label={detail.apply} /></div>}
+          {form && <div className="open-role__apply"><FormButton id={formIdOf(key)} form={form} label={detail.apply} /></div>}
         </Part>
         {!alone && (
           <button type="button" className="open-role__close" data-part aria-label={detail.close} onClick={onClose}>

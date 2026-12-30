@@ -8,6 +8,7 @@ import { ms, token } from '#lib/motion.js';
 import { say } from '#lib/talks/tell.js';
 import { unfold } from '#lib/unfold.js';
 import { formFor } from '#sections/Roles/formFor.js';
+import { closeForm, formIdOf } from '#sections/Roles/roleForm.js';
 import { useRoleAddress } from '#sections/Roles/useRoleAddress.js';
 import { TimeHead } from '#sections/parts/list/more/TimeHead.jsx';
 import { Section } from '#sections/parts/Section.jsx';
@@ -80,7 +81,11 @@ export function RolesLines({ id, eyebrow, title, titleEm, intro, roles, words, p
     if (line && turned.has(key)) lineTurns(line, folds);
     else folds();
   };
-  const { read, close } = useRoleAddress(isAlone ? [] : roles.map((role) => role.key), addressed, (key, isArriving) => (key ? comes(key, isArriving) : goes(addressed)));
+  const { read, close } = useRoleAddress(isAlone ? [] : roles.map((role) => role.key), addressed, (key, isArriving) => {
+    // Back, while the form lies over a role, any of those that are open: it is the form that goes, and they stay
+    if (!key && [...turned].some((one) => closeForm(formIdOf(one)))) return false;
+    return key ? comes(key, isArriving) : goes(addressed);
+  });
 
   const press = (key) => {
     if (isAlone) lineTurns(lineOf(key), () => flushSync(() => turn(key)));

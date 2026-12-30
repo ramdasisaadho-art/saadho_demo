@@ -8,15 +8,8 @@ import { RoleFacts } from './RoleFacts.jsx';
 import { WayDown } from './WayDown.jsx';
 import './role-sheet.css';
 
-const formIdOf = (key) => `roles-cards-form-${key}`;
-
-/** Closes the form that lies over a role's sheet, if one does, as Android's own Back closes a dialog. Returns whether there was one. */
-export function closeForm(key) {
-  const form = document.getElementById(formIdOf(key));
-  if (!form?.open) return false;
-  form.dispatchEvent(new Event('cancel', { cancelable: true }));
-  return true;
-}
+/** The form's id, by which its own CSS knows it too (role-sheet.css). */
+export const formIdOf = (key) => `roles-cards-form-${key}`;
 
 /**
  * A role, opened: the site's sheet of paper (forms/sheet), grown out of the role's card, its department and title going along. The card's other
