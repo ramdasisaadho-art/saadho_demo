@@ -95,7 +95,33 @@
   display: grid;
   justify-items: start;
   gap: var(--section-flow-gap);
+}
+
+/* Two photographs, one a little lower than the other */
+.near-winter__cards {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: start;
+  gap: 14px;
+  margin-block: 40px 0;
   padding-bottom: var(--section-y);
+  list-style: none;
+}
+
+.near-winter__card + .near-winter__card {
+  margin-top: 44px;
+}
+
+.near-winter__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.8;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+
+.near-winter__says {
+  margin-top: 10px;
 }
 
 @media (min-width: 861px) {
@@ -138,6 +164,16 @@
 
   .near-winter__facts {
     max-width: 20em;
+  }
+
+  .near-winter__cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+    margin-top: 110px;
+  }
+
+  .near-winter__card img {
+    aspect-ratio: 1.3;
   }
 }
 

@@ -1,0 +1,142 @@
+/* The five fires (NearFires.jsx) */
+.near-fires {
+  padding-block: var(--section-y);
+}
+
+.near-fires__head {
+  padding-inline: var(--gutter);
+}
+
+.near-fires__row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 0;
+  /* (room over them for those who step out) */
+  padding: 76px var(--gutter) 6px;
+  overflow: auto clip;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  list-style: none;
+}
+
+.near-fire {
+  --near-out-grow: 1.13;
+  flex: none;
+  width: var(--wide);
+  scroll-snap-align: center;
+}
+
+.near-fire__name {
+  margin-top: 12px;
+}
+
+.near-fire[data-fire='isht'] {
+  --wide: 62vw;
+}
+
+.near-fire[data-fire='guru'] {
+  --wide: 70vw;
+}
+
+.near-fire[data-fire='sadhana'] {
+  --wide: 76vw;
+}
+
+.near-fire[data-fire='sangha'] {
+  --wide: 88vw;
+}
+
+.near-fire[data-fire='seva'] {
+  --wide: 74vw;
+}
+
+.near-fires__next {
+  margin: 10px var(--gutter) 0;
+}
+
+@media (min-width: 600px) {
+  .near-fire {
+    width: calc(0.62 * var(--wide));
+  }
+}
+
+/* A laptop has room for all five at once: they come forward one after another as one scrolls down */
+@media (min-width: 861px) {
+  .near-fires {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 3vw;
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .near-fires__head {
+    grid-area: 1 / 1 / 2 / 5;
+    align-self: center;
+    padding: 0;
+  }
+
+  .near-fires__row {
+    display: contents;
+  }
+
+  .near-fire {
+    align-self: end;
+    width: auto;
+    margin-top: 84px;
+  }
+
+  .near-fire[data-fire='isht'] {
+    grid-area: 1 / 5 / 2 / 9;
+  }
+
+  .near-fire[data-fire='guru'] {
+    grid-area: 1 / 9 / 2 / 13;
+  }
+
+  .near-fire[data-fire='sadhana'] {
+    grid-area: 2 / 1 / 3 / 5;
+  }
+
+  .near-fire[data-fire='sangha'] {
+    grid-area: 2 / 5 / 3 / 10;
+  }
+
+  .near-fire[data-fire='seva'] {
+    grid-area: 2 / 10 / 3 / 13;
+  }
+
+  .near-fires__next {
+    display: none;
+  }
+}
+
+/* ---------- They visit ---------- */
+@supports (animation-timeline: view()) {
+  @media (max-width: 860px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .near-fire {
+      view-timeline: --near-fire inline;
+      view-timeline-inset: 0px;
+      --near-out-line: --near-fire;
+      --near-out-range: cover 14% cover 86%;
+    }
+
+    .near-fire .near-out__whole--comes {
+      animation-name: near-fire-visits;
+    }
+  }
+}
+
+@keyframes near-fire-visits {
+  from, to {
+    transform: none;
+  }
+
+  40%, 60% {
+    transform: scale(var(--near-out-grow));
+  }
+}

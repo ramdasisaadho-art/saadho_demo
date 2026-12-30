@@ -14,6 +14,11 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* (of three the last has a row by itself) */
+.near-pick__row--two > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .near-pick__one {
   min-height: 46px;
   padding: 4px 6px;

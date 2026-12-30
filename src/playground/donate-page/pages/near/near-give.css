@@ -94,7 +94,8 @@
 }
 
 .near-give__place:is([data-key='annadanam'], [data-key='ashram']) {
-  right: 0;
+  /* (the soft edge at their side lies outside the window: near-group.css) */
+  right: calc(-0.05 * var(--wide));
 }
 
 .near-give [data-key='general'] {
@@ -106,7 +107,7 @@
 }
 
 .near-give__place[data-key='general'] {
-  left: 0;
+  left: calc(-0.03 * var(--wide));
 }
 
 .near-give .near-group {

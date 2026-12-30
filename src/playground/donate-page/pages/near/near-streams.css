@@ -1,0 +1,123 @@
+/* Where an offering flows (NearStreams.jsx) */
+.near-streams {
+  padding-block: var(--section-y);
+}
+
+.near-stream__garden {
+  --near-out-grow: 1.2;
+  --near-out-from: 0.44;
+  margin: 110px calc(-1 * var(--gutter)) 0 0;
+}
+
+.near-stream__garden {
+  --near-out-round: var(--r-md);
+}
+
+.near-stream__words {
+  margin-top: 26px;
+}
+
+.near-stream__title {
+  max-width: 16em;
+  text-wrap: balance;
+}
+
+.near-stream__list {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0 0;
+}
+
+.near-stream__name {
+  color: var(--clay-600);
+}
+
+.near-stream__text {
+  max-width: 30em;
+  margin: 4px 0 0;
+  text-wrap: pretty;
+}
+
+.near-stream__tree {
+  position: relative;
+  aspect-ratio: 1.12;
+  margin: var(--section-y-half) 0 0 calc(-1 * var(--gutter));
+  overflow: clip;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+
+.near-stream__tree img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* It is dusk there, till the lamps are lit */
+.near-stream__dusk,
+.near-stream__glow {
+  position: absolute;
+  inset: 0;
+}
+
+.near-stream__dusk {
+  background: linear-gradient(color-mix(in srgb, var(--night-deep) 74%, transparent), color-mix(in srgb, var(--night-deep) 60%, transparent));
+  opacity: 0;
+}
+
+.near-stream__glow {
+  background: radial-gradient(circle at 24% 46%, color-mix(in srgb, var(--pigment-gold) 46%, transparent), color-mix(in srgb, var(--pigment-gold) 14%, transparent) 38%, transparent 66%);
+  mix-blend-mode: soft-light;
+}
+
+@media (scripting: enabled) {
+  .near-stream__dusk,
+  .near-stream__glow {
+    transition: opacity 1.4s 0.15s var(--ease-calm);
+  }
+
+  .near-stream__tree:not(.is-lit) .near-stream__dusk {
+    opacity: 1;
+  }
+
+  .near-stream__tree:not(.is-lit) .near-stream__glow {
+    opacity: 0;
+  }
+
+  .near-stream__tree[data-arrived='still'] > span {
+    transition: none;
+  }
+}
+
+@media (min-width: 861px) {
+  .near-stream {
+    display: grid;
+    align-items: end;
+    gap: 6vw;
+  }
+
+  .near-stream--garden {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    margin-top: 60px;
+  }
+
+  .near-stream--tree {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    margin-top: var(--section-y);
+  }
+
+  .near-stream__garden {
+    margin: 90px 0 0 calc((100vw - min(100vw, var(--container) + 2 * var(--gutter))) / -2 - var(--gutter));
+  }
+
+  .near-stream__tree {
+    order: 1;
+    margin: 0 calc((100vw - min(100vw, var(--container) + 2 * var(--gutter))) / -2 - var(--gutter)) 0 0;
+    border-radius: var(--r-md) 0 0 var(--r-md);
+  }
+
+  .near-stream__words {
+    margin: 0 0 24px;
+  }
+}

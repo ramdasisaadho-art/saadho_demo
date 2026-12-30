@@ -48,3 +48,21 @@ export const GROUPS = {
   ashram: cut('group-ashram', 0.667, [0.205, 0.12, 0.96, 1]),
   general: cut('group-monthly', 1.5, [0, 0.078, 0.932, 1]),
 };
+
+/* What Dāna does in the one who gives: a woman on brick steps, and the steps without her. */
+export const HER = cut('her', 1.5, [0.12, 0.165, 0.615, 1], { ground: picture('her-wall') });
+
+/* Under the trees: Gurudev in his chair, and a seeker who sits before him, so that he can come forward behind her. */
+export const GARDEN = cut('garden-he', 1.5, [0.3, 0.205, 0.795, 0.86], { front: cut('garden-front', 1.5, [0.69, 0.59, 0.97, 0.86]) });
+
+export const POURING = cut('pouring', 1.5, [0.095, 0.095, 0.722, 1]);
+export const PRAYER = cut('prayer-he', 1.1845, [0.1, 0.205, 0.475, 1]);
+
+/* The five fires, by their emblem (words.js). */
+export const FIRES = {
+  isht: cut('fire-ishta', 1, [0.2, 0.1, 0.98, 1]),
+  guru: cut('fire-guru', 0.6667, [0, 0.21, 0.955, 1]),
+  sadhana: cut('fire-sadhana', 1, [0.02, 0.09, 1, 1]),
+  sangha: cut('fire-sangha', 1.5, [0.22, 0.24, 0.895, 0.715]),
+  seva: cut('fire-seva', 0.8611, [0, 0.16, 0.84, 1]),
+};

@@ -450,6 +450,10 @@ ashram-hall:
   alt: 'The many-sided slate roof of the ashram’s hall among trees, seen from above, fields and hills behind'
   position: '60% 40%'
 
+gurudev-mustard-shawl:
+  file: photos/gurudev-mustard-shawl.jpg
+  alt: 'Gurudev speaking into a microphone with his eyes closed, a mustard shawl over his shoulder'
+
 garden-satsang:
   file: photos/garden-satsang.jpg
   alt: 'Gurudev smiling, seated in a wooden chair under trees in the garden, seekers close by'

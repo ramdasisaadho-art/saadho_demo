@@ -30,7 +30,7 @@
 .near-group .near-cut {
   opacity: calc((1 - var(--near-world)) * 6);
   --side: linear-gradient(#000, #000);
-  mask-image: linear-gradient(#000 84%, transparent 99%), var(--side);
+  mask-image: linear-gradient(#000 82%, transparent 97%), var(--side);
   mask-composite: intersect;
 }
 

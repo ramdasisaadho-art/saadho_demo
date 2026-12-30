@@ -4,6 +4,7 @@ import { Facts } from '../../given/Facts.jsx';
 import { WALKERS } from './cuts.js';
 import { NearButtons } from './NearButtons.jsx';
 import { NearCut } from './NearCut.jsx';
+import { CARDS } from './photos.js';
 import './near-winter.css';
 
 /**
@@ -45,6 +46,14 @@ export function NearWinter({ words, onGift }) {
         <Facts facts={words.facts} whole className="near-winter__facts t-statement-s" />
         <NearButtons buttons={words.buttons} onGift={onGift} />
       </div>
+      <ul className="near-winter__cards container">
+        {words.cards.map((says, i) => (
+          <li key={says} className="near-winter__card">
+            <img src={CARDS[i].src} alt={CARDS[i].alt} style={{ objectPosition: CARDS[i].position }} loading="lazy" decoding="async" />
+            <p className="near-winter__says t-statement-s">{says}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

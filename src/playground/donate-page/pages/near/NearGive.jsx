@@ -134,7 +134,7 @@ export function NearGive({ words, giving, people, ref, onOpenChange }) {
               {gift.isFailed && <p className="near-give__failure t-meta" role="alert">{words.failure}</p>}
               <p className="near-give__sum" aria-live="polite">
                 <NearFigures className="near-give__figures t-title-s" text={gift.amount ? rupees(gift.amount) : ''} />
-                <span className="near-give__for t-meta">{line}</span>
+                <span className="near-give__for t-meta">{summary.monthly && gift.amount ? words.amount.monthly : summary.cause.name}</span>
               </p>
               <Button type="submit" form={`${ID}-form`} iconAfter={<ArrowIcon />} aria-disabled={gift.isSending || undefined}>{gift.isSending ? words.sending : words.button}</Button>
             </div>
