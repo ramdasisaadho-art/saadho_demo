@@ -13,7 +13,6 @@ import { ms, prefersReducedMotion, token } from '#lib/motion.js';
         <… data-lights />                        what is there only while it is open: each a little after the one before
         <… data-foot />                          the line at its foot, if it has one: it goes down as the place under it opens
       </li>
-      <p data-glides>…</p>                       what stands under them, and goes along
     </div>
 */
 
