@@ -100,7 +100,7 @@ const transcripts = defineCollection({ loader: transcriptFiles(), schema: transc
 const articles = defineCollection({ loader: articleFiles(), schema: article });
 
 /** An open role: content/roles/<key>.yaml is /seva#<key>. The small words of all of them: content/site/roles.yaml. */
-const roles = defineCollection({ loader: files('roles'), schema: openRole });
+const roles = defineCollection({ loader: files('roles', { onPage: true }), schema: openRole });
 const rolesPage = siteFile('roles', rolesWords);
 
 export const collections = { pages, roles, rolesPage, images, forms, navigation, footer, signIn, notReady, taxonomy, talksPage, articlesPage, talks, transcripts, articles };

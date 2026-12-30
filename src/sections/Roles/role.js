@@ -8,10 +8,11 @@ import { share } from '#lib/smallTags.js';
 /** Where a role is done. */
 const WHERE = ['ashram', 'city', 'home'];
 
-const points = (name) =>
-  z
-    .array(words('Leave a point out rather than empty'), { error: ({ input }) => (input === undefined ? `is missing: write it as a list, each point on a line of its own after "- "` : undefined) })
-    .min(1, `is empty: write at least one point under ${name}:, on a line of its own after "- "`);
+const points = (name) => {
+  const empty = `is empty: write at least one point under ${name}:, on a line of its own after "- "`;
+  const missing = 'is missing: write it as a list, each point on a line of its own after "- "';
+  return z.array(words('Leave a point out rather than empty'), { error: ({ input }) => (input === undefined ? missing : input === null ? empty : undefined) }).min(1, empty);
+};
 
 export const openRole = strictObject('A role', {
   order: z.number({ error: 'is a number, like 25: a role with a smaller one stands before it' }).optional(),

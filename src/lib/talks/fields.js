@@ -2,8 +2,11 @@ import { z } from 'astro/zod';
 
 /* Fields that a talk's file and an article's have alike (talk.js, ../articles/article.js). */
 
-/** Words that may not be empty. what: what to do about it */
-export const words = (what) => z.string().trim().min(1, `is empty. ${what}`);
+/** Words that may not be empty. what: what to do about it. (A line with nothing after its colon is null, and Astro would call that an object) */
+export const words = (what) => {
+  const empty = `is empty. ${what}`;
+  return z.string({ error: ({ input }) => (input === null ? empty : undefined) }).trim().min(1, empty);
+};
 
 /** The topics or tags a file names: keys of content/site/taxonomy.yaml, each once, from min to max of them. */
 export const keys = (name, min, max) =>
