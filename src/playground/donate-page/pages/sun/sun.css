@@ -1,0 +1,162 @@
+/* The top of the Donate page under one sun (Sun.jsx): where the sun stands, and how the scroll moves it.
+
+   It is drawn once, as large as it is in the first screen (--sun-d), and only ever moved and scaled; sun-orb.css has what it is made of. It stands
+   --sun-x beside the middle of the window and --sun-y from its top. The window holds it still, and it
+     opens    over --sun-open of scrolling, from the moment the first screen has been seen to its foot (--sun-hold), until it is wider than the window;
+     gathers  over --sun-gather, and stands on the paper again, --sun-end wide, for the --sun-rest of the way.
+   Reduced motion, or a browser that can't follow the scroll: the photograph stays in the first screen, and the section has clay of its own
+   (sun-within.css). */
+
+.sun-page {
+  padding-bottom: var(--section-y);
+}
+
+.sun {
+  --sun-d: min(84vw, 44svh);
+  --sun-x: 0px;
+  --sun-y: var(--sun-at, 58svh);
+  --sun-middle: calc(50svh + var(--nav-h) / 2);
+  /* The four words stand over and under it on a phone, beside it on a laptop */
+  --sun-end: min(84vw, 100svh - var(--nav-h) - var(--tabbar-h) - 232px);
+  --sun-hold: calc(var(--sun-first, 100svh) - 100svh + 8svh);
+  --sun-open: 84svh;
+  --sun-leave: 4svh;
+  --sun-gather: 76svh;
+  --sun-rest: 34svh;
+  position: relative;
+}
+
+/* The way it goes, behind both sections, and the window's part of it */
+.sun-way {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+.sun-sky {
+  position: relative;
+  height: 100svh;
+}
+
+.sun-orb {
+  position: absolute;
+  left: calc(50% + var(--sun-x));
+  top: var(--sun-y);
+  width: var(--sun-d);
+  height: var(--sun-d);
+  margin: calc(var(--sun-d) / -2);
+}
+
+@media (min-width: 64rem) {
+  .sun {
+    --sun-d: min(47vw, 78svh, 760px);
+    --sun-x: min(10vw, 150px);
+    --sun-y: var(--sun-middle);
+    --sun-end: min(43vw, 74svh);
+    --sun-leave: 18svh;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sun {
+      view-timeline: --sun block;
+      /* The window whole: without this the page's scroll-padding is taken off it */
+      view-timeline-inset: 0px;
+      /* One length by another, as a number: a little wider than from corner to corner */
+      --sun-wide: tan(atan2(1.06 * hypot(100vw, 100lvh + var(--nav-h)), var(--sun-d)));
+    }
+
+    /* It goes along with the first screen, and is held once that has been seen, until the end of both sections */
+    .sun-way {
+      height: 100%;
+    }
+
+    .sun-sky {
+      position: sticky;
+      top: calc(-1 * var(--sun-hold));
+      height: calc(100lvh + var(--sun-hold));
+      overflow: clip;
+    }
+
+    .sun-orb {
+      animation:
+        sun-goes cubic-bezier(0.4, 0, 0.5, 1) both,
+        sun-opens cubic-bezier(0.55, 0.05, 0.75, 0.75) both,
+        sun-gathers cubic-bezier(0.25, 0.3, 0.35, 1) forwards;
+      animation-timeline: --sun;
+      animation-range:
+        contain var(--sun-hold) contain calc(var(--sun-hold) + var(--sun-open)),
+        contain calc(var(--sun-hold) * 0.6) contain calc(var(--sun-hold) + var(--sun-open)),
+        contain calc(100% - var(--sun-gather) - var(--sun-rest)) contain calc(100% - var(--sun-rest));
+    }
+
+    /* The words of the first screen go by light before the sun reaches them */
+    .sun-hero {
+      animation: sun-leaves linear both;
+      animation-timeline: --sun;
+      animation-range: contain calc(var(--sun-hold) * 0.7) contain calc(var(--sun-hold) + var(--sun-leave));
+    }
+
+    /* The clay sun rises where the fire is, and has reached the photograph's edge before that has reached the window's */
+    .sun-orb__clay {
+      visibility: visible;
+      animation: sun-rises cubic-bezier(0.45, 0.05, 0.8, 0.88) both;
+      animation-timeline: --sun;
+      animation-range: contain calc(var(--sun-hold) * 0.5) contain calc(var(--sun-hold) + 50svh);
+    }
+
+    /* …which is then gone, or it would show as a hair round the clay */
+    .sun-orb__photos {
+      animation: sun-orb-wakes 1.8s var(--ease-calm) backwards, sun-leaves linear forwards;
+      animation-timeline: auto, --sun;
+      animation-range: normal, contain calc(var(--sun-hold) + 50svh) contain calc(var(--sun-hold) + 52svh);
+    }
+
+    .sun-orb__clay::after {
+      animation: sun-leaves linear both;
+      animation-timeline: --sun;
+      animation-range: contain calc(var(--sun-hold) + 4svh) contain calc(var(--sun-hold) + 44svh);
+    }
+  }
+}
+
+@keyframes sun-goes {
+  to {
+    translate: calc(-1 * var(--sun-x)) calc(var(--sun-hold) + var(--sun-middle) - var(--sun-y));
+  }
+}
+
+@keyframes sun-opens {
+  to {
+    scale: var(--sun-wide);
+  }
+}
+
+@keyframes sun-gathers {
+  from {
+    scale: var(--sun-wide);
+  }
+  to {
+    scale: tan(atan2(var(--sun-end), var(--sun-d)));
+  }
+}
+
+@keyframes sun-leaves {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sun-rises {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes sun-comes {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}

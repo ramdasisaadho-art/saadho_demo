@@ -1,0 +1,249 @@
+/* The first screen (SunHero.jsx). On a phone one column: the title and its button, the room the sun stands in, and the names, each opening to its words.
+   On a laptop the title stands beside the sun, and the names along its far side; the words of the one chosen come where the first button was. */
+
+.sun-hero {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + var(--section-flow-gap)) max(var(--gutter), (100% - var(--container)) / 2) calc(var(--tabbar-h) + var(--section-item-gap));
+  text-align: center;
+}
+
+.sun-hero__head,
+.sun-hero__offer,
+.sun-gift__name {
+  animation: comes-softly var(--dur-settle) var(--ease-calm) var(--its-time, 0.2s) backwards;
+}
+
+.sun-hero__second {
+  margin-top: var(--line-gap);
+  color: var(--clay-600);
+}
+
+.sun-hero__offer {
+  --its-time: 0.45s;
+  margin-top: var(--section-title-gap);
+}
+
+/* A few amounts on one line, quiet: what is pressed is the button under them */
+.sun-hero__amounts {
+  display: flex;
+  justify-content: center;
+  gap: var(--section-title-gap);
+  margin-bottom: var(--section-text-gap);
+}
+
+.sun-hero__amount {
+  position: relative;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.sun-hero__amount:hover,
+.sun-hero__amount[aria-pressed='true'] {
+  color: var(--clay-600);
+}
+
+/* The logo's wave under the one that is chosen, laid from the left */
+.sun-hero__line {
+  position: absolute;
+  inset: auto 0 5px;
+  width: 100%;
+  height: 4px;
+  opacity: 0;
+  clip-path: inset(-4px calc(100% * var(--motion)) -4px 0);
+  transition: clip-path var(--dur-slow) var(--ease-calm), opacity var(--dur) var(--ease-tone);
+}
+
+.sun-hero__amount[aria-pressed='true'] .sun-hero__line {
+  opacity: 1;
+  clip-path: inset(-4px 0);
+}
+
+.sun-hero__note {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-3);
+}
+
+.sun-hero__room {
+  width: 100%;
+  height: calc(var(--sun-d) * 1.16);
+}
+
+/* ---------- What one can give to ---------- */
+
+.sun-hero__gifts {
+  display: grid;
+  justify-items: center;
+}
+
+.sun-gift {
+  width: 100%;
+}
+
+.sun-gift__name {
+  --its-time: calc(0.7s + var(--i) * 0.12s);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--line-gap);
+  min-height: var(--tap);
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.sun-gift__name:hover,
+.sun-gift[data-on] .sun-gift__name {
+  color: var(--clay-600);
+}
+
+.sun-gift__dot {
+  width: 9px;
+  color: var(--ochre);
+  scale: 0.72;
+  transition: color var(--dur-slow) var(--ease-tone), scale var(--dur-slow) var(--ease);
+}
+
+.sun-gift[data-on] .sun-gift__dot {
+  color: var(--clay-600);
+  scale: 1.2;
+}
+
+/* On a phone it is a sign that the name opens; on a laptop there is a dot, at the sun's edge */
+.sun-gift__sign {
+  --pen: 14px;
+  color: var(--clay-600);
+  transition: rotate var(--unfold);
+}
+
+.sun-gift[data-on] .sun-gift__sign {
+  rotate: 180deg;
+}
+
+@media (max-width: 63.99rem) {
+  .sun-gift__dot {
+    display: none;
+  }
+}
+
+/* Its line and its button. Out of sight they are out of reach */
+.sun-gift__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows var(--fold), opacity var(--dur) var(--ease-tone), visibility 0s var(--dur-fold);
+}
+
+.sun-gift[data-on] .sun-gift__fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition: grid-template-rows var(--unfold), opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.sun-gift__words {
+  overflow: hidden;
+  max-width: var(--measure-letter);
+  margin-inline: auto;
+  padding-inline: 4px;
+  color: var(--ink-2);
+}
+
+.sun-gift__ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--section-eyebrow-gap) var(--section-item-gap);
+  padding-block: var(--section-title-gap) var(--section-flow-gap);
+}
+
+/* On a phone it stands under the first button already */
+.sun-gift__note {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .sun-hero {
+    /* As far as the sun's edge leaves room */
+    grid-template: auto auto / minmax(0, min(25rem, 50% + var(--sun-x) - var(--sun-d) / 2 - var(--section-text-gap)));
+    align-content: center;
+    justify-items: start;
+    /* As if only the first button were there: the longest words then reach as far below the middle as the title does above it */
+    padding-top: calc(var(--nav-h) + 9svh);
+    padding-bottom: 0;
+    text-align: start;
+  }
+
+  .sun-hero__offer {
+    grid-area: 2 / 1;
+    margin-top: var(--section-item-gap);
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick), visibility 0s;
+  }
+
+  .sun-hero[data-chosen] .sun-hero__offer {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-tone), visibility 0s var(--dur);
+  }
+
+  .sun-hero__room {
+    display: none;
+  }
+
+  .sun-hero__gifts,
+  .sun-gift {
+    display: contents;
+  }
+
+  /* Along the sun's edge: an angle from the sun's middle, each a step further round */
+  .sun-gift__name {
+    --turn: calc((var(--i) - (var(--n) - 1) / 2) * 21deg);
+    --off: calc(var(--sun-d) * 0.545);
+    position: absolute;
+    left: calc(50% + var(--sun-x) + cos(var(--turn)) * var(--off));
+    top: calc(var(--sun-y) + sin(var(--turn)) * var(--off) - var(--tap) / 2);
+    /* As far as the page's margin, on two lines if it must */
+    max-width: calc(50% - var(--sun-x) - cos(var(--turn)) * var(--off) - 12px);
+    text-align: start;
+  }
+
+  .sun-gift__name > span {
+    max-width: 10em;
+  }
+
+  .sun-gift__sign {
+    display: none;
+  }
+
+  .sun-gift__fold {
+    grid-area: 2 / 1;
+    grid-template-rows: 1fr;
+    margin-top: var(--section-flow-gap);
+    transition: opacity var(--dur) var(--ease-tone), visibility 0s var(--dur);
+  }
+
+  .sun-gift[data-on] .sun-gift__fold {
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur);
+  }
+
+  .sun-gift__words {
+    overflow: visible;
+    padding: 0;
+  }
+
+  .sun-gift__ways {
+    justify-content: start;
+    padding-bottom: 0;
+  }
+
+  .sun-hero__amounts {
+    justify-content: start;
+  }
+
+  .sun-gift__note {
+    display: block;
+  }
+}

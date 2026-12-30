@@ -1,0 +1,128 @@
+/* Behind the lids: she who gives (EyesHer.jsx).
+   Her picture is only light (made/make.mjs), so it has no edge. Said here: how wide it is drawn, and where on the stage her face is: where the faces of the first
+   screen were */
+.eyes-her {
+  --w: max(100vw, 144svh);
+  --face-x: 31%;
+  --face-y: 44%;
+  position: relative;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+}
+
+/* She goes over into the dark before the stage ends */
+.eyes-her::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 34%;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--eyes-dark) 50%, transparent) 40%, var(--eyes-dark) 92%);
+}
+
+.eyes-her__img,
+.eyes-her__light,
+.eyes-her__night,
+.eyes-her__dust {
+  position: absolute;
+  left: var(--face-x);
+  top: var(--face-y);
+}
+
+.eyes-her__img {
+  width: var(--w);
+  max-width: none;
+  height: auto;
+  translate: -48% -38.5%;
+}
+
+/* A little warmth in the air before her, which breathes: the dark is alive. It falls off in many small steps, so that no ring is seen in it */
+.eyes-her__light {
+  --light: color-mix(in oklab, var(--pigment-gold) 60%, var(--clay-500));
+  --lamp-reach: 100%;
+  --lamp-shape: 1.2;
+  --lamp-breath: 9s;
+  --lamp-falloff: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--light) 17%, transparent),
+    color-mix(in srgb, var(--light) 14.4%, transparent) 18%,
+    color-mix(in srgb, var(--light) 9.6%, transparent) 38%,
+    color-mix(in srgb, var(--light) 5%, transparent) 58%,
+    color-mix(in srgb, var(--light) 1.6%, transparent) 78%,
+    transparent
+  );
+  width: calc(var(--w) * 1.05);
+  aspect-ratio: 1.2;
+  translate: -42% -48%;
+  isolation: isolate;
+}
+
+/* What is round her comes after her face: the dark lies over all but that, and goes */
+.eyes-her__night {
+  width: calc(var(--w) * 2.4);
+  aspect-ratio: 1.3;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, transparent 3%, color-mix(in srgb, var(--eyes-dark) 60%, transparent) 9%, var(--eyes-dark) 16%);
+  opacity: 0;
+}
+
+.eyes-her__dust {
+  /* (never over the words) */
+  width: calc(var(--w) * 0.22);
+  aspect-ratio: 0.8;
+  translate: 0 -64%;
+}
+
+/* On a phone, and a tablet held upright, the words come under her face */
+@media (width < 1000px) {
+  .eyes-her {
+    --w: clamp(720px, 212vw, 1360px);
+    --face-x: 46%;
+    --face-y: 31%;
+  }
+
+  .eyes-her::after {
+    inset: 34% 0 0;
+    height: auto;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--eyes-dark) 62%, transparent) 26%, var(--eyes-dark) 46%);
+  }
+}
+
+/* ---------- By the scroll (eyes.css has the whole of it) ---------- */
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (min-height: 540px) {
+    .eyes-her__img,
+    .eyes-her__light,
+    .eyes-her__night,
+    .eyes-her__dust {
+      animation: eyes-come linear both;
+      animation-timeline: --eyes-way;
+    }
+
+    .eyes-her__img {
+      animation-range: contain 90svh contain 112svh;
+    }
+
+    .eyes-her__light,
+    .eyes-her__dust {
+      animation-range: contain 102svh contain 132svh;
+    }
+
+    .eyes-her__night {
+      opacity: 1;
+      animation-name: eyes-go;
+      animation-range: contain 100svh contain 130svh;
+    }
+  }
+}
+
+/* Under her face there is no room for the four gifts as well: as they come up over her, her light goes (--eyes-gifts: eyes-says.css) */
+@supports (timeline-scope: none) {
+  @media (scripting: enabled) and (min-height: 540px) and (width < 1000px) {
+    .eyes-her {
+      animation: eyes-go linear both;
+      animation-timeline: --eyes-gifts;
+      animation-range: cover 62svh cover 92svh;
+    }
+  }
+}

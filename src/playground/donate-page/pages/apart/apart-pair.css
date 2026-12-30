@@ -39,7 +39,8 @@
 .apart-pair__photo {
   --d: max(var(--w) / (2 * var(--across)), var(--h) / (var(--ratio) * var(--down)));
   position: absolute;
-  top: calc(var(--h) / 2 - var(--middle) * var(--ratio) * var(--d));
+  /* (never so far that the photograph ends inside its place) */
+  top: clamp(var(--h) - var(--ratio) * var(--d), var(--h) / 2 - var(--middle) * var(--ratio) * var(--d), 0px);
   left: calc(var(--w) / 2 - var(--cut) * var(--d));
   width: var(--d);
   max-width: none;

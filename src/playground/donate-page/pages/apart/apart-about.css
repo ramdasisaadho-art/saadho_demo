@@ -1,0 +1,46 @@
+/* What the chosen one is (ApartAbout.jsx). The one goes, then the next comes, by light alone */
+.apart-about {
+  display: grid;
+  scroll-margin-bottom: 10px;
+}
+
+.apart-about__one {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: min(100%, 31rem);
+  margin-inline: auto;
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.apart-about__one[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+.apart-about__name {
+  margin-bottom: 4px;
+  color: var(--clay-600);
+}
+
+.apart-about__facts {
+  color: var(--ink-3);
+}
+
+/* Without script nothing can be chosen: each stands */
+@media (scripting: none) {
+  .apart-about__one {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+}

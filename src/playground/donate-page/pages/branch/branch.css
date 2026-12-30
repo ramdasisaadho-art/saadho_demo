@@ -1,0 +1,10 @@
+.branch-page {
+  /* The room beside the container, and the container's own width: the branch comes in at the screen's edge and reaches to a place in the words' grid */
+  --branch-inner: min(var(--container), 100vw - 2 * var(--gutter));
+  --branch-edge: calc((100vw - var(--branch-inner)) / 2);
+  /* The end of the page, here: the section that would follow has its own room */
+  padding-bottom: var(--section-y);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: clip;
+}

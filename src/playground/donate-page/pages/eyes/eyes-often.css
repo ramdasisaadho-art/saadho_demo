@@ -1,0 +1,65 @@
+.eyes-often {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(14px, 1.9vw, 28px);
+}
+
+.eyes-often__one {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: var(--tap);
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.eyes-often__one input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.eyes-often__one .icon-choice {
+  flex: none;
+  color: var(--pigment-gold);
+}
+
+.eyes-often__one:has(:checked) {
+  color: var(--cream-light);
+}
+
+@media (hover: hover) {
+  .eyes-often__one:hover {
+    color: var(--cream-light);
+  }
+}
+
+.eyes-often__one:has(:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* On a narrow phone both still stand on one line, if need be into the page's margin */
+@media (width < 420px) {
+  .eyes-often {
+    column-gap: 10px;
+    margin-right: calc(-0.5 * var(--gutter));
+  }
+
+  .eyes-often__one {
+    gap: 7px;
+  }
+
+  .eyes-often__one .icon-choice {
+    width: 22px;
+    height: 22px;
+  }
+}

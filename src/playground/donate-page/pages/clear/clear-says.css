@@ -1,0 +1,78 @@
+/* The second page (ClearSays.jsx): the title, and under it one place, for the sentence first and then for the four gifts */
+.clear-says__page {
+  grid-column: 2;
+  align-self: center;
+  min-width: 0;
+}
+
+.clear-says .clear-says__head {
+  margin-bottom: calc(var(--section-item-gap) * 1.25);
+}
+
+.clear-says__head .section-head__title {
+  max-width: 9em;
+}
+
+.clear-says__intro {
+  max-width: 27em;
+  margin-bottom: var(--section-item-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@media (width < 1000px) {
+  .clear-says__page {
+    grid-column: 1;
+    align-self: start;
+    padding-top: 10px;
+  }
+
+  .clear-says .clear-says__head {
+    margin-bottom: var(--section-title-gap);
+  }
+}
+
+/* ---------- By the scroll (clear.css has the whole of it) ---------- */
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (min-height: 560px) {
+    .clear-says__place {
+      display: grid;
+    }
+
+    .clear-says__place > * {
+      grid-area: 1 / 1;
+    }
+
+    .clear-says__intro {
+      margin: 0;
+      animation: clear-goes linear both;
+      animation-timeline: --clear-way;
+      animation-range: contain 96svh contain 108svh;
+    }
+
+    .clear-gift {
+      animation: clear-lights linear both;
+      animation-timeline: --clear-way;
+      animation-range: contain calc(106svh + 3svh * var(--i)) contain calc(115svh + 3svh * var(--i));
+    }
+  }
+}
+
+/* (never hidden: the keyboard finds them under the leaf, and is taken to them, useTurned.js) */
+@keyframes clear-lights {
+  from {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Reduced motion: no leaf lies on it, so it waits for its photograph */
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (min-height: 560px) and (prefers-reduced-motion: reduce) {
+    .clear-says {
+      animation: clear-dims linear reverse both;
+      animation-timeline: --clear-way;
+      animation-range: contain 46svh contain 80svh;
+    }
+  }
+}

@@ -1,0 +1,83 @@
+/* The page closes its eyes (Eyes.jsx): the dark it closes them into, the stage, and the time of everything.
+
+   The stage stays in the window to the end of the section. While the eyes close, and for a breath after (--eyes-long), nothing else moves, and everything
+   follows the scroll, both ways, so that no quick scroll leaves it half way. In svh of the scroll (each part says its own piece of it):
+     2 –  24   the words of the first screen lose their light
+     4 –  54   the photograph loses its sharpness and melts into the warmth of the sun on closed eyes: nothing in it can be made out any more…
+     2 –  86   …before the lids, two soft dusks from the head and the foot of the screen, come near each other
+    76 – 102   the last of the light goes: the eyes are closed
+    90 – 130   she comes, by light: her face, then what is round her, and the first words
+   136         from here the words go by at the page's own pace, few at a time, and she stays (eyes-says.css)
+   Where a browser can't follow the scroll, the first screen simply stands over her, and its foot is already the same dark. */
+.eyes {
+  /* Warm, deep and quiet: the brown of a lamp's shadow. (made/make.mjs has it too: her picture is laid on it as light) */
+  --eyes-dark: color-mix(in oklab, var(--pigment-umber) 20%, var(--shade));
+  /* The hero's column of words, and the section's: the eye stays where it was */
+  --eyes-words: clamp(400px, 40%, 484px);
+  --eyes-long: 0px;
+}
+
+.eyes-way {
+  --section-ink: var(--on-dark);
+  --section-ink-2: color-mix(in srgb, var(--on-dark) 78%, var(--eyes-dark));
+  --section-accent: var(--ochre);
+  position: relative;
+  isolation: isolate;
+  background: var(--eyes-dark);
+  color: var(--on-dark);
+}
+
+.eyes-stage {
+  position: relative;
+  overflow: clip;
+}
+
+/* The paper's own grain, over all that is light and dark here: a dusk this wide would show the steps of its colours without it */
+.eyes-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--paper-grain);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.eyes-after {
+  height: 46svh;
+}
+
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (min-height: 540px) {
+    .eyes {
+      --eyes-long: 136svh;
+    }
+
+    .eyes-way {
+      view-timeline: --eyes-way block;
+      /* (else the page's scroll-padding, for the header, begins it too early) */
+      view-timeline-inset: 0px;
+      timeline-scope: --eyes-gifts;
+    }
+
+    .eyes-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+  }
+}
+
+/* Light that goes, and light that comes: the whole of what moves here but the lids */
+@keyframes eyes-go {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes eyes-come {
+  from {
+    opacity: 0;
+  }
+}

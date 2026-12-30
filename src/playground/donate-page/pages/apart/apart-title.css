@@ -29,3 +29,23 @@
   color: var(--ink-2);
   animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.55s both;
 }
+
+/* Under the picture it is one line, where there is room for one */
+@media (width < 1000px) {
+  .apart-title__word,
+  .apart-title__rest {
+    display: inline-block;
+  }
+
+  .apart-title__word {
+    --type-display-size: clamp(3rem, 14.4vw, 4.5rem);
+  }
+
+  .apart-title__rest {
+    margin-inline-start: 4px;
+  }
+
+  .apart-title__second {
+    margin-top: 10px;
+  }
+}
