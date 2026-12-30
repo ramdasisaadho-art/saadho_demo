@@ -217,21 +217,31 @@
   }
 }
 
-/* The way out: in the corner, and from there on it goes along under the header. The words that pass under it fade there */
+/* The way out: in the corner, and from there on it goes along under the header, where the words are narrow on a strip of paper (role-strip.css) */
 .open-role__out {
+  /* From the sheet's corner, and from the header */
+  --out-edge: 12px;
+  --out-room: 4px;
   position: absolute;
-  inset: 12px 12px 12px auto;
+  z-index: 1;
+  inset: calc(var(--out-edge) - var(--out-room)) 0;
   pointer-events: none;
+}
+
+.open-role__bar {
+  position: sticky;
+  top: var(--nav-h);
+  padding: var(--out-room) var(--out-edge);
 }
 
 .open-role__close {
   --pen: 18px;
-  position: sticky;
-  top: calc(var(--nav-h) + 4px);
+  position: relative;
   display: grid;
   place-items: center;
   width: var(--tap);
   height: var(--tap);
+  margin-left: auto;
   background: radial-gradient(closest-side, var(--surface) 75%, transparent);
   color: var(--clay-600);
   pointer-events: auto;
@@ -267,6 +277,21 @@
 
   .open-role__sheet .role-foot {
     --foot-side: var(--sheet-side);
+  }
+
+  /* As the sheet goes up, the strip goes with its end */
+  .open-role__out {
+    bottom: 0;
+  }
+
+  .open-role__sheet .role-strip {
+    --strip-side: var(--sheet-side);
+    --strip-out: calc(var(--out-edge) + var(--tap));
+  }
+
+  /* One is brought to it: clear of the strip, and of where the words fade under that */
+  .open-role__part-name {
+    scroll-margin-top: calc(var(--tap) + 14px);
   }
 }
 
@@ -325,6 +350,6 @@
   }
 
   .open-role__out {
-    inset: 6px 6px 6px auto;
+    --out-edge: 6px;
   }
 }

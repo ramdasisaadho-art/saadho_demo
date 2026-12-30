@@ -5,6 +5,7 @@ import { Photo } from '#components/Photo.jsx';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { RoleFoot } from './RoleFoot.jsx';
+import { RoleStrip } from './RoleStrip.jsx';
 import '#sections/parts/section-text.css';
 import './open-role.css';
 
@@ -42,6 +43,7 @@ export function OpenRole({ role, words, place, form, isOpen, alone, onOpen, onCl
   const { card, detail } = words;
   const isLong = title.length > LONG;
   const areBeside = isPair(does, requirements);
+  const name = useRef(null);
   const needs = useRef(null);
   // Without script all of them lie there whole, and are to be read
   const isShut = useHydrated() && !isOpen;
@@ -64,7 +66,7 @@ export function OpenRole({ role, words, place, form, isOpen, alone, onOpen, onCl
         <div className="open-role__place" data-part><Photo photo={place.beside} sizes="(min-width: 1000px) 76vw, 100vw" /></div>
         <div className="open-role__words">
           <div className="open-role__head">
-            <h3 className={isLong ? 't-title-s' : 't-title'} id={`${key}-name`} tabIndex={-1} data-name>{title}</h3>
+            <h3 className={isLong ? 't-title-s' : 't-title'} id={`${key}-name`} ref={name} tabIndex={-1} data-name>{title}</h3>
             <p className="open-role__told t-body-s" data-part>
               <span>{time}, {placeOf(role, place)}</span>
               <Tag role={role} words={card} />
@@ -84,9 +86,12 @@ export function OpenRole({ role, words, place, form, isOpen, alone, onOpen, onCl
         </div>
         {!alone && (
           <div className="open-role__out">
-            <button type="button" className="open-role__close" data-part aria-label={detail.close} onClick={onClose}>
-              <PenIcon name="close" />
-            </button>
+            <div className="open-role__bar">
+              {form && <RoleStrip title={title} name={name} isOpen={isOpen} />}
+              <button type="button" className="open-role__close" data-part aria-label={detail.close} onClick={onClose}>
+                <PenIcon name="close" />
+              </button>
+            </div>
           </div>
         )}
       </div>
