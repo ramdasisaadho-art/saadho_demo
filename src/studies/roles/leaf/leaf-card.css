@@ -1,9 +1,9 @@
 /* A role in the list (LeafCard.jsx): quiet on the sand; the one on the leaf lies on the leaf's own paper, with an edge of clay */
 .roles-leaf-card {
   position: relative;
-  display: grid;
-  align-content: start;
-  justify-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   height: 100%;
   padding: 20px 22px 12px;
   border-radius: var(--r-md);
@@ -45,17 +45,28 @@
 }
 
 .roles-leaf-card__facts {
+  display: grid;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+/* Where both have no room beside each other, the tag stands over the link */
+.roles-leaf-card__foot {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap-reverse;
   align-items: center;
-  gap: 4px 12px;
-  margin-top: 14px;
+  justify-content: space-between;
+  column-gap: 8px;
+  width: 100%;
+}
+
+.roles-leaf-card__foot > * {
+  margin-top: 5px;
 }
 
 .roles-leaf-card__more {
   align-items: center;
   min-height: var(--tap);
-  margin-top: 2px;
 }
 
 @media (hover: hover) {

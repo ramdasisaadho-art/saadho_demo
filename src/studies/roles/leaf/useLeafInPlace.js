@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { ms, prefersReducedMotion, px, token } from '#lib/motion.js';
 import { goByTitle, layWords, titleIn, titleStands } from './cardWords.js';
+import { inWindow } from './useLeafTurns.js';
 
 const boxOf = (el) => el.getBoundingClientRect();
 const isDrawn = (el) => el.getClientRects().length > 0;
@@ -15,19 +16,21 @@ const AIR = 12;
  * on the paper, both ways (cardWords.js).
  * side:  a ref to the list with its filter;  leaf: to the leaf, whose paper is its ::before
  *        Which of them is drawn is the CSS's to say; what is still leaving has data-leaves, by which it lies over what has come
- * back:  a ref to the leaf's own way back, which the keyboard goes to
+ * columns: useColumnsInSight's
  * Returns
- *   isBeside()          whether both are on the screen. Then open() and close() only do what `change` does
+ *   isShown()           whether the leaf is on the screen;  isBeside(): whether both are, beside each other. Then open() and close() only do what `change` does
  *   open(key, change, byKeys)   the role's leaf opens out of its card.  change(): what React is told, which puts it on the leaf
- *                       byKeys: a key asked for it, so where the keyboard is taken to is ringed
+ *                       byKeys: a key asked for it, so where the keyboard is taken to, the role's title, is ringed
  *   close(change, byKeys)   …and folds into it again
  *   arrive(key, change) one comes by the role's address: it is there, in sight, and nothing moves
  */
-export function useLeafInPlace({ side, leaf, back }) {
-  // { key, y }: which role is open, and where the page was as it opened (no y: one came by its address)
+export function useLeafInPlace({ side, leaf, columns }) {
+  // { key, y, steps }: which role is open, and where the page was as it opened, and how long the browser's way so far (neither: one came by its address)
   const from = useRef(null);
   const onTheirWay = useRef([]);
-  const isBeside = () => [side, leaf].every(({ current }) => isDrawn(current) && !current.hasAttribute('data-leaves'));
+  const isShown = () => isDrawn(leaf.current) && !leaf.current.hasAttribute('data-leaves');
+  // (Only then has the column it is in a box of its own: roles-leaf.css)
+  const isBeside = () => isShown() && isDrawn(leaf.current.parentElement);
   /** Nothing is on its way any more, as something new begins */
   const settle = () => {
     onTheirWay.current.forEach((one) => one.cancel());
@@ -47,17 +50,17 @@ export function useLeafInPlace({ side, leaf, back }) {
     const titleWas = titleStands(card);
     const words = !prefersReducedMotion() && layWords(card, leaf.current, cardWas.width);
     const sideWas = boxOf(side.current).top;
-    from.current = { key, y: window.scrollY };
+    from.current = { key, y: window.scrollY, steps: window.history.length };
     // (Before it is told to go: it would be drawn anew, and its words come once more)
     side.current.setAttribute('data-leaves', '');
     flushSync(change);
     // Its beginning is never above the screen; where it is low on it, the page goes on to it
-    const lands = px('--nav-h') + AIR;
+    const lands = px('scroll-margin-top', leaf.current);
     const { top } = boxOf(leaf.current);
     window.scrollBy({ top: Math.min(0, top - lands), behavior: 'instant' });
-    onTheirWay.current = [goes(side.current, sideWas), flies(leaf.current, cardWas, boxOf(leaf.current), { takes: '--dur-unfold', eases: '--ease-unfold', fill: 'backwards' })];
+    onTheirWay.current = [goes(side.current, sideWas), flies(leaf.current, cardWas, inWindow(boxOf(leaf.current)), { takes: '--dur-unfold', eases: '--ease-unfold', fill: 'backwards' })];
     if (words) onTheirWay.current.push(...wordsCross(leaf.current, words, titleWas), unseen(card, '--dur-quick'));
-    back.current.focus({ preventScroll: true, focusVisible: byKeys });
+    titleIn(leaf.current).focus({ preventScroll: true, focusVisible: byKeys });
     if (top > lands) window.scrollBy({ top: top - lands, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
   };
 
@@ -81,13 +84,14 @@ export function useLeafInPlace({ side, leaf, back }) {
     if (words) motions.push(...rests, words.animate({ opacity: [0, 1] }, light), { cancel: () => words.remove() });
     await Promise.allSettled(own.map(({ finished }) => finished));
     if (onTheirWay.current !== motions) return;
-    const was = boxOf(paper);
+    const was = inWindow(boxOf(paper));
     // (Before it is told to go: it is still to be measured)
     if (!isStill) paper.setAttribute('data-leaves', '');
     flushSync(change);
     const card = cardOf(side.current, from.current.key);
-    // (A link to a part of the page may have closed it: the page goes there by itself)
-    if (!window.location.hash) {
+    // (A link to a part of the page may have closed it, which is one step more: the page goes there by itself. Back takes no step, and leads to such a part
+    // where one came from there)
+    if (!window.location.hash || window.history.length === from.current.steps) {
       const y = from.current.y ?? window.scrollY + boxOf(card).top - (window.innerHeight - card.offsetHeight) / 2;
       window.scrollTo({ top: y, behavior: 'instant' });
       card.querySelector('button').focus({ preventScroll: true, focusVisible: byKeys });
@@ -109,27 +113,34 @@ export function useLeafInPlace({ side, leaf, back }) {
   const arrive = (key, change) => {
     from.current = { key };
     flushSync(change);
-    goesAndStays(() => (isBeside() ? toCard(side.current, leaf.current, cardOf(side.current, key)) : boxOf(leaf.current).top - px('--nav-h') - AIR));
-    (isBeside() ? cardOf(side.current, key).querySelector('button') : back.current).focus({ preventScroll: true, focusVisible: false });
+    goesAndStays(
+      () => (isBeside() ? toCard(side.current, leaf.current, cardOf(side.current, key)) : boxOf(leaf.current).top - px('scroll-margin-top', leaf.current)),
+      () => isBeside() && columns.move(leaf.current, Math.max(0, px('scroll-margin-top', leaf.current) - boxOf(leaf.current).top)),
+    );
+    (isBeside() ? cardOf(side.current, key).querySelector('button') : titleIn(leaf.current)).focus({ preventScroll: true, focusVisible: false });
   };
 
-  return { isBeside, open, close, arrive };
+  return { isShown, isBeside, open, close, arrive };
 }
 
-/** How far the page has to go for the card to stand beside its leaf, and for the leaf to be whole: from the list's beginning, if the card is in sight from there. */
+/** How far the page has to go for the card to stand beside its leaf: to the list's beginning, if the card is in sight from there. */
 function toCard(side, leaf, card) {
-  const lands = parseFloat(getComputedStyle(leaf).scrollMarginTop);
-  const begins = boxOf(side).top - px('--nav-h') - AIR;
-  const isInSight = boxOf(card).bottom - begins < window.innerHeight - AIR;
-  return Math.min(isInSight ? begins : boxOf(card).top - lands, boxOf(side.parentElement).bottom - leaf.offsetHeight - lands);
+  // (The column's: the list itself may stand further down it, to stay in sight)
+  const { top } = boxOf(side.parentElement);
+  const down = boxOf(card).top - boxOf(side).top;
+  const lands = px('--nav-h') + AIR;
+  return lands + down + card.offsetHeight < window.innerHeight - AIR ? top - lands : top + down - px('scroll-margin-top', leaf);
 }
 
 /** What is over it on the page may still be coming, for this long at most. In ms. */
 const COMING = 3000;
 
-/** The page goes somewhere at once, and stays there while it is still getting longer, until the reader takes it on. far(): how far it is from there */
-function goesAndStays(far) {
-  const goes = () => window.scrollBy({ top: far(), behavior: 'instant' });
+/** The page goes somewhere at once, and stays there while it is still getting longer, until the reader takes it on. far(): how far it is from there;  then(): it is */
+function goesAndStays(far, then) {
+  const goes = () => {
+    window.scrollBy({ top: far(), behavior: 'instant' });
+    then();
+  };
   goes();
   const watch = new ResizeObserver(goes);
   watch.observe(document.body);
