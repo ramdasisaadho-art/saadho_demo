@@ -1,0 +1,15 @@
+/* One day in the valley (Day.jsx). Each part brings its own sheet; here is what all of them have */
+.day {
+  /* The page's name, and what Gurudev says at dusk: larger than any other page's words */
+  --day-name: clamp(8rem, 8rem + 112 * var(--type-grow), 15rem);
+  --day-voice: clamp(1.9rem, 1.9rem + 26 * var(--type-grow), 3.5rem);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Without script the page has no hours: what is said in cream brings its own night */
+@media (scripting: none) {
+  .day [data-nav='dark'] {
+    background: var(--valley-night);
+  }
+}

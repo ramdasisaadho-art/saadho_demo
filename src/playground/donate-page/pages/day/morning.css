@@ -1,0 +1,62 @@
+/* Morning (Morning.jsx) */
+.day-morning {
+  padding-block: var(--section-y);
+}
+
+.day-morning__photo {
+  position: relative;
+  aspect-ratio: 0.82;
+  border-radius: var(--r-lg);
+  --photo-paper: var(--paper-painted);
+  --settle: 2.4s var(--ease);
+  --bloom-pace: 2.2s var(--ease-calm);
+  --bloom-delay: 300ms;
+}
+
+.day-morning__words {
+  margin-top: var(--section-item-gap);
+}
+
+.day-morning__words p {
+  color: var(--ink-2);
+}
+
+.day-morning__words > .day-hour {
+  color: var(--pigment-umber);
+}
+
+.day-morning__first {
+  margin-top: var(--section-title-gap);
+}
+
+.day-morning__others {
+  display: grid;
+  gap: var(--section-flow-gap);
+  margin-top: var(--section-item-gap);
+}
+
+.day-morning__others p {
+  margin-top: var(--line-gap);
+}
+
+@media (width >= 861px) {
+  .day-morning {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(40px, 6vw, 88px);
+    align-items: end;
+  }
+
+  .day-morning__photo {
+    grid-area: 1 / 2;
+    aspect-ratio: 0.92;
+    max-height: 88svh;
+    width: 100%;
+  }
+
+  .day-morning__words {
+    grid-area: 1 / 1;
+    margin-top: 0;
+    padding-bottom: 12px;
+  }
+}

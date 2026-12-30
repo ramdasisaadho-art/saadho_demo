@@ -1,0 +1,44 @@
+/* The receipt (ReceiptFields.jsx) */
+.day-receipt__question {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.day-receipt__question legend {
+  padding: 0 0 4px;
+}
+
+.day-receipt__fault {
+  align-self: center;
+  color: var(--clay-500);
+}
+
+.day-receipt__details {
+  margin-top: var(--section-text-gap);
+}
+
+.day-receipt__details > p {
+  margin-top: 12px;
+  color: var(--ink-3);
+}
+
+.day-receipt__details > p + .hp-field {
+  margin-top: var(--section-title-gap);
+}
+
+.day-receipt textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}

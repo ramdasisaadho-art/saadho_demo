@@ -1,0 +1,49 @@
+/* The sheet one gives on (GiftSheet.jsx) */
+.day-sheet {
+  --form-row-gap: var(--section-title-gap);
+  --focus-ring: 2px solid var(--clay-500);
+  --icon-clay: initial;
+  width: min(100%, 40rem);
+  margin-inline: auto;
+  padding: clamp(28px, 28px + 24 * var(--type-grow), 52px) clamp(18px, 18px + 36 * var(--type-grow), 54px);
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  color: var(--ink);
+  box-shadow: 0 30px 90px -20px color-mix(in srgb, var(--shade) 70%, transparent);
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+}
+
+.day-sheet__step {
+  display: grid;
+  gap: var(--section-flow-gap);
+}
+
+.day-sheet__title {
+  outline: none;
+}
+
+.day-sheet__gift {
+  flex: 1;
+  color: var(--clay-600);
+}
+
+.day-sheet__step > .answered-line {
+  padding-bottom: var(--section-title-gap);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.day-sheet__on {
+  display: grid;
+  gap: var(--section-text-gap);
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.day-sheet__on p {
+  text-wrap: balance;
+}
+
+.day-sheet__fault {
+  color: var(--clay-600);
+}

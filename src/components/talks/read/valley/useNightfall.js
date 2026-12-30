@@ -22,6 +22,8 @@ const STILL_LASTS = 1400;
  * isWhole:   through all the hours there are paintings of, for a hand that leads it. Else through those one has time to see (EVENINGS)
  * isSoon:    the evening's paintings are fetched and drawn ahead, once the day's is there: said when nothing moves. Without it they come as
  *            they are asked for, and by day they are let go
+ * isBare:    it brings no ground: the page's own lies under it, in the colour of the same hour (`ground-…` of EVENINGS). As there is nothing then to
+ *            come up on, it comes only once all it has been asked for is drawn
  * lasts:     the whole way, ms, if not as hours.js has it
  * onLight:   (light, lasts) => void: what is read over it is to change its colour, for the `day` or the `night`, in so many ms; at once without that
  *            (sheet/useInk.js)
@@ -30,7 +32,7 @@ const STILL_LASTS = 1400;
  * isWanted: the evening's paintings are to be there; isThere: the painting it begins with can be seen; isDark: the lamp, the moon and the
  * stars are to come (valley-night.css) }
  */
-export function useNightfall({ isNight = false, at, isWhole = false, isSoon = false, lasts, onLight }) {
+export function useNightfall({ isNight = false, at, isWhole = false, isSoon = false, isBare = false, lasts, onLight }) {
   const isStill = useReducedMotion();
   const hours = EVENINGS[isWhole ? 'whole' : isStill ? 'still' : 'quick'];
   const root = useRef(null);
@@ -42,6 +44,7 @@ export function useNightfall({ isNight = false, at, isWhole = false, isSoon = fa
   const isLed = at !== undefined;
   const [first] = useState(to);
   const [isThere, setThere] = useState(false);
+  const [isDrawn, setDrawn] = useState(!isBare || !to);
   const [isDay, setDay] = useState(!to);
   const [isDark, setDark] = useState(to >= DARK);
   // The day's come first, also for who presses play at once: else, on a slow line, there is no valley for long
@@ -80,6 +83,7 @@ export function useNightfall({ isNight = false, at, isWhole = false, isSoon = fa
     const cuts = CUTS.map((offset) => ({ offset, hour: way.at(offset * way.lasts) }));
     const moves = hours.names.flatMap((name) => {
       const el = layers.current[name];
+      if (!el) return [];
       const frames = cuts.map(({ offset, hour }) => ({ offset, ...hours.styleAt(name, hour) }));
       // Under what moves it, it stands as it is just now: a browser may show that for a moment, before it has taken the movement over
       dress(el, hours.styleAt(name, cuts[0].hour));
@@ -114,6 +118,7 @@ export function useNightfall({ isNight = false, at, isWhole = false, isSoon = fa
 
   useEffect(() => {
     ready.current = isWanted ? drawnAhead(root.current) : null;
+    ready.current?.then(() => setDrawn(true));
   }, [isWanted, hours]);
 
   useEffect(() => {
@@ -136,7 +141,7 @@ export function useNightfall({ isNight = false, at, isWhole = false, isSoon = fa
     breath.current?.cancel();
   }, []);
 
-  return { hours, root, put, first, isWanted, isThere, isDark };
+  return { hours, root, put, first, isWanted, isThere: isThere && isDrawn, isDark };
 }
 
 /**

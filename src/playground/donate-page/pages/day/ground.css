@@ -1,0 +1,32 @@
+/* The colour of the page (Ground.jsx), as tall as a phone's screen gets. Without the paper's grain (base.css): the painting has none, and would be seen to begin */
+.day-ground {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100lvh;
+  background: var(--paper-painted);
+  pointer-events: none;
+}
+
+.day-ground__paper {
+  position: absolute;
+  inset: 0;
+  opacity: 0.002;
+  will-change: opacity;
+}
+
+.day-ground__paper--late {
+  background: var(--valley-late);
+}
+
+.day-ground__paper--rose {
+  background: var(--valley-rose);
+}
+
+.day-ground__paper--violet {
+  background: var(--valley-violet);
+}
+
+.day-ground__paper--night {
+  background: var(--valley-night);
+}

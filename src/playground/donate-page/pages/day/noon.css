@@ -1,0 +1,75 @@
+/* Noon (Noon.jsx) */
+.day-noon {
+  padding-bottom: var(--section-y);
+  overflow: clip;
+}
+
+.day-noon__meal {
+  height: min(118vw, 74svh);
+  overflow: hidden;
+}
+
+/* The page goes by, and the meal comes a little nearer */
+@supports (animation-timeline: view()) {
+  .day-noon__meal .photo {
+    animation: day-noon-nears linear both;
+    animation-timeline: view();
+  }
+}
+
+@keyframes day-noon-nears {
+  from {
+    transform: scale(calc(1 + 0.12 * var(--motion)));
+  }
+}
+
+.day-noon__words {
+  padding: var(--section-item-gap) var(--gutter) 0;
+}
+
+.day-noon__text {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.day-noon__words .btn {
+  margin-top: var(--cta-gap-above);
+}
+
+.day-noon__row {
+  width: 58%;
+  margin: var(--section-head-gap) 0 0 auto;
+  aspect-ratio: 0.86;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+  overflow: hidden;
+}
+
+@media (width >= 861px) {
+  .day-noon {
+    display: grid;
+    /* The words end where those of every other part do */
+    grid-template: auto minmax(0, 1fr) / 60vw minmax(0, 1fr);
+    column-gap: clamp(36px, 5vw, 80px);
+    padding-right: max(var(--gutter), (100vw - var(--container)) / 2);
+  }
+
+  .day-noon__meal {
+    grid-area: 1 / 1 / 3 / 2;
+    height: clamp(34rem, 92svh, 54rem);
+    border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  }
+
+  .day-noon__words {
+    grid-area: 1 / 2;
+    padding: 0;
+  }
+
+  .day-noon__row {
+    grid-area: 2 / 2;
+    align-self: end;
+    justify-self: end;
+    width: min(62%, 15rem);
+    margin-top: var(--section-item-gap);
+    border-radius: var(--r-lg);
+  }
+}

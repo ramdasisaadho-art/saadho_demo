@@ -1,0 +1,130 @@
+/* What for and how much (GiftChoice.jsx) */
+.day-tabs {
+  --tabs-gap: var(--section-flow-gap);
+  --tabs-place: 0;
+  --tabs-current: var(--on-clay);
+  --tabs-current-fill: var(--clay-600);
+  --tabs-current-glaze: var(--clay-glaze);
+  --tabs-line: var(--line-strong);
+}
+
+.day-choice {
+  display: grid;
+  gap: var(--section-flow-gap);
+}
+
+.day-choice fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.day-choice legend {
+  padding: 0;
+  color: var(--ink-2);
+}
+
+.day-choice__beside {
+  color: var(--clay-600);
+}
+
+.day-choice__causes {
+  display: grid;
+  margin-top: 4px;
+}
+
+.day-choice__cause {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.day-choice__cause input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.day-choice__cause:has(:focus-visible) {
+  outline: var(--focus-ring);
+  border-radius: var(--r-sm);
+}
+
+.day-choice__amounts,
+.day-choice__months {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.day-choice__amount {
+  min-height: 56px;
+  padding: 8px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone),
+    color var(--dur) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+.day-choice__months .day-choice__amount {
+  min-height: var(--tap);
+  border-radius: var(--r-pill);
+}
+
+@media (hover: hover) {
+  .day-choice__amount:hover {
+    border-color: var(--clay-600);
+  }
+}
+
+.day-choice__amount:active {
+  transform: scale(calc(1 - 0.03 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.day-choice__amount[aria-pressed='true'] {
+  border-color: var(--clay-600);
+  background: var(--clay-glaze) var(--clay-600);
+  color: var(--on-clay);
+}
+
+.day-choice__own {
+  margin-top: var(--section-title-gap);
+}
+
+.day-choice__rupee {
+  margin-right: 8px;
+  color: var(--ink-3);
+}
+
+.day-choice__note {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--ink-3);
+}
+
+@media (width >= 640px) {
+  .day-choice__causes {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  .day-choice__amounts,
+  .day-choice__months {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

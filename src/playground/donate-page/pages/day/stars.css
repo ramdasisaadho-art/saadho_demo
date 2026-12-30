@@ -1,0 +1,26 @@
+/* The stars over the thank-you (Stars.jsx) */
+.day-stars {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 50cqh;
+  pointer-events: none;
+}
+
+.day-stars__one {
+  position: absolute;
+  aspect-ratio: 1;
+  fill: color-mix(in srgb, var(--on-dark) 88%, var(--valley-violet));
+  opacity: 0;
+}
+
+/* The first a while after the lamp */
+.day-stars.is-out .day-stars__one {
+  opacity: 0.9;
+  transition: opacity var(--dur-bloom) var(--ease-tone) calc(var(--dur-bloom) + var(--turn) * 170ms);
+}
+
+@media (width <= 860px) {
+  .day-stars__one--wide {
+    display: none;
+  }
+}

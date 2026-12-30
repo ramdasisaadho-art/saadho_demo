@@ -22,6 +22,11 @@
   inset: 0;
 }
 
+/* The page's own ground lies under it (isBare) */
+.valley-night--bare {
+  background: none;
+}
+
 /* What each moment lies on: the bare paper of its painting (theme.css) */
 .valley-night__ground {
   position: absolute;
@@ -47,8 +52,10 @@
 
 .valley-night__painting {
   position: absolute;
-  bottom: calc(var(--rise) - (1 - var(--begins)) * var(--high));
-  left: clamp(100cqw - var(--across), 50cqw - var(--middle, 0.52) * var(--across), 0px);
+  --bottom: calc(var(--rise) - (1 - var(--begins)) * var(--high));
+  --left: clamp(100cqw - var(--across), 50cqw - var(--middle, 0.52) * var(--across), 0px);
+  bottom: var(--bottom);
+  left: var(--left);
   width: var(--across);
   aspect-ratio: 2880 / 840;
   /* It comes as a whole: on a slow line its sky would be there before its hills */
@@ -64,6 +71,26 @@
   .valley-night__painting {
     opacity: 1;
   }
+}
+
+/* What stands behind its mountains (behind) has the whole room, wherever the painting is in it, and doesn't wait for that */
+.valley-night--behind > .valley-night__painting {
+  opacity: 1;
+}
+
+.valley-night--behind > .valley-night__painting > :not(.valley-night__behind) {
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.valley-night--behind.is-there > .valley-night__painting > :not(.valley-night__behind) {
+  opacity: 1;
+}
+
+.valley-night__painting > .valley-night__behind {
+  inset: auto auto calc(-1 * var(--bottom)) calc(-1 * var(--left));
+  width: 100cqw;
+  height: 100cqh;
 }
 
 /* Every picture in its place, as assets/paintings/valley/paint/make.mjs cuts them: in 2880ths of the width, 840ths of the height */
@@ -175,6 +202,11 @@
     translate calc(1.3 * var(--comes)) var(--ease) var(--after);
 }
 
+/* The hall is dark, and the stars wait for its lamp (isLit) */
+.valley-night.is-unlit :is(.valley-night__lamp, .valley-night__painting) > :is(.valley-night__glow, .valley-night__flame, .valley-night__hall, .valley-night__stars) {
+  opacity: 0.002;
+}
+
 .valley-night__flame {
   --comes: var(--dur-bloom);
 }
@@ -202,5 +234,10 @@
   .is-dark .valley-night__by-night {
     --comes: var(--dur-bloom);
     --after: 0s;
+  }
+
+  /* …and led by hand the clouds stand still */
+  .valley-night__sky {
+    translate: none !important;
   }
 }

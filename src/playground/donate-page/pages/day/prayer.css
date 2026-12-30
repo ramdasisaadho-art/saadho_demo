@@ -1,0 +1,51 @@
+/* Before one gives, and the sheet in its lamplight (Prayer.jsx) */
+.day-prayer {
+  position: relative;
+  padding-block: var(--section-y);
+  color: var(--on-dark);
+  overflow: clip;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.day-prayer.is-gone {
+  opacity: 0;
+}
+
+/* Room to pause in */
+.day-prayer__pause {
+  padding-block: 14svh 18svh;
+  text-align: center;
+}
+
+.day-prayer__pause .t-display {
+  --type-display-size: var(--day-voice);
+  --type-display-lh: 1.16;
+  max-width: 13em;
+  margin-inline: auto;
+}
+
+.day-prayer__pause .t-lede {
+  max-width: 26em;
+  margin: var(--section-flow-gap) auto 0;
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+  text-wrap: balance;
+}
+
+.day-prayer__light {
+  position: relative;
+  isolation: isolate;
+  --lamp-reach: 80rem;
+  --lamp-shape: 1;
+  --lamp-glow: 46%;
+  --lamp-glow-mid: 13%;
+  --lamp-heart: var(--pigment-ember);
+  --lamp-kindle: 1.8s var(--ease-calm);
+  --lamp-from: 0.8;
+}
+
+@media (width <= 860px) {
+  .day-prayer__light {
+    --lamp-shape: 0.5;
+    padding-inline: 8px;
+  }
+}
