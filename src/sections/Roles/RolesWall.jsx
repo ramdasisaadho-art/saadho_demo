@@ -15,6 +15,7 @@ import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import '#sections/parts/ground-grows.css';
 import { formFor } from './formFor.js';
 import { OpenRole } from './OpenRole.jsx';
+import { closeForm, formIdOf } from './roleForm.js';
 import { RolesFilter } from './RolesFilter.jsx';
 import { useRoleAddress } from './useRoleAddress.js';
 import { useRoleGrows } from './useRoleGrows.js';
@@ -47,6 +48,8 @@ export function RolesWall({ id, eyebrow, title, titleEm, intro, roles, words, pl
   const grows = useRoleGrows(wall, (key) => setShown((now) => ({ ...now, open: key, was: now.open })));
   const byKeys = useRef(false);
   const turn = (key, isArriving) => {
+    // Back, while the form lies over the role: it is the form that goes, and the role stays
+    if (!key && closeForm(formIdOf(open))) return false;
     // One comes by its address, or goes back to it: it may be further down than the wall goes, or in another department
     if (key && !items.some((role) => role.key === key)) {
       setChosen(null);

@@ -95,3 +95,14 @@
     color: var(--clay-600);
   }
 }
+
+/* Its words alone, on their way on the leaf's paper (cardWords.js) */
+.roles-leaf-paper > .roles-leaf-card[data-goes] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  border-color: transparent;
+  background: none;
+  pointer-events: none;
+}

@@ -4,6 +4,7 @@ import { SoftScroll } from '#components/SoftScroll.jsx';
 import { Tabs } from '#components/Tabs.jsx';
 import { FormButton } from '#forms/FormButton.jsx';
 import { formFor } from '#sections/Roles/formFor.js';
+import { formIdOf } from '#sections/Roles/roleForm.js';
 import { LeafTag } from './LeafTag.jsx';
 import './leaf-paper.css';
 
@@ -88,7 +89,7 @@ export function LeafPaper({ id, roles, at, was, words, places, form, refs, back 
           </SoftScroll>
         </Tabs>
         <div className="roles-leaf-paper__apply">
-          <FormButton key={role.key} form={formFor(form, role)} label={detail.apply} column={heads} />
+          <FormButton key={role.key} id={formIdOf(role.key)} form={formFor(form, role)} label={detail.apply} column={heads} />
         </div>
       </div>
     </div>

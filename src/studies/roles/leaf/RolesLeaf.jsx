@@ -4,6 +4,7 @@ import { useEscape } from '#lib/hooks.js';
 import { isByKeys } from '#lib/links.js';
 import { comesUp } from '#lib/motion.js';
 import { useAsk } from '#sections/Faq/useAsk.js';
+import { closeForm, formIdOf } from '#sections/Roles/roleForm.js';
 import { useRoleAddress } from '#sections/Roles/useRoleAddress.js';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
@@ -47,6 +48,8 @@ export function RolesLeaf({ id, eyebrow, title, titleEm, intro, roles, words, pl
   const askFirst = () => ask(roles.findIndex((role) => !wanted.current || role.department === wanted.current));
   const byKeys = useRef(false);
   const turn = (key, isArriving) => {
+    // Back, while the form lies over the role: it is the form that goes, and the role stays
+    if (!key && closeForm(formIdOf(open))) return false;
     const isKeys = byKeys.current;
     byKeys.current = false;
     if (!key) {
