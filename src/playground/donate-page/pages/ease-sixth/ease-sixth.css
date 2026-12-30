@@ -1,0 +1,59 @@
+/* The top of the Donate page: the first screen, what follows it, and the photograph that stands still through both (EaseSixth.jsx) */
+.ease-sixth {
+  /* The first screen's height, and the page's margin at each side */
+  --high: max(100svh, 600px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --name-size: clamp(4.75rem, 8.2vw, 8rem);
+  /* The photograph's place: a column at the left, as high as the window (its breadth is the first column's, below), and the room from it to the words */
+  --picture-w: min(56cqw, 1.05 * var(--high));
+  --picture-h: var(--high);
+  --between: clamp(36px, 4.4cqw, 64px);
+  /* The ground the first screen's words stand on, and how much of it lies over the photograph: its shade */
+  --dark: color-mix(in srgb, var(--shade) 82%, var(--bark));
+  --veil: 50%;
+  /* The shade's lower edge, where the light begins: how much it leans, and to which side (it is lowest over the photograph, which stands still, and ends
+     with the first screen where the next words follow it; so the light comes to the sentence first, then climbs to the one who is given to, and last
+     to the one who gives), how far it therefore hangs under the first screen, and how soft it is: a shadow's edge, no fog */
+  --tilt: 7deg;
+  --lean: calc(-1 * var(--tilt));
+  --soft: 34px;
+  --rise: calc(100cqw * tan(var(--tilt)));
+  --hangs: calc(var(--rise) + 1.01 * var(--soft));
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: min(56%, 1.05 * var(--high)) minmax(0, 1fr);
+  padding-bottom: var(--section-y);
+  background: var(--paper);
+}
+
+@media (width < 1000px) {
+  .ease-sixth {
+    --high: max(100svh, 700px);
+    /* The page's name on one line */
+    --name-size: clamp(3rem, 14.4cqw, 5rem);
+    /* The photograph is the head of the window, and the words stand under it */
+    --picture-w: 100cqw;
+    --picture-h: min(64svh, 140cqw);
+    /* That of what one would give to is lower: its words are more, and none of them lies on it */
+    --scene-h: min(42svh, var(--picture-h));
+    /* From the photograph to the next section's title */
+    --under: 30px;
+    /* Here all that the shade lifts from stands still, and the one who gives is at the right: it is lowest there */
+    --lean: var(--tilt);
+    --soft: 26px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The thoughts, as the page goes on: what leaves, and what comes */
+@keyframes ease-sixth-goes {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ease-sixth-comes {
+  from {
+    opacity: 0;
+  }
+}

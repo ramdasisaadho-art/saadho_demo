@@ -1,0 +1,322 @@
+/* The first screen (EaseSixthFirst.jsx) */
+
+/* ---------- The shade ----------
+   It is all the first screen is made of: the dark ground of the words, and over the photograph, which is the next section's and stands still behind it
+   (ease-sixth-giver.css), as much of the same dark as leaves it to be seen. It hangs a little under its place in the page, and ends there in a leaning,
+   soft edge. So as the page goes up, as ever, the shade goes with the words, and what comes out under its edge is in the light: the same photograph, from
+   its foot to the faces, and the paper beside it. Nothing but the page moves. */
+.ease-sixth-first {
+  --along: calc(100cqw * sin(var(--tilt)));
+  grid-area: 1 / 1 / 2 / -1;
+  position: relative;
+  z-index: 2;
+  margin-bottom: calc(-1 * var(--hangs));
+  padding-bottom: var(--hangs);
+  color: var(--on-dark);
+  mask-image: linear-gradient(var(--lean), transparent var(--along), #000 calc(var(--along) + var(--soft)));
+}
+
+.ease-sixth-first__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ease-sixth-first__shade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* at the head, as the family's first screens have it */
+    linear-gradient(color-mix(in srgb, var(--dark) 40%, transparent), transparent min(18%, 180px)),
+    /* over the photograph its shade; where its people end it deepens into the ground of the words */
+    linear-gradient(90deg, color-mix(in srgb, var(--dark) var(--veil), transparent) calc(0.76 * var(--picture-w)), color-mix(in srgb, var(--dark) 62%, transparent) calc(0.86 * var(--picture-w)), color-mix(in srgb, var(--dark) 84%, transparent) calc(0.95 * var(--picture-w)), var(--dark) var(--picture-w));
+}
+
+/* ---------- The photograph of what one would give to ----------
+   It lies in the shade, over the page's own. Once the page has gone on past the mark it gives way to that one, in its own time, and the light then
+   comes to the one photograph */
+.ease-sixth-first__mark {
+  position: absolute;
+  top: 12svh;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.ease-sixth-first__scenes {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.ease-sixth-first__scenes[data-away] {
+  opacity: 0;
+}
+
+.ease-sixth-first__picture {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--picture-w);
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.ease-sixth-first__picture[data-on] {
+  opacity: 1;
+}
+
+.ease-sixth-first__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* What each is about, in its place */
+[data-scene='winter'] > .ease-sixth-first__photo { object-position: 60% 30%; }
+[data-scene='annadanam'] > .ease-sixth-first__photo { object-position: 58% 50%; }
+[data-scene='ashram'] > .ease-sixth-first__photo { object-position: 68% 50%; }
+[data-scene='monthly'] > .ease-sixth-first__photo { object-position: 56% 50%; }
+
+/* ---------- The words: one column beside the photograph, low ---------- */
+.ease-sixth-first__in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: end;
+  min-height: var(--high);
+  padding-top: calc(var(--nav-h) + 24px);
+}
+
+.ease-sixth-first__in > * {
+  flex: none;
+  width: calc(100cqw - var(--picture-w) - var(--margin) - var(--between));
+}
+
+.ease-sixth-first__title > span {
+  display: block;
+  width: fit-content;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) both;
+}
+
+/* "Donate" is the word one sees */
+.ease-sixth-first__name {
+  --type-display-size: var(--name-size);
+  --type-display-lh: 1;
+  margin-left: -0.04em;
+}
+
+.ease-sixth-first__title > .ease-sixth-first__whom {
+  margin-top: 0.1em;
+  color: var(--pigment-gold);
+  animation-delay: 0.12s;
+}
+
+.ease-sixth-first__second {
+  margin-top: 18px;
+  color: color-mix(in srgb, var(--on-dark) 90%, transparent);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.3s both;
+}
+
+/* What is said of the one chosen unfolds, and the title gives it room */
+.ease-sixth-first__told {
+  max-width: 26rem;
+}
+
+.ease-sixth-told {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+.ease-sixth-told[data-on] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+.ease-sixth-told > div {
+  overflow: hidden;
+  color: color-mix(in srgb, var(--on-dark) 88%, transparent);
+}
+
+.ease-sixth-told > div > :first-child {
+  padding-top: 14px;
+}
+
+.ease-sixth-told .t-lede + * {
+  margin-top: var(--line-gap);
+}
+
+.ease-sixth-first__calls {
+  display: grid;
+  margin-top: var(--cta-gap-above);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.5s both;
+}
+
+.ease-sixth-calls {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.ease-sixth-calls[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.ease-sixth-calls > * {
+  flex: none;
+}
+
+.ease-sixth-first__note {
+  margin-top: var(--section-eyebrow-gap);
+  margin-bottom: clamp(24px, 4.4svh, 44px);
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.6s both;
+}
+
+/* ---------- Narrow: the photograph is the head of the window, and its foot goes over into the ground of the words ---------- */
+@media (width < 1000px) {
+  .ease-sixth-first__shade::after {
+    background:
+      linear-gradient(color-mix(in srgb, var(--dark) 40%, transparent), transparent 110px),
+      linear-gradient(color-mix(in srgb, var(--dark) var(--veil), transparent) calc(0.7 * var(--picture-h)), color-mix(in srgb, var(--dark) 78%, transparent) calc(0.88 * var(--picture-h)), var(--dark) var(--picture-h));
+  }
+
+  /* The words bring their own ground, which begins a little over them: wherever they stand, and as they go up over the photograph, which stands
+     still, none of them lies on a face or a hand */
+  .ease-sixth-first__column {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ease-sixth-first__column::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -96px calc(-1 * var(--gutter)) calc(-1 * var(--high));
+    background: linear-gradient(transparent, color-mix(in srgb, var(--dark) 64%, transparent) 48px, var(--dark) 96px);
+  }
+
+  /* It covers the page's own, and its foot goes over into the ground as that one's does */
+  .ease-sixth-first__picture {
+    inset: 0 0 auto;
+    height: var(--picture-h);
+    background: var(--dark);
+  }
+
+  .ease-sixth-first__picture::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--scene-h);
+    background: linear-gradient(transparent 52%, color-mix(in srgb, var(--dark) 62%, transparent) 80%, var(--dark));
+  }
+
+  .ease-sixth-first__photo {
+    height: var(--scene-h);
+  }
+
+  [data-scene='winter'] > .ease-sixth-first__photo { object-position: 50% 26%; }
+  [data-scene='annadanam'] > .ease-sixth-first__photo { object-position: 62% 50%; }
+
+  .ease-sixth-first__in {
+    /* Under the faces and the hands, however much is said (in a low window the first screen is then higher than it), and over the phone's bar, which
+       isn't in the playground */
+    padding-top: calc(0.7 * var(--picture-h));
+    padding-bottom: max(var(--tabbar-room-top, 0px), var(--tabbar-h) + 16px);
+  }
+
+  .ease-sixth:not([data-shown='page']) .ease-sixth-first__in {
+    padding-top: calc(0.86 * var(--scene-h));
+  }
+
+  .ease-sixth-first__in > * {
+    width: 100%;
+  }
+
+  /* On one line */
+  .ease-sixth-first__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 14px;
+  }
+
+  .ease-sixth-first__title > .ease-sixth-first__whom {
+    margin-top: 0;
+  }
+
+  .ease-sixth-first__second {
+    max-height: 3em;
+    margin-top: 8px;
+    transition:
+      max-height var(--unfold),
+      margin-top var(--unfold),
+      opacity var(--dur) var(--ease-tone);
+  }
+
+  /* What is said of the one chosen takes its place */
+  .ease-sixth:not([data-shown='page']) .ease-sixth-first__second {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    animation: none;
+  }
+
+  .ease-sixth-told .t-lede {
+    --type-lede-size: 1rem;
+    --type-lede-lh: 1.45;
+  }
+
+  .ease-sixth-first__calls {
+    margin-top: var(--section-title-gap);
+  }
+
+  .ease-sixth-calls {
+    column-gap: 24px;
+  }
+
+  .ease-sixth-calls:not([data-on]) {
+    height: 0;
+  }
+
+  .ease-sixth-first__note {
+    margin-top: 10px;
+    margin-bottom: 18px;
+  }
+}
+
+/* With no script none can be chosen: all that is said of them stands there to read */
+@media (scripting: none) {
+  .ease-sixth-told {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .ease-sixth-first__calls {
+    gap: 12px;
+  }
+
+  .ease-sixth-calls:not([data-on]) {
+    grid-area: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+}
