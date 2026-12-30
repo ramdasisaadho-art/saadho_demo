@@ -1,0 +1,94 @@
+/*
+  How each photograph of the first screen stands in the window. The page itself (EaseCalm.jsx, data-shown) has the same numbers of the one that is there: what
+  opens under it begins as wide as the gift in it, right under the hands (ease-calm.css).
+
+  Said of each, in parts of the photograph:
+    --r              its width by its height
+    --under          how far down the hands or the thing itself ends: there the photograph is cut as the words go
+    --from, --to     the gift's two sides
+    --begins         wide: where its people or things begin: so far the photograph's empty side is drawn in
+    --side           wide: how dark the shade is behind the words
+    --mid            narrow: what stands in the middle
+    --words          narrow: the room its words take: the hands end right over them
+*/
+[data-scene='page'],
+[data-shown='page'] {
+  --r: 2.104;
+  --under: 0.848;
+  --from: 0.7305;
+  --to: 0.9131;
+  --begins: 0.562;
+  --side: 66%;
+  --mid: 0.764;
+  --words: 386px;
+}
+
+[data-scene='winter'],
+[data-shown='winter'] {
+  --r: 2.0812;
+  --under: 0.79;
+  --from: 0.766;
+  --to: 0.849;
+  --begins: 0.592;
+  --side: 74%;
+  --mid: 0.79;
+  --words: 518px;
+}
+
+[data-scene='annadanam'],
+[data-shown='annadanam'] {
+  --r: 2.0136;
+  --under: 0.889;
+  --from: 0.5216;
+  --to: 0.9067;
+  --begins: 0.532;
+  --side: 80%;
+  --mid: 0.765;
+  --words: 484px;
+}
+
+[data-scene='ashram'],
+[data-shown='ashram'] {
+  --r: 2.0094;
+  --under: 0.88;
+  --from: 0.5819;
+  --to: 0.9327;
+  --begins: 0.567;
+  --side: 74%;
+  --mid: 0.7685;
+  --words: 470px;
+}
+
+[data-scene='monthly'],
+[data-shown='monthly'] {
+  --r: 2.0152;
+  --under: 0.92;
+  --from: 0.7724;
+  --to: 0.9956;
+  --begins: 0.54;
+  --side: 40%;
+  --mid: 0.77;
+  --words: 416px;
+}
+
+/* ---------- Wide: as high as the window, its right edge at the window's ---------- */
+.ease-calm-first__picture,
+.ease-calm {
+  --w: max(100cqw, var(--r) * var(--high));
+  --h: calc(var(--w) / var(--r));
+  --x: calc(100cqw - var(--w));
+  --y: calc((var(--high) - var(--h)) / 2);
+  --line: calc(var(--y) + var(--under) * var(--h));
+}
+
+/* ---------- Narrow: the hands end right over the words ---------- */
+@media (width < 1000px) {
+  .ease-calm-first__picture,
+  .ease-calm {
+    --over: calc(var(--high) - var(--words));
+    --h: max(calc(var(--over) / var(--under)), 100cqw / var(--r));
+    --w: calc(var(--r) * var(--h));
+    --x: clamp(100cqw - var(--w), 50cqw - var(--mid) * var(--w), 0px);
+    --y: min(0px, var(--over) - var(--under) * var(--h));
+  }
+}

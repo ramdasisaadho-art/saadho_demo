@@ -711,3 +711,26 @@ seva-shawl-light:
   file: photos/seva/shawl-light.jpg
   alt: 'A young person laying a grey shawl round the shoulders of an old woman, in a camp of tents'
   position: '50% 40%'
+
+# The first screen of the Donate page (playground/donate-page/pages/ease-calm): five photographs with room for words at their left. There the photograph is cut
+# where its own ground begins (who stood further out isn't in it), and that ground goes on, out of focus; nobody in them is touched
+# 2245 × 1067 px, of seva-moment-8520
+seva-packet-given-wide:
+  file: photos/seva/packet-given-wide.jpg
+  alt: 'A child in a striped shirt smiles at the packet of woollens that a volunteer is just handing over'
+# 2050 × 985 px, of seva-kit-caps
+seva-caps-given-wide:
+  file: photos/seva/caps-given-wide.jpg
+  alt: 'A volunteer gives a small packet to two children in new blue caps by the road'
+# 2080 × 1033 px, of seva-serving
+seva-serving-wide:
+  file: photos/seva/serving-wide.jpg
+  alt: 'Two hands serve dal from steel pots onto a plate of leaves with rice, on a white woven cloth'
+# 2400 × 1194 px, of ashram-hall
+ashram-hall-wide:
+  file: photos/ashram-hall-wide.jpg
+  alt: 'The many-sided slate roof of the ashram’s hall among trees, seen from above, green leaves close by'
+# 2400 × 1191 px, of pouring
+pouring-wide:
+  file: photos/pouring-wide.jpg
+  alt: 'Gurudev bending to pour at the abhishekam in warm golden light, a copper kalash beside him'

@@ -43,6 +43,7 @@ export default {
     fold: 'The folded letter',
     sankalp: 'One sentence',
     walk: 'Walking along',
+    'ease-calm': 'The gift opens, and one thought at a time',
     plain: 'Everything, bare',
   },
   notes: {
@@ -84,6 +85,7 @@ export default {
     fold: 'The form is a sheet of paper lying beside the photographs, folded in three like a letter: what it is for, how much, and your offering. When you have given, it folds itself and is sealed. Watch the letter open, and how it folds and is sealed at the end.',
     sankalp: 'Giving is one sentence you complete: “I offer ₹2,500 for Saadho Winter Seva.” What is underlined can be changed, and the page around it is as quiet as a letter. Watch how the sentence is written out at the thank-you.',
     walk: 'You go along with the volunteers, photograph by photograph, until a shawl is laid round an old woman’s shoulders; and giving opens out of the very photograph you are looking at. Watch the walk, and how the form grows out of the photograph.',
+    'ease-calm': 'Like “The gift opens, and is a shawl round two”, set calmer. The boy, the two hands and the gift stand whole at the right, and all words in one column at the left, under a large “Donate to Saadho”. What one can give to stands at the foot, each with a small picture of its own: press one, and its photograph, words and button come; press it again, and it goes. Then scroll: the photograph draws in round the gift, and under the hands the shawl opens. Beside it there is only one thought at a time: the title with the quotation, the sentence, then the four gifts one by one, each with its Hindi word large. Press one of the small words, use the arrow keys, or swipe on a phone: that word rises out of its place. Only the first screen and the section after it are here.',
     plain: 'Only to see that the ground holds: every word of the page, in order, then a plain form that gives. Nothing is designed. Press any “Donate” or “Offer Dāna” button to open the form with its cause; in the form, try the monthly tab, an amount of your own, and a country of India for the receipt. Nothing is paid or sent.',
   },
   on: ['paper'],

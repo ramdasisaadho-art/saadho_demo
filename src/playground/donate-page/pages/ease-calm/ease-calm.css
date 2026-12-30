@@ -1,0 +1,243 @@
+/* The top of the Donate page: the first screen, what follows it, and the way from one to the other (EaseCalm.jsx) */
+.ease-calm {
+  /* The first screen's height, the page's margin at each side, and the column between */
+  --high: max(100svh, 600px);
+  --margin: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --column: calc(100cqw - 2 * var(--margin));
+  --name-size: clamp(4.25rem, 6.4vw, 6.25rem);
+
+  /* The picture that opens: its place in the window, and its size */
+  --picture-w: min(0.585 * var(--column), 800px);
+  --picture-h: min(0.96 * var(--picture-w), 100svh - var(--nav-h) - 72px);
+  --picture-x: calc(var(--margin) + var(--column) - var(--picture-w));
+  --picture-y: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--picture-h)) / 2);
+  /* Where, from the window's top, a thought is to be gone, and how far before and after its own edge comes there */
+  --thoughts-end: var(--nav-h);
+  --goes-from: -50px;
+  --goes-to: 120px;
+  container-type: inline-size;
+}
+
+@media (width < 1000px) {
+  .ease-calm {
+    --high: max(100svh, 700px);
+    /* The page's name on one line */
+    --name-size: min((100cqw - 2 * var(--gutter)) / 8.25, 4rem);
+    --picture-w: var(--column);
+    --picture-h: min(0.8 * var(--picture-w), 36svh);
+    --picture-x: var(--margin);
+    --picture-y: calc(var(--nav-h) + 8px);
+    /* How far under the photograph it hangs */
+    --hangs: 20px;
+    --thoughts-end: calc(var(--picture-y) + var(--picture-h));
+  }
+}
+
+/* ---------- The gift opens ----------
+   The page goes on as ever. The photograph with the gift passes up; as its words go, its dark foot goes with them, up to the hands, and then its empty side:
+   it draws in round the gift. Right under the hands, as wide as what they hold, wool comes to light and opens to both sides: the cloth, the hands that lay it
+   round someone, then their two faces, and it is as wide as what is left of the photograph over it.
+   Wide: the picture waits in its place in the window, behind the photograph, which is drawn off it. Narrow: it hangs under the hands and goes with them, until
+   it has come to its place at the top of the window. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) {
+    .ease-calm {
+      --opens: cubic-bezier(0.35, 0, 0.3, 1);
+      --words-gone: 17svh;
+      --drawn-in: 42svh;
+      /* The picture is opened from here on, to here */
+      --seen: 4svh;
+      --is-open: 74svh;
+    }
+
+    .ease-calm-first {
+      animation: ease-calm-draws-in linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--drawn-in);
+    }
+
+    .ease-calm-first__words,
+    .ease-calm-first__picture::after {
+      animation: ease-calm-words-go linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--words-gone);
+    }
+
+    /* (what is behind the words stays with the photograph, only lighter) */
+    .ease-calm-first__picture::before {
+      --left: 0.62;
+      animation: ease-calm-words-go linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--words-gone);
+    }
+
+    /* What the keyboard is at stays to be seen */
+    .ease-calm-first:has(:focus-visible),
+    .ease-calm-first:has(:focus-visible) .ease-calm-first__words,
+    .ease-calm-first:has(:focus-visible) .ease-calm-first__picture::after {
+      animation-name: none;
+    }
+
+    .ease-calm-giver {
+      margin-top: calc(-1 * var(--high));
+    }
+
+    .ease-calm-giver__beside {
+      padding-top: 0;
+    }
+
+    .ease-calm-giver__says {
+      padding-top: var(--high);
+    }
+
+    /* One thought at a time: each comes by its light, and is gone before it leaves the window, or goes behind the picture */
+    .ease-calm-thought > div {
+      animation: ease-calm-comes linear both, ease-calm-goes linear forwards;
+      animation-timeline: view(block var(--thoughts-end) 0px);
+      animation-range: entry 5% entry 90%, exit var(--goes-from) exit var(--goes-to);
+    }
+
+    /* The gifts leave with the picture */
+    .ease-calm-thought--gifts > div {
+      animation-name: ease-calm-comes;
+    }
+
+    .ease-calm-thought:has(:focus-visible) > div {
+      animation-name: none;
+    }
+
+    .ease-calm-giver__picture {
+      animation: ease-calm-opens var(--opens) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--seen) var(--is-open);
+    }
+
+    .ease-calm-giver__photo {
+      animation: ease-calm-rises var(--opens) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--seen) var(--is-open);
+    }
+
+    @media (width < 1000px) {
+      .ease-calm {
+        --words-gone: 14svh;
+        --drawn-in: 18svh;
+        --seen: 5svh;
+        --is-open: 38svh;
+      }
+
+      .ease-calm-first {
+        animation-name: ease-calm-foot-goes;
+      }
+
+      /* The ground under the words stays dark until it has gone up to the hands: only then does the shade over them lift */
+      .ease-calm-first__picture::after {
+        animation-range: calc(0.7 * var(--drawn-in)) calc(1.3 * var(--drawn-in));
+      }
+
+      .ease-calm-giver__beside {
+        --picture-from: calc(var(--line) + var(--hangs));
+      }
+
+      .ease-calm-giver__picture {
+        position: sticky;
+        top: var(--picture-y);
+      }
+
+      .ease-calm-giver__says > .ease-calm-thought {
+        padding-top: 26px;
+      }
+
+      .ease-calm-giver__says > .ease-calm-thought:nth-child(1) {
+        min-height: 620px;
+      }
+
+      .ease-calm-giver__says > .ease-calm-thought:nth-child(2) {
+        min-height: 560px;
+      }
+
+      /* Each of the first two comes to rest right under the picture, and goes by its light where it stands, before the next one comes: none goes behind it */
+      .ease-calm-thought:nth-child(-n + 2) {
+        view-timeline: --ease-calm-thought block;
+        view-timeline-inset: var(--thoughts-end) 0px;
+      }
+
+      .ease-calm-thought:nth-child(-n + 2) > div {
+        position: sticky;
+        top: calc(var(--thoughts-end) + 26px);
+        animation-timeline: --ease-calm-thought;
+        animation-range: entry 0px entry 200px, cover calc(100% - 420px) cover calc(100% - 320px);
+      }
+    }
+  }
+}
+
+@keyframes ease-calm-draws-in {
+  from {
+    clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px);
+  }
+
+  32% {
+    clip-path: inset(0px 0px calc(0.62 * (var(--high) - var(--line))) 0px round 0px 0px 0px 0px);
+  }
+
+  60% {
+    clip-path: inset(0px 0px calc(var(--high) - var(--line)) calc(0.8 * min(var(--picture-x), var(--x) + var(--begins) * var(--w) + 32px)) round 0px 0px 0px var(--r-md));
+  }
+
+  to {
+    clip-path: inset(0px 0px calc(var(--high) - var(--line)) min(var(--picture-x), var(--x) + var(--begins) * var(--w) + 32px) round 0px 0px 0px var(--r-md));
+  }
+}
+
+@keyframes ease-calm-foot-goes {
+  from {
+    clip-path: inset(0px 0px 0px 0px);
+  }
+
+  to {
+    clip-path: inset(0px 0px calc(var(--high) - var(--line)) 0px);
+  }
+}
+
+/* Once they are gone they can't be pressed either */
+@keyframes ease-calm-words-go {
+  98% {
+    pointer-events: auto;
+  }
+
+  to {
+    opacity: var(--left, 0);
+    pointer-events: none;
+  }
+}
+
+@keyframes ease-calm-opens {
+  from {
+    clip-path: inset(0px max(0px, var(--picture-x) + var(--picture-w) - var(--x) - var(--to) * var(--w)) 0px max(0px, var(--x) + var(--from) * var(--w) - var(--picture-x)) round var(--r-md));
+  }
+
+  to {
+    clip-path: inset(0px 0px 0px 0px round var(--r-md));
+  }
+}
+
+/* The cloth is seen first: it lies at the picture's foot, in the middle of what is open */
+@keyframes ease-calm-rises {
+  from {
+    --middle: calc(var(--x) + (var(--from) + var(--to)) / 2 * var(--w) - var(--picture-x) - var(--picture-w) / 2);
+    transform: translate(clamp(-0.12 * var(--picture-w), var(--middle), 0.095 * var(--picture-w)), calc(0.15 * var(--picture-h)));
+  }
+}
+
+@keyframes ease-calm-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ease-calm-goes {
+  to {
+    opacity: 0;
+  }
+}
