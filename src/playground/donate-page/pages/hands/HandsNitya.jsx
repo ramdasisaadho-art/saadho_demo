@@ -5,11 +5,13 @@ import { HandsView } from './HandsView.jsx';
 import { GHAT } from './photos.js';
 import './hands-nitya.css';
 
-/** The monthly offering: one comes slowly nearer, to where his hand holds another's. words: words.nitya */
+/**
+ * The monthly offering: two hands that meet, alone on the paper; and from them the whole evening flows out over it, as water finds its way. words: words.nitya
+ */
 export function HandsNitya({ words, onGift }) {
   return (
     <section id="nitya" className="hands-nitya" aria-labelledby={headingId('nitya')}>
-      <HandsView className="hands-nitya__view" photo={GHAT} moves="back" sizes="(min-width: 861px) 70vw, 200vw" />
+      <HandsView className="hands-nitya__view" photo={GHAT} moves="back" sizes="(min-width: 861px) 60vw, 200vw" />
       <div className="hands-nitya__says">
         <p className="hands-nitya__eyebrow t-label">{words.eyebrow}</p>
         <h2 className="hands-nitya__title t-title" id={headingId('nitya')}>{words.heading}</h2>

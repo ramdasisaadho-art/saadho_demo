@@ -1,5 +1,6 @@
 /* The five fires (HandsFires.jsx) */
 .hands-fires {
+  --edge: --hands-fires;
   margin-top: var(--section-y-half);
 }
 

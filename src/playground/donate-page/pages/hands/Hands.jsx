@@ -2,7 +2,6 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { DanaBar } from '../../given/DanaBar.jsx';
 import { HandsFirst } from './HandsFirst.jsx';
 import { HandsFires } from './HandsFires.jsx';
-import { HandsGifts } from './HandsGifts.jsx';
 import { HandsGiving } from './HandsGiving.jsx';
 import { HandsNitya } from './HandsNitya.jsx';
 import { HandsPower } from './HandsPower.jsx';
@@ -33,7 +32,6 @@ export default function Hands({ words, giving }) {
   return (
     <main className="hands">
       <div className="page-part"><HandsFirst key={gifts.slides.length} words={gifts} name={form.heading} ref={first} onGift={offer} buttonRef={firstButton} /></div>
-      <div className="page-part"><HandsGifts words={gifts} onGift={offer} /></div>
       <div className="page-part"><HandsPower words={dana} /></div>
       <div className="page-part"><HandsStreams words={streams} /></div>
       {winter && <div className="page-part"><HandsWinter words={winter} onGift={offer} /></div>}

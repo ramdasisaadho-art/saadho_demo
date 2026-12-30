@@ -94,27 +94,72 @@
   margin-top: 8px;
 }
 
-
-/* ---------- The button: one place, and other words on it as their world comes ---------- */
-.hands-first__gives {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* What each is: all in one place, so that nothing jumps (showsOne.js) */
+.hands-first__says {
+  display: grid;
   margin-top: 10px;
-}
-
-.hands-first__hint {
   color: var(--ink-2);
-  white-space: nowrap;
 }
 
-@media (max-width: 375px) {
-  .hands-first__hint {
-    display: none;
+.hands-first__one {
+  grid-area: 1 / 1;
+  opacity: var(--shows, 0);
+  transform: translateY(calc(var(--off, 0) * 44px * var(--motion)));
+  text-wrap: pretty;
+}
+
+.hands-first__one:first-child {
+  opacity: var(--shows, 1);
+}
+
+.hands-first__last {
+  color: var(--clay-600);
+}
+
+/* (Without script they stand under one another) */
+@media (scripting: none) {
+  .hands-first__one {
+    grid-area: auto;
+    opacity: 1;
   }
 }
 
+/* ---------- The button: one place, and other words on it as their world comes ---------- */
+.hands-first__gives {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.hands-first__give {
+  flex: none;
+}
+
+/* The way to more, where a gift has one: on a phone at the end of its words, for beside the button there is no room */
+.hands-first__more {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 4px);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone), visibility 0s var(--dur);
+}
+
+.hands-first__more.is-on {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
 .hands-first__foot {
+  display: flex;
+  justify-content: space-between;
   margin-top: 8px;
   color: var(--ink-2);
 }
@@ -201,8 +246,18 @@
     margin-top: 34px;
   }
 
+  /* (where the paper is paper) */
+  .hands-first__says {
+    max-width: 330px;
+    margin-top: 22px;
+  }
+
   .hands-first__gives {
-    margin-top: 32px;
+    margin-top: 22px;
+  }
+
+  .hands-first__more {
+    position: static;
   }
 
   .hands-first__foot {

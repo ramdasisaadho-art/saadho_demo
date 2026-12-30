@@ -1,13 +1,33 @@
-/* What hangs in the tree swings (HandsSwing.jsx): drawn over the photograph, where it lies (hands-view.css) */
+/* What hangs in the tree (HandsSwing.jsx), each where it is in the photograph, 2400 by 1600, and turning about where it is tied, a little above the picture */
 .hands-swing {
+  --px: calc(100% / 2400);
   position: absolute;
-  left: calc(var(--hx) - var(--ax) * var(--wide));
-  top: calc(var(--hy) - var(--ay) * var(--high) * var(--wide));
-  width: var(--wide);
-  aspect-ratio: var(--ratio);
-  visibility: hidden;
+  top: 0;
+  left: calc(var(--x) * var(--px));
+  width: calc(var(--w) * var(--px));
+  transform-origin: calc((var(--tied) - var(--x)) / var(--w) * 100%) -2%;
 }
 
-.hands-swing[data-swings] {
-  visibility: visible;
+.hands-swing--bare {
+  --x: 0;
+  --w: 1600;
+  --tied: 0;
+}
+
+.hands-swing--bell {
+  --x: 540;
+  --w: 144;
+  --tied: 661;
+}
+
+.hands-swing--bell-small {
+  --x: 1436;
+  --w: 120;
+  --tied: 1493;
+}
+
+.hands-swing--drum {
+  --x: 180;
+  --w: 392;
+  --tied: 393;
 }

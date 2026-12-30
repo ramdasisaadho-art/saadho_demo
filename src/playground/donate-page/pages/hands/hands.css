@@ -2,3 +2,26 @@
 .hands {
   overflow-x: clip;
 }
+
+/* A photograph that fills the window comes with a soft edge, and has none once it is there. Its section says by which timeline: --edge */
+.hands-edge {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 130px;
+  background: linear-gradient(var(--paper), color-mix(in srgb, var(--paper) 80%, transparent) 34%, transparent);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: view()) {
+  .hands-edge {
+    animation: hands-edge-goes linear both;
+    animation-timeline: var(--edge);
+    animation-range: contain 0% contain 9%;
+  }
+}
+
+@keyframes hands-edge-goes {
+  to {
+    opacity: 0;
+  }
+}

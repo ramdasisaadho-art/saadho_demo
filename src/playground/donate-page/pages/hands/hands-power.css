@@ -1,10 +1,93 @@
 /* What giving does to the one who gives (HandsPower.jsx) */
 .hands-power {
-  timeline-scope: --hands-power;
+  /* From one to the next: the first words and the four, in less than one screen */
+  --step: 24svh;
+  --edge: --hands-power;
+  position: relative;
+  /* What comes over the hands of the first screen is paper */
+  background: var(--paper);
+  view-timeline: --hands-power block;
+}
+
+.hands-power::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: 110px;
+  background: linear-gradient(transparent, var(--paper));
+  pointer-events: none;
+}
+
+.hands-power,
+.hands-power__room {
+  height: calc(100svh + var(--steps) * var(--step));
+}
+
+.hands-power__room {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+}
+
+.hands-power__stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100svh;
+  min-height: 580px;
+  overflow: clip;
+}
+
+/* His forehead is where one looks */
+.hands-power__view {
+  --wide: 146cqw;
+  --wider: 0.93;
+  --ax: 0.516;
+  --ay: 0.384;
+  --hx: 36cqw;
+  --hy: calc(62px + (100cqh - 62px) * 0.24);
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- The words: one after another in one place, on paper that is as high as they need it ---------- */
+.hands-power__words {
+  position: relative;
+  display: grid;
+  align-items: end;
+  padding: 0 var(--gutter) calc(max(62px, var(--tabbar-room, 0px)) + 16px);
+}
+
+.hands-power__paper {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  transform: translateY(var(--top, 0));
+}
+
+.hands-power__paper::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: 96px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 82%, transparent) 72%, var(--paper));
+}
+
+.hands-power__head,
+.hands-power__what {
+  position: static;
+  grid-area: 1 / 1;
+}
+
+.hands-power__one {
+  opacity: var(--shows, 0);
+  transform: translateY(calc(var(--off, 0) * 56px * var(--motion)));
 }
 
 .hands-power__head {
-  padding: 0 var(--gutter) 34px;
+  opacity: var(--shows, 1);
 }
 
 .hands-power__eyebrow {
@@ -12,131 +95,107 @@
 }
 
 .hands-power__sanskrit {
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--ink-2);
 }
 
 .hands-power__title {
-  margin-top: var(--section-eyebrow-gap);
+  margin-top: 8px;
   text-wrap: balance;
 }
 
 .hands-power__quote {
-  margin-top: var(--section-flow-gap);
+  margin-top: 14px;
 }
 
 .hands-power__intro {
-  margin-top: var(--section-flow-gap);
+  padding-bottom: 14px;
   color: var(--ink-2);
   text-wrap: pretty;
 }
 
-/* It stays at the top of the window, and the words go away under it */
-.hands-power__view {
-  --ax: 0.565;
-  --ay: 0.425;
-  --wide: 114cqw;
-  position: sticky;
-  z-index: 1;
-  top: 0;
-  height: 54svh;
-}
-
-.hands-power__view::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 96px;
-  background: linear-gradient(transparent, var(--paper) 84%);
-}
-
 .hands-power__list {
-  padding: 8px var(--gutter) 12svh;
-  view-timeline: --hands-power block;
+  display: grid;
 }
 
-.hands-power__one + .hands-power__one {
-  margin-top: 40px;
+.hands-power__list > .hands-power__one {
+  grid-area: 1 / 1;
 }
 
 .hands-power__hindi {
-  margin-left: 0.4em;
+  margin-left: 0.3em;
   color: var(--clay-600);
   white-space: nowrap;
 }
 
 .hands-power__text {
-  max-width: 32em;
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--ink-2);
   text-wrap: pretty;
 }
 
-@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+/* Without script they stand under one another, and nobody scrolls through it */
+@media (scripting: none) {
   .hands-power {
-    display: grid;
-    grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
-    grid-template-rows: auto 1fr;
+    --step: 0px;
+    height: auto;
+  }
+
+  .hands-power__stage {
+    position: relative;
+    height: auto;
+    padding-top: 60svh;
+  }
+
+  .hands-power__words,
+  .hands-power__list {
+    display: block;
+  }
+
+  .hands-power__one {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- A laptop: the photograph from side to side, and the words under it in two columns ---------- */
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  .hands-power__view {
+    --far: 0.25;
+    --wider: 0.86;
+    --wide: min(100cqw, 158cqh);
+    --hx: 50cqw;
+    --hy: calc(var(--nav-h) + (100cqh - var(--nav-h)) * 0.3);
+  }
+
+  /* It goes into the paper at both sides */
+  .hands-power__view > .hands-view__photo {
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.12) 5%, rgb(0 0 0 / 0.5) 12%, rgb(0 0 0 / 0.88) 19%, #000 26%, #000 88%, transparent);
+  }
+
+  .hands-power__words {
+    padding: 0 max(var(--gutter), (100% - var(--container)) / 2) 44px;
   }
 
   .hands-power__head,
-  .hands-power__list {
+  .hands-power__list > .hands-power__one {
+    display: grid;
+    grid-template-columns: 6fr 6fr;
+    column-gap: 56px;
+    align-items: start;
+  }
+
+  .hands-power__head > :not(.hands-power__quote) {
     grid-column: 1;
-    padding-inline: max(var(--gutter), (100vw - var(--container)) / 2) 56px;
   }
 
-  .hands-power__head {
-    padding-top: 12svh;
+  .hands-power__quote {
+    grid-area: 1 / 2 / 4;
+    align-self: end;
+    margin: 0;
   }
 
-  .hands-power__view {
-    --ax: 0.6;
-    --ay: 0.43;
-    --wide: max(104cqw, 70cqh);
-    --hx: 53cqw;
-    grid-area: 1 / 2 / 3;
-    height: 100svh;
-    mask-image: linear-gradient(to right, transparent, #000 24%), linear-gradient(transparent, #000 80px, #000 calc(100% - 110px), transparent);
-    mask-composite: intersect;
-  }
-
-  .hands-power__view::after {
-    content: none;
-  }
-
-  .hands-power__one + .hands-power__one {
-    margin-top: 48px;
-  }
-}
-
-/* ---------- Along the arm ---------- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    .hands-power__view > .hands-view__photo {
-      animation: hands-power-along linear both;
-      animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
-      animation-timeline: --hands-power;
-      animation-range: entry 0% exit 45%;
-    }
-  }
-}
-
-/* The flowers; the bangles; the fingers on the forehead; and both of them */
-@keyframes hands-power-along {
-  0%,
-  8% {
-    transform: translate(calc((var(--ax) - 0.62 * 1.9) * var(--wide)), calc((var(--ay) - 0.755 * 1.9) * var(--high) * var(--wide))) scale(1.9);
-  }
-
-  36% {
-    transform: translate(calc((var(--ax) - 0.64 * 1.9) * var(--wide)), calc((var(--ay) - 0.545 * 1.9) * var(--high) * var(--wide))) scale(1.9);
-  }
-
-  66% {
-    transform: translate(calc((var(--ax) - 0.52 * 2.1) * var(--wide)), calc((var(--ay) - 0.42 * 2.1) * var(--high) * var(--wide))) scale(2.1);
-  }
-
-  100% {
-    transform: translate(0, 0) scale(1);
+  .hands-power__text {
+    margin-top: 2px;
   }
 }

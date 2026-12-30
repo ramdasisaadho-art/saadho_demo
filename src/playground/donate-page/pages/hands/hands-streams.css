@@ -1,106 +1,115 @@
 /* Where it flows (HandsStreams.jsx) */
-.hands-streams {
-  padding-top: var(--section-y);
-}
 
-.hands-streams__head {
-  padding: 0 var(--gutter) 34px;
-}
-
+/* ---------- Those who listen, from edge to edge ---------- */
 .hands-streams__satsang {
-  --wide: 262cqw;
-  --ax: 0.475;
+  --wide: 250cqw;
+  --ax: 0.49;
   --ay: 0.5;
-  --hy: 52cqh;
-  --bx: 0.475;
+  --hy: 50cqh;
+  --bx: 0.488;
   --by: 0.44;
-  --bhy: 50cqh;
-  --near: 2.5;
-  height: 68svh;
-  mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
+  --bhy: 36cqh;
+  --near: 3.2;
+  height: 84svh;
+  mask-image: linear-gradient(transparent, #000 96px, #000 calc(100% - 160px), transparent calc(100% - 36px));
 }
 
-.hands-streams__tree {
-  --wide: 168cqw;
-  --ax: 0.52;
-  --ay: 0.42;
-  --hy: 46cqh;
-  height: 58svh;
-  mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
+.hands-streams__teachings {
+  position: relative;
+  padding: 0 var(--gutter);
+  margin-top: -44px;
 }
 
-.hands-streams__says {
-  padding: 4px var(--gutter) 0;
-}
-
-.hands-streams__part--other {
-  margin-top: 56px;
+.hands-streams__says--teachings {
+  margin-top: 24px;
 }
 
 .hands-streams__one {
-  margin-top: 22px;
+  margin-top: 14px;
 }
 
 .hands-streams__text {
-  max-width: 32em;
-  margin: 4px 0 0;
+  max-width: 34em;
+  margin: 2px 0 0;
   color: var(--ink-2);
   text-wrap: pretty;
 }
 
+/* ---------- The tree ---------- */
+.hands-streams__ashram {
+  margin-top: 26px;
+}
+
+.hands-streams__tree {
+  /* From the drum to his face; as high as the photograph is */
+  --wide: 142cqw;
+  --ax: 0.455;
+  --ay: 0.5;
+  height: calc(142vw / 1.5);
+  mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 130px), transparent calc(100% - 24px));
+}
+
+.hands-streams__says--ashram {
+  position: relative;
+  margin-top: -36px;
+  padding: 0 var(--gutter);
+}
+
 @media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
-  .hands-streams__head {
+  .hands-streams__satsang {
+    --wide: max(100cqw, 150cqh);
+    --ax: 0.5;
+    --ay: 0.52;
+    --bx: 0.488;
+    --by: 0.43;
+    --bhx: 50cqw;
+    --bhy: 42cqh;
+    --near: 3;
+    height: 100svh;
+    mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 210px), transparent calc(100% - 52px));
+  }
+
+  .hands-streams__teachings {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    column-gap: 72px;
     box-sizing: border-box;
     max-width: calc(var(--container) + 2 * var(--gutter));
-    margin-inline: auto;
-    padding-bottom: 56px;
+    margin: -60px auto 0;
   }
 
-  .hands-streams__part {
-    display: grid;
-    grid-template-columns: 58fr 42fr;
-    align-items: center;
+  .hands-streams__says--teachings {
+    margin-top: 4px;
   }
 
-  .hands-streams__part--other {
-    grid-template-columns: 42fr 58fr;
-    margin-top: 0;
+  .hands-streams__one {
+    margin-top: 18px;
   }
 
-  .hands-streams__part--other > .hands-streams__says {
-    grid-area: 1 / 1;
-    padding: 0 40px 0 max(var(--gutter), (100vw - var(--container)) / 2);
-  }
-
-  .hands-streams__part > .hands-streams__says {
-    padding-inline: 40px max(var(--gutter), (100vw - var(--container)) / 2);
-  }
-
-  .hands-streams__part--other > .hands-streams__says {
-    padding-inline: max(var(--gutter), (100vw - var(--container)) / 2) 40px;
-  }
-
-  .hands-streams__satsang {
-    --wide: max(152cqh, 128cqw);
-    --ax: 0.56;
-    --ay: 0.5;
-    --hx: 47cqw;
-    --hy: 50cqh;
-    --bhx: 46cqw;
-    --near: 2.3;
-    height: 92svh;
-    mask-image: linear-gradient(to left, transparent, #000 26%), linear-gradient(transparent, #000 90px, #000 calc(100% - 110px), transparent);
-    mask-composite: intersect;
+  /* The words stand at the foot of the tree, where it goes into the paper */
+  .hands-streams__ashram {
+    position: relative;
+    margin-top: 40px;
   }
 
   .hands-streams__tree {
-    --wide: max(150cqh, 118cqw);
+    --wide: 100cqw;
     --ax: 0.5;
     --ay: 0.5;
-    --hx: 52cqw;
-    --hy: 50cqh;
-    height: 92svh;
-    mask-image: linear-gradient(to right, transparent, #000 26%), linear-gradient(transparent, #000 90px, #000 calc(100% - 110px), transparent);
+    width: 74%;
+    height: calc(74vw / 1.5);
+    margin-left: auto;
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.14) 5%, rgb(0 0 0 / 0.6) 13%, #000 22%), linear-gradient(transparent, #000 110px, #000 calc(100% - 150px), transparent);
     mask-composite: intersect;
+  }
+
+  .hands-streams__says--ashram {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 30%;
+    margin: 0;
+    padding: 0 0 0 max(var(--gutter), (100vw - var(--container)) / 2);
+    transform: translateY(-50%);
   }
 }

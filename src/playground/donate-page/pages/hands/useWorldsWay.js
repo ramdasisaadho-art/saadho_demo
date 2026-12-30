@@ -21,12 +21,14 @@ const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
  *
  * count:    how many there are
  * onAt(at): asked while it changes, and once at the start
- * Returns { room, stage: refs to the part of the page and to what stays in the window;  go(i): to one of them;  swipe: handlers for the stage }
+ * Returns { room, stage: refs to the part of the page and to what stays in the window;  go(i): to one of them;  swipe: handlers for the stage;
+ *           again(): asks onAt once more where it is, as something of it has changed its size }
  */
 export function useWorldsWay(count, onAt) {
   const room = useRef(null);
   const stage = useRef(null);
   const run = useRef(0);
+  const asks = useRef(null);
   const tell = useEffectEvent(onAt);
   const last = count - 1;
 
@@ -54,6 +56,10 @@ export function useWorldsWay(count, onAt) {
     };
     const wake = () => {
       frame ||= requestAnimationFrame(step);
+    };
+    asks.current = () => {
+      at = null;
+      wake();
     };
     wake();
     window.addEventListener('scroll', wake, { passive: true });
@@ -131,5 +137,6 @@ export function useWorldsWay(count, onAt) {
       finger.current = null;
     },
   };
-  return { room, stage, go, swipe };
+  const again = useCallback(() => asks.current?.(), []);
+  return { room, stage, go, swipe, again };
 }

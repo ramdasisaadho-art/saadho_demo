@@ -39,9 +39,9 @@
     .hands-view--back > .hands-view__photo,
     .hands-view--along > .hands-view__photo {
       animation: hands-view-back linear both;
-      animation-timing-function: cubic-bezier(0.35, 0.1, 0.5, 1);
+      animation-timing-function: cubic-bezier(0.4, 0.1, 0.55, 1);
       animation-timeline: --hands-view;
-      animation-range: var(--from, entry 45%) var(--until, exit 5%);
+      animation-range: var(--from, entry 70%) var(--until, exit 14%);
     }
 
     .hands-view--along > .hands-view__photo {
