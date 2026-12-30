@@ -8,7 +8,7 @@
   --section-ink-2: var(--ink-2);
   --section-accent: var(--clay-600);
   /* How high the photograph in front is, the others and the giver's; all are of one shape (BrushedPhoto.jsx) */
-  --large: min(62vw, 28.5svh, 380px);
+  --large: min(62vw, 27svh, 380px);
   --bead: clamp(66px, 17.5vw, 104px);
   --giver: min(64vw, 380px);
   --shape: 1.3;

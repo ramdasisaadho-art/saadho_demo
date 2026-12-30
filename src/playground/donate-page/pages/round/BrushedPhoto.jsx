@@ -11,12 +11,12 @@ export function BrushedPhoto({ picture: { photo, cut, edge }, eager, className }
   const [across, down, breadth] = cut;
   const tall = (photo.height / photo.width / breadth) * SHAPE;
   return (
-    <span className={cx('brushed-photo', className)} style={{ '--edge': `url("${edge}")` }}>
+    <span className={cx('round-brushed', className)} style={{ '--edge': `url("${edge}")` }}>
       <Photo
         photo={photo}
         eager={eager}
         fetchPriority={eager ? 'high' : undefined}
-        className="brushed-photo__img"
+        className="round-brushed__img"
         style={{ width: percent(1 / breadth), left: percent(0.5 - across / breadth), top: percent(0.5 - down * tall) }}
       />
     </span>

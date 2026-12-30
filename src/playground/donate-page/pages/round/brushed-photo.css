@@ -1,5 +1,5 @@
 /* A photograph with the edges a broad brush leaves (BrushedPhoto.jsx) */
-.brushed-photo {
+.round-brushed {
   position: relative;
   display: block;
   aspect-ratio: 1.3;
@@ -8,7 +8,7 @@
   mask: var(--edge) 0 0 / 100% 100% no-repeat;
 }
 
-.brushed-photo__img {
+.round-brushed__img {
   position: absolute;
   max-width: none;
   height: auto;

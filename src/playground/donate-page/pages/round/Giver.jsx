@@ -5,8 +5,8 @@ import { GIVER } from './pictures.js';
 import './giver.css';
 
 /**
- * The one who gives. She comes up by light once the brush has come round to her (isHere).
- * onSight: her place has come into sight, on a phone, where the ring round these words begins then
+ * The one who gives: a photograph that comes up by its light once the brush has come round to it (isHere).
+ * onSight: its place has come into sight, on a phone, where the ring round these words begins then
  */
 export function Giver({ isHere, onSight }) {
   const place = useRef(null);
