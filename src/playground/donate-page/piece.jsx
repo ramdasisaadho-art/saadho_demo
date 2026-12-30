@@ -7,6 +7,7 @@ export default {
   names: {
     near: 'They step out onto the paper',
     meal: 'Hands that serve',
+    across: 'The word that crosses over',
     inside: 'In every gift there is somebody',
     hands: 'The hands stay, the world changes',
     warm: 'Cold to warm',
@@ -31,6 +32,7 @@ export default {
   notes: {
     near: 'People step out of their photographs onto our paper as you scroll, and once you have given, their world comes back round them. Scroll slowly past Gurudev, and past the five who walk through the night; then press one of the four things to give to, and see who comes along.',
     meal: 'The whole page. Hands serve a meal, first pale on our paper, and colour comes out of them; a swipe brings the other things one can give to. Then faces, large, one press or swipe from the next, and at the end a prayer that wakes as the meal did. Give, and see the picture of your cause fill with colour at the thank-you.',
+    across: 'One very large word in each part begins on the paper and crosses over into a photograph. Scroll slowly and watch the letters change at the edge.',
     inside: 'The whole page. You go through what is given and find who is in it: into a blanket, and two people embrace; the ashram’s roof opens, and under it they sit round the fire. Scroll slowly on a phone, then press one of the four names and give: the people are in the figures of your amount, and at the thank-you you go in to them.',
     hands: 'Hands, very large, serve a meal. As you scroll they stay where they are, and the world round them changes: a gift, a brush, water poured. Further down a hand comes nearer with every line, until it touches a forehead, and bells swing as you scroll. Scroll slowly through both, then give once: the hands you chose go with you, and at the end they are folded.',
     warm: 'Two people sit in blue winter light. Warmth spreads from the hand that lays the shawl. Touch the picture with a finger, and scroll down to see the warmth come back to the one who gives. Only the opening, the inner power and the giving are here.',
