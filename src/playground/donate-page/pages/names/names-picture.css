@@ -1,0 +1,30 @@
+/* A photograph among the words (NamesPicture.jsx). What it stands in gives it its size; its way from small to whole is there too (moves.js), and
+   the photograph in it steps back from its subject in the same time */
+.names-picture {
+  display: block;
+  overflow: hidden;
+  background: var(--paper-3);
+  mask: var(--names-edge) 0 0 / 100% 100% no-repeat;
+  transform-origin: 0 0;
+}
+
+.names-picture img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transform-origin: var(--names-subject);
+  transform: scale(var(--names-small));
+  transition: transform var(--names-takes) var(--ease-unfold);
+}
+
+.names-picture.is-whole img {
+  transform: scale(var(--names-wide));
+}
+
+/* Reduced motion: it is as it will be at once */
+@media (prefers-reduced-motion: reduce) {
+  .names-picture img {
+    transition: none;
+  }
+}

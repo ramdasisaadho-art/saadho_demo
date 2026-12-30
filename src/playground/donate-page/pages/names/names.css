@@ -1,0 +1,14 @@
+/* The page (Names.jsx): what its parts share */
+.names {
+  /* How long a photograph takes to open, and the words beside it to glide (moves.js) */
+  --names-takes: var(--dur-bloom);
+  /* Between a photograph and the words on its two sides */
+  --names-room: 14px;
+  overflow: clip;
+}
+
+@media (min-width: 861px) {
+  .names {
+    --names-room: 28px;
+  }
+}

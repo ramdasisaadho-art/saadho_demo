@@ -1,0 +1,192 @@
+/* The section after the first screen (NamesOne.jsx) */
+.program-section.names-one {
+  /* The paper turns to sand slowly, and at the page's end it is paper again */
+  background: linear-gradient(var(--paper), var(--ground) 260px, var(--ground) calc(100% - 240px), var(--paper));
+}
+
+.names-one__sanskrit {
+  text-align: center;
+  color: var(--clay-600);
+}
+
+.names-one__eyebrow {
+  margin-top: var(--section-flow-gap);
+  text-align: center;
+  color: var(--section-accent);
+}
+
+.names-one__line {
+  --names-shape: 1.6;
+  --names-between: 5%;
+  margin-top: var(--section-item-gap);
+}
+
+.names-one__place {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--names-shape);
+}
+
+.names-one__giver {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.names-one__intro {
+  color: var(--section-ink-2);
+}
+
+/* ---------- The four become one ----------
+   They stand side by side, as wide together as the one will be; then each slides over the first, and out of that place the one opens */
+.names-one__small {
+  --names-wide-each: calc((100% - (var(--names-count) - 1) * var(--names-between)) / var(--names-count));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--names-wide-each);
+  aspect-ratio: var(--names-shape);
+  /* How far to the next: its own width and the room between, in shares of itself */
+  --names-step: calc(100% + 100% * var(--names-count) * 0.05 / (1 - (var(--names-count) - 1) * 0.05));
+  opacity: 0;
+}
+
+.names-one__giver {
+  --names-first: calc((1 - (var(--names-count) - 1) * 0.05) / var(--names-count));
+  --names-takes: 1.3s;
+  opacity: 0;
+}
+
+.names-one__line {
+  --come: 700ms;
+  --step: 150ms;
+  --gather-at: 1300ms;
+  --gather: 1100ms;
+  --open-at: calc(var(--gather-at) + var(--gather) - 60ms);
+}
+
+.names-one__line.is-here:not(.is-still) .names-one__small {
+  animation:
+    names-comes var(--come) var(--ease-tone) calc(var(--i) * var(--step)) both,
+    names-gathers var(--gather) var(--ease-calm) var(--gather-at) both,
+    names-goes 240ms linear calc(var(--open-at) + 300ms) forwards;
+}
+
+.names-one__line.is-here .names-one__giver {
+  opacity: 1;
+}
+
+.names-one__line.is-here:not(.is-still) .names-one__giver {
+  z-index: 1;
+  animation:
+    names-comes 420ms var(--ease-tone) var(--open-at) both,
+    names-opens 1.3s var(--ease-unfold) calc(var(--open-at) + 160ms) both;
+}
+
+.names-one__line.is-here:not(.is-still) .names-one__giver img {
+  transition-delay: calc(var(--open-at) + 160ms);
+}
+
+@keyframes names-comes {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes names-gathers {
+  from {
+    transform: translateX(calc(var(--i) * var(--names-step)));
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes names-goes {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes names-opens {
+  from {
+    transform: scale(var(--names-first));
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Reduced motion: only the one is there, by light */
+@media (prefers-reduced-motion: reduce) {
+  .names-one__small {
+    display: none;
+  }
+
+  .names-one__giver {
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+}
+
+.names-one__quote {
+  margin-top: calc(var(--section-head-gap) * 1.5);
+  --quote-name: var(--clay-600);
+}
+
+@media (min-width: 861px) {
+  .names-one__line {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 656px) minmax(330px, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .names-one__title {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template: subgrid / subgrid;
+    text-wrap: wrap;
+  }
+
+  .names-one__before {
+    grid-area: 1 / 1;
+    justify-self: end;
+  }
+
+  .names-one__after {
+    grid-area: 1 / 3;
+  }
+
+  .names-one__place {
+    grid-area: 1 / 2 / -1;
+    margin-inline: var(--names-room);
+  }
+
+  .names-one__intro {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: end;
+    padding-top: var(--section-text-gap);
+  }
+}
+
+@media (max-width: 860.98px) {
+  .names-one__line {
+    text-align: center;
+  }
+
+  .names-one__title {
+    display: grid;
+    gap: 14px;
+  }
+
+  .names-one__intro {
+    margin-top: var(--section-title-gap);
+  }
+}

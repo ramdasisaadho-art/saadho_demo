@@ -1,0 +1,104 @@
+/* The first screen (NamesHero.jsx): one axis for the title, the offering and the lines */
+.names-hero {
+  padding-top: calc(var(--nav-h) + clamp(12px, 2.6svh, 40px));
+  padding-bottom: clamp(48px, 8svh, 88px);
+}
+
+.names-hero__head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.names-hero__title {
+  color: var(--ink);
+}
+
+.names-hero__second {
+  margin-top: var(--line-gap);
+  color: var(--clay-600);
+}
+
+.names-hero__offer {
+  display: grid;
+  justify-items: center;
+  margin-top: clamp(6px, 1.4svh, 16px);
+}
+
+.names-hero__offer > .btn {
+  margin-top: var(--section-eyebrow-gap);
+}
+
+.names-hero__note {
+  margin-top: 12px;
+  color: var(--ink-3);
+}
+
+/* It comes by light, one after another, with a small rise */
+.names-hero__head > *,
+.names-lines {
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) var(--at, 0ms),
+    translate var(--dur-bloom) var(--ease) var(--at, 0ms);
+}
+
+.names-hero__second {
+  --at: 160ms;
+}
+
+.names-hero__offer {
+  --at: 320ms;
+}
+
+.names-lines {
+  --at: 420ms;
+}
+
+@starting-style {
+  .names-hero__head > *,
+  .names-lines {
+    opacity: 0;
+    translate: 0 calc(12px * var(--motion));
+  }
+}
+
+/* ---------- The lines ----------
+   Together they are as high whether one is open or none: at rest they share the height, and the one that opens takes what the others give */
+.names-lines {
+  --names-shape: 2.1;
+  /* The photograph of a line at rest, and of one that has made room */
+  --names-rest: clamp(74px, 10.2svh, 104px);
+  --names-less: clamp(44px, 5.6svh, 52px);
+  --names-gap: clamp(16px, 2.6svh, 34px);
+  /* A line that has made room */
+  --names-low: calc(var(--names-less) + clamp(12px, 1.6svh, 16px));
+  /* (Never lower than what stands beside an open photograph) */
+  --names-beside: 248px;
+  --names-tall: max(calc(var(--names-count) * (var(--names-rest) + var(--names-gap))), calc((var(--names-count) - 1) * var(--names-low) + var(--names-beside)));
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(24px, 4svh, 52px);
+}
+
+@media (min-width: 861px) {
+  .names-lines {
+    min-height: var(--names-tall);
+  }
+}
+
+/* On a phone the names are smaller, and the photographs higher for their width */
+@media (max-width: 860.98px) {
+  .names-lines {
+    --type-title-s-size: var(--type-heading-l-size);
+    --names-shape: 1.6;
+    gap: var(--names-gap);
+  }
+}
+
+/* In a narrower column its words are higher */
+@media (min-width: 861px) and (max-width: 1279.98px) {
+  .names-lines {
+    --names-shape: 1.8;
+    --names-beside: 296px;
+  }
+}

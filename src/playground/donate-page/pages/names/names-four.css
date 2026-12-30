@@ -1,0 +1,80 @@
+/* The four gifts of giving (NamesFour.jsx): four words in much room, and under them what one of them says */
+.names-four {
+  margin-top: calc(var(--section-head-gap) * 1.25);
+}
+
+.names-four__words {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--section-item-gap) 24px;
+}
+
+.names-four__word {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--section-text-gap);
+  color: var(--ink-2);
+  text-align: center;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.names-four__hindi {
+  position: relative;
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-line-lh);
+  color: var(--clay-600);
+  opacity: 0.62;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.names-four__word.is-on {
+  color: var(--ink);
+}
+
+.names-four__word.is-on .names-four__hindi {
+  --near: 1;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .names-four__word:hover {
+    color: var(--ink);
+  }
+
+  .names-four__word:hover .names-four__hindi {
+    opacity: 1;
+  }
+}
+
+/* All stand in one place, so it has the room of the longest and nothing under it moves */
+.names-four__says {
+  display: grid;
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  text-align: center;
+  color: var(--section-ink-2);
+}
+
+.names-four__says > p {
+  grid-area: 1 / 1;
+  text-wrap: balance;
+  opacity: 0;
+  visibility: hidden;
+  /* It goes at once, and then the other comes */
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.names-four__says > p.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+@media (max-width: 860.98px) {
+  .names-four__words {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
