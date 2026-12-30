@@ -1,6 +1,7 @@
+import { RolesLines } from '#studies/roles/lines/RolesLines.jsx';
+import { rolesSection } from '../../given/rolesSection.js';
 import { RiverClosing } from './RiverClosing.jsx';
 import { RiverHero } from './RiverHero.jsx';
-import { RiverRoles } from './RiverRoles.jsx';
 import { RiverRun } from './RiverRun.jsx';
 import { RiverSadhana } from './RiverSadhana.jsx';
 import { RiverTransforms } from './RiverTransforms.jsx';
@@ -13,10 +14,10 @@ export const theme = 'dusk';
 /**
  * The river: the whole page is one sheet of paper, and three watercolours on it are one river. It rises behind the page's name, runs down
  * beside the first two sections and comes to the sea where seva becomes sadhana (RiverWash.jsx paints them). The open roles are a quiet
- * list whose lines open where they stand (RiverRole.jsx).
- * words, roles, applyTo: ../../README.md
+ * list whose lines open where they stand; they are kept where the page itself tries them (src/studies/roles/lines).
+ * words, roles: ../../README.md
  */
-export default function River({ words, roles, applyTo }) {
+export default function River({ words, roles }) {
   return (
     <main className="seva-river">
       <div className="page-part">
@@ -37,7 +38,7 @@ export default function River({ words, roles, applyTo }) {
         <RiverWays words={words.ways} />
       </div>
       <div className="page-part">
-        <RiverRoles words={words.roles} roles={roles} applyTo={applyTo} />
+        <RolesLines {...rolesSection(words.roles, roles)} />
       </div>
       <div className="page-part">
         <RiverClosing words={words.closing} />
