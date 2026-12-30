@@ -22,7 +22,9 @@ let before = new WeakSet();
 const own = new WeakMap(); // each animation's own rate
 
 const endless = (a) => a.effect.getComputedTiming().endTime === Infinity;
-const moving = () => document.getAnimations().filter((a) => a.effect?.target);
+// What goes with the scroll (animation-timeline, ScrollTimeline) has no time of its own: finished or given another rate, it would never follow the scroll again
+const byClock = (a) => !a.timeline || a.timeline instanceof DocumentTimeline;
+const moving = () => document.getAnimations().filter((a) => a.effect?.target && byClock(a));
 /** How long an animation takes, from the start: an endless one, once through. */
 const lengthOf = (a) => {
   const { delay, duration, endTime } = a.effect.getComputedTiming();
