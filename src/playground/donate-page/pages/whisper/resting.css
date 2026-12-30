@@ -1,0 +1,88 @@
+/* The parts where nothing crosses (Resting.jsx): a photograph whole in its frame, and its words outside it */
+.whisper-winter__photo,
+.whisper-teachings__photo {
+  overflow: clip;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+.whisper-winter__photo {
+  aspect-ratio: 4 / 4.6;
+  margin-bottom: var(--section-flow-gap);
+}
+
+.whisper-winter__photo .photo {
+  object-position: 50% 30%;
+}
+
+.whisper-winter__label {
+  color: var(--clay-600);
+}
+
+.whisper-winter__facts {
+  color: var(--ink);
+}
+
+.whisper-says > .whisper-winter__last {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}
+
+.whisper-teachings__photo {
+  aspect-ratio: 4 / 4.4;
+}
+
+.whisper-teachings__photo .photo {
+  object-position: 62% 50%;
+}
+
+.whisper-teachings__says {
+  display: grid;
+  gap: var(--section-flow-gap);
+  margin-top: var(--section-flow-gap);
+}
+
+.whisper-items {
+  display: grid;
+  gap: var(--section-title-gap);
+}
+
+.whisper-items .t-body-s {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+@container whisper (min-width: 900px) {
+  .whisper-winter {
+    display: grid;
+    grid-template-columns: 5fr 1fr 5fr;
+    align-items: center;
+  }
+
+  .whisper-winter__photo {
+    margin-bottom: 0;
+  }
+
+  .whisper-winter > .whisper-says {
+    grid-column: 3;
+  }
+
+  .whisper-teachings__photo {
+    aspect-ratio: 2 / 1;
+  }
+
+  .whisper-teachings__photo .photo {
+    object-position: 50% 42%;
+  }
+
+  .whisper-teachings__says {
+    grid-template-columns: 1fr 3fr;
+    gap: 48px;
+    margin-top: 40px;
+  }
+
+  .whisper-teachings .whisper-items {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+}

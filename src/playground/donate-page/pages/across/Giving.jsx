@@ -9,7 +9,7 @@ import { WhatYouGive } from './WhatYouGive.jsx';
 import './giving.css';
 
 /* What it goes to, by the causes of giving.js */
-const PLACES = {
+export const PLACES = {
   winter: { photo: 'seva-moment-wa0056', crop: { right: '50% 62%', left: '50% 62%', narrow: '50% 66%' } },
   annadanam: { photo: 'seva-meal', crop: { right: '100% 40%', left: '100% 40%', narrow: '100% 15%' } },
   ashram: { photo: 'ashram-courtyard', crop: { right: '40% 50%', left: '40% 50%', narrow: '46% 60%' } },
@@ -18,7 +18,8 @@ const PLACES = {
 // An amount that is being written crosses over once one has stopped
 const WRITTEN_MS = 450;
 
-function useSettled(value, waits) {
+/** An amount, once one has stopped writing it: `waits` while it is being written. */
+export function useSettled(value, waits) {
   const [settled, setSettled] = useState(value);
   useEffect(() => {
     if (!waits) return setSettled(value);

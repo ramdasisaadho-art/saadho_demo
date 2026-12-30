@@ -1,0 +1,95 @@
+/* The parts whose name crosses over (Crossed.jsx) */
+.whisper-meal,
+.whisper-roof,
+.whisper-night {
+  grid-template-rows: clamp(340px, 112cqi, 62svh) auto;
+}
+
+.whisper-meal__says,
+.whisper-roof__says,
+.whisper-night__says {
+  grid-area: 2 / all;
+  padding: var(--section-flow-gap) var(--gutter) 0;
+}
+
+.whisper-roof {
+  --word-stands: 0.42;
+  --comes: 17cqi;
+}
+
+.whisper-roof__says > .whisper-items {
+  margin-top: var(--section-flow-gap);
+}
+
+.whisper-night {
+  --pace: 5s;
+  --word-at: start;
+  --word-block: 26px 0;
+  --shades: linear-gradient(to bottom, color-mix(in srgb, var(--shade) 56%, transparent), transparent 46%);
+}
+
+.whisper-night__label {
+  color: var(--clay-600);
+}
+
+@container whisper (min-width: 900px) {
+  .whisper-meal {
+    --edge: round(26cqi, 1px);
+    --margin: var(--column);
+    --word-stands: 0.16;
+    --comes: 11cqi;
+    --word-block: 0 28px;
+    --shades: linear-gradient(to top, color-mix(in srgb, var(--shade) 58%, transparent), transparent 38%);
+    grid-template-rows: min(43cqi, 78svh) auto;
+  }
+
+  .whisper-meal__says {
+    grid-area: 2 / photo;
+    max-width: 640px;
+    padding: 32px 0 0;
+  }
+
+  [data-side='left'] > .whisper-meal__says {
+    justify-self: end;
+  }
+
+  .whisper-roof {
+    --edge: round(44cqi, 1px);
+    --margin: 29cqi;
+    --word-stands: 0;
+    --comes: 14cqi;
+    --rows: 1 / -1;
+    --word-row: 1;
+    --word-block: 0;
+    --veil: 56%;
+    --veil-at: 30cqi 11cqi at 100% 24cqi;
+    grid-template-rows: 27cqi auto minmax(48px, 1fr);
+    min-height: min(56cqi, 92svh);
+  }
+
+  .whisper-roof__says {
+    grid-area: 2 / paper;
+    padding: 28px var(--column) 0 72px;
+  }
+
+  .whisper-night {
+    --edge: round(46cqi, 1px);
+    --margin: var(--column);
+    --tallest: 5cqi;
+    --comes: 14cqi;
+    --veil: 40%;
+    --veil-at: 60cqi 14cqi at 50% 17cqi;
+    --word-stands: 1;
+    --rows: 1 / -1;
+    --word-row: 1;
+    --word-at: end;
+    --word-block: 0;
+    grid-template-rows: 20cqi auto minmax(48px, 1fr);
+    min-height: min(58cqi, 96svh);
+  }
+
+  .whisper-night__says {
+    grid-area: 2 / paper;
+    padding: 40px 72px 0 var(--column);
+  }
+}
