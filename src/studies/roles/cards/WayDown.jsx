@@ -47,9 +47,9 @@ export function WayDown({ to, label, count, className }) {
   }
 
   return (
-    <button type="button" onClick={go} className={cx('field-down t-meta', isBelow && 'is-below', className)}>
-      <span className="t-strong">{label}</span> <span className="field-down__count">{count}</span>
-      <PenIcon name="down" className="field-down__sign" />
+    <button type="button" onClick={go} className={cx('roles-cards-down t-meta', isBelow && 'is-below', className)}>
+      <span className="t-strong">{label}</span> <span className="roles-cards-down__count">{count}</span>
+      <PenIcon name="down" className="roles-cards-down__sign" />
     </button>
   );
 }
