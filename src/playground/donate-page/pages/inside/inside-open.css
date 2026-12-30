@@ -5,6 +5,9 @@
 
 .inside-open__stage {
   position: relative;
+  height: 100svh;
+  min-height: 30rem;
+  overflow: clip;
   color: var(--on-dark);
 }
 
@@ -133,19 +136,25 @@
   }
 }
 
-/* ---------- Where nothing goes in: one photograph after the other ---------- */
-.inside-open__night {
-  position: relative;
-}
-
+/* ---------- Where nothing goes in: one photograph after the other (.inside-still) ---------- */
+.inside-open__near,
 .inside-open__foot {
   display: none;
 }
 
-.inside-open__box,
-.inside-open__world {
-  display: flex;
-  flex-direction: column;
+.inside-open > .inside-open__still {
+  aspect-ratio: 1.5;
+}
+
+@media (min-width: 1000px) {
+  .inside-open > .inside-open__still {
+    position: sticky;
+    top: 0;
+    float: right;
+    width: 54%;
+    height: 100svh;
+    aspect-ratio: auto;
+  }
 }
 
 /* ---------- One goes in ----------
@@ -163,8 +172,7 @@
       position: sticky;
       top: 0;
       z-index: 1;
-      height: 100svh;
-      overflow: clip;
+      min-height: 0;
       pointer-events: none;
     }
 
@@ -185,10 +193,6 @@
       background: var(--paper);
     }
 
-    .inside-open__night {
-      position: absolute;
-    }
-
     /* The words go into the paper below the photograph, not under an edge */
     .inside-open__foot {
       display: block;
@@ -199,7 +203,15 @@
     }
 
     .inside-open__says {
-      margin-top: var(--in);
+      margin-top: calc(var(--in) + var(--ahead, 0svh));
+    }
+
+    /* Wide: the photograph is out of their way before they come */
+    @media (min-width: 1000px) {
+      .inside-open {
+        --room: 40svh;
+        --ahead: 28svh;
+      }
     }
 
     .inside-open :is(.inside-layer, .inside-open__cloth, .inside-open__box, .inside-open__world, .inside-open__near, .inside-open__garden, .inside-open__first, .inside-open__foot) {

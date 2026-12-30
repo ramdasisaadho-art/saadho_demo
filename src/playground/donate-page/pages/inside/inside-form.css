@@ -41,7 +41,7 @@
 
 .inside-form__note {
   margin-top: var(--form-part-gap);
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 

@@ -1,7 +1,29 @@
 /* The roof that opens (InsideRoof.jsx) */
 .inside-roof__stage {
   position: relative;
+  height: 100svh;
+  min-height: 30rem;
   overflow: clip;
+}
+
+/* Where nothing goes in, those round the fire follow (.inside-still) */
+.inside-roof__fire {
+  display: none;
+}
+
+.inside-roof__still {
+  overflow: clip;
+  max-height: 100svh;
+}
+
+.inside-roof__still-fire {
+  position: relative;
+  overflow: clip;
+}
+
+.inside-roof__still-fire > img {
+  position: absolute;
+  max-width: none;
 }
 
 /* The sky is the page's paper: the photograph comes out of it */
@@ -68,7 +90,11 @@
     .inside-roof__stage {
       position: sticky;
       top: 0;
-      height: 100svh;
+      min-height: 0;
+    }
+
+    .inside-roof__fire {
+      display: block;
     }
 
     .inside-roof :is(.inside-layer, .inside-roof__side, .inside-roof__under, .inside-roof__top, .inside-roof__title) {

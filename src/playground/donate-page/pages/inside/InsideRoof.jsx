@@ -92,6 +92,9 @@ export function InsideRoof({ words }) {
           <h3 className="inside-roof__title t-title" id={headingId('ashram')}><span className="container">{words.title}</span></h3>
         </div>
       </div>
+      <div className="inside-still inside-roof__still">
+        <div className="inside-roof__still-fire" style={{ aspectRatio: FIRE_SIZE.join(' / ') }}><img src={fire} alt={FIRE.alt} loading="lazy" style={goesRound(FIRE_SIZE, DARK)} /></div>
+      </div>
       <div className="container inside-roof__says">
         {words.items.map(({ title, text }) => (
           <div key={title} className="inside-roof__one">

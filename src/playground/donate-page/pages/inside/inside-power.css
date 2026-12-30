@@ -1,6 +1,6 @@
 /* The words that pass by the photograph (InsidePower.jsx) */
 .inside-power {
-  padding: 34px var(--gutter) calc(var(--inside-bar) + 40px);
+  padding: 34px var(--gutter) 56px;
 }
 
 .inside-power__eyebrow {

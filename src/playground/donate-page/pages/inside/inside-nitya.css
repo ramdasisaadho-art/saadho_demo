@@ -98,7 +98,7 @@
     .inside-nitya .inside-nitya__side {
       visibility: visible;
       animation-name: inside-nitya-opens;
-      animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+      animation-timing-function: var(--ease-unfold);
       animation-fill-mode: both;
       animation-timeline: --inside-nitya;
       animation-range: entry 40% cover 58%;

@@ -93,6 +93,7 @@ export function InsideOpen({ hero, name, power, onGift, firstRef }) {
           </div>
         </div>
       </section>
+      <img className="inside-still inside-open__still" src={EMBRACE.src} alt={EMBRACE.alt} width={EMBRACE.width} height={EMBRACE.height} loading="lazy" />
       <section className="inside-open__says" id="power" aria-labelledby={headingId('power')}>
         <InsidePower words={power} />
       </section>
