@@ -1,0 +1,93 @@
+/* What giving does, on the paper (FocusGifts.jsx) */
+.focus-gifts {
+  --section-ink-2: var(--ink-2);
+  padding-block: var(--section-y);
+  text-align: center;
+}
+
+.focus-gifts__intro {
+  max-width: var(--measure);
+  margin: 0 auto calc(var(--section-head-gap) * 1.25);
+  text-wrap: balance;
+}
+
+.focus-gifts__words {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--section-item-gap);
+}
+
+.focus-gifts__word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 8px;
+  color: var(--ink-2);
+}
+
+.focus-gifts__hindi {
+  position: relative;
+  padding-inline: 0.15em;
+  font: var(--type-hindi-weight) var(--type-title-size) / var(--type-hindi-line-lh) var(--font-devanagari);
+  color: var(--clay-600);
+  opacity: 0.5;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.focus-gifts__name {
+  max-width: 11rem;
+  text-wrap: balance;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.focus-gifts__word[aria-selected='true'] {
+  color: var(--ink);
+
+  & > .focus-gifts__hindi {
+    --near: 1;
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .focus-gifts__word:hover {
+    color: var(--ink);
+
+    & > .focus-gifts__hindi {
+      opacity: 1;
+    }
+  }
+}
+
+/* All four in one place, as high as the longest */
+.focus-gifts__texts {
+  display: grid;
+  justify-content: center;
+  margin-top: var(--section-head-gap);
+}
+
+.focus-gifts__text {
+  grid-area: 1 / 1;
+  max-width: 32rem;
+  color: var(--ink-2);
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.focus-gifts__text[data-on] {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--dur-quick);
+}
+
+@media (width < 700px) {
+  .focus-gifts__words {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 12px;
+  }
+
+  .focus-gifts__word {
+    gap: 10px;
+  }
+}

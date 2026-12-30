@@ -655,3 +655,9 @@ seva-night-walk:
   file: photos/sangha/night-walk.jpg
   alt: 'Volunteers walk along the river steps at night, folded blankets in their arms'
   position: '50% 60%'
+
+# Upright, 1707 × 2560 px: all of the sangha-tilak photograph, the leaves behind the two as a wide open lens would show them (`focus`)
+sangha-tilak-near:
+  file: photos/sangha/tilak-near.jpg
+  alt: 'A man bows his head with closed eyes as a woman reaches out and puts a tilak on his forehead'
+  position: '50% 40%'
