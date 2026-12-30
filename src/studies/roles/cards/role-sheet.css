@@ -1,0 +1,210 @@
+/* What lies on a role's sheet (RoleSheet.jsx). The sheet itself is forms/sheet */
+
+/* So large a sheet, and not only words come out of its card: its lines come up while it still opens and are there as it folds, so that it is
+   never seen blank, nor the form that comes out of it. Their edges bow less */
+dialog:is([id^='roles-cards-sheet'], [id^='roles-cards-form']) {
+  --hp-bow: 0.5;
+  --hp-rise-at: 170ms;
+  --hp-leave: 280ms var(--ease-tone);
+}
+
+/* On a phone it takes the whole window, but for the edge every sheet leaves there */
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  dialog[id^='roles-cards-sheet'] {
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+}
+
+/* The card's own words, on the way (RoleSheet.jsx, travel): it lies over all of the sheet, and they rest in it under the title, unseen */
+.roles-cards-sheet__own {
+  position: absolute;
+  top: calc(100% - var(--hp-h));
+  left: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--section-text-gap);
+  width: min(100%, 26rem);
+  height: var(--hp-h);
+  padding: 84px var(--hp-pad) 0;
+  color: var(--ink-2);
+  pointer-events: none;
+  /* As it folds they come again, once the sheet's own words have gone */
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
+}
+
+dialog.is-on .roles-cards-sheet__own {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.roles-cards-sheet__own-facts {
+  padding-top: var(--section-text-gap);
+  border-top: 1px solid var(--line);
+  text-wrap: balance;
+}
+
+.roles-cards-sheet__own-more {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  color: var(--clay-600);
+}
+
+.roles-cards-sheet__own-facts[data-aside] {
+  align-content: center;
+  justify-content: center;
+  padding: 8px 0 8px clamp(32px, 6vw, 72px);
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+
+/* Reduced motion: the sheet comes and goes by light, and these are not needed */
+@media (prefers-reduced-motion: reduce) {
+  .roles-cards-sheet__own {
+    display: none;
+  }
+}
+
+/* Its head: the card's own two lines, set as they are there, for they come from there */
+.roles-cards-sheet__department,
+.roles-cards-sheet__title {
+  display: block;
+}
+
+.roles-cards-sheet__department {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.roles-cards-sheet__facts {
+  margin-top: 4px;
+}
+
+/* The title comes to rest over them: they wait until it has gone by */
+dialog.is-on .roles-cards-sheet__facts {
+  animation: comes-lit var(--dur) var(--ease-tone) var(--dur-fold) both;
+}
+
+/* On the sheet its time comes first, as it is read on from the title */
+.roles-cards-sheet__facts .roles-cards-facts__tag {
+  order: 1;
+  margin: 6px 0 0;
+}
+
+.roles-cards-sheet {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+.roles-cards-sheet__what {
+  display: grid;
+  align-content: start;
+  gap: var(--section-flow-gap);
+}
+
+.roles-cards-sheet__intro {
+  color: var(--ink);
+}
+
+.roles-cards-sheet__name {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.roles-cards-sheet__count {
+  margin-left: 4px;
+  color: var(--ink-3);
+}
+
+/* A round bullet is type: it stands in the middle of the first line */
+.roles-cards-sheet__points {
+  display: grid;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.roles-cards-sheet__points > li {
+  position: relative;
+  padding-left: 20px;
+  text-wrap: pretty;
+}
+
+.roles-cards-sheet__points > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(0.5lh - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--clay-600);
+}
+
+/* What one needs lies on sand: found at a glance, whatever is read */
+.roles-cards-sheet__needs {
+  align-self: start;
+  margin-inline: -8px;
+  padding: 20px;
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  outline-offset: -3px;
+}
+
+.roles-cards-sheet__needs:focus-visible {
+  border-radius: var(--r-md);
+}
+
+.roles-cards-sheet__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.roles-cards-sheet__down {
+  flex: none;
+}
+
+.roles-cards-sheet__apply {
+  display: grid;
+  flex: 0 1 11rem;
+}
+
+/* The sheet lies across the page: two columns, and Apply under what is asked for */
+@media (min-width: 861px) {
+  /* (It goes through the heading, and is room over it) */
+  .roles-cards-sheet__department {
+    margin-top: 12px;
+  }
+
+  .roles-cards-sheet__facts {
+    --facts-way: row;
+    align-items: center;
+  }
+
+  .roles-cards-sheet__facts .roles-cards-facts__tag {
+    margin: 0;
+  }
+
+  .roles-cards-sheet,
+  .roles-cards-sheet__foot {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 48px;
+  }
+
+  .roles-cards-sheet__needs {
+    align-self: stretch;
+    margin-inline: 0;
+    padding: var(--section-flow-gap);
+  }
+
+  .roles-cards-sheet__foot > .roles-cards-sheet__down {
+    display: none;
+  }
+
+  .roles-cards-sheet__apply {
+    grid-column: 2;
+  }
+}
