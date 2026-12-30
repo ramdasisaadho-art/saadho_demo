@@ -1,0 +1,410 @@
+/*
+  The top of the Donate page: one photograph from edge to edge, which draws in as one scrolls and comes to rest on the paper (useComingToRest.js).
+  The ground is the page's paper. The first screen's words stand on the photograph, and have gone before it leaves them.
+*/
+.rest {
+  --rest-dark: var(--bark);
+  /* How far it is: the first screen's words (1 to 0), and the section's (0 to 1). Whole where no script moves them */
+  --rest-out: 1;
+  --rest-in: 1;
+  /* The picture at rest */
+  --rest-w: min(38vw, 500px);
+  position: relative;
+  overflow: clip;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---------- The first screen ---------- */
+
+.rest__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100svh;
+  padding-top: var(--nav-h);
+  color: var(--on-dark);
+}
+.rest__top-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  opacity: var(--rest-out);
+}
+/* Gone, they are not in the way of a press on what is under them */
+.rest.is-gone .rest__top-in {
+  visibility: hidden;
+}
+
+.rest__still {
+  position: absolute;
+  inset: 0;
+}
+.rest__still .rest__photo {
+  object-position: var(--wide);
+}
+.rest.is-live .rest__still {
+  display: none;
+}
+
+.rest__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+.rest__photo.is-on {
+  opacity: 1;
+}
+
+/* What the words of the first screen are read on: dark from the foot and from the side they stand on, a little at the top for the header */
+.rest__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rest-dark) 50%, transparent), color-mix(in srgb, var(--rest-dark) 16%, transparent) 12%, transparent 24%),
+    linear-gradient(0deg, color-mix(in srgb, var(--rest-dark) 92%, transparent), color-mix(in srgb, var(--rest-dark) 80%, transparent) 9%, color-mix(in srgb, var(--rest-dark) 50%, transparent) 30%, transparent 60%),
+    linear-gradient(90deg, color-mix(in srgb, var(--rest-dark) 46%, transparent), transparent 52%);
+}
+/* In the frame it goes along with the photograph, so it reaches a window's width and height beyond the window on every side, and has no edge
+   to be seen: the same three, each begun a third in */
+.rest__slot .rest__shade {
+  inset: -100%;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rest-dark) 50%, transparent) 33.33%, color-mix(in srgb, var(--rest-dark) 16%, transparent) 37.33%, transparent 41.33%),
+    linear-gradient(0deg, color-mix(in srgb, var(--rest-dark) 92%, transparent) 33.33%, color-mix(in srgb, var(--rest-dark) 80%, transparent) 36.33%, color-mix(in srgb, var(--rest-dark) 50%, transparent) 43.33%, transparent 53.33%),
+    linear-gradient(90deg, color-mix(in srgb, var(--rest-dark) 46%, transparent) 33.33%, transparent 50.67%);
+}
+
+.rest__title {
+  color: var(--cream-light);
+}
+.rest__second {
+  margin-top: var(--line-gap);
+  color: var(--ochre);
+}
+
+/* The page's own button and each thing's line and button lie on one another: the longest keeps the room */
+.rest__calls {
+  display: grid;
+  max-width: 30rem;
+  margin-top: var(--section-item-gap);
+}
+.rest__call {
+  grid-area: 1 / 1;
+  align-self: start;
+  opacity: 0;
+  transform: translateY(calc(8px * var(--motion)));
+  transition: opacity var(--dur-go) var(--ease-tone), transform 0s var(--dur-go);
+}
+.rest__call.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go), transform var(--dur-settle) var(--ease) var(--dur-go);
+}
+.rest__line {
+  margin-bottom: var(--section-flow-gap);
+  text-wrap: pretty;
+}
+.rest__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--section-flow-gap);
+}
+.rest__more {
+  color: var(--on-dark);
+}
+
+.rest__foot {
+  margin-top: var(--section-item-gap);
+  padding-bottom: var(--section-flow-gap);
+}
+.rest__label {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--on-dark-2);
+}
+/* The four names on one fine line, as the facts of a program stand at the foot of its first screen */
+.rest__causes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: var(--section-flow-gap);
+  border-top: 1px solid var(--line-dark);
+}
+.rest__cause {
+  position: relative;
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--section-text-gap) 0 var(--line-gap);
+  color: var(--on-dark);
+  text-align: start;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-tone);
+}
+.rest__cause::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--ochre);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-calm);
+}
+.rest__cause:hover,
+.rest__cause[aria-pressed='true'] {
+  color: var(--cream-light);
+}
+.rest__cause[aria-pressed='true']::before {
+  transform: scaleX(1);
+}
+.rest__note {
+  margin-top: var(--line-gap);
+  color: var(--on-dark-2);
+}
+
+/* The page opens: the words come up one after another, softly */
+@keyframes rest-come {
+  from {
+    opacity: 0;
+    transform: translateY(calc(14px * var(--motion)));
+  }
+}
+.rest__title,
+.rest__second,
+.rest__calls,
+.rest__foot {
+  animation: rest-come var(--dur-settle) var(--ease) 0.3s backwards;
+}
+.rest__second {
+  animation-delay: 0.45s;
+}
+.rest__calls {
+  animation-delay: 0.6s;
+}
+.rest__foot {
+  animation-delay: 0.8s;
+}
+
+/* ---------- The section after it ---------- */
+
+.rest__dana {
+  position: relative;
+  padding-block: var(--section-y) calc(var(--section-y) * 1.5);
+}
+.rest__dana-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rest-w);
+  align-items: center;
+  column-gap: clamp(40px, 9vw, 144px);
+  row-gap: var(--section-y);
+}
+
+.rest__words {
+  position: relative;
+  z-index: 1;
+  max-width: 30rem;
+  opacity: var(--rest-in);
+  transform: translateY(calc((1 - var(--rest-in)) * 24px * var(--motion)));
+}
+.rest__sanskrit {
+  color: var(--clay-600);
+  line-height: var(--type-hindi-line-lh);
+}
+.rest__eyebrow {
+  margin-top: var(--section-head-gap);
+  color: var(--clay-600);
+}
+.rest__heading {
+  margin-top: var(--section-eyebrow-gap);
+  text-wrap: balance;
+}
+.rest__quote {
+  margin-top: var(--section-head-gap);
+  color: var(--ink-2);
+}
+
+/* Where the picture rests: upright, with the corners the site's photographs have */
+.rest__slot {
+  position: relative;
+  width: var(--rest-w);
+  aspect-ratio: 4 / 5;
+  justify-self: end;
+}
+.rest__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+  will-change: transform;
+}
+.rest__view {
+  position: absolute;
+  inset: 0;
+}
+.rest__slot .rest__shade {
+  display: none;
+}
+/* Moved by the script: a box as large as the window, kept in the frame's middle, and the photographs whole in it */
+.rest.is-live .rest__view {
+  inset: 50% auto auto 50%;
+  will-change: transform;
+}
+.rest.is-live .rest__view .rest__photo {
+  inset: 0 auto auto 0;
+  max-width: none;
+  object-fit: fill;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.rest.is-live .rest__slot .rest__shade {
+  display: block;
+}
+
+/* The four gifts: a Hindi word and a name each, and the words of the one that is pressed */
+.rest__gifts {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.rest__intro {
+  max-width: 30rem;
+  margin-inline: auto;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.rest__names {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--line-gap) var(--section-flow-gap);
+  margin-top: var(--section-head-gap);
+}
+.rest__gift {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  min-height: var(--tap);
+  padding: var(--section-flow-gap) var(--line-gap) var(--section-text-gap);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease-tone);
+}
+.rest__gift:hover,
+.rest__gift[aria-expanded='true'] {
+  background: var(--clay-tint);
+}
+.rest__hindi {
+  color: var(--clay-600);
+  line-height: var(--type-hindi-line-lh);
+}
+.rest__name {
+  margin-top: var(--line-gap);
+  max-width: 11em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.rest__sign {
+  margin-top: var(--section-text-gap);
+  color: var(--clay-600);
+  opacity: 0.6;
+  transition: transform var(--dur-slow) var(--ease), opacity var(--dur) var(--ease-tone);
+}
+.rest__gift[aria-expanded='true'] .rest__sign {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+/* Its place opens as a sheet does; the words of the four lie on one another */
+.rest__told {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-unfold) var(--ease-unfold);
+}
+.rest__told.is-open {
+  grid-template-rows: 1fr;
+}
+.rest__told-in {
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+}
+.rest__text {
+  grid-area: 1 / 1;
+  align-self: start;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding-top: var(--section-item-gap);
+  color: var(--ink-2);
+  opacity: 0;
+  text-wrap: pretty;
+  transition: opacity var(--dur-go) var(--ease-tone);
+}
+.rest__text.is-on {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
+}
+
+/* ---------- Narrower ---------- */
+
+@media (max-width: 760px) {
+  .rest {
+    --rest-w: min(100vw - var(--gutter) * 2, 360px);
+  }
+  .rest__still .rest__photo {
+    object-position: var(--tall);
+  }
+  /* The names in one row, drawn along with a finger; it runs out to the window's edge, and thins there */
+  .rest__causes {
+    display: flex;
+    column-gap: 0;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    border-top: 0;
+    mask-image: linear-gradient(90deg, #000 calc(100% - var(--gutter) * 3), transparent);
+  }
+  .rest__cause-row {
+    flex: none;
+  }
+  .rest__cause {
+    padding-inline-end: var(--section-item-gap);
+    border-top: 1px solid var(--line-dark);
+    white-space: nowrap;
+  }
+  .rest__cause-row:last-child .rest__cause {
+    padding-inline-end: calc(var(--gutter) * 2);
+  }
+  .rest__cause::before {
+    inset-inline-end: var(--section-item-gap);
+  }
+  .rest__dana-in {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--section-band-y);
+  }
+  /* The picture first: it is what one has followed down */
+  .rest__slot {
+    order: -1;
+    justify-self: center;
+  }
+  .rest__eyebrow,
+  .rest__quote {
+    margin-top: var(--section-item-gap);
+  }
+  .rest__gifts {
+    margin-top: var(--section-item-gap);
+  }
+  .rest__names {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
