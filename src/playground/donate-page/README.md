@@ -4,10 +4,6 @@ Each design is a whole page for `/donate` ("Dāna: A Sacred Offering"). It is a 
 design: what two would share is in `given/`, or in the site. `plain` lists everything bare and gives through a bare form, to show that the ground holds;
 it is deleted once the designs are here.
 
-The five to build are `fold`, `sankalp`, `doors` (`archive/docs/donate-design/giving/DIRECTIONS.md`) and `dawn`, `walk` (`…/telling/DIRECTIONS.md`): each has its
-folder with an empty page (`export const theme = 'dusk'; export default function Fold() { return <main />; }`), and its name and note already in `piece.jsx`.
-Read "For all of them" in its file and your own design; `reply` is not built. Replace the empty page, and keep the name and the note true to what you made.
-
 ## Adding one
 
 1. `pages/<name>/<Name>.jsx`, its component as the default export (`pages/soft-leaf/SoftLeaf.jsx`), and beside it its CSS, which it
@@ -41,12 +37,13 @@ and, imported from `given/`: `useGift` (below), `rupees(n)` (`11000` → `₹11,
 | --- | --- |
 | `DanaBar` | the phone's bar "Dāna · 80G": `<DanaBar bar={words.bar} onGift={press} after={firstButtonRef} last={lastButtonRef} open={isOpen} />`. A strip of glass that stands on the site's bottom bar (its coin rises into the gap between the words and the button), and at the very foot where there is none, as here. Only up to 1023 px. Without `after` it is always there; with it (a ref to the page's first button) it rises once that has gone out of sight. It goes while `open` (a form is open) and while `last` (a ref, or a list of refs, to the page's last button) is in sight. Leave room for it at the page's foot yourself |
 | `SwipeButton` | "Swipe →" as a button with the brush's arrow: `<SwipeButton label={words.hero.hint} onClick={next} />`, `--tap` high |
+| `warm/` | the first screen of the five `warm-…` pages: a pale photograph that wakes into colour, `<WarmOpening words={words} picture="food" cause="annadanam" onPaper />` |
 | `Facts` | the line of facts, the dot always at the end of the fact before it, a range of dates never broken: `<Facts facts={slide.facts} className="t-body-s" />`; `whole` keeps each fact whole |
 | `WinterCap`, `WinterSocks` | the two drawings for "Woollen caps" and "Woollen socks", in the colour of the text with a little gold: `<WinterCap className="…" />`. Drafts. There is no usable photograph of either |
 
 **The sheet and the person's fields.** The form opens on the site's `UnfoldSheet` (give the first field `data-first`; set its width on its `id`, from 861 up only:
 `@media (min-width: 861px) { #fold-form { --hp-width: 1050px; } }`). It has three additions, each optional, and nothing changes for the forms that are without them:
-- `ground={…}`: what lies on the paper from edge to edge, under the title, body and foot (the creases of `fold`, the photograph of `doors` and `walk`). It is as tall as the sheet may get, so when
+- `ground={…}`: what lies on the paper from edge to edge, under the title, body and foot (the creases of `fold`, the photograph of `walk`). It is as tall as the sheet may get, so when
   the sheet grows, more of it is seen and nothing on it moves. Three values on the sheet's `id` go with it: `--hp-beside` (the room the others leave for it at the left: `392px`), `--hp-over` (the same
   at the top, for a phone: `176px`) and `--hp-signs` (the colour of the × and the grip where they lie on it). On a phone it can be pulled down by like the head. Words at a photograph's foot stand in a box
   `height: var(--hp-h)` high, with `data-stay`, and go along as the sheet grows.
@@ -128,15 +125,15 @@ By name in `assets/images.yaml`, as the Seva page's are (`<Photo>`, `photoNamed`
 
 | Name | Shows |
 | --- | --- |
-| `ashram-hall` | the hall's eight-sided slate roof among trees, from above (the directions of `dawn`, `walk` call it `ashram-roof`) |
-| `ashram-courtyard` | a small shrine in red cloth, marigold garlands under the slate roof (`ashram-shrine` in `dawn`, `walk`) |
-| `garden-satsang` | Gurudev smiling in a wooden chair under trees, seekers close by (`satsang-garden` in `walk`, `dawn`) |
+| `ashram-hall` | the hall's eight-sided slate roof among trees, from above (the directions of `walk` call it `ashram-roof`) |
+| `ashram-courtyard` | a small shrine in red cloth, marigold garlands under the slate roof (`ashram-shrine` in `walk`) |
+| `garden-satsang` | Gurudev smiling in a wooden chair under trees, seekers close by (`satsang-garden` in `walk`) |
 | `gurudev-folded-hands` | Gurudev standing in the garden with folded hands, eyes lowered |
 | `pouring` | Gurudev pouring at the abhishekam in golden light, a copper kalash beside him |
 | `glimpse-offering` | a hand letting an offering fall like golden dust: now the larger file, 1707 × 2560 |
 | `seva-walkers` | four volunteers in "Saadho Seva" jackets walking towards a camp of tents (cut from `seva-moment-8551`, without the small child far behind) |
 | `seva-shawl-round` | a shawl laid round an old woman: a square of `seva-winter-drive` for a round window (its lower left corner has a little of a child's hair, which a circle cuts off) |
-| `dawn-clouds` | peach and gold light through watercolour clouds, 2172 × 724, a painting for `dawn`'s first sky (`paintingNamed`, no alt text) |
+| `dawn-clouds` | peach and gold light through watercolour clouds, 2172 × 724, a painting of a first sky (`paintingNamed`, no alt text) |
 
 The others the directions name are there already (`seva-beyond-cities`, `seva-winter-drive`, `seva-meal`, `seva-moment-8551`, `seva-moment-ghat-shawl`, `seva-tree`, `seva-cloth`, `satsang-hero`, `receiving`, `glimpse-seekers`, `flow-*`).
 

@@ -1,0 +1,25 @@
+/* The page (Whisper.jsx): cream from end to end, with more room between its parts than elsewhere. `across` is the name the shared parts (../across) ask the width of */
+.whisper {
+  --section-accent: var(--clay-600);
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --whisper-room: calc(var(--section-y) * 1.25);
+  container: whisper across / inline-size;
+  overflow-x: clip;
+  padding-bottom: calc(var(--section-y) + var(--tabbar-room, 0px));
+}
+
+.whisper > * + *,
+.whisper-streams > .container + * + * {
+  margin-top: var(--whisper-room);
+}
+
+.whisper > .whisper__ganga {
+  margin-top: var(--section-y);
+}
+
+.whisper__ganga .quote {
+  max-width: 24em;
+  margin-inline: auto;
+  color: var(--ink);
+}
