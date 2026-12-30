@@ -141,7 +141,7 @@ function useKept(find) {
 const ShareTalk = ({ onPress }) => {
   const { sharing } = useTalksContext().words;
   return (
-    <WordButton className="reading-sky__share" icon={<PenIcon name="share" />} aria-label={sharing.whole} aria-expanded={false} data-yields onClick={(e) => onPress(e.currentTarget)}>
+    <WordButton bare className="reading-sky__share" icon={<PenIcon name="share" />} aria-label={sharing.whole} aria-expanded={false} data-yields onClick={(e) => onPress(e.currentTarget)}>
       {sharing.share}
     </WordButton>
   );
