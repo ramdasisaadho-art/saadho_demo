@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    eyes: 'The page closes its eyes',
     thread: 'A red thread leaves the photograph',
     names: 'A photograph in every name',
     focus: 'The sharpness goes to the one who gives',
@@ -37,6 +38,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    eyes: 'The first screen says at once that here one gives: “Donate to Saadho”, once or monthly, one button, beside a gift that goes from hand to hand. The names at its foot each bring their own photograph and line. As you scroll, the page closes its eyes: the photograph melts into the warmth of the sun on closed eyelids, and it grows dark. In that dark a woman comes to light, her eyes closed, and beside her a few words at a time. Scroll slowly and watch the light go and come again; then press one of the four gifts to read what it says. Only the first screen and the section after it are here.',
     thread: 'A man ties the sacred red and yellow thread round a tree. The thread runs on out of his hand onto our paper and lies under the name of the page. Choose what you would give to, and it swings over to lie under that name. Scroll, and it runs ahead of you down to four small knots, one for each thing giving does to the giver: press one, and it lets go as its words come. Only the first screen and the section after it are here.',
     names: 'The things you can give to are four names, and in the middle of each a small photograph. Watch the words part as the page opens, then press a name: its photograph opens wide and the others make room. Scroll on, and the four photographs come together and become one: the one who gives. Only the first screen and the section after it are here.',
     focus: 'A man bows his head and is given a tilak. First only he is sharp. Scroll slowly: as in a film the sharpness passes over the hand to the woman who gives, and the few words change sides, always to where the photograph is soft. Press an amount, or one of the four names at the foot: its line and its own button come. Further down, press one of the four words in Hindi. Only the first screen and the section after it are here.',

@@ -1,0 +1,239 @@
+/* The words beside her (EyesSays.jsx): over the stage, in the column where the first screen's were, a few at a time. Each comes by its light and has gone by it
+   before the next is read; they go by at the page's own pace, and she stays */
+.eyes-says {
+  position: relative;
+  z-index: 1;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+
+.eyes-says__words {
+  width: var(--eyes-words);
+  margin-left: auto;
+}
+
+/* ---------- Its name: it stands still until the eyes have closed ---------- */
+.eyes-says__name {
+  height: calc(100svh + var(--eyes-long));
+}
+
+.eyes-says__screen {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-items: center;
+  height: 100svh;
+  padding-top: calc(var(--nav-h) / 2);
+}
+
+.eyes-says__sanskrit {
+  --type-hindi-size: calc(var(--type-heading-size) * 1.1);
+  margin-bottom: var(--section-flow-gap);
+  color: var(--section-accent);
+}
+
+.eyes-says__head {
+  margin: 0;
+}
+
+/* ---------- His sentence ---------- */
+.eyes-says__quote {
+  --quote-name: var(--section-accent);
+  display: grid;
+  align-items: center;
+  height: 64svh;
+}
+
+.eyes-says__quote .quote figcaption {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- The four gifts ---------- */
+.eyes-says__gifts {
+  min-height: 100svh;
+  padding-block: 22svh 14svh;
+}
+
+.eyes-says .eyes-says__intro {
+  margin: 0 0 var(--section-item-gap);
+}
+
+.eyes-gifts {
+  /* The longest of the four words */
+  --hindi: 5.4rem;
+}
+
+/* A line of gold as fine as the one at the foot of the first screen */
+.eyes-gift {
+  border-bottom: 0.5px solid color-mix(in srgb, var(--pigment-gold) 24%, transparent);
+}
+
+.eyes-gift__in {
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-calm) calc(var(--i) * 160ms);
+}
+
+.eyes-gift__in[data-lit] {
+  opacity: 1;
+}
+
+.eyes-gift__name {
+  display: grid;
+  grid-template-columns: var(--hindi) minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: baseline;
+  width: 100%;
+  padding-block: 20px 18px;
+  text-align: start;
+  pointer-events: auto;
+}
+
+/* As large as the name beside it, to the eye */
+.eyes-gift__hindi {
+  --type-hindi-size: 1em;
+  --type-hindi-lh: 1.5;
+  color: var(--section-accent);
+}
+
+.eyes-gift__sign {
+  --pen: 20px;
+  align-self: center;
+  color: var(--section-accent);
+  opacity: 0.7;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    rotate var(--unfold);
+}
+
+.eyes-gift[data-open] .eyes-gift__sign {
+  rotate: x 180deg;
+}
+
+@media (hover: hover) {
+  .eyes-gift__name:hover .eyes-gift__sign {
+    opacity: 1;
+  }
+}
+
+/* Under the name, once it is asked for (data-folds: on its way out, lib/unfold.js) */
+.eyes-gift__words {
+  display: none;
+  margin: 0 36px 24px calc(var(--hindi) + 16px);
+  pointer-events: auto;
+}
+
+.eyes-gift:is([data-open], [data-folds]) .eyes-gift__words {
+  display: block;
+}
+
+/* ---------- On a phone, and a tablet held upright: under her face ---------- */
+@media (width < 1000px) {
+  .eyes-says__words {
+    width: auto;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .eyes-says__name .eyes-says__words,
+  .eyes-says__quote .eyes-says__words {
+    text-align: center;
+  }
+
+  .eyes-says__screen {
+    align-items: start;
+    padding-top: 58svh;
+  }
+
+  .eyes-says__sanskrit {
+    margin-bottom: 14px;
+  }
+
+  .eyes-says__quote {
+    align-items: start;
+    height: 74svh;
+    padding-top: 10svh;
+  }
+
+  .eyes-says__quote .quote figcaption {
+    justify-content: center;
+  }
+
+  /* They come up over her: the dark rises with them */
+  .eyes-says__gifts {
+    min-height: 0;
+    padding-block: 30svh var(--section-y);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--eyes-dark) 60%, transparent) 14svh, var(--eyes-dark) 26svh);
+  }
+
+  .eyes-gifts {
+    --hindi: 4.6rem;
+  }
+
+  .eyes-gift__words {
+    margin: 0 0 22px;
+  }
+}
+
+@media (scripting: none) {
+  .eyes-gift__in {
+    opacity: 1;
+  }
+
+  .eyes-gift__words {
+    display: block;
+  }
+
+  .eyes-gift__sign {
+    display: none;
+  }
+}
+
+/* ---------- By the scroll (eyes.css has the whole of it) ---------- */
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (min-height: 540px) {
+    .eyes-says__name :is(.eyes-says__sanskrit, .eyes-says__head) {
+      animation: eyes-come linear both;
+      animation-timeline: --eyes-way;
+      animation-range: contain 104svh contain 122svh;
+    }
+
+    .eyes-says__name .eyes-says__head {
+      animation-range: contain 110svh contain 130svh;
+    }
+
+    /* …and it goes as it leaves the middle of the screen */
+    .eyes-says__name .eyes-says__words {
+      animation: eyes-go linear both;
+      animation-timeline: --eyes-way;
+      animation-range: contain calc(var(--eyes-long) + 18svh) contain calc(var(--eyes-long) + 42svh);
+    }
+
+    .eyes-says__quote .eyes-says__words {
+      animation:
+        eyes-come linear both,
+        eyes-go linear forwards;
+      animation-timeline: view();
+      animation-range:
+        cover 16% cover 38%,
+        cover 64% cover 82%;
+    }
+
+    .eyes-says__gifts {
+      view-timeline: --eyes-gifts block;
+      view-timeline-inset: 0px;
+    }
+  }
+
+  /* Under her face there is less of the screen for them */
+  @media (scripting: enabled) and (min-height: 540px) and (width < 1000px) {
+    .eyes-says__name .eyes-says__words {
+      animation-range: contain calc(var(--eyes-long) + 6svh) contain calc(var(--eyes-long) + 24svh);
+    }
+
+    .eyes-says__quote .eyes-says__words {
+      animation-range:
+        cover 6% cover 24%,
+        cover 44% cover 60%;
+    }
+  }
+}

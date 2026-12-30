@@ -1,0 +1,462 @@
+/* The first screen, and what closes the eyes over it (EyesHero.jsx) */
+.eyes-hero {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background: var(--eyes-dark);
+}
+
+/* ---------- The photographs ----------
+   The one chosen comes over the others by its light; the one before stays under it until it has. Each lies on the dark, so past its own end it is dark */
+.eyes-picture {
+  position: absolute;
+  inset: 0;
+  background: var(--eyes-dark);
+  opacity: 0;
+  transition: opacity 0s linear var(--dur-bloom);
+}
+
+.eyes-picture[data-on] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+/* (one that is fetched only now, and the first of all) */
+@starting-style {
+  .eyes-picture[data-on] {
+    opacity: 0;
+  }
+}
+
+.eyes-picture__in {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% * var(--wide));
+  overflow: hidden;
+}
+
+/* Where it doesn't take the whole width, its right side goes over into the dark, evenly, as light falls off */
+.eyes-picture__in[data-ends] {
+  --ends: calc(100% - var(--till, 58%));
+  mask-image: linear-gradient(
+    90deg,
+    #000 calc(100% - var(--ends)),
+    rgb(0 0 0 / 0.82) calc(100% - var(--ends) * 0.79),
+    rgb(0 0 0 / 0.5) calc(100% - var(--ends) * 0.52),
+    rgb(0 0 0 / 0.18) calc(100% - var(--ends) * 0.26),
+    transparent
+  );
+}
+
+.eyes-picture__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--at);
+  scale: var(--zoom);
+  transform-origin: var(--from);
+}
+
+/* It settles as a breath slows (as every hero's, page-hero.css) */
+.eyes-picture[data-on] .eyes-picture__img {
+  animation: eyes-picture-settles 7s var(--ease) both;
+}
+
+.eyes-picture .eyes-picture__img--soft {
+  opacity: 0;
+}
+
+@keyframes eyes-picture-settles {
+  from {
+    transform: scale(calc(1 + 0.05 * var(--motion)));
+  }
+}
+
+/* Dark at the head for the header, at the foot for the names, and at the side of the words: the page's own dark, so that the foot runs on into what follows */
+.eyes-hero__shade {
+  --dark: var(--eyes-dark);
+  position: absolute;
+  inset: 0 0 -2px;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--dark) 72%, transparent), color-mix(in srgb, var(--dark) 28%, transparent) 12%, transparent 26%),
+    linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 84%, transparent) 9%, color-mix(in srgb, var(--dark) 34%, transparent) 19%, transparent 32%),
+    linear-gradient(270deg, color-mix(in srgb, var(--dark) 84%, transparent) 8%, color-mix(in srgb, var(--dark) 66%, transparent) 30%, color-mix(in srgb, var(--dark) 26%, transparent) 48%, transparent 62%);
+}
+
+/* ---------- What closes the eyes ----------
+   The sun on closed eyes: warm, without a picture in it. It is there before the lids come near, so that they never close over a face */
+.eyes-hero__sun {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse max(80vw, 60svh) 82svh at 46% 60%,
+    color-mix(in oklab, var(--pigment-gold) 66%, var(--clay-500)),
+    color-mix(in oklab, var(--pigment-gold) 46%, var(--clay-500)) 34%,
+    color-mix(in oklab, var(--clay-500) 34%, var(--pigment-umber)) 68%,
+    color-mix(in oklab, var(--clay-700) 34%, var(--pigment-umber))
+  );
+  opacity: 0;
+}
+
+/* The lids: no shape with an edge, but a dusk that comes down, and one that rises to it. Each is two thirds of a screen of falling light, on a curve so wide that
+   it is nearly flat; where it is thin the sun comes through it. The upper one goes the longer way.
+   Each is a very large ellipse, clear in its middle, whose middle line is the lid's own edge */
+.eyes-hero__lid {
+  --thin: color-mix(in oklab, var(--clay-700) 45%, var(--pigment-umber));
+  --deep: color-mix(in oklab, var(--thin) 38%, var(--shade));
+  position: absolute;
+  inset-inline: 0;
+  z-index: 3;
+  height: 130svh;
+  background: radial-gradient(
+    ellipse max(160vw, 130svh) 92svh at 50% var(--edge),
+    transparent 33%,
+    color-mix(in srgb, var(--thin) 9%, transparent) 42%,
+    color-mix(in srgb, var(--thin) 30%, transparent) 52%,
+    color-mix(in srgb, var(--thin) 58%, transparent) 62%,
+    color-mix(in srgb, var(--deep) 82%, transparent) 74%,
+    color-mix(in srgb, var(--eyes-dark) 96%, transparent) 88%,
+    var(--eyes-dark)
+  );
+  /* Out of the way, where nothing moves them */
+  visibility: hidden;
+}
+
+/* Where they are when they have met, and how far each has come (--away) */
+.eyes-hero__lid--upper {
+  --edge: 100%;
+  --away: -104svh;
+  top: -6svh;
+}
+
+.eyes-hero__lid--lower {
+  --edge: 0%;
+  --away: 74svh;
+  top: 14svh;
+}
+
+/* ---------- The words ---------- */
+.eyes-hero__words {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+}
+
+.eyes-hero__in {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: var(--nav-h);
+  /* Clear of the bottom bar where it shows from the top of the page (tabbar.css) */
+  padding-bottom: var(--tabbar-room-top, 0px);
+}
+
+.eyes-hero__copy {
+  width: var(--eyes-words);
+  margin: auto 0 auto auto;
+}
+
+.eyes-hero__title {
+  color: var(--cream-light);
+}
+
+/* (the display's own lines: it is a block, so that the second voice stands under it) */
+.eyes-hero__title > .t-display {
+  display: block;
+  max-width: 6.6em;
+  text-wrap: balance;
+}
+
+.eyes-hero__word {
+  display: inline-block;
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) calc(0.12s + var(--i) * 0.1s) backwards;
+}
+
+.eyes-hero__second {
+  display: block;
+  margin-top: 10px;
+  color: var(--pigment-gold);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.42s backwards;
+}
+
+/* What stands under it, all in one place as high as the longest, so that the title never moves */
+.eyes-hero__calls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 18px;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.62s backwards;
+}
+
+.eyes-call {
+  grid-area: 1 / 1;
+  place-self: start;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.eyes-call[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.eyes-call__line {
+  max-width: 25em;
+  padding-block: 8px;
+  color: color-mix(in srgb, var(--on-dark) 92%, transparent);
+}
+
+.eyes-call__button {
+  margin-top: 16px;
+}
+
+.eyes-call__note {
+  margin-top: 16px;
+  color: color-mix(in srgb, var(--on-dark) 70%, transparent);
+}
+
+/* ---------- The foot: the names on the hairline every hero of the site has there (fact-strip.css) ---------- */
+.eyes-hero__foot {
+  position: relative;
+  margin-top: 16px;
+  padding: 16px 0 24px;
+}
+
+.eyes-hero__foot::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.5px;
+  background: color-mix(in srgb, var(--pigment-gold) 26%, transparent);
+  transform-origin: 0 50%;
+  animation: eyes-line-drawn var(--dur-bloom) var(--ease-calm) 0.8s both;
+}
+
+.eyes-names {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(20px, 2.6vw, 40px);
+}
+
+.eyes-names__name {
+  flex: none;
+  min-height: var(--tap);
+  color: color-mix(in srgb, var(--on-dark) 80%, transparent);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) calc(0.95s + var(--i) * 0.1s) backwards;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.eyes-names__name > span {
+  position: relative;
+  display: block;
+}
+
+.eyes-names__name .brush-line {
+  --line-at: 9px;
+  color: var(--pigment-gold);
+}
+
+.eyes-names__name[aria-pressed='true'] {
+  --near: 1;
+  color: var(--cream-light);
+}
+
+@media (hover: hover) {
+  .eyes-names__name:hover {
+    --near: 1;
+    color: var(--cream-light);
+  }
+}
+
+@keyframes eyes-line-drawn {
+  from {
+    opacity: 0;
+    transform: scaleX(calc(1 - var(--motion)));
+  }
+}
+
+/* ---------- On a phone, and a tablet held upright: the photograph above, the words on the dark under it ---------- */
+@media (width < 1000px) {
+  .eyes-picture__in,
+  .eyes-picture__in[data-ends] {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 68%;
+    mask-image: linear-gradient(#000 66%, rgb(0 0 0 / 0.82) 74%, rgb(0 0 0 / 0.5) 83%, rgb(0 0 0 / 0.18) 92%, transparent);
+  }
+
+  .eyes-picture__img {
+    object-position: var(--at-narrow);
+    scale: none;
+  }
+
+  .eyes-hero__shade {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--dark) 62%, transparent), transparent 18%),
+      linear-gradient(0deg, var(--dark) 14%, color-mix(in srgb, var(--dark) 74%, transparent) 36%, color-mix(in srgb, var(--dark) 22%, transparent) 46%, transparent 54%);
+  }
+
+  /* It stands as low as what is under the title lets it, and rises to make room for a longer line (--room: EyesHero.jsx) */
+  .eyes-hero__copy {
+    width: auto;
+    margin: auto 0 0;
+    translate: 0 var(--room, 0px);
+    transition: translate calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+  }
+
+  /* On one line, if need be into the page's margin */
+  .eyes-hero__title > .t-display {
+    max-width: none;
+    margin-right: calc(-0.5 * var(--gutter));
+  }
+
+  .eyes-hero__second {
+    margin-top: 6px;
+  }
+
+  .eyes-hero__calls {
+    margin-top: 10px;
+  }
+
+  .eyes-call__line {
+    max-width: 32em;
+  }
+
+  .eyes-call__button {
+    margin-top: 10px;
+  }
+
+  .eyes-call__note {
+    margin-top: 12px;
+  }
+
+  .eyes-hero__foot {
+    margin-top: 18px;
+    padding: 8px 0 14px;
+  }
+
+  /* The row runs out of the screen at the right, so one sees that there is more */
+  .eyes-names {
+    justify-content: flex-start;
+    gap: 20px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+  }
+}
+
+/* Without script all that one can give to stands under each other */
+@media (scripting: none) {
+  .eyes-hero {
+    height: auto;
+    padding-block: var(--section-y);
+  }
+
+  .eyes-hero__calls {
+    gap: var(--section-item-gap);
+  }
+
+  .eyes-call {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .eyes-names {
+    display: none;
+  }
+}
+
+/* ---------- By the scroll (eyes.css has the whole of it) ---------- */
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (min-height: 540px) {
+    .eyes-hero {
+      position: absolute;
+      inset: 0 0 auto;
+    }
+
+    /* (each by its own name: the build makes `none` of an `animation` that has no name yet, and all else in it is lost) */
+    .eyes-hero,
+    .eyes-hero__words,
+    .eyes-hero__sun,
+    .eyes-hero__lid,
+    .eyes-picture .eyes-picture__img--soft {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --eyes-way;
+    }
+
+    .eyes-hero {
+      animation-name: eyes-go;
+      animation-range: contain 76svh contain 102svh;
+    }
+
+    .eyes-hero__words {
+      animation-name: eyes-go;
+      animation-range: contain 2svh contain 24svh;
+    }
+
+    .eyes-picture .eyes-picture__img--soft,
+    .eyes-picture[data-on] .eyes-picture__img--soft {
+      animation: eyes-soften linear both;
+      animation-timeline: --eyes-way;
+      animation-range: contain 4svh contain 20svh;
+    }
+
+    .eyes-picture .eyes-picture__img--soft:last-child {
+      animation-range: contain 16svh contain 36svh;
+    }
+
+    .eyes-hero__sun {
+      animation-name: eyes-sun;
+      animation-range: contain 14svh contain 54svh;
+    }
+
+    .eyes-hero__lid {
+      visibility: visible;
+      animation-name: eyes-close;
+      animation-timing-function: cubic-bezier(0.4, 0.06, 0.5, 1);
+      animation-range: contain 2svh contain 88svh;
+    }
+  }
+}
+
+@keyframes eyes-soften {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes eyes-sun {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.94;
+  }
+}
+
+/* Reduced motion: nothing comes down; the lids are where they meet, and only their dark comes */
+@keyframes eyes-close {
+  from {
+    opacity: var(--motion);
+    transform: translateY(calc(var(--away) * var(--motion)));
+  }
+}
