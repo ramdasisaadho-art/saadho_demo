@@ -1,0 +1,100 @@
+/*
+  How each photograph of the first screen stands in the window, and where its gift is. The page itself (EaseFirst.jsx, data-shown) has the same numbers of the
+  one that is there: the picture of the next section begins exactly as that gift (ease-first.css).
+
+  Said of each, in parts of the photograph:
+    --r                 its width by its height
+    --gift-l, --gift-r  the gift's two sides, with the hands that hold it
+    --gift-t, --gift-b  its head and its foot
+    --gift-mid          where in it, from its left, it parts: between the two hands (the middle, where nothing is said)
+    --side              wide: how dark the shade is behind the words
+    --mid               narrow: what stands in the middle
+*/
+[data-scene='page'],
+[data-shown='page'] {
+  --r: 2.104;
+  --gift-l: 0.716;
+  --gift-r: 0.926;
+  --gift-t: 0.425;
+  --gift-b: 0.865;
+  --gift-mid: 0.6;
+  --side: 66%;
+  --mid: 0.764;
+}
+
+[data-scene='winter'],
+[data-shown='winter'] {
+  --r: 2.0812;
+  --gift-l: 0.708;
+  --gift-r: 0.874;
+  --gift-t: 0.47;
+  --gift-b: 0.815;
+  --side: 74%;
+  --mid: 0.79;
+}
+
+[data-scene='annadanam'],
+[data-shown='annadanam'] {
+  --r: 2.0136;
+  --gift-l: 0.655;
+  --gift-r: 0.865;
+  --gift-t: 0.2;
+  --gift-b: 0.625;
+  --side: 80%;
+  --mid: 0.765;
+}
+
+[data-scene='ashram'],
+[data-shown='ashram'] {
+  --r: 2.0094;
+  --gift-l: 0.628;
+  --gift-r: 0.838;
+  --gift-t: 0.25;
+  --gift-b: 0.672;
+  --side: 74%;
+  --mid: 0.7685;
+}
+
+[data-scene='monthly'],
+[data-shown='monthly'] {
+  --r: 2.0152;
+  --gift-l: 0.742;
+  --gift-r: 0.952;
+  --gift-t: 0.42;
+  --gift-b: 0.843;
+  --side: 40%;
+  --mid: 0.77;
+}
+
+/* ---------- Wide: as high as the window, its right edge at the window's ---------- */
+.ease-first-top__picture,
+.ease-first {
+  --w: max(100cqw, var(--r) * var(--high));
+  --h: calc(var(--w) / var(--r));
+  --x: calc(100cqw - var(--w));
+  --y: calc((var(--high) - var(--h)) / 2);
+}
+
+/* ---------- Narrow: the gift ends right over the words ---------- */
+@media (width < 1000px) {
+  .ease-first-top__picture,
+  .ease-first {
+    /* (the words' height is measured: EaseFirst.jsx) */
+    --over: calc(var(--high) - var(--words-high, 380px) - var(--words-foot) - 10px);
+    --h: max(calc(var(--over) / var(--gift-b)), 100cqw / var(--r));
+    --w: calc(var(--r) * var(--h));
+    --x: clamp(100cqw - var(--w), 50cqw - var(--mid) * var(--w), 0px);
+    --y: min(0px, var(--over) - var(--gift-b) * var(--h));
+  }
+}
+
+/* The gift's four sides, from the window's (it is cut out of it: `inset()`) */
+.ease-first-top__picture,
+.ease-first {
+  --gift-top: calc(var(--y) + var(--gift-t) * var(--h));
+  --gift-left: calc(var(--x) + var(--gift-l) * var(--w));
+  --gift-right: calc(100cqw - var(--x) - var(--gift-r) * var(--w));
+  --gift-bottom: calc(var(--high) - var(--y) - var(--gift-b) * var(--h));
+  /* (and where it parts, from the window's left) */
+  --gift-parts: calc(var(--gift-left) + var(--gift-mid, 0.5) * (var(--gift-r) - var(--gift-l)) * var(--w));
+}

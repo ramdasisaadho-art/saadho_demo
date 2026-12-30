@@ -1,0 +1,208 @@
+/* What one can give to (EaseFirstCauses.jsx): a list, on hairlines as the other pages' facts stand on one (components/fact-strip.css) */
+.ease-first-causes {
+  margin-top: var(--section-title-gap);
+}
+
+.ease-first-cause {
+  position: relative;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) calc(0.6s + var(--i) * 0.14s) both;
+}
+
+.ease-first-cause::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.5px;
+  background: color-mix(in srgb, var(--pigment-gold) 40%, transparent);
+}
+
+.ease-first-cause__press {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: var(--row);
+  padding-block: 7px;
+  color: var(--on-dark);
+  text-align: start;
+}
+
+/* The line over the one chosen, or near, is painted over by the brush */
+.ease-first-cause__press::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--light-stroke) 0 0 / 100% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 40%, transparent 60%) calc(100% * (1 - var(--lit, 0)) * var(--motion)) 0 / 250% 100% no-repeat;
+  opacity: var(--lit, 0);
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    mask-position var(--dur-slow) var(--ease-calm);
+}
+
+.ease-first-cause__view {
+  position: relative;
+  --shape: 1.3;
+  width: var(--view);
+  aspect-ratio: var(--shape);
+  overflow: hidden;
+  border-radius: var(--r-sm);
+}
+
+.ease-first-cause__picture {
+  --s: 1;
+  position: absolute;
+  width: calc(100% * var(--s));
+  max-width: none;
+  left: calc(50% - 100% * var(--s) * var(--cx));
+  top: calc(50% - 100% * var(--shape) * var(--s) / var(--r) * var(--cy));
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+/* The small piece of each that says what it is */
+[data-scene='winter'] > .ease-first-cause__picture { --s: 4.4; --cx: 0.755; --cy: 0.52; }
+[data-scene='annadanam'] > .ease-first-cause__picture { --s: 3.4; --cx: 0.6486; --cy: 0.67; }
+[data-scene='ashram'] > .ease-first-cause__picture { --s: 2.6; --cx: 0.757; --cy: 0.52; }
+[data-scene='monthly'] > .ease-first-cause__picture { --s: 3.4; --cx: 0.85; --cy: 0.7; }
+
+.ease-first-cause__name {
+  --type-statement-s-size: clamp(1.125rem, 1.125rem + 3 * var(--type-grow), 1.3125rem);
+  --type-statement-s-lh: 1.25;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.ease-first-cause__what {
+  color: color-mix(in srgb, var(--on-dark) 72%, transparent);
+  white-space: nowrap;
+}
+
+/* There is more: the sign turns over once it is open */
+.ease-first-cause__sign {
+  --pen: 16px;
+  opacity: 0.6;
+  transition:
+    transform var(--dur-slow) var(--ease-calm),
+    opacity var(--dur) var(--ease-tone);
+}
+
+.ease-first-cause[data-on] .ease-first-cause__press {
+  --lit: 1;
+  color: var(--pigment-gold);
+}
+
+.ease-first-cause[data-on] .ease-first-cause__sign {
+  opacity: 1;
+  transform: scaleY(-1);
+}
+
+@media (hover: hover) {
+  .ease-first-cause__press:hover {
+    --lit: 1;
+  }
+
+  .ease-first-cause__press:hover .ease-first-cause__sign {
+    opacity: 1;
+  }
+
+  .ease-first-cause__press:hover .ease-first-cause__picture {
+    transform: scale(calc(1 + 0.05 * var(--motion)));
+  }
+}
+
+/* ---------- What is said of the one chosen unfolds under its name, beside its picture's edge ---------- */
+.ease-first-cause__told {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+.ease-first-cause[data-on] > .ease-first-cause__told {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+.ease-first-cause__told > div {
+  overflow: hidden;
+  padding-left: calc(var(--view) + 16px);
+  color: color-mix(in srgb, var(--on-dark) 90%, transparent);
+}
+
+.ease-first-cause__told > div > :last-child {
+  padding-bottom: 16px;
+}
+
+.ease-first-cause__told .t-lede {
+  --type-lede-size: 1.0625rem;
+  --type-lede-lh: 1.45;
+}
+
+.ease-first-cause__told .t-lede + * {
+  margin-top: var(--line-gap);
+}
+
+@media (width < 1000px) {
+  .ease-first-causes {
+    margin-top: 14px;
+  }
+
+  .ease-first-cause__press {
+    gap: 12px;
+    padding-block: 5px;
+  }
+
+  .ease-first-cause__name {
+    --type-statement-s-size: 1.0625rem;
+    --type-meta-size: 0.8125rem;
+  }
+
+  .ease-first-cause__told > div {
+    padding-left: 0;
+  }
+
+  /* The one chosen has the list to itself, so that its photograph keeps its room; pressed again, the others are back */
+  .ease-first-cause {
+    max-height: 30rem;
+    transition:
+      max-height var(--unfold),
+      opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
+      visibility 0s;
+  }
+
+  .ease-first-causes[data-chosen] > .ease-first-cause:not([data-on]) {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      max-height var(--unfold),
+      opacity var(--dur-quick) var(--ease-tone),
+      visibility 0s var(--dur-unfold);
+  }
+
+  .ease-first-cause__told .t-lede {
+    --type-lede-size: 1rem;
+  }
+}
+
+/* With no script none can be chosen: all that is said of them stands there to read */
+@media (scripting: none) {
+  .ease-first-cause__told {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .ease-first-cause__sign {
+    display: none;
+  }
+}
