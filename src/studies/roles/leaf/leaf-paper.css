@@ -1,11 +1,17 @@
-/* The leaf a role is read on (RoleLeaf.jsx).
-   .seva-brush-leaf__head, __page [data-state]   'asked' (on show) | 'leaving' (turning away) | none (unseen)
-   .seva-brush-leaf__points[data-on]             the list of the tab that is chosen
+/* The leaf a role is read on (LeafPaper.jsx).
+   .roles-leaf-paper__head, __page [data-state]   'asked' (on show) | 'leaving' (turning away) | none (unseen)
+   .roles-leaf-paper__points[data-on]             the list of the tab that is chosen
    --ask-h       how high the higher of the two lists on show is (useAsk);  --leaf-tab  how high the chosen one is
    --leaf-above  how far down the leaf they begin */
-.seva-brush-leaf {
+.roles-leaf-paper {
   --leaf-pad: clamp(24px, 24px + 12 * var(--type-grow), 34px);
-  --leaf-top: calc(var(--nav-h) + 20px);
+  /* Air over the leaf and under it, where it stays in sight beside the list */
+  --leaf-air: 20px;
+  --leaf-top: calc(var(--nav-h) + var(--leaf-air));
+  /* Between its parts: over the opening sentence, over the line, under it */
+  --leaf-gap-intro: 20px;
+  --leaf-gap-line: 24px;
+  --leaf-gap-list: 20px;
   /* A leaf turning: the old words lift away quickly, then the new ones rise, their head first (as the questions' card) */
   --leaf-rise: 10px;
   --leaf-out: var(--dur) var(--ease-tone);
@@ -17,7 +23,7 @@
 }
 
 /* Its paper, a thing of its own, so that it can come out of a card (useLeafInPlace) */
-.seva-brush-leaf::before {
+.roles-leaf-paper::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -29,7 +35,7 @@
     var(--shadow-md);
 }
 
-.seva-brush-leaf__back {
+.roles-leaf-paper__back {
   --pen: 13px;
   display: flex;
   align-items: center;
@@ -40,18 +46,18 @@
   color: var(--clay-600);
 }
 
-.seva-brush-leaf__back > .pen-icon {
+.roles-leaf-paper__back > .pen-icon {
   rotate: 90deg;
 }
 
 /* ---------- What it is ---------- */
 
 /* All in one place, which is as high as the highest: what lies under it never moves */
-.seva-brush-leaf__heads {
+.roles-leaf-paper__heads {
   display: grid;
 }
 
-.seva-brush-leaf__head {
+.roles-leaf-paper__head {
   grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
@@ -59,7 +65,7 @@
   overflow-wrap: break-word;
 }
 
-.seva-brush-leaf__label {
+.roles-leaf-paper__label {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -71,78 +77,78 @@
   color: var(--section-accent);
 }
 
-.seva-brush-leaf__title {
+.roles-leaf-paper__title {
   color: var(--section-ink);
   text-wrap: balance;
 }
 
-.seva-brush-leaf__facts {
+.roles-leaf-paper__facts {
   display: grid;
   margin-top: 8px;
   color: var(--section-ink-2);
 }
 
-.seva-brush-leaf__intro {
+.roles-leaf-paper__intro {
   /* What room is left over by a short head lies above and below it */
   margin-block: auto;
-  padding-top: 20px;
+  padding-top: var(--leaf-gap-intro);
   color: var(--section-ink);
   text-wrap: pretty;
 }
 
 /* ---------- The line, and what the tab holds ---------- */
 
-.seva-brush-leaf__line {
+.roles-leaf-paper__line {
   position: relative;
-  margin-top: 24px;
+  margin-top: var(--leaf-gap-line);
 }
 
-.seva-brush-leaf__tabs {
+.roles-leaf-paper__tabs {
   --tabs-place: 0 auto;
-  --tabs-gap: 20px;
+  --tabs-gap: var(--leaf-gap-list);
   --tabs-line: var(--line-strong);
 }
 
 /* STOPGAP: Tabs makes its cells equally wide, which breaks "Requirements 8" on a phone. Until it can do otherwise, its cells are as wide as
    their words here, and stand closer on the narrowest phones */
-.seva-brush-leaf .tabs__list {
+.roles-leaf-paper .tabs__list {
   grid-auto-columns: auto;
 }
 
-.seva-brush-leaf .tabs__tab {
+.roles-leaf-paper .tabs__tab {
   text-wrap: nowrap;
 }
 
 @media (width < 400px) {
-  .seva-brush-leaf .tabs__tab {
+  .roles-leaf-paper .tabs__tab {
     padding-inline: clamp(8px, (100vw - 324px) / 5, 18px);
   }
 }
 
-.seva-brush-leaf__count {
+.roles-leaf-paper__count {
   margin-left: 3px;
   opacity: 0.75;
   font-variant-numeric: tabular-nums;
 }
 
-.seva-brush-leaf__pages {
+.roles-leaf-paper__pages {
   position: relative;
   /* (the others would make it longer to scroll) */
   overflow: clip;
 }
 
-.seva-brush-leaf__page {
+.roles-leaf-paper__page {
   display: grid;
   min-width: 0;
 }
 
-.seva-brush-leaf__page:not([data-state='asked']) {
+.roles-leaf-paper__page:not([data-state='asked']) {
   position: absolute;
   inset: 0 0 auto;
 }
 
 /* Both lists lie in one place, so that from one tab to the other the leaf keeps its size */
-.seva-brush-leaf__points {
+.roles-leaf-paper__points {
   grid-area: 1 / 1;
   display: grid;
   align-self: start;
@@ -159,18 +165,18 @@
     visibility 0s var(--dur-go);
 }
 
-.seva-brush-leaf__points[data-on] {
+.roles-leaf-paper__points[data-on] {
   visibility: inherit;
   opacity: 1;
   transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
 }
 
-.seva-brush-leaf__points > li {
+.roles-leaf-paper__points > li {
   position: relative;
   padding-left: 20px;
 }
 
-.seva-brush-leaf__points > li::before {
+.roles-leaf-paper__points > li::before {
   content: '';
   position: absolute;
   top: calc(0.5lh - 2.5px);
@@ -183,7 +189,7 @@
 
 /* ---------- The leaf turns ---------- */
 
-.seva-brush-leaf :is(.seva-brush-leaf__head, .seva-brush-leaf__page) {
+.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__page) {
   --at: var(--leaf-head-at);
   visibility: hidden;
   opacity: 0;
@@ -194,11 +200,11 @@
     visibility 0s linear var(--dur);
 }
 
-.seva-brush-leaf .seva-brush-leaf__page {
+.roles-leaf-paper .roles-leaf-paper__page {
   --at: var(--leaf-list-at);
 }
 
-.seva-brush-leaf :is(.seva-brush-leaf__head, .seva-brush-leaf__page)[data-state='asked'] {
+.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__page)[data-state='asked'] {
   visibility: visible;
   opacity: 1;
   translate: none;
@@ -207,7 +213,7 @@
     translate var(--dur-slow) var(--ease) var(--at);
 }
 
-.seva-brush-leaf :is(.seva-brush-leaf__head, .seva-brush-leaf__page)[data-state='leaving'] {
+.roles-leaf-paper :is(.roles-leaf-paper__head, .roles-leaf-paper__page)[data-state='leaving'] {
   translate: 0 calc(var(--leaf-rise) * -0.6 * var(--motion));
   transition:
     opacity var(--leaf-out),
@@ -218,45 +224,66 @@
 /* ---------- Beside the list, or in its place ---------- */
 
 @media (width >= 1000px) {
-  .seva-brush-leaf {
+  .roles-leaf-paper {
     position: sticky;
     top: var(--leaf-top);
     scroll-margin-top: var(--leaf-top);
   }
 
-  .seva-brush-leaf__back {
+  .roles-leaf-paper__back {
     display: none;
   }
 
   /* Never higher than the window: then only the list scrolls, under the line that stands still */
-  .seva-brush-leaf__scroll {
-    --room: calc(100svh - var(--leaf-top) - 20px - var(--leaf-above, 0px) - var(--leaf-pad));
-    height: min(var(--ask-h, auto), max(160px, var(--room)));
+  .roles-leaf-paper__scroll {
+    --room: calc(100svh - var(--leaf-top) - var(--leaf-air) - var(--leaf-above, 0px) - var(--leaf-pad));
+    height: min(var(--ask-h, auto), max(90px, var(--room)));
     transition: height calc(var(--dur-slow) * var(--motion)) var(--ease);
   }
 
   /* There is only so much to scroll as the chosen list has */
-  .seva-brush-leaf__pages {
+  .roles-leaf-paper__pages {
     height: var(--leaf-tab, auto);
+  }
+}
+
+/* A low window: closer together, so that more of the list is seen at once */
+@media (width >= 1000px) and (height < 800px) {
+  .roles-leaf-paper {
+    --leaf-pad: 24px;
+    --leaf-air: 10px;
+    --leaf-gap-intro: 12px;
+    --leaf-gap-line: 16px;
+    --leaf-gap-list: 14px;
+  }
+
+  .roles-leaf-paper__label {
+    margin-bottom: 4px;
+  }
+
+  .roles-leaf-paper__facts {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    margin-top: 4px;
   }
 }
 
 @media (width < 1000px) {
   /* One at a time is read here: only it has room */
-  .seva-brush-leaf__head:not([data-state='asked']),
-  .seva-brush-leaf__page:not([data-state='asked']),
-  .seva-brush-leaf__points:not([data-on]) {
+  .roles-leaf-paper__head:not([data-state='asked']),
+  .roles-leaf-paper__page:not([data-state='asked']) {
     display: none;
   }
 }
 
-.seva-brush-leaf__apply {
+.roles-leaf-paper__apply {
   display: flex;
 }
 
 /* On the tabs' line, at its right */
 @media (width >= 560px) {
-  .seva-brush-leaf__apply {
+  .roles-leaf-paper__apply {
     position: absolute;
     top: 0;
     right: 0;
@@ -267,20 +294,20 @@
 
 /* As wide as the leaf, at the screen's foot over the bottom bar and its circle, as long as one reads */
 @media (width < 560px) {
-  .seva-brush-leaf {
+  .roles-leaf-paper {
     padding-bottom: 0;
   }
 
   /* What is under Apply is paper as far as the leaf goes, so that no words are seen below it */
-  .seva-brush-leaf__line {
+  .roles-leaf-paper__line {
     clip-path: inset(-20px calc(var(--leaf-pad) * -1) 0 round 0 0 var(--r-lg) var(--r-lg));
   }
 
-  .seva-brush-leaf__apply > * {
+  .roles-leaf-paper__apply > * {
     pointer-events: auto;
   }
 
-  .seva-brush-leaf__apply::after {
+  .roles-leaf-paper__apply::after {
     content: '';
     position: absolute;
     inset: calc(100% - var(--r-lg)) 0 auto;
@@ -290,15 +317,15 @@
   }
 
   /* Apply never stands over the tabs: the room over it, which it can't leave, is as high as they are, and lies on the list's foot */
-  .seva-brush-leaf__tabs {
+  .roles-leaf-paper__tabs {
     margin-bottom: calc(var(--over) * -1);
   }
 
-  .seva-brush-leaf__line {
+  .roles-leaf-paper__line {
     --over: 64px;
   }
 
-  .seva-brush-leaf__apply {
+  .roles-leaf-paper__apply {
     --under: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 26px);
     position: sticky;
     bottom: var(--under);

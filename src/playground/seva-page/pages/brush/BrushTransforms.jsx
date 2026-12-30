@@ -13,7 +13,7 @@ const EMBLEMS = ['bhakti', 'dhyan', 'sangha', 'seva', 'karma', 'guru'];
 /** What seva does, in six points, each beside its emblem. The head and the video stay in sight beside them where there is room. */
 export function BrushTransforms({ words: { eyebrow, heading, intro, items, video } }) {
   return (
-    <Section id="transforms" surface="sand" column={false} className="seva-brush-part">
+    <Section id="transforms" surface="sand" column={false}>
       <div className="seva-brush-transforms">
         <div className="seva-brush-transforms__side">
           <SectionHead id="transforms" eyebrow={eyebrow} title={<BrushTitle>{heading}</BrushTitle>} intro={intro} className="seva-brush-transforms__head" />

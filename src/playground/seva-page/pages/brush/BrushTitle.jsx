@@ -1,4 +1,5 @@
 import { BrushedWords } from '#components/brushed/BrushedWords.jsx';
+import './brush-title.css';
 
-/** A section's title on a pale stroke of the brush. Its section has the class `seva-brush-part`, which keeps the stroke over its ground. */
-export const BrushTitle = ({ children }) => <BrushedWords kind="title">{children}</BrushedWords>;
+/** A section's title on a pale stroke of the brush. */
+export const BrushTitle = ({ children }) => <span className="seva-brush-title"><BrushedWords kind="title">{children}</BrushedWords></span>;

@@ -1,0 +1,77 @@
+/* The open roles (RolesLeaf.jsx): the list and the leaf beside each other from 1000, below that one in the other's place.
+   .roles-leaf[data-open]      the leaf is on show, where only one of the two can be
+   .roles-leaf > [data-leaves] it gives way to the other, over which it lies until it has gone (useLeafInPlace) */
+.roles-leaf {
+  position: relative;
+}
+
+.roles-leaf__head {
+  max-width: 44rem;
+}
+
+.roles-leaf__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 1000px) {
+  .roles-leaf {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  /* The leaf's top is level with the first card's */
+  .roles-leaf:not(.roles-leaf--one) > .roles-leaf-paper {
+    margin-top: calc(var(--tap) + 8px);
+  }
+
+  .roles-leaf--one {
+    column-gap: clamp(40px, 5vw, 72px);
+  }
+
+  .roles-leaf--one > .roles-leaf__head {
+    margin-top: 12px;
+  }
+}
+
+@media (width < 1000px) {
+  .roles-leaf[data-open]:not(.roles-leaf--one) {
+    min-height: calc(100svh - var(--nav-h));
+  }
+
+  .roles-leaf:not([data-open]) > .roles-leaf-paper:not([data-leaves]),
+  .roles-leaf[data-open] > .roles-leaf__side:not([data-leaves]) {
+    display: none;
+  }
+
+  .roles-leaf > [data-leaves] {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+/* A role on a phone fills the screen, and Apply stands at its foot */
+@media (width < 560px) {
+  .roles-leaf[data-open]:not(.roles-leaf--one) > .roles-leaf-paper {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--nav-h) - 24px - var(--tabbar-h) - env(safe-area-inset-bottom) - 26px);
+  }
+
+  .roles-leaf[data-open]:not(.roles-leaf--one) .roles-leaf-paper__line {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .roles-leaf[data-open]:not(.roles-leaf--one) .roles-leaf-paper__apply {
+    margin-top: auto;
+  }
+}

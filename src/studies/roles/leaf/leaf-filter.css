@@ -1,5 +1,5 @@
-/* The line over the roles' list (RoleFilter.jsx) */
-.seva-brush-filter {
+/* The line over the roles' list (LeafFilter.jsx) */
+.roles-leaf-filter {
   --word-gap: 0px;
   position: relative;
   display: flex;
@@ -8,7 +8,7 @@
   margin-bottom: 8px;
 }
 
-.seva-brush-filter__all {
+.roles-leaf-filter__all {
   position: relative;
   min-height: var(--tap);
   color: var(--ink-2);
@@ -16,26 +16,31 @@
   transition: color var(--dur-slow) var(--ease-tone);
 }
 
-.is-on > .seva-brush-filter__all {
+.is-on > .roles-leaf-filter__all {
   color: var(--clay-600);
 }
 
-.seva-brush-filter__count {
+.roles-leaf-filter__count {
   margin-left: 3px;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
 
-.is-on > .seva-brush-filter__all > .seva-brush-filter__count {
+.is-on > .roles-leaf-filter__all > .roles-leaf-filter__count {
   color: inherit;
 }
 
+/* Its paper covers all of the line, or an end of "All roles" would look out from under it */
+.roles-leaf-filter > .roles-leaf-filter__ways {
+  --wide: calc(var(--around, 100vw) + 2 * var(--beyond));
+}
+
 /* Lines to press, close under each other */
-.seva-brush-filter__paper {
+.roles-leaf-filter__paper {
   gap: 0;
 }
 
-.seva-brush-filter__one {
+.roles-leaf-filter__one {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -47,19 +52,19 @@
   transition: color var(--dur) var(--ease-tone);
 }
 
-.seva-brush-filter__one.is-on {
+.roles-leaf-filter__one.is-on {
   color: var(--clay-600);
 }
 
 @media (hover: hover) {
-  .seva-brush-filter__all:hover,
-  .seva-brush-filter__one:hover {
+  .roles-leaf-filter__all:hover,
+  .roles-leaf-filter__one:hover {
     color: var(--clay-700);
   }
 }
 
 @media (scripting: none) {
-  .seva-brush-filter {
+  .roles-leaf-filter {
     display: none;
   }
 }
