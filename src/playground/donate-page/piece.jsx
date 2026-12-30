@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    thread: 'A red thread leaves the photograph',
     names: 'A photograph in every name',
     focus: 'The sharpness goes to the one who gives',
     round: 'What you give comes round',
@@ -36,6 +37,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    thread: 'A man ties the sacred red and yellow thread round a tree. The thread runs on out of his hand onto our paper and lies under the name of the page. Choose what you would give to, and it swings over to lie under that name. Scroll, and it runs ahead of you down to four small knots, one for each thing giving does to the giver: press one, and it lets go as its words come. Only the first screen and the section after it are here.',
     names: 'The things you can give to are four names, and in the middle of each a small photograph. Watch the words part as the page opens, then press a name: its photograph opens wide and the others make room. Scroll on, and the four photographs come together and become one: the one who gives. Only the first screen and the section after it are here.',
     focus: 'A man bows his head and is given a tilak. First only he is sharp. Scroll slowly: as in a film the sharpness passes over the hand to the woman who gives, and the few words change sides, always to where the photograph is soft. Press an amount, or one of the four names at the foot: its line and its own button come. Further down, press one of the four words in Hindi. Only the first screen and the section after it are here.',
     round: '“Donate to Saadho” stands inside one great circle, painted with a single stroke of the brush, with a few amounts and one button. What one can give to are photographs lying on the stroke. Press a small one: all of them go round the circle, it becomes the large one, and its own words and button come. Then scroll slowly: the brush goes on with you, down and round to the one who gives, and there the circle closes. Further down, press one of the four Hindi words. Only the first screen and the section after it are here.',
