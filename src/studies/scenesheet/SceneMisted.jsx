@@ -77,6 +77,7 @@ export function SceneMisted({ id, eyebrow, title, steps }) {
           </div>
           <div className="scene-misted__paper" />
         </div>
+        <div className="scene-misted__breath" />
 
         <div className="container scene-misted__rest">
           <p className="scene-misted__third t-body">{third}</p>

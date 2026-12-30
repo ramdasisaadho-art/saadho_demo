@@ -16,6 +16,9 @@
   --through: color-mix(in srgb, var(--shade) 66%, transparent);
   /* For so long the section stays in the window as one scrolls, once its lines are all there */
   --stretch: min(46svh, 420px);
+  /* How far the breath along the upper edge reaches up and down: clear of the last words of the part before. And how high it stands at the foot, clear of the last line */
+  --breath: 112px;
+  --breath-foot: 56px;
   /* From the lines' foot to the window's, or to the bar there */
   --under: 14px;
   /* The photograph, 3 : 2 (--photo-w is below, by the window's width), and a quarter of its width more at its left */
@@ -143,6 +146,55 @@
   background: var(--misted-photo) calc(var(--scene-left) + var(--scene-w) * 0.2) 0 / var(--photo-w) 100% no-repeat;
   mask-image: radial-gradient(ellipse calc(var(--scene-w) * 0.32) 25% at calc(var(--scene-left) + var(--scene-w) * 0.54) 25%, #000 45%, transparent);
   opacity: calc((var(--gone-1, 0) + var(--gone-2, 0) + var(--gone-3, 0)) * 0.233 + var(--gone-all, 0) * 0.301);
+}
+
+/* ---------- The pane's edges ---------- */
+
+/* No line: breath lies over the upper edge, thinning out over the foot of the part before it, whatever its colour, and down over the glass. First paper, … */
+.scene-misted__breath {
+  position: absolute;
+  inset: calc(-1 * var(--breath)) 0 auto;
+  height: calc(2 * var(--breath));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-misted__breath::before,
+.scene-misted__breath::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 50%;
+  background: var(--paper);
+  mask: url('./pictures/edge.webp') 50% 0 / max(100%, 1100px) 200%;
+}
+
+/* … then, along the glass, mist with its beads: the pane's own, and over the edge what stands at its edge, drawn out upwards. By the words it is paper, and
+   the glass's corner round. It stays when all is clear, for mist goes from the middle of a pane first */
+.scene-misted__breath::after {
+  --edge: calc(var(--breath) * 0.78);
+  --beside: calc(var(--margin) + var(--column));
+
+  inset: 11% 0;
+  background:
+    radial-gradient(270px 90% at calc(var(--beside) - 10px) 50%, var(--paper) 20%, transparent) no-repeat,
+    linear-gradient(90deg, var(--paper) calc(var(--beside) - 30px), transparent calc(var(--beside) + 90px)),
+    url('./pictures/beads.webp') 0 var(--edge) / 240px,
+    url('./pictures/mist.webp') var(--scene-left) var(--edge) / var(--scene-w) var(--scene-h) no-repeat,
+    url('./pictures/mist.webp') var(--scene-left) 0 / var(--scene-w) calc(var(--scene-h) * 12) no-repeat;
+  mask: url('./pictures/edge.webp') 12% 0 / max(118%, 1300px) 100%;
+}
+
+/* Its foot goes over into the paper as unevenly */
+.scene-misted__pane::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: var(--breath-foot);
+  background: var(--paper);
+  mask:
+    linear-gradient(0deg, #000 6%, rgb(0 0 0 / 0.55) 34%, transparent 88%),
+    url('./pictures/edge.webp') 80% 0 / max(150%, 1300px) 200%;
+  pointer-events: none;
 }
 
 /* ---------- The words ---------- */
@@ -357,6 +409,8 @@
     --scene-left: calc(50vw - var(--photo-w) * 0.725);
     --lines-gap: clamp(10px, 4.2svh - 14px, 22px);
     --room-under: 60px;
+    --breath: 76px;
+    --breath-foot: 48px;
   }
 
   .scene-misted__pane {
@@ -372,6 +426,11 @@
     --band-w: 156vw;
     --band-x: 42vw;
     --band-more: calc(2 * var(--lines-gap) + 24px);
+  }
+
+  /* The scene comes out of the paper there: only paper meets the part before */
+  .scene-misted__breath::after {
+    display: none;
   }
 
   .scene-misted__paper {
