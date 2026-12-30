@@ -1,0 +1,204 @@
+/* What giving does in the one who gives (EaseFourthGiver.jsx): its title, the picture of those who give, and one thought at a time */
+.ease-fourth-giver {
+  position: relative;
+  z-index: 1;
+}
+
+.ease-fourth-giver__beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--plate-w) minmax(0, 1fr);
+  column-gap: clamp(32px, 4.6cqw, 64px);
+  padding-inline: var(--margin);
+}
+
+/* ---------- The title: it stays where the first screen's word stood ---------- */
+.ease-fourth-giver__head {
+  grid-area: 1 / 1;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(var(--word-y) + var(--plate-h));
+  padding-top: var(--word-y);
+}
+
+.ease-fourth-giver__title {
+  position: relative;
+  color: var(--ink);
+}
+
+.ease-fourth-giver .ease-fourth-name__more {
+  --type-title-size: clamp(1.75rem, 0.4 * var(--name-size), 2.625rem);
+  --type-title-lh: 1.16;
+  margin-top: 0.16em;
+  text-wrap: balance;
+}
+
+.ease-fourth-giver__eyebrow {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  white-space: nowrap;
+  color: var(--clay-600);
+}
+
+/* ---------- The picture: it waits in the window while the thoughts go by beside it ---------- */
+.ease-fourth-giver__way {
+  grid-area: 1 / 2;
+}
+
+.ease-fourth-giver__picture {
+  position: sticky;
+  top: var(--word-y);
+  width: var(--plate-w);
+  height: var(--plate-h);
+  margin-top: var(--word-y);
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+
+/* Those who walk, large: from their feet to a little of the night over them */
+.ease-fourth-giver__photo {
+  position: absolute;
+  bottom: -3%;
+  left: -15%;
+  width: 130%;
+  max-width: none;
+  height: auto;
+  transform-origin: 50% 70%;
+  /* (its lamplight a little nearer the paper's) */
+  filter: saturate(0.88);
+}
+
+/* ---------- One thought at a time ---------- */
+.ease-fourth-giver__says {
+  grid-area: 1 / 3;
+}
+
+.ease-fourth-thought {
+  display: grid;
+  align-content: center;
+  min-height: 96svh;
+}
+
+/* The quotation stands beside the picture, in the middle of its height */
+.ease-fourth-thought--first {
+  align-content: start;
+  min-height: calc(var(--word-y) + var(--plate-h) + 20svh);
+}
+
+.ease-fourth-thought--first > div {
+  display: grid;
+  align-content: center;
+  height: var(--plate-h);
+  margin-top: var(--word-y);
+}
+
+/* The gifts stand still beside the picture for a while, so that one can go through them, and the two leave together */
+@media (width >= 1000px) {
+  .ease-fourth-thought--gifts {
+    align-content: start;
+    min-height: calc(var(--plate-h) + 40svh);
+  }
+
+  .ease-fourth-thought--gifts > .ease-fourth-gifts {
+    position: sticky;
+    top: var(--word-y);
+    display: grid;
+    align-content: center;
+    min-height: var(--plate-h);
+  }
+
+  /* (a column, not half the page) */
+  .ease-fourth-giver .ease-fourth-gift__hindi {
+    --type-display-size: clamp(3.25rem, 5cqw, 4.75rem);
+  }
+
+  .ease-fourth-giver .ease-fourth-gifts__words {
+    gap: 18px;
+  }
+
+  .ease-fourth-giver .ease-fourth-gifts__word {
+    --type-heading-size: 1.1875rem;
+  }
+}
+
+.ease-fourth-giver__quote {
+  --quote-name: var(--clay-600);
+  color: var(--ink-2);
+}
+
+.ease-fourth-giver__intro {
+  --type-statement-l-size: clamp(1.4rem, 1.4rem + 6 * var(--type-grow), 1.8rem);
+  --type-statement-l-lh: 1.38;
+  text-wrap: pretty;
+}
+
+/* The tradition's line, at the foot of the title's column: level with the picture's foot */
+.ease-fourth-giver__sanskrit {
+  --type-heading-lh: var(--type-hindi-line-lh);
+  color: var(--clay-600);
+}
+
+.ease-fourth-giver {
+  padding-bottom: var(--section-y);
+}
+
+/* ---------- Narrow: the picture, under it the title where the word stood, and the thoughts one after another ---------- */
+@media (width < 1000px) {
+  .ease-fourth-giver__beside {
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--nav-h) + 8px);
+  }
+
+  .ease-fourth-giver__way {
+    order: -1;
+  }
+
+  .ease-fourth-giver__picture {
+    position: relative;
+    top: 0;
+    margin-top: 0;
+  }
+
+  .ease-fourth-giver__photo {
+    top: calc(-0.56 * var(--plate-w));
+    bottom: auto;
+    left: 0;
+    width: 100%;
+  }
+
+  .ease-fourth-giver__head {
+    position: relative;
+    display: block;
+    height: auto;
+    /* (the word at its height in the window) */
+    padding-top: calc(var(--word-y) - var(--nav-h) - 8px - var(--plate-h));
+  }
+
+  .ease-fourth-giver .ease-fourth-name__more {
+    --type-title-size: clamp(1.75rem, 8cqw, 2.25rem);
+  }
+
+  .ease-fourth-thought,
+  .ease-fourth-thought--first {
+    min-height: 0;
+    padding-top: var(--section-head-gap);
+  }
+
+  .ease-fourth-thought--first > div {
+    height: auto;
+    margin-top: 0;
+  }
+
+  .ease-fourth-thought--gifts {
+    padding-top: var(--section-y-half);
+  }
+
+  .ease-fourth-giver__sanskrit {
+    margin-top: var(--section-text-gap);
+  }
+}
