@@ -1,0 +1,60 @@
+/* What the sun is made of (SunOrb.jsx): photographs, and clay. One circle, with nothing round it */
+
+.sun-orb > * {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.sun-orb__photos {
+  isolation: isolate;
+  background: var(--paper-3);
+  animation: sun-orb-wakes 1.8s var(--ease-calm) backwards;
+}
+
+@keyframes sun-orb-wakes {
+  from {
+    opacity: 0;
+    scale: calc(1 - 0.05 * var(--motion));
+  }
+}
+
+.sun-orb__photo {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  scale: calc(1 + 0.05 * var(--motion));
+  /* The one that was there stays until the next has come over it */
+  transition: opacity 0s var(--sun-turn), scale 0s var(--sun-turn);
+  --sun-turn: 1.4s;
+}
+
+.sun-orb__photo[data-on] {
+  z-index: 1;
+  opacity: 1;
+  scale: 1;
+  transition: opacity var(--sun-turn) var(--ease-tone), scale calc(var(--sun-turn) * 1.6) var(--ease);
+}
+
+/* Clay with the light in it: ember in its heart, and no darker at its rim than the clay of a button's lit side (cream words stand on all of it) */
+.sun-orb__clay {
+  visibility: hidden;
+  background:
+    var(--paper-grain),
+    radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--clay-500) 72%, var(--pigment-ember)),
+      color-mix(in srgb, var(--clay-500) 90%, var(--pigment-ember)) 45%,
+      color-mix(in srgb, var(--clay-500) 72%, var(--clay-600))
+    );
+}
+
+/* It begins as bright as the fire it comes out of */
+.sun-orb__clay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, var(--pigment-apricot), var(--pigment-ember));
+}
