@@ -5,6 +5,7 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    near: 'They step out onto the paper',
     meal: 'Hands that serve',
     warm: 'Cold to warm',
     'warm-food': 'Colour on paper: the meal is served',
@@ -26,6 +27,7 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    near: 'People step out of their photographs onto our paper as you scroll, and once you have given, their world comes back round them. Scroll slowly past Gurudev, and past the five who walk through the night; then press one of the four things to give to, and see who comes along.',
     meal: 'The whole page. Hands serve a meal, first pale on our paper, and colour comes out of them; a swipe brings the other things one can give to. Then faces, large, one press or swipe from the next, and at the end a prayer that wakes as the meal did. Give, and see the picture of your cause fill with colour at the thank-you.',
     warm: 'Two people sit in blue winter light. Warmth spreads from the hand that lays the shawl. Touch the picture with a finger, and scroll down to see the warmth come back to the one who gives. Only the opening, the inner power and the giving are here.',
     'warm-food': 'Hands serve dal and rice onto a leaf, first as a pale wash on our cream paper. Colour begins at the hands and goes with the food over the leaves; the white cloth is the paper itself. Only the first screen is here, and its button doesn’t open yet; “Hands that serve” is the whole page.',
