@@ -22,7 +22,7 @@ It draws the `<section id={id} aria-labelledby={headingId(id)}>` and no `.page-p
 | `patternsOf(steps[1])` | `#studies/scenesheet/patternsOf.js`: the second paragraph as `{ lead, patterns }`, its words and marks untouched |
 
 `glass` is tried on the page now, as the study `misted` (`/study/seva?scenesheet=misted`): its component, hooks and pictures are in `src/studies/scenesheet/`, and
-`ideas/glass/Glass.jsx` only draws it from there. Change it there.
+`ideas/glass/Glass.jsx` only draws it from there. Change it there. Its mist clears once, on the way down; to see it again, load the page again.
 
 New for these ideas: `sadhana-embrace`, `sadhana-still`, `sadhana-night-walk`. `assets/marks/seva-sadhana/still.webp` is the shape of the one who sits in `sadhana-still`, as
 large as the photograph: `ideas/inside/pictures/make.py` cuts its pictures by it.

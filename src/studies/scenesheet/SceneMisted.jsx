@@ -7,6 +7,7 @@ import { studyPhoto } from '../photos.js';
 import { patternsOf } from './patternsOf.js';
 import garden from './pictures/garden.webp?url';
 import { useMist } from './useMist.js';
+import { useShorter } from './useShorter.js';
 import { useThrough } from './useThrough.js';
 import './scene-misted.css';
 
@@ -40,7 +41,8 @@ function Lines({ patterns, inMist }) {
 /**
  * People behind misted glass, and on the mist the old patterns, written as with a finger: each letter is a clear place, through which one sees the photograph.
  * As one scrolls the mist clears round one pattern after another, and what was written goes with it; under it the word is left, small and light. Then the whole
- * pane is clear, and they smile. Meanwhile the section stays in the window for a short stretch. Scrolling back brings the mist back.
+ * pane is clear, and they smile. Meanwhile the section stays in the window for a short stretch. This is seen once, on the way down: what is clear stays clear,
+ * and once all is, the stretch is gone too.
  * steps: its four paragraphs; the second names the patterns. The photograph is the study's own, not the page's
  */
 export function SceneMisted({ id, eyebrow, title, steps }) {
@@ -49,7 +51,7 @@ export function SceneMisted({ id, eyebrow, title, steps }) {
   const track = useRef(null);
   const pane = useRef(null);
   useThrough(pane);
-  useMist(track, pane);
+  useShorter(track, useMist(track, pane));
 
   return (
     <section className="scene-misted" id={id} aria-labelledby={headingId(id)} style={PICTURES} ref={track}>

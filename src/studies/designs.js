@@ -588,7 +588,7 @@ export const STUDIES = {
     low: [AmongHero, { Words: WordsLow }],
   },
   scenesheet: {
-    // Three friends hold each other behind misted glass, and on the mist the old patterns are written, as with a finger. As you scroll, the mist clears round one after another, then everywhere, and you see them smile. There is nothing to press
+    // Three friends hold each other behind misted glass, and on the mist the old patterns are written, as with a finger. As you scroll down, the mist clears round one after another, then everywhere, and you see them smile. It clears once: when you scroll back up, all stays clear. There is nothing to press
     misted: [SceneMisted],
   },
   closing: {
