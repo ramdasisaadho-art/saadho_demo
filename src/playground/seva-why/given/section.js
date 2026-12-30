@@ -21,13 +21,14 @@ const wordsOf = (name) => page.match(new RegExp(`^${name}: (.+)$`, 'm'))[1];
 const [, attrs, inside] = page.match(/<AmongHero([^>]*)>([\s\S]*?)<\/AmongHero>/);
 const blocks = inside.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
 const [lede, ...text] = blocks.filter((block) => !/^[#<]/.test(block));
-const { eyebrow, photo, position, positionNarrow, zoom, keeps } = attrsOf(attrs);
+const { eyebrow, eyebrowHindi, photo, position, positionNarrow, zoom, keeps } = attrsOf(attrs);
 const [wide, ...wall] = blocks.filter((block) => block.startsWith('<Photo')).map(attrsOf).map(({ name, ...framed }) => photoOf(name, framed)).reverse();
 
 /** The page's opening as its page has it, content/pages/seva.mdx, in the form its own component takes it (sections/AmongHero/among-hero.js reads it for the site). */
 export const HERO = {
   title: wordsOf('title'),
   eyebrow,
+  eyebrowHindi,
   lede,
   cta: { label: wordsOf('  label'), href: '#roles' },
   photo: { ...photoOf(photo, { position, positionNarrow }), whole: ABOUT[photo].position },

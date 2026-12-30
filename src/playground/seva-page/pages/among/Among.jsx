@@ -26,13 +26,14 @@ const AROUND = sectionOf('Closing', 'Photo').tags;
  */
 export default function Among({ words, roles }) {
   const { hero, why, transforms, sadhana, ways, closing } = words;
-  const { photo, position, positionNarrow, zoom, keeps } = HERO.attrs;
+  const { eyebrowHindi, photo, position, positionNarrow, zoom, keeps } = HERO.attrs;
   return (
     <main>
       <div className="page-part">
         <AmongHero
           title={hero.heading}
           eyebrow={hero.eyebrow}
+          eyebrowHindi={eyebrowHindi}
           lede={hero.line}
           cta={callOf(hero.button)}
           photo={photoOf({ name: photo, position, positionNarrow })}

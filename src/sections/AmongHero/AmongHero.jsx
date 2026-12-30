@@ -16,13 +16,13 @@ const turned = (words) => words.replace(/(, \S{1,2}) /g, '$1\u00a0');
 /**
  * A page's opening, and what it says next. One photograph fills the window; as one scrolls one steps back from it, and it is one of many on a wall. All of the
  * wall is there from the first, beyond the window's edges: the photograph and the wall go as one, so nothing is ever half empty.
- * title, eyebrow, lede, cta: the first screen's, over `photo`, which has its position, and positionNarrow for two columns
+ * title, eyebrow (and in Hindi, eyebrowHindi), lede, cta: the first screen's, over `photo`, which has its position, and positionNarrow for two columns
  * Words: what draws them there (FirstWords.jsx says what it is given)
  * zoom:  how much wider than a wide window the photograph lies there: 1.18;  keeps: the point of the window kept in sight as it is cut to its place
  * why:   what the wall says, { title, text: [on the wall, beside the wide photograph, the last line, which is painted as the articles' quotations are] }
  * wall:  the four beside it, from the left's upper one;  wide: the one under them
  */
-export function AmongHero({ title, eyebrow, lede, cta, photo, zoom, keeps, why, wall, wide, Words = FirstWords }) {
+export function AmongHero({ title, eyebrow, eyebrowHindi, lede, cta, photo, zoom, keeps, why, wall, wide, Words = FirstWords }) {
   const { stage, place } = useStepsBack(keeps);
   const [one, two, last] = why.text;
   return (
@@ -38,7 +38,7 @@ export function AmongHero({ title, eyebrow, lede, cta, photo, zoom, keeps, why, 
               eager
               fetchPriority="high"
             />
-            <Words className="among-hero-first__words" titleId="among-title" title={title} eyebrow={eyebrow} lede={lede} cta={cta} />
+            <Words className="among-hero-first__words" titleId="among-title" title={title} eyebrow={eyebrow} eyebrowHindi={eyebrowHindi} lede={lede} cta={cta} />
           </section>
           <div className="among-hero-wall">
             <div className="among-hero-wall__place" ref={place}>

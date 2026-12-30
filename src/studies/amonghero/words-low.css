@@ -1,0 +1,45 @@
+/* The first screen's words, low, at the left (WordsLow.jsx) */
+.words-low {
+  display: grid;
+  align-content: end;
+  /* Clear of the phone's bar and its coin (nav/tabbar/tabbar.css) */
+  padding-bottom: max(9svh, 40px, var(--tabbar-room-top, 0px) + 18px);
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--shade) 62%, transparent), color-mix(in srgb, var(--shade) 34%, transparent) 34%, transparent 58%),
+    linear-gradient(to top, color-mix(in srgb, var(--shade) 50%, transparent), transparent 52%),
+    linear-gradient(color-mix(in srgb, var(--shade) 40%, transparent), transparent 22%);
+}
+
+.words-low__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ochre);
+}
+
+.words-low__title {
+  max-width: 6.4em;
+  color: var(--cream-light);
+}
+
+.words-low__line {
+  max-width: 21rem;
+  margin-block: var(--section-title-gap) var(--section-item-gap);
+}
+
+/* ---------- On a phone ---------- */
+@media (width <= 700px) {
+  /* Ochre is lost on her red and orange clothes: the cream of the title, over a soft shade, leaves her face clear */
+  .words-low__eyebrow {
+    color: var(--cream-light);
+    text-shadow: 0 1px 8px color-mix(in srgb, var(--shade) 70%, transparent);
+  }
+
+  .words-low {
+    background:
+      linear-gradient(to top, color-mix(in srgb, var(--shade) 88%, transparent), color-mix(in srgb, var(--shade) 58%, transparent) 34%, transparent 62%),
+      linear-gradient(color-mix(in srgb, var(--shade) 40%, transparent), transparent 18%);
+  }
+
+  .words-low__line {
+    margin-bottom: var(--section-flow-gap);
+  }
+}

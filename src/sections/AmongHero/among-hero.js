@@ -21,6 +21,8 @@ export const amongHero = {
   },
   attrs: {
     eyebrow: z.string().optional(),
+    // The same word in Hindi, small beside it
+    eyebrowHindi: z.string().optional(),
     photo: z.string(),
     // What is seen of it in a wide window, and where there are two columns, as on a phone
     position: share.optional(),
@@ -31,7 +33,7 @@ export const amongHero = {
     keeps: share.default('50% 50%'),
   },
   holds: { opening: 4, parts: { Photo: ON_WALL + 1, Cta: 1 } },
-  async read({ title, opening, parts }, { eyebrow, photo, position, positionNarrow, zoom, keeps }, page) {
+  async read({ title, opening, parts }, { eyebrow, eyebrowHindi, photo, position, positionNarrow, zoom, keeps }, page) {
     if (!title) throw new Error('needs a title for what it says after the first screen: a line that starts with ##');
     if (opening.length !== 4) throw new Error(`needs four paragraphs, the line under the page's title and three under its ##, and has ${opening.length}`);
     const photos = parts.filter((p) => p.is === 'Photo');
@@ -41,6 +43,7 @@ export const amongHero = {
     return {
       title: page.title,
       eyebrow,
+      eyebrowHindi,
       lede,
       cta: await callIn(parts, page),
       // whole: how it is framed where it stands on the wall from the first
