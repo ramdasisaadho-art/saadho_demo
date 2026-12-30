@@ -1,0 +1,104 @@
+/* The evening over the valley (Dusk.jsx). It stands for as long as the light needs, and a while after, for what is said to be read */
+.day-dusk {
+  height: 250svh;
+}
+
+.day-dusk__stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  min-height: 36rem;
+  overflow: clip;
+}
+
+.day-dusk__valley {
+  --peaks: 35cqh;
+  --middle: 0.62;
+  /* Its last ground runs out into the page's */
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+
+.day-dusk__words {
+  position: relative;
+  padding-top: calc(var(--nav-h) + 3svh);
+  color: var(--on-dark);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    visibility 0s linear var(--dur-slow);
+}
+
+.day-dusk__words.is-said {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.day-dusk__quote {
+  margin: 0;
+}
+
+.day-dusk__said {
+  --type-display-size: var(--day-voice);
+  --type-display-lh: 1.16;
+  margin: 0;
+}
+
+.day-dusk__quote figcaption {
+  margin-top: var(--section-title-gap);
+  color: var(--ochre);
+}
+
+.day-dusk__offering {
+  margin-top: var(--section-item-gap);
+}
+
+.day-dusk__offering p {
+  margin-top: var(--line-gap);
+  color: color-mix(in srgb, var(--on-dark) 84%, transparent);
+}
+
+.day-dusk__offering .btn {
+  margin-top: var(--section-title-gap);
+}
+
+/* A short phone: what is said needs more of the sky */
+@media (width <= 860px) and (height < 780px) {
+  .day-dusk__valley {
+    --peaks: 27cqh;
+  }
+}
+
+@media (width >= 861px) {
+  .day-dusk__valley {
+    --peaks: min(50cqh, 100cqh - 26rem);
+    --middle: 0.52;
+  }
+
+  .day-dusk__words {
+    padding-top: calc(var(--nav-h) + 5svh);
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 6vw;
+    align-items: start;
+    align-content: start;
+  }
+
+  .day-dusk__offering {
+    margin-top: calc(var(--type-statement-m-size) * var(--type-statement-m-lh) + 1.2rem);
+  }
+}
+
+@media (scripting: none) {
+  .day-dusk {
+    height: auto;
+    background: var(--valley-violet);
+  }
+
+  .day-dusk__words {
+    opacity: 1;
+    visibility: visible;
+  }
+}

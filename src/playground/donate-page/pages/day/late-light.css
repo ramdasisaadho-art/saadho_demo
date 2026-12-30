@@ -1,0 +1,122 @@
+/* Late light (LateLight.jsx) */
+.day-late__giver {
+  padding-block: var(--section-y-half) var(--section-y);
+}
+
+.day-late__head .t-lede {
+  margin-top: var(--section-title-gap);
+  max-width: 26em;
+  color: var(--ink-2);
+}
+
+.day-late__gifts {
+  display: grid;
+  gap: clamp(3rem, 3rem + 28 * var(--type-grow), 4.75rem);
+  margin-top: var(--section-head-gap);
+}
+
+.day-late__gift p {
+  margin-top: var(--section-text-gap);
+  max-width: 29em;
+  color: var(--ink-2);
+}
+
+.day-late__hindi {
+  margin-left: 0.2em;
+  color: var(--clay-600);
+  font: var(--type-hindi-weight) var(--type-hindi-size) / 1 var(--font-devanagari);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* The light comes to each as one reads it, and stays (as Quote's `read`) */
+@supports (animation-timeline: view()) {
+  .day-late__gift {
+    animation: day-late-read linear both;
+    animation-timeline: view();
+    animation-range: cover 12% cover 34%;
+  }
+}
+
+@keyframes day-late-read {
+  from {
+    opacity: 0.2;
+  }
+}
+
+.day-late__photo {
+  aspect-ratio: 1.02;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.day-late__ashram h2 {
+  margin-top: var(--section-flow-gap);
+}
+
+.day-late__say p {
+  margin-top: var(--section-text-gap);
+  max-width: 24em;
+  color: var(--ink-2);
+}
+
+.day-late__say .btn {
+  margin-top: var(--section-flow-gap);
+}
+
+.day-late__ashram {
+  padding-bottom: var(--section-y);
+}
+
+@media (width >= 861px) {
+  .day-late__giver {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+
+  /* It stays while the four go by */
+  .day-late__head {
+    position: sticky;
+    top: calc(var(--nav-h) + 12svh);
+  }
+
+  .day-late__gifts {
+    margin-top: 0;
+    padding-block: 6svh;
+  }
+
+  .day-late__ashram {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 40px;
+  }
+
+  .day-late__photo {
+    grid-column: 1 / -1;
+    aspect-ratio: 1.78;
+    max-height: 82svh;
+    width: 100%;
+  }
+
+  .day-late__ashram h2 {
+    margin-top: var(--section-item-gap);
+  }
+
+  .day-late__say {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: calc(var(--section-item-gap) + 8px);
+  }
+
+  .day-late__say :is(p, .btn) {
+    margin-top: 0;
+  }
+
+  .day-late__say .btn {
+    flex: none;
+  }
+}

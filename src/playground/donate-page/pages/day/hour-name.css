@@ -1,0 +1,11 @@
+/* Handwriting beside the page's own voice: the serif made for italics. In a gold deep enough to be read on the day's paper, and the lamp's by night */
+.day-hour {
+  margin-bottom: var(--line-gap);
+  color: var(--pigment-umber);
+  font-family: var(--font-italic);
+  font-style: italic;
+}
+
+[data-nav='dark'] .day-hour {
+  color: var(--ochre);
+}

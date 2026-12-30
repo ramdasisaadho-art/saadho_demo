@@ -1,0 +1,105 @@
+/* The valley by night, at the page's end (Hall.jsx) */
+.day-hall {
+  position: relative;
+  color: var(--on-dark);
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+/* All goes dark, and the valley comes out of it */
+.day-hall[data-phase='goes'] {
+  opacity: 0;
+}
+
+.day-hall[data-phase='night'] {
+  transition-duration: calc(1.6 * var(--dur-bloom));
+}
+
+.day-hall__scene {
+  position: relative;
+  height: max(30rem, 70svh);
+  overflow: clip;
+  container-type: size;
+}
+
+.day-hall__valley {
+  --peaks: 74cqh;
+  --middle: 0.62;
+  mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent);
+}
+
+.day-hall:is([data-phase='night'], [data-phase='lit']) .day-hall__scene {
+  height: max(40rem, 100svh);
+}
+
+.day-hall:is([data-phase='night'], [data-phase='lit']) .day-hall__valley {
+  --peaks: 50cqh;
+  --middle: 0.67;
+}
+
+.day-hall__thanks {
+  position: relative;
+  padding-top: calc(var(--nav-h) + 6svh);
+  text-align: center;
+  opacity: 0;
+}
+
+/* After the lamp, and the light it spreads */
+.day-hall__thanks.is-said {
+  opacity: 1;
+  transition: opacity calc(1.4 * var(--dur-bloom)) var(--ease-tone) var(--dur-bloom);
+}
+
+.day-hall__thanks h2 {
+  max-width: 14em;
+  margin-inline: auto;
+  outline: none;
+}
+
+.day-hall__thanks .t-lede {
+  max-width: 25em;
+  margin: var(--section-title-gap) auto 0;
+  color: color-mix(in srgb, var(--on-dark) 84%, transparent);
+  text-wrap: balance;
+}
+
+.day-hall__gift {
+  margin-top: var(--section-title-gap);
+  color: var(--ochre);
+}
+
+.day-hall__thanks .btn {
+  margin-top: var(--section-text-gap);
+}
+
+/* The footer's words, by night */
+.day-hall__foot {
+  --footer-top-gap: 12px;
+  --ink-2: color-mix(in srgb, var(--on-dark) 74%, transparent);
+  --clay-600: var(--ochre);
+  position: relative;
+  padding-bottom: calc(12px + var(--tabbar-room, 0px));
+}
+
+@media (width >= 861px) {
+  .day-hall__scene {
+    height: max(38rem, 86svh);
+  }
+
+  .day-hall__valley {
+    --peaks: 70cqh;
+    --middle: 0.52;
+  }
+
+  .day-hall:is([data-phase='night'], [data-phase='lit']) .day-hall__valley {
+    --peaks: 56cqh;
+    --middle: 0.52;
+  }
+
+  .day-hall__foot {
+    --footer-top-gap: -24px;
+  }
+
+  .day-hall:is([data-phase='night'], [data-phase='lit']) .day-hall__foot {
+    --footer-top-gap: 40px;
+  }
+}

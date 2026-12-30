@@ -1,0 +1,65 @@
+/* After dark (AfterDark.jsx): the photograph has no edges, its night runs out into the page's */
+.day-dark {
+  position: relative;
+  color: var(--on-dark);
+}
+
+.day-dark__photo {
+  height: 128vw;
+  max-height: 88svh;
+  mask-image: linear-gradient(transparent, #000 26%, #000 62%, transparent 97%);
+}
+
+.day-dark__in {
+  position: relative;
+  margin-top: -21vw;
+}
+
+.day-dark__text {
+  margin-top: var(--section-title-gap);
+  color: color-mix(in srgb, var(--on-dark) 82%, transparent);
+}
+
+.day-dark__last {
+  margin-top: var(--section-flow-gap);
+  color: var(--ochre);
+}
+
+.day-dark__facts {
+  margin-top: var(--line-gap);
+  color: color-mix(in srgb, var(--on-dark) 72%, transparent);
+}
+
+.day-dark__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: var(--cta-gap-above);
+}
+
+@media (width >= 861px) {
+  .day-dark {
+    display: grid;
+    align-items: center;
+    min-height: max(48rem, 100svh);
+  }
+
+  .day-dark__photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 61vw;
+    height: auto;
+    max-height: none;
+    mask-image: linear-gradient(transparent, #000 24%, #000 74%, transparent 98%), linear-gradient(to right, transparent, #000 44%);
+    mask-composite: intersect;
+  }
+
+  .day-dark__in {
+    margin-top: 0;
+  }
+
+  .day-dark__words {
+    width: min(40%, 29rem);
+  }
+}

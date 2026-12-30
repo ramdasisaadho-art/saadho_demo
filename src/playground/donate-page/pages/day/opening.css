@@ -1,0 +1,108 @@
+/* The first screen (Opening.jsx): in the open sky the name, before it the mountains, and what is said with its button on the bare paper at their foot;
+   on a wide screen that stands in the sky too, across from the name */
+.day-opening {
+  position: relative;
+  display: grid;
+  grid-template: minmax(25rem, 1fr) auto / minmax(0, 1fr);
+  min-height: 100svh;
+}
+
+.valley-night.day-opening__valley {
+  position: relative;
+  inset: auto;
+  /* As high as they may be with the whole name over them */
+  --peaks: min(56cqh, 100cqh - var(--nav-h) - 2svh - var(--day-name) - 3.6rem);
+  --middle: 0.62;
+}
+
+.day-opening__sky {
+  padding-top: calc(var(--nav-h) + 2svh);
+}
+
+.day-opening__title {
+  width: fit-content;
+}
+
+.day-opening__rises {
+  display: block;
+  animation: day-rises 2.2s var(--ease-calm) 0.1s both;
+}
+
+.day-opening__name {
+  --type-display-size: var(--day-name);
+  --type-display-lh: 1;
+  display: block;
+  margin-left: -0.03em;
+}
+
+.day-opening__rest {
+  display: block;
+  color: var(--clay-600);
+  text-align: right;
+  text-transform: lowercase;
+}
+
+/* Up from behind the mountains */
+@keyframes day-rises {
+  from {
+    opacity: 0.2;
+    transform: translateY(calc(34svh * var(--motion)));
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+/* …and as one goes on it sinks behind them */
+@supports (animation-timeline: scroll()) {
+  .day-opening__title {
+    animation: day-sinks linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90svh;
+  }
+}
+
+@keyframes day-sinks {
+  to {
+    transform: translateY(calc(48svh * var(--motion)));
+  }
+}
+
+.day-opening__foot {
+  position: relative;
+  padding-bottom: max(4svh, var(--tabbar-room-top, 0px) + 18px);
+}
+
+.day-opening__call {
+  width: fit-content;
+  max-width: 25rem;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 1.2s both;
+}
+
+.day-opening__call .btn {
+  margin-top: var(--section-title-gap);
+}
+
+@media (width >= 861px) {
+  .valley-night.day-opening__valley {
+    position: absolute;
+    inset: 0;
+    --peaks: min(54cqh, 100cqh - var(--nav-h) - 3svh - var(--day-name) - 4.2rem);
+    --middle: 0.52;
+  }
+
+  .day-opening__sky {
+    padding-top: calc(var(--nav-h) + 3svh);
+  }
+
+  .day-opening__foot {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: calc(var(--nav-h) + 9svh);
+  }
+
+  .day-opening__call {
+    max-width: 21rem;
+  }
+}

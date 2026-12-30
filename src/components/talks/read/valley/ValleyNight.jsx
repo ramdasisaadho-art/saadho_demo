@@ -17,10 +17,14 @@ const PICTURES = Object.fromEntries(
  *   <ValleyNight at={0.4} />                       it stands at an hour: 0 is the day, 1 the night
  *   <ValleyNight at={0.4} isWhole />               through all the hours there are paintings of, late light and the blue hour too: led by hand
  *
+ *   <ValleyNight at={1} isBare isLit={isGiven} />  on the page's own ground, its hall dark until it is lit
+ *
+ * isLit: whether the lamp may burn once it is dark, and the stars come: false holds them back, and when it turns true they come after one another
+ * behind: what stands in its sky, behind the mountains: laid out as wide and as high as the whole room. It is there before the painting has come
  * What else it takes: useNightfall.js. Where the painting stands, and what the page may say of that: valley-night.css. Its paintings, and how
  * they are made again: assets/paintings/valley/paint/make.mjs.
  */
-export function ValleyNight({ className, ...evening }) {
+export function ValleyNight({ className, isLit = true, behind, ...evening }) {
   const { hours, root, put, first, isWanted, isThere, isDark } = useNightfall(evening);
   const layer = (name) => ({ ref: put(name), style: hours.styleAt(name, first) });
   /** What isn't the day's comes to be seen once it is drawn (useNightfall.js, drawnAhead) */
@@ -31,12 +35,13 @@ export function ValleyNight({ className, ...evening }) {
   // Not an <img>: once an SVG has come as a picture, Safari styles every sentence anew at the next change of the page, and that is the press on play
   const drawn = (svg, part) => <div className={`valley-night__${part} valley-night__by-night`} aria-hidden="true" {...evenings()} dangerouslySetInnerHTML={{ __html: svg }} />;
   return (
-    <div className={cx('valley-night', isThere && 'is-there', isDark && 'is-dark', className)} ref={root}>
-      {isWanted && hours.planes.sky.slice(1).map((moment) => <div key={moment} className={`valley-night__ground valley-night__ground--${moment}`} {...evenings(layer(`ground-${moment}`))} />)}
+    <div className={cx('valley-night', isThere && 'is-there', isDark && 'is-dark', !isLit && 'is-unlit', evening.isBare && 'valley-night--bare', behind && 'valley-night--behind', className)} ref={root}>
+      {isWanted && !evening.isBare && hours.planes.sky.slice(1).map((moment) => <div key={moment} className={`valley-night__ground valley-night__ground--${moment}`} {...evenings(layer(`ground-${moment}`))} />)}
       <div className="valley-night__painting">
         <div className="valley-night__sky" {...layer('clouds')}>{plane('sky')}</div>
         {isWanted && drawn(stars, 'stars')}
         {isWanted && drawn(moon, 'moon')}
+        {behind && <div className="valley-night__behind">{behind}</div>}
         <div className="valley-night__peaks">{plane('peaks')}</div>
         <div className="valley-night__land">{plane('land')}</div>
         {isWanted && (
