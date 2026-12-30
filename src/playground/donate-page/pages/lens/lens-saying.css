@@ -1,0 +1,20 @@
+/* Alone on the paper (LensSaying.jsx) */
+.lens-saying {
+  --section-ink-2: var(--ink-2);
+  --quote-name: var(--clay-600);
+  display: grid;
+  justify-items: center;
+  gap: var(--section-head-gap);
+  padding-block: calc(var(--section-y) * 1.2) var(--section-y);
+  text-align: center;
+}
+
+.lens-saying__sanskrit {
+  color: var(--clay-600);
+}
+
+.lens-saying__line {
+  max-width: 28rem;
+  margin-top: 0;
+  text-wrap: balance;
+}

@@ -1,0 +1,169 @@
+/* The photograph has another side (Clear.jsx): the book, its two pages, and the time of the leaf.
+
+   The book is .clear-spread: two pages of one size with the fold between them, side by side, or one over the other where the window is narrow. The words of the
+   first screen are on the first page, those of the section on the second, and the leaf lies on the second and turns over to the first. Each page's words keep
+   within its page, so the leaf covers what it lies on.
+   All three stand still in the window meanwhile (--clear-long), and what moves follows the scroll, both ways. In svh of the scroll:
+     3 –  92   the leaf turns
+    96 – 124   the sentence under the title makes room for the four gifts (clear-says.css)
+   136         and from here the page goes on
+   Where a browser can't follow the scroll, or the window is too low, the leaf's two sides simply lie in their places: the gift beside the first words, and under
+   it the one who gives beside hers. */
+.clear {
+  /* From the fold to a page's edge */
+  --clear-fold: 28px;
+  --clear-turns: 0;
+}
+
+.clear-way {
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --section-accent: var(--clay-600);
+  display: grid;
+  grid-template: repeat(2, minmax(max(100svh, 560px), auto)) / minmax(0, 1fr);
+}
+
+.clear-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(2 * var(--clear-fold));
+  /* Under the header, and no taller than a photograph of this width can be */
+  --spare: max(0px, (100svh - var(--nav-h) - 820px) / 2);
+  padding-block: calc(var(--nav-h) + 6px + var(--spare)) calc(34px + var(--spare));
+}
+
+.clear-hero {
+  display: grid;
+  grid-area: 1 / 1;
+}
+
+.clear-says {
+  display: grid;
+  grid-area: 2 / 1;
+}
+
+.clear-stage {
+  display: grid;
+  grid-area: 1 / 1 / 3;
+  grid-template-rows: subgrid;
+}
+
+.clear-stage > .clear-spread {
+  grid-row: 1 / 3;
+  grid-template-rows: subgrid;
+  row-gap: calc(var(--nav-h) + 40px + 2 * var(--spare));
+}
+
+@media (width < 1000px) {
+  .clear {
+    --clear-fold: 10px;
+  }
+
+  .clear-way {
+    grid-template-rows: auto 78vw 78vw auto;
+    row-gap: 24px;
+  }
+
+  .clear-spread {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0;
+  }
+
+  .clear-hero {
+    padding-top: calc(var(--nav-h) + 6px);
+  }
+
+  .clear-says {
+    grid-row: 4;
+  }
+
+  .clear-stage {
+    grid-row: 2 / 4;
+  }
+
+  .clear-stage > .clear-spread {
+    row-gap: 24px;
+  }
+}
+
+/* ---------- The book: everything in one place, one over another ---------- */
+@supports (animation-timeline: view()) {
+  @media (scripting: enabled) and (min-height: 560px) {
+    .clear {
+      --clear-long: 136svh;
+      --clear-turns: 1;
+    }
+
+    .clear-way {
+      grid-template: calc(100svh + var(--clear-long)) / minmax(0, 1fr);
+      gap: 0;
+      view-timeline: --clear-way block;
+      /* (else the page's scroll-padding, for the header, begins it too early) */
+      view-timeline-inset: 0px;
+    }
+
+    .clear-hero,
+    .clear-says,
+    .clear-stage {
+      position: sticky;
+      top: 0;
+      grid-area: 1 / 1;
+      align-self: start;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      height: 100svh;
+      padding: 0;
+      /* They lie over one another: only what is on them is pressed */
+      pointer-events: none;
+    }
+
+    .clear-hero__page,
+    .clear-says__page {
+      pointer-events: auto;
+    }
+
+    .clear-stage {
+      z-index: 2;
+      overflow: clip;
+      /* From far, so that the leaf doesn't loom as it stands up */
+      perspective: 7500px;
+      /* The fold's own middle, between the header and the foot */
+      perspective-origin: 50% calc(50% + var(--nav-h) / 2 - 14px);
+    }
+
+    .clear-spread,
+    .clear-stage > .clear-spread {
+      grid-template-rows: minmax(0, 1fr);
+      grid-row: 1;
+      gap: 0 calc(2 * var(--clear-fold));
+    }
+
+    .clear-stage > .clear-spread {
+      transform-style: preserve-3d;
+    }
+
+    .clear-says__page,
+    .clear-leaf {
+      grid-column: 2;
+    }
+  }
+
+  @media (scripting: enabled) and (min-height: 560px) and (width < 1000px) {
+    .clear-stage {
+      perspective: 2600px;
+      perspective-origin: 50% calc(50% + var(--nav-h) / 2 - 4px);
+    }
+
+    .clear-spread,
+    .clear-stage > .clear-spread {
+      grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
+      gap: calc(2 * var(--clear-fold)) 0;
+      /* Clear of the bottom bar where it shows from the top of the page (tabbar.css) */
+      padding-block: calc(var(--nav-h) + 6px) calc(14px + var(--tabbar-room-top, 0px));
+    }
+
+    .clear-says__page,
+    .clear-leaf {
+      grid-area: 2 / 1;
+    }
+  }
+}

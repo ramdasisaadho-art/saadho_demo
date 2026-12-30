@@ -1,0 +1,47 @@
+/* The top of the Donate page, as one movement (Stream.jsx) */
+.stream {
+  /* The paper between the first screen and the giver's picture: the way the stream falls */
+  --stream-falls: 30svh;
+  /* Over so much of the stream's foot the one photograph goes over into the other */
+  --stream-melts: 90px;
+  /* What is seen of the giver's picture */
+  --stream-giver-at: 24% 50%;
+  overflow-x: clip;
+}
+
+.stream__flow {
+  position: relative;
+}
+
+/* It lies over the section too: what of it is cut away can't be pressed */
+.stream__sheet {
+  position: relative;
+  z-index: 1;
+}
+
+.stream__giver {
+  display: none;
+}
+
+.stream__sheet[data-flows] > .stream__giver {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--stream-giver-at);
+  mask-image: linear-gradient(transparent, #000 var(--stream-melts));
+}
+
+@media (max-width: 860px) {
+  .stream {
+    --stream-falls: 15svh;
+    --stream-melts: 36px;
+  }
+}
+
+/* Nothing falls: the two parts stand under one another */
+@media (prefers-reduced-motion: reduce) {
+  .stream {
+    --stream-falls: var(--section-y);
+  }
+}

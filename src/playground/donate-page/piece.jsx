@@ -5,6 +5,10 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    stream: 'The photograph pours into the next one',
+    pass: 'Everything goes, the giving stays',
+    lens: 'A photograph for each gift, and the sharpness goes to the one who gives',
+    clear: 'The photograph has another side',
     sun: 'The photograph opens into a sun',
     brush: 'One brushstroke gives its paint away',
     branch: 'A golden branch, then in young leaf',
@@ -42,6 +46,10 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    stream: 'Scroll slowly from the top. Gurudev pours an offering, and the photograph itself runs together to a stream just there, falls, and becomes the picture of the one who gives. Then the last of it falls and all is still. Before that, press one of the four things at the foot of the first screen: each brings its own photograph, words and button; pressed again, it goes back. On a phone it is a hand that lets golden dust fall. Only the first screen and the section after it are here.',
+    pass: 'Hands serve a meal, seen from above, and beside them stands “Donate to Saadho”. Scroll slowly: our cream paper comes up over the photograph and everything in it goes, only the hands, the pots and the full leaf stay, and now lie on the paper beside “Dāna transforms the one who gives”. On the first screen press one of the four things you can give to, each with its small photograph; further down press one of the four words in Hindi. Only the first screen and the section after it are here.',
+    lens: 'A boy is given warm clothes, and only he is sharp. Scroll slowly: the sharpness passes over the gift to the one who gives, and that is all that moves. Then press one of the four names on the paper: the photograph goes out of focus and comes back as another one, with its own words and button. Press the same name again for the first one. Further down, press one of the four words in Hindi for its text. Only the first screen and the section after it are here.',
+    clear: 'Our light paper lies open like a book: “Donate to Saadho” on the left page, and on the right a gift going from hand to hand. Press one of the four names below: its own photograph is drawn over the first, with its line and its button. Then scroll slowly: the photograph turns over like a page, and on its other side is the one who gives, her eyes closed. Where it lay stand “Dāna transforms the one who gives” and four small names: press one, and only that one is there to read. On a phone the page turns upwards. Only the first screen and the section after it are here.',
     sun: 'People sit round a fire in a large round photograph. Scroll slowly: where the fire is, a small sun rises, takes the photograph’s place and opens until you are inside it. Then it gathers and stands on the paper again, with the four words of giving round it and one short text at a time in its midst; press a word to read its own. On the first screen, press one of the four names beside the photograph and watch it change. Only the first screen and the section after it are here.',
     brush: 'The page’s name, “Donate to Saadho”, lies on one stroke of clay at the foot of a photograph, with the button and four sums right under it. Further down the same brush comes again: over the first gift of giving it is full, over the last it has hardly a breath of paint left. Watch both strokes being laid, choose one of the four things you can give to, and press a gift to read what it says. Only the first screen and the section after it are here.',
     branch: 'A painted branch grows over the first screen, from its trunk to its tips, and reaches into the photograph of a gift going from hand to hand. Press one of the four names at the foot: its photograph comes, and the branch lets a leaf fall to it. Then scroll: the same branch grows in from the other side, bare, and young leaves come, a few and then more. Press the four gifts under it, too. Only the first screen and the section after it are here.',
