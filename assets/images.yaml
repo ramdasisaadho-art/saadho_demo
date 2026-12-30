@@ -502,6 +502,12 @@ seva-moment-settlement:
   alt: 'Three people, two of them volunteers, hold a bag of warm clothes between the tents'
   position: '36% 60%'
 
+# 1600 × 1067 px
+seva-blanket:
+  file: photos/seva/moment-blanket.jpg
+  alt: 'By night at the river, under a great tree, a volunteer spreads out a large dark blanket, warm lights behind'
+  position: '34% 60%'
+
 # Upright, 900 × 1200 px
 seva-kit-caps:
   file: photos/seva/kit-caps.jpg
@@ -620,10 +626,6 @@ sangha-greeting:
   alt: 'Two people greet each other with folded hands in the ashram’s courtyard, others smiling behind them'
   position: '50% 40%'
 
-sangha-open-arms:
-  file: photos/sangha/open-arms.jpg
-  alt: 'A man in a white kurta opens his arms to one who greets him with folded hands, a third smiling beside them'
-
 # Upright, 1334 × 2000 px
 sangha-tilak:
   file: photos/sangha/tilak.jpg
@@ -635,6 +637,12 @@ sangha-embrace:
   file: photos/sangha/embrace.jpg
   alt: 'Three people in one embrace, smiling, under the trees'
   position: '45% 40%'
+
+# 1549 × 1033 px
+sangha-open-arms:
+  file: photos/sangha/open-arms.jpg
+  alt: 'At the ashram a man in white opens his arms, smiling, to someone who greets him with folded hands'
+  position: '46% 50%'
 
 # Upright, 689 × 1033 px
 sangha-elder-greeting:

@@ -1,0 +1,52 @@
+/* The words that pass by the photograph (InsidePower.jsx) */
+.inside-power {
+  padding: 34px var(--gutter) 56px;
+}
+
+.inside-power__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.inside-power__verse {
+  display: block;
+  margin-top: 6px;
+  font: var(--type-hindi-weight) var(--type-body-size) / var(--type-hindi-line-lh) var(--font-devanagari);
+  letter-spacing: 0;
+}
+
+.inside-power__quote {
+  margin-top: var(--section-flow-gap);
+  color: var(--clay-600);
+}
+
+.inside-power__intro {
+  margin-top: var(--section-flow-gap);
+  color: var(--ink-2);
+}
+
+.inside-power__one {
+  padding-top: 44px;
+}
+
+.inside-power__hindi {
+  color: var(--clay-600);
+  font-size: 0.8em;
+}
+
+.inside-power__text {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+/* Beside the photograph (inside-open.css) */
+@media (min-width: 1000px) {
+  .inside-power {
+    width: 46%;
+    padding: 48px 56px 16svh max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  }
+
+  .inside-power__one {
+    padding-top: 72px;
+  }
+}

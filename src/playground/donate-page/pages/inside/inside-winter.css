@@ -1,0 +1,142 @@
+/* Winter Seva (InsideWinter.jsx) */
+.inside-winter__night {
+  position: relative;
+  /* As high as the photograph is */
+  aspect-ratio: 0.75;
+  overflow: clip;
+  background: var(--shade);
+  view-timeline: --inside-night block;
+}
+
+.inside-winter__walk {
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 0.75;
+  transform-origin: 46% 60%;
+}
+
+.inside-winter__night::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 48%;
+  background: linear-gradient(color-mix(in srgb, var(--shade) 78%, transparent) 40%, transparent);
+}
+
+.inside-winter__sky {
+  position: absolute;
+  z-index: 1;
+  inset: 36px 0 auto;
+}
+
+.inside-winter__pill {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ochre);
+}
+
+.inside-winter__title {
+  max-width: 12em;
+  color: var(--cream-light);
+  text-wrap: balance;
+}
+
+.inside-winter__low {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-block: 40px var(--section-y);
+}
+
+.inside-winter__words {
+  grid-column: 1 / -1;
+  margin-bottom: 28px;
+}
+
+.inside-winter__text {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.inside-winter__facts {
+  margin-top: 18px;
+  color: var(--clay-600);
+}
+
+.inside-winter .warm-buttons {
+  margin-top: 22px;
+}
+
+.inside-winter .warm-buttons__more {
+  display: inline-flex;
+}
+
+.inside-winter__card {
+  margin: 0;
+}
+
+.inside-winter__photo {
+  overflow: hidden;
+  aspect-ratio: 0.72;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+.inside-winter__name {
+  margin-top: 12px;
+}
+
+@media (min-width: 861px) {
+  .inside-winter__night {
+    aspect-ratio: auto;
+    height: min(94svh, 62vw);
+  }
+
+  .inside-winter__walk {
+    /* As wide as the window, and higher than it: from a little over their heads on */
+    inset: -28vw 0 auto;
+  }
+
+  .inside-winter__sky {
+    top: 56px;
+  }
+
+  .inside-winter__low {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    padding-top: var(--section-y-half);
+  }
+
+  .inside-winter__words {
+    grid-column: auto;
+    margin: 0;
+    padding-right: 24px;
+  }
+
+  .inside-winter__photo {
+    height: 400px;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .inside-winter .inside-winter__walk {
+      animation-name: inside-winter-goes-along;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --inside-night;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes inside-winter-goes-along {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.22);
+  }
+}

@@ -1,0 +1,170 @@
+/* What one can give to (InsideGifts.jsx) */
+.inside-gifts {
+  --side: max(var(--gutter), (100vw - var(--container)) / 2);
+  position: relative;
+  padding-block: 0 var(--section-y);
+  view-timeline: --inside-gifts block;
+}
+
+.inside-gifts__hint {
+  margin: 0 var(--side) 12px;
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.inside-gifts__row {
+  display: flex;
+  gap: 16px;
+  padding-inline: var(--side);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.inside-gifts__one {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: min(76vw, 320px);
+  view-timeline: --inside-gift inline;
+}
+
+.inside-gifts__photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 0.8;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+.inside-gifts__thing,
+.inside-gifts__in,
+.inside-gifts__photo img {
+  position: absolute;
+  max-width: none;
+}
+
+.inside-gifts__thing,
+.inside-gifts__in {
+  inset: 0;
+}
+
+.inside-gifts__title {
+  margin-top: 20px;
+}
+
+.inside-gifts__line {
+  margin-top: 10px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.inside-gifts__last {
+  margin-top: 10px;
+  color: var(--clay-600);
+}
+
+.inside-gifts__facts {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.inside-gifts .warm-buttons {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+@media (min-width: 1000px) {
+  .inside-gifts {
+    padding-top: var(--section-y-half);
+  }
+}
+
+@media (min-width: 1200px) {
+  .inside-gifts__hint {
+    display: none;
+  }
+
+  .inside-gifts__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 28px;
+    overflow: visible;
+  }
+
+  .inside-gifts__one {
+    width: auto;
+  }
+
+  /* They stand a little lower and higher, as people do */
+  .inside-gifts__one:nth-child(even) {
+    margin-top: 64px;
+  }
+}
+
+/* It opens under the finger, and where several are in sight at once, one after another as one comes down to them. Where that can't be, those in it are there at once */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .inside-gifts :is(.inside-gifts__thing, .inside-gifts__in) {
+      animation-timing-function: var(--grows);
+      animation-fill-mode: both;
+      animation-timeline: --inside-gift;
+      animation-range: cover 20% cover 46%;
+    }
+
+    .inside-gifts .inside-gifts__thing {
+      transform-origin: var(--middle);
+      animation-name: inside-gifts-nearer;
+    }
+
+    .inside-gifts .inside-gifts__in {
+      animation-name: inside-gifts-opens, inside-comes;
+      animation-timing-function: var(--grows), linear;
+      animation-timeline: --inside-gift, --inside-gift;
+      animation-range: cover 20% cover 46%, cover 20% cover 30%;
+    }
+
+    /* The first is there as one comes down to them */
+    .inside-gifts .inside-gifts__one:first-child :is(.inside-gifts__thing, .inside-gifts__in) {
+      animation-timeline: --inside-gifts;
+      animation-range: entry 62% entry 98%;
+    }
+
+    .inside-gifts .inside-gifts__one:first-child .inside-gifts__in {
+      animation-range: entry 62% entry 98%, entry 62% entry 74%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 700px) {
+    .inside-gifts .inside-gifts__one:nth-child(n) :is(.inside-gifts__thing, .inside-gifts__in) {
+      --begins: calc(56% + var(--nth) * 9%);
+      animation-timeline: --inside-gifts;
+      animation-range: entry var(--begins) entry calc(var(--begins) + 34%);
+    }
+
+    .inside-gifts .inside-gifts__one:nth-child(n) .inside-gifts__in {
+      animation-range: entry var(--begins) entry calc(var(--begins) + 34%), entry var(--begins) entry calc(var(--begins) + 12%);
+    }
+
+    .inside-gifts__one { --nth: 0; }
+    .inside-gifts__one:nth-child(2) { --nth: 1; }
+    .inside-gifts__one:nth-child(3) { --nth: 2; }
+    .inside-gifts__one:nth-child(4) { --nth: 3; }
+  }
+}
+
+@keyframes inside-gifts-nearer {
+  to {
+    transform: scale(var(--near));
+  }
+}
+
+@keyframes inside-gifts-opens {
+  from {
+    clip-path: var(--shut);
+  }
+
+  to {
+    clip-path: var(--open);
+  }
+}

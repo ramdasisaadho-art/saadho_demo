@@ -133,6 +133,7 @@ import { TagsPlaces } from './talks/TagsPlaces.jsx';
 import { TagsStill } from './talks/TagsStill.jsx';
 import { SearchSky } from './talks/SearchSky.jsx';
 import { TagsWords } from './talks/TagsWords.jsx';
+import { SceneMisted } from './scenesheet/SceneMisted.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -585,6 +586,10 @@ export const STUDIES = {
     foot: [AmongHero, { Words: WordsFoot }],
     // As the page had it at first: the small name, the title, the line and the button one under another, low at the left. Nothing moves as it opens
     low: [AmongHero, { Words: WordsLow }],
+  },
+  scenesheet: {
+    // Three friends hold each other behind misted glass, and on the mist the old patterns are written, as with a finger. As you scroll down, the mist clears round one after another, then everywhere, and you see them smile. It clears once: when you scroll back up, all stays clear. There is nothing to press
+    misted: [SceneMisted],
   },
   closing: {
     // Gurudev's words large under the lit flame (word); the invitation on a sheet lit from its head
