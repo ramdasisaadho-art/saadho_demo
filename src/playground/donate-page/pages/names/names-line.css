@@ -1,0 +1,230 @@
+/* A name in the first screen (NamesLine.jsx), with a photograph among its words. Its sizes are the list's (names-hero.css) */
+.names-line {
+  position: relative;
+  display: grid;
+  align-content: center;
+  flex: 1 1 auto;
+}
+
+.names-line__head {
+  display: contents;
+}
+
+.names-line__name {
+  display: grid;
+  align-items: center;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.names-line.is-open .names-line__name {
+  color: var(--clay-600);
+}
+
+/* (Its ring lies round the words and the photograph) */
+.names-line__name:focus-visible {
+  outline-offset: 6px;
+  border-radius: var(--r-md);
+}
+
+/* The photograph's place. Before the words part it has none, and they stand as far apart as two words do */
+.names-line__place {
+  width: 0;
+  height: var(--names-rest);
+  margin-inline: 0.12em;
+}
+
+.names-line__place .names-picture {
+  width: 100%;
+  height: 100%;
+}
+
+.names-line.is-parted .names-line__place {
+  width: calc(var(--names-rest) * var(--names-shape));
+  margin-inline: var(--names-room);
+}
+
+.names-line__body {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.names-line.is-open .names-line__body {
+  position: static;
+  opacity: 1;
+  visibility: visible;
+  /* It comes as the words are nearly where they go */
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) 420ms,
+    visibility 0s;
+}
+
+@starting-style {
+  .names-line.is-open .names-line__body {
+    opacity: 0;
+  }
+}
+
+.names-line__says {
+  color: var(--ink-2);
+}
+
+.names-line__calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: var(--section-title-gap);
+}
+
+/* Near a name, its photograph leans a little out of the paper, and the words warm */
+@media (hover: hover) {
+  .names-line:not(.is-open) .names-line__name:hover {
+    color: var(--clay-600);
+    transition-duration: var(--dur);
+  }
+
+  .names-line__place {
+    transition: scale var(--dur-slow) var(--ease);
+  }
+
+  .names-line:not(.is-open) .names-line__name:hover .names-line__place {
+    scale: calc(1 + 0.05 * var(--motion));
+  }
+}
+
+/* ---------- Where there is room ----------
+   All photographs stand on one axis, the first words against it from the left, the others from the right */
+@media (min-width: 861px) {
+  .names-line__name {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .names-line__before {
+    justify-self: end;
+  }
+
+  .names-line__after {
+    justify-self: start;
+  }
+
+  /* With one open, all names have their last words on one line down the page: the open photograph's right edge is that of the others too */
+  .names-lines[data-open] {
+    --names-first: 176px;
+    --names-high: calc(var(--names-tall) - (var(--names-count) - 1) * var(--names-low) - var(--names-gap));
+    --names-wide: min(570px, calc(var(--names-high) * var(--names-shape)), calc(100% - var(--names-first) - 2 * var(--names-room) - 330px));
+  }
+
+  .names-lines[data-open] > .names-line:not(.is-open) {
+    flex: 0 0 var(--names-low);
+  }
+
+  .names-lines[data-open] > .names-line:not(.is-open) .names-line__name {
+    grid-template-columns: minmax(0, 1fr) auto calc(100% - var(--names-first) - var(--names-wide) - 2 * var(--names-room));
+  }
+
+  .names-lines[data-open] > .names-line:not(.is-open) .names-line__place {
+    width: calc(var(--names-less) * var(--names-shape));
+    height: var(--names-less);
+  }
+
+  /* Open: the photograph in the room the others gave, its line and button beside its foot */
+  .names-line.is-open {
+    align-content: start;
+    grid-template-columns: var(--names-first) calc(var(--names-wide) + 2 * var(--names-room)) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    padding-block: calc(var(--names-gap) / 2);
+  }
+
+  .names-line.is-open:first-child {
+    padding-block: 0 var(--names-gap);
+  }
+
+  .names-line.is-open:last-child {
+    padding-block: var(--names-gap) 0;
+  }
+
+  .names-line.is-open .names-line__name {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    grid-template: subgrid / subgrid;
+    align-items: start;
+    cursor: default;
+  }
+
+  .names-line.is-open .names-line__before {
+    grid-area: 1 / 1;
+  }
+
+  .names-line.is-open .names-line__after {
+    grid-area: 1 / 3;
+  }
+
+  .names-line.is-open .names-line__place {
+    grid-area: 1 / 2 / -1;
+    width: auto;
+    height: auto;
+    aspect-ratio: var(--names-shape);
+  }
+
+  .names-line.is-open .names-line__body {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: end;
+    padding-top: var(--section-text-gap);
+  }
+}
+
+/* ---------- On a phone ----------
+   The photograph fills the line between its words, from margin to margin; open, it lies under the whole name */
+@media (max-width: 860.98px) {
+  .names-line__name {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    text-align: left;
+  }
+
+  .names-line.is-parted .names-line__place {
+    flex: 1 1 90px;
+    width: auto;
+  }
+
+  .names-line.is-parted .names-line__before + .names-line__place {
+    margin-left: var(--names-room);
+  }
+
+  /* (A long name's last words have a line of their own, and keep to the right margin as the others' do) */
+  .names-line.is-parted:not(.is-open) .names-line__after {
+    margin-left: auto;
+  }
+
+  .names-line.is-open .names-line__name {
+    justify-content: center;
+  }
+
+  .names-line.is-open .names-line__name .names-line__place {
+    order: 1;
+    flex: 0 0 100%;
+    height: auto;
+    aspect-ratio: var(--names-shape);
+    margin: 6px 0 0;
+  }
+
+  .names-line.is-open .names-line__after {
+    margin-left: 0.25em;
+  }
+
+  .names-line.is-open .names-line__body {
+    padding-top: var(--section-text-gap);
+    text-align: center;
+  }
+
+  .names-line__calls {
+    justify-content: center;
+  }
+}

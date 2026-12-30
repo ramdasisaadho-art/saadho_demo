@@ -1,0 +1,40 @@
+/* Once, or every month (NamesOften.jsx) */
+.names-often {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  /* (A finger's height is more than the line needs) */
+  margin-block: -6px;
+}
+
+.names-often__one {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.names-often__one > span {
+  --line-at: 5px;
+  position: relative;
+}
+
+.names-often__one:has(:checked) {
+  --near: 1;
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .names-often__one:hover {
+    color: var(--clay-600);
+  }
+}
+
+.names-often__one:has(:focus-visible) > span {
+  outline: var(--focus-ring);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
