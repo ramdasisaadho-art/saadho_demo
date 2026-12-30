@@ -583,16 +583,6 @@ dana-branch:
 dana-branch-spring:
   file: paintings/dana-branch-spring.webp
 
-# An offering, painted: a leaf of the peepal, and two marigolds, each as the row of its rings. Made by playground/donate-page/pages/bloom/paint/make.mjs
-dana-leaf:
-  file: paintings/dana-leaf.webp
-
-dana-marigold-gold:
-  file: paintings/dana-marigold-gold.webp
-
-dana-marigold-saffron:
-  file: paintings/dana-marigold-saffron.webp
-
 # ---------- Icons brushed in gold ----------
 
 gold-harmony:
