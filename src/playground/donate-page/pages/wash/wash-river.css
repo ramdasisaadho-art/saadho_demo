@@ -1,0 +1,180 @@
+.wash-river {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  overflow: clip;
+  align-items: center;
+  --wash-ink: var(--clay-600);
+  --wash-length: min(40vw, 29rem);
+}
+
+.wash-river--day {
+  min-height: clamp(35rem, 47vw, 53rem);
+  padding-block: calc(var(--nav-h) + var(--section-flow-gap)) var(--section-head-gap);
+  --quote-name: var(--ink-2);
+  --quote-rule: var(--clay-500);
+}
+
+.wash-river--night {
+  background: var(--night-painted);
+  color: var(--on-dark);
+  min-height: clamp(29rem, 39vw, 52rem);
+  padding-block: var(--section-band-y);
+}
+
+.wash-river__scene {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wash-river--day .wash-river__scene {
+  left: 5%;
+  mask-image: linear-gradient(90deg, transparent, black 24%), linear-gradient(0deg, transparent, black 12%);
+  mask-composite: intersect;
+}
+
+.wash-river__scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--paper), color-mix(in srgb, var(--paper) 85%, transparent) 26%, transparent 48%);
+}
+
+.wash-river--night .wash-river__scene::after {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--night-deep) 72%, transparent), transparent 66%);
+}
+
+.wash-river__bank {
+  position: relative;
+  padding-left: max(var(--gutter), min(7vw, 5rem));
+}
+
+.wash-river__words {
+  max-width: var(--wash-length);
+  animation: wash-appear var(--dur-bloom) var(--ease);
+}
+
+.wash-river__verse {
+  color: var(--wash-ink);
+  margin-bottom: var(--section-eyebrow-gap);
+}
+
+.wash-river__meaning {
+  display: block;
+  color: var(--wash-ink);
+  margin-top: var(--line-gap);
+}
+
+.wash-river__quote {
+  margin-top: var(--section-flow-gap);
+  max-width: 23rem;
+  color: var(--ink-read);
+}
+
+.wash-river__calls, .wash-river__more {
+  display: flex;
+  align-items: center;
+}
+
+.wash-river__calls {
+  gap: var(--line-gap) var(--section-flow-gap);
+  flex-wrap: wrap;
+  margin-top: var(--section-item-gap);
+}
+
+.wash-river__more {
+  gap: var(--line-gap);
+  min-height: var(--tap);
+  color: var(--wash-ink);
+  --pen: 14px;
+}
+
+.wash-river__more:hover {
+  color: var(--clay-500);
+}
+
+.wash-river__note {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--ink-2);
+}
+
+.wash-river__stroke {
+  color: var(--ochre);
+  margin-block: var(--section-title-gap);
+}
+
+.wash-river__pause {
+  max-width: 25rem;
+}
+
+@media (max-width: 1080px) {
+  .wash-river {
+    --wash-length: 45vw;
+  }
+
+  .wash-river__bank {
+    padding-left: var(--gutter);
+  }
+
+  .wash-river--day .wash-river__scene {
+    left: 11%;
+  }
+}
+
+@media (max-width: 860px) {
+  .wash-river__more {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .wash-river {
+    --wash-length: 28rem;
+    padding-bottom: 0;
+  }
+
+  .wash-river--day {
+    padding-top: var(--nav-h);
+  }
+
+  .wash-river__bank {
+    text-align: center;
+  }
+
+  .wash-river__words, .wash-river__quote, .wash-river__stroke, .wash-river__pause {
+    margin-inline: auto;
+  }
+
+  .wash-river__quote {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    margin-top: var(--section-text-gap);
+    max-width: 19rem;
+  }
+
+  .wash-river__calls {
+    justify-content: center;
+    margin-top: var(--section-flow-gap);
+  }
+
+  .wash-river .wash-river__scene {
+    order: 1;
+    position: relative;
+    inset: auto;
+    height: min(78vw, 25rem);
+    margin-top: calc(-1 * var(--line-gap));
+    mask-image: linear-gradient(180deg, transparent, black 26%);
+  }
+
+  .wash-river--day .wash-river__scene {
+    mask-image: linear-gradient(180deg, transparent, black 28%, black 88%, transparent);
+  }
+
+  .wash-river__scene::after {
+    display: none;
+  }
+}

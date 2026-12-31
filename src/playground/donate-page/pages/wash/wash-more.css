@@ -1,0 +1,69 @@
+.wash-more > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Leave the trigger next to the donation button even after the story opens on the next line. */
+.wash-more--inline, .wash-more--inline::details-content {
+  display: contents;
+}
+
+.wash-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wash-more__title {
+  display: flex;
+  gap: var(--line-gap);
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+  position: relative;
+}
+
+.wash-more__summary {
+  color: var(--clay-600);
+  width: fit-content;
+}
+
+.wash-more__arrow {
+  --pen: 16px;
+  flex: none;
+  transition: transform var(--dur-fold) var(--ease);
+}
+
+.wash-more[open] .wash-more__arrow {
+  transform: rotate(180deg);
+}
+
+.wash-more__photo {
+  display: grid;
+  align-items: end;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  aspect-ratio: 1.52;
+  color: var(--cream-light);
+}
+
+.wash-more__photo .wash-more__title {
+  padding: var(--section-band-y) var(--section-flow-gap) var(--section-flow-gap);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 84%, transparent));
+}
+
+.wash-more__inside {
+  scroll-margin-top: var(--tap);
+  animation: wash-appear var(--dur-slow) var(--ease);
+}
+
+.wash-more--inline .wash-more__inside {
+  flex-basis: 100%;
+}
+
+.wash-more--inline:not([open]) .wash-more__inside {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wash-more__arrow { transition: none; }
+}

@@ -1,0 +1,52 @@
+.wash-amount {
+  --tabs-gap: var(--form-part-gap);
+}
+
+.wash-amount__fields {
+  display: grid;
+  gap: var(--form-row-gap);
+  color: var(--ink-2);
+}
+
+.wash-amount__picks {
+  display: grid;
+  gap: var(--line-gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--line-gap);
+}
+
+.wash-amount__pick {
+  min-height: var(--tap);
+  padding: 6px 4px;
+  border-radius: var(--r-sm);
+  color: var(--clay-600);
+  background: var(--clay-tint);
+  transition: color var(--dur) var(--ease-tone), background-color var(--dur) var(--ease-tone);
+}
+
+.wash-amount__pick:hover {
+  background-color: var(--clay-100);
+}
+
+.wash-amount__pick[aria-pressed="true"] {
+  color: var(--on-clay);
+  background-color: var(--clay-600);
+}
+
+.wash-amount__note {
+  margin-top: calc(var(--line-gap) - var(--form-row-gap));
+}
+
+.wash-amount__currency {
+  margin-right: var(--line-gap);
+}
+
+.wash-amount__error {
+  color: var(--clay-600);
+}
+
+@media (max-width: 470px), (max-width: 860px) and (max-height: 520px) {
+  .wash-amount__picks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

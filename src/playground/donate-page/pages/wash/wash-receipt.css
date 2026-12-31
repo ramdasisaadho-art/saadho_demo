@@ -1,0 +1,22 @@
+.wash-receipt {
+  display: grid;
+  gap: var(--form-row-gap);
+}
+
+.wash-receipt__note {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.wash-receipt__error {
+  color: var(--clay-600);
+}
+
+.wash-receipt__address {
+  width: 100%;
+  padding: 0;
+  color: var(--ink);
+  border: none;
+  background: transparent;
+  resize: vertical;
+}

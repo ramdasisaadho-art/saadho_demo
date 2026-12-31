@@ -1,0 +1,59 @@
+.wash-fires {
+  --deck-gap: var(--section-text-gap);
+  overflow-x: clip;
+}
+
+.wash-fires__row {
+  align-items: center;
+}
+
+.wash-fires__item {
+  flex: 1;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.wash-fires__moment {
+  margin: 0;
+}
+
+.wash-fires__picture {
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+}
+
+/* A shallow arc, with the centre at the full height of the portrait. */
+.wash-fires__item:nth-child(even) .wash-fires__picture {
+  aspect-ratio: 4 / 5;
+}
+
+.wash-fires__item:nth-child(3) .wash-fires__picture {
+  aspect-ratio: 2 / 3;
+}
+
+.wash-fires__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--line-gap);
+  margin-top: var(--section-text-gap);
+}
+
+.wash-fires__mark {
+  width: 2rem;
+  height: 2rem;
+  color: var(--clay-600);
+}
+
+@media (max-width: 860px) {
+  .wash-fires__item {
+    flex: none;
+    width: min(65vw, 18rem);
+  }
+
+  .wash-fires__item:nth-child(n) .wash-fires__picture {
+    aspect-ratio: 4 / 5;
+  }
+}

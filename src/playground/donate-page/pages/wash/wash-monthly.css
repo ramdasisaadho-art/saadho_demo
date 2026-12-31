@@ -1,0 +1,63 @@
+.wash-monthly {
+  position: relative;
+}
+
+.wash-monthly__water {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, black 22%, black 78%, transparent);
+}
+
+.wash-monthly__pair {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--section-head-gap);
+}
+
+.wash-monthly__scene {
+  position: relative;
+  min-height: clamp(26rem, 37vw, 32rem);
+  display: flex;
+  align-items: end;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--shade);
+  border-radius: var(--r-md);
+}
+
+.wash-monthly__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.wash-monthly__quote {
+  color: var(--cream-light);
+  --quote-name: var(--on-dark);
+  --quote-rule: var(--ochre);
+  width: 100%;
+  padding: var(--section-band-y) var(--card-pad) var(--section-item-gap);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 75%, transparent) 46%, var(--shade));
+}
+
+.wash-monthly__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.wash-monthly__text {
+  max-width: var(--measure-letter);
+}
+
+@media (max-width: 800px) {
+  .wash-monthly__pair {
+    grid-template-columns: 100%;
+    justify-items: center;
+    gap: var(--section-item-gap);
+  }
+
+  .wash-monthly__scene {
+    min-height: 23rem;
+    max-width: var(--measure-letter);
+  }
+}

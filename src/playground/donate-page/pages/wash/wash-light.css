@@ -1,0 +1,36 @@
+.wash-light {
+  position: absolute;
+  left: var(--wash-x);
+  top: var(--wash-y);
+  translate: calc(-1 * var(--wash-x)) calc(-1 * var(--wash-y));
+  width: max(100cqw, 100cqh * var(--wash-ratio));
+  aspect-ratio: var(--wash-ratio);
+  mix-blend-mode: screen;
+  --lamp-x: var(--wash-x);
+  --lamp-shape: 1;
+  --lamp-glow: 76%;
+  --lamp-glow-mid: 18%;
+  --lamp-heart: var(--pigment-apricot);
+  --lamp-breath: calc(var(--dur-settle) * 3);
+}
+
+.wash-light__ripple {
+  position: absolute;
+  color: var(--ochre-soft);
+  opacity: 0;
+  animation: wash-ripple calc(var(--dur-settle) * (2.8 + var(--wash-beat) * .43)) var(--ease-tone) infinite;
+  animation-delay: calc(var(--wash-start) * var(--dur) * -1);
+  animation-play-state: var(--lamp-play);
+}
+
+.wash-light__fleck {
+  width: 100%;
+  height: clamp(3px, .65cqh, 8px);
+}
+
+@keyframes wash-ripple {
+  0% { opacity: 0; transform: translateX(calc(-18% * var(--motion))) scaleX(calc(1 - .7 * var(--motion))); }
+  22% { opacity: .87; }
+  42% { opacity: .26; transform: none; }
+  70%, 100% { opacity: 0; transform: translateX(calc(26% * var(--motion))) scaleX(calc(1 - .45 * var(--motion))); }
+}

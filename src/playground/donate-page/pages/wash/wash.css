@@ -1,0 +1,12 @@
+.wash {
+  --section-accent: var(--clay-600);
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+}
+
+@keyframes wash-appear {
+  from {
+    opacity: 0;
+    transform: translateY(calc(8px * var(--motion)));
+  }
+}

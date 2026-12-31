@@ -1,0 +1,206 @@
+.wash-scenes {
+  padding-block: var(--section-flow-gap) var(--section-y);
+  --wash-strip-gap: clamp(16px, 3vw, 52px);
+  color: var(--ink-2);
+}
+
+.wash-scenes__strip {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  gap: var(--wash-strip-gap);
+  padding: var(--line-gap);
+  overflow-x: auto;
+  margin: calc(-1 * var(--line-gap));
+}
+
+.wash-scenes__tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--section-text-gap);
+  position: relative;
+  text-align: left;
+  text-wrap: balance;
+  padding-block: var(--line-gap) var(--section-text-gap);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.wash-scenes__line {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 6px;
+  color: var(--clay-600);
+}
+
+.wash-scenes__thumb {
+  flex: none;
+  width: clamp(62px, 6vw, 86px);
+  aspect-ratio: 1.4;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  opacity: .75;
+  transition: opacity var(--dur) var(--ease-tone), transform var(--dur-unfold) var(--ease);
+}
+
+.wash-scenes__tab:is(:hover, [aria-selected="true"]) {
+  color: var(--clay-600);
+}
+
+.wash-scenes__tab:is(:hover, [aria-selected="true"]) .wash-scenes__thumb {
+  opacity: 1;
+  transform: translateY(calc(-2px * var(--motion)));
+}
+
+.wash-scenes__panel {
+  margin-top: var(--section-head-gap);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(40px, 6vw, 104px);
+  align-items: start;
+}
+
+.wash-scenes__frame {
+  position: relative;
+  align-self: center;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+  aspect-ratio: 1.45;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+  overflow: hidden;
+}
+
+.wash-scenes__print {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-unfold) var(--ease-tone), transform var(--dur-settle) var(--ease);
+}
+
+.wash-scenes__print[aria-hidden="true"] {
+  opacity: 0;
+  transform: scale(calc(1 + .035 * var(--motion)));
+}
+
+.wash-scenes__info {
+  min-width: 0;
+  align-self: center;
+  max-width: var(--measure-letter);
+}
+
+.wash-scenes__index, .wash-scenes__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--line-gap) var(--section-flow-gap);
+}
+
+.wash-scenes__index {
+  justify-content: space-between;
+  color: var(--clay-600);
+}
+
+.wash-scenes__copy, .wash-scenes__winter {
+  display: grid;
+  gap: var(--section-text-gap);
+}
+
+.wash-scenes__copy {
+  animation: wash-appear var(--dur-slow) var(--ease);
+  margin-block: var(--line-gap) var(--section-item-gap);
+}
+
+.wash-scenes__button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.wash-scenes__copy h2, .wash-scenes__winter h3 {
+  color: var(--ink);
+}
+
+.wash-scenes__last {
+  color: var(--clay-600);
+}
+
+.wash-scenes__winter {
+  padding-top: var(--section-text-gap);
+  justify-items: start;
+}
+
+.wash-scenes__kit {
+  display: flex;
+  gap: var(--section-text-gap);
+}
+
+.wash-scenes__item {
+  margin: 0;
+  flex: 1;
+  max-width: 10rem;
+}
+
+.wash-scenes__wool {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: var(--r-sm);
+  margin-bottom: var(--line-gap);
+}
+
+@media (min-width: 801px) {
+  .wash-scenes__panel:has(details[open]) .wash-scenes__frame {
+    position: sticky;
+    top: max(var(--nav-h), 18svh);
+    align-self: start;
+  }
+}
+
+@media (max-width: 1000px) {
+  .wash-scenes__tab {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--line-gap);
+  }
+
+  .wash-scenes__thumb {
+    width: min(100%, 8rem);
+    aspect-ratio: 1.8;
+  }
+
+  .wash-scenes__frame {
+    aspect-ratio: 1.12;
+  }
+}
+
+@media (max-width: 800px) {
+  .wash-scenes__panel {
+    grid-template-columns: 100%;
+    margin-top: var(--section-item-gap);
+    gap: var(--line-gap);
+  }
+
+  .wash-scenes__info {
+    max-width: none;
+  }
+
+  .wash-scenes__frame {
+    aspect-ratio: 1.5;
+  }
+
+  .wash-scenes__strip {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .wash-scenes__tab {
+    min-width: 7.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .wash-scenes__actions {
+    gap: var(--line-gap) var(--section-text-gap);
+  }
+}

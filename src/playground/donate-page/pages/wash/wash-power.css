@@ -1,0 +1,103 @@
+.wash-power {
+  --section-accent: var(--ochre);
+  --section-ink: var(--cream-light);
+  --section-ink-2: var(--on-dark);
+  --wash-hindi: 6rem;
+  position: relative;
+  background: var(--shade);
+  color: var(--section-ink);
+  padding-block: var(--section-band-y);
+}
+
+.wash-power__still {
+  position: absolute;
+  inset: 0 40% 0 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, black 54%, transparent 94%);
+}
+
+.wash-power__print {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone), transform var(--dur-settle) var(--ease);
+}
+
+.wash-power__print[aria-hidden="true"] {
+  opacity: 0;
+  transform: scale(calc(1 + .045 * var(--motion)));
+}
+
+.wash-power__panel {
+  position: relative;
+  width: 48%;
+  margin-left: auto;
+}
+
+.wash-power__head {
+  margin-bottom: var(--section-flow-gap);
+}
+
+.wash-power__row {
+  display: grid;
+  grid-template-columns: var(--wash-hindi) 1fr auto;
+  align-items: center;
+  padding-block: 12px;
+  min-height: var(--tap);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.wash-power__row::-webkit-details-marker {
+  display: none;
+}
+
+.wash-power__row:hover, .wash-power__hindi, .wash-power__meaning[open] .wash-power__row {
+  color: var(--ochre);
+}
+
+.wash-power__arrow {
+  --pen: 16px;
+  margin-left: var(--line-gap);
+  transition: transform var(--dur) var(--ease);
+}
+
+.wash-power__meaning[open] .wash-power__arrow {
+  transform: rotate(180deg);
+}
+
+.wash-power__text {
+  margin-left: var(--wash-hindi);
+  color: var(--on-dark);
+  max-width: 25em;
+  padding-bottom: var(--section-text-gap);
+  animation: wash-appear var(--dur-slow) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wash-power__arrow { transition: none; }
+}
+
+@media (max-width: 800px) {
+  .wash-power {
+    padding-top: 0;
+    --wash-hindi: 4.5rem;
+  }
+
+  .wash-power__still {
+    position: relative;
+    inset: auto;
+    height: min(72vw, 26rem);
+    mask-image: linear-gradient(black 63%, transparent);
+  }
+
+  .wash-power__panel {
+    width: 100%;
+    max-width: var(--measure);
+    margin-inline: auto;
+  }
+
+  .wash-power__text {
+    margin-left: 0;
+  }
+}

@@ -444,6 +444,15 @@ seva-sea:
 
 # ---------- The Donate page's pictures (playground/donate-page) ----------
 
+# A lamp on the Ganga, held at first light and set afloat by evening
+dana-in-hand:
+  file: paintings/dana-in-hand.webp
+  position: '63% 55%'
+
+dana-on-water:
+  file: paintings/dana-on-water.webp
+  position: '70% 65%'
+
 # The hall's eight-sided roof, from above
 ashram-hall:
   file: photos/ashram-hall.jpg
