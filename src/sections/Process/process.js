@@ -15,18 +15,18 @@ function figureOf(part) {
 export const process = {
   name: 'Process',
   designs: {
-    // On one line of the brush, over the painting behind the whole section
-    'line-misty': { ground: true },
+    // A seed grows into a painted lotus on one stroke over the mountains.
+    'line-misty': { ground: true, drawings: 'seed-to-lotus' },
+    // A petal opens into a tiny lotus beside the labels, with a faint brush stroke between steps.
+    petals: { ground: true, drawings: 'petals' },
     // The same line on the plain page, standing on one centred axis on a phone
     'line-centred': { stacked: 'centred' },
   },
   attrs: {
     painting: z.string().optional(),
-    // What stands at each step: a plant that grows from a seed to a lotus. Without it, dots and a flame
-    drawings: z.enum(['seed-to-lotus']).optional(),
   },
   holds: { opening: Infinity, items: 1, itemParts: { Figure: 1 }, parts: { Cta: 1, Note: 1 } },
-  async read({ opening, items, parts }, { painting, drawings }, page) {
+  async read({ opening, items, parts }, { painting }, page) {
     if (!items.length) throw new Error('needs a step: a line that starts with ###');
     return {
       intro: toLines(opening),
@@ -36,7 +36,6 @@ export const process = {
         text: s.paragraphs[0]?.text,
         figure: figureOf(s.parts.find((p) => p.is === 'Figure')),
       })),
-      drawings,
       cta: await callIn(parts, page),
       note: noteIn(parts),
       backdrop: painting && (await paintingNamed(painting)),

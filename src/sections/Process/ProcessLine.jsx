@@ -5,7 +5,7 @@ import { useArrivals } from '#lib/hooks.js';
 import { StrokesAround } from '#components/StrokesAround.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { StepBead, StepFlame, StepThread } from '#components/icons/StepMark.jsx';
-import { growthOf } from '#components/icons/growth.js';
+import { GROWTH, growthOf, PETALS } from '#components/icons/growth.js';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
@@ -40,9 +40,8 @@ const Earth = (props) => <Ornament {...props} name="rule-l" />;
  *          behind the whole section from edge to edge, on the paper it is painted on, the steps
  *          over its sky and peaks (line-misty). Without a backdrop there is none.
  * Figure: what sets a step's figure (the study pages try others: studies/process/prices.js).
- * drawings: 'seed-to-lotus' (the content's): a plant at each step in place of the dots and the flame, a
- *          seed at the first and the open lotus at the last (growthOf), all out of one ground, which is
- *          the line. Where the line arrives the plant grows; the last has a little light behind it.
+ * drawings: 'petals' opens a little flower along a fine thread. With 'seed-to-lotus' the plants
+ *          grow from the stroke of earth joining them. The last has a little light behind it.
  * markers: other ornaments in step order, used when there is one for every step. False leaves the words alone.
  * Reduced motion: nothing travels; the strokes fade in where they would be drawn.
  */
@@ -56,7 +55,8 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
   const painted = ground && Boolean(backdrop);
   const marked = markers !== false;
   const growing = marked && drawings === 'seed-to-lotus';
-  const signs = growing ? growthOf(steps.length) : markers;
+  const petals = marked && drawings === 'petals';
+  const signs = growing || petals ? growthOf(steps.length, petals ? PETALS : GROWTH) : markers;
   const illustrated = signs?.length === steps.length;
   const Thread = illustrated ? Earth : StepThread;
   return (
@@ -65,7 +65,15 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
       surface="sand"
       column={false}
       foot={painted ? backdrop : undefined}
-      className={cx('process-line', centred && 'process-line--centred', painted && 'process-line--ground', illustrated && 'process-line--illustrated', growing && 'process-line--growing', className)}
+      className={cx(
+        'process-line',
+        centred && 'process-line--centred',
+        painted && 'process-line--ground',
+        illustrated && 'process-line--illustrated',
+        growing && 'process-line--growing',
+        petals && 'process-line--fine',
+        className,
+      )}
     >
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" className="process-line__head" />
       <ol

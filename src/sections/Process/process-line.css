@@ -123,7 +123,18 @@
   color: var(--section-accent);
 }
 
-/* ---------- A plant at each step (drawings="seed-to-lotus") ----------
+/* Keep the ink light enough for the painted sky to show through. */
+.process-line--fine {
+  --step-ink: color-mix(in srgb, var(--section-accent) 64%, var(--pigment-umber));
+  --step-light: color-mix(in srgb, var(--pigment-umber) 55%, var(--ochre));
+  --stroke-ink: color-mix(in srgb, var(--step-ink) 32%, transparent);
+  --stroke-h: 3px;
+  --mark-gap: var(--section-text-gap);
+  --leg-gap: 7px;
+  --mark-w: clamp(18px, 18px + 4 * var(--type-grow), 22px);
+}
+
+/* ---------- A plant at each step (seed-to-lotus) ----------
    One ground for all of them: the line runs under each from middle to middle, and in the same
    warm earth, whole and not see-through, so where it goes into a plant's own stroke of earth no
    seam is seen */

@@ -520,18 +520,16 @@ export const STUDIES = {
     layered: [RelatedLayered],
   },
   process: {
-    // A petal opens into a tiny lotus beside the labels, with a faint brush stroke between steps.
-    petals: [ProcessQuiet, { variant: 'petals' }],
     // Small open beads on a slender thread, with a single dab of clay at the end.
     beads: [ProcessQuiet, { variant: 'beads' }],
     // The step labels lead the eye across the mountains. No drawings or thread.
     words: [ProcessQuiet, { variant: 'words' }],
     // The line with a dot at each step and a small flame at the last
-    'dots-and-flame': [ProcessLine, { ground: true, drawings: undefined }],
-    // A seed opening into a lotus along the line: Mahashivratri's own
+    'dots-and-flame': [ProcessLine, { ground: true }],
+    // The earlier painted seed and lotus, kept for the brush study links
     brush: [ProcessLine, { ground: true, drawings: 'seed-to-lotus' }],
     // Four clay prints for intent, review, confirmation and participation
-    clay: [ProcessLine, { ground: true, drawings: undefined, markers: STAMPS }],
+    clay: [ProcessLine, { ground: true, markers: STAMPS }],
     // Entries in a ledger; a way winding up to a lamp on the summit
     ledger: [ProcessLedger],
     path: [ProcessPath],
