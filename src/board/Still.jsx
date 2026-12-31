@@ -1,28 +1,10 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { CloseUp } from '../playground/tools/CloseUp.jsx';
 import { lookOf } from '../playground/tools/look.js';
 import { usePieces } from '../playground/tools/pieces.js';
-import { CHANGED } from '../tasks/waits.js';
+import { stillAt, useMadeStills } from './madeStills.js';
 import './still.css';
-
-const API = '/tasks/api/stills';
-
-/* The small pictures there are, { 'play-button/strings': when it was made }; null until that is known. */
-let stills = null;
-const listeners = new Set();
-function follow(l) {
-  if (!listeners.size) load();
-  listeners.add(l);
-  return () => listeners.delete(l);
-}
-async function load() {
-  // Without the server there are none, and each is seen alive
-  const found = await fetch(API).then((response) => response.json()).then((answer) => answer.stills, () => undefined);
-  stills = found ?? stills ?? {};
-  listeners.forEach((l) => l());
-}
-import.meta.hot?.on(CHANGED, () => listeners.size && load());
 
 /**
  * One version of a component, small, as wide as its place and always of one shape (still.css): its photograph, or, until there is one,
@@ -30,15 +12,15 @@ import.meta.hot?.on(CHANGED, () => listeners.size && load());
  * piece, version: names, as a card's versions have them;  isAlive: never the photograph
  */
 export function Still({ piece: name, version, isAlive = false, className }) {
-  const made = useSyncExternalStore(follow, () => stills);
+  const made = useMadeStills();
   const piece = usePieces()[name];
   const box = useRef(null);
   const isNear = useSeen(box);
-  const when = !isAlive && made?.[`${name}/${version}`];
+  const picture = !isAlive && stillAt(made, name, version);
   return (
     <span className={cx('still', className)} ref={box}>
-      {when && <img className="still__picture" src={`${API}/${encodeURIComponent(name)}/${encodeURIComponent(version)}?of=${when}`} alt="" decoding="async" />}
-      {!when && (made || isAlive) && isNear && piece && <CloseUp piece={piece} version={version} look={lookOf(new URLSearchParams({ version }), piece)} isPicture inset={12} />}
+      {picture && <img className="still__picture" src={picture} alt="" decoding="async" />}
+      {!picture && (made || isAlive) && isNear && piece && <CloseUp piece={piece} version={version} look={lookOf(new URLSearchParams({ version }), piece)} isPicture inset={12} />}
     </span>
   );
 }

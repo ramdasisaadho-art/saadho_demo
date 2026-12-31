@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useKeysOrPointer } from '#studies/useKeysOrPointer.js';
 import { link, withChanges, write } from './address.js';
+import { FullBar } from './FullBar.jsx';
 import { ALL, frameOf, lookOf } from './look.js';
-import { nameOf } from './piece.js';
-import { nameOfVersion } from './pieces.js';
+import { groupsOf, nameOfVersion } from './pieces.js';
 import { markSeen } from './seen.js';
 import { frames } from './time.js';
 import { FIRST } from './turns.js';
@@ -33,13 +32,17 @@ async function stands(win) {
 }
 
 /**
- * A piece that is a whole page, over the whole window, as it is read (?room=full, look.js). Low in the middle a small bar goes from version
- * to version, in the same state and at the same place of the page. Each version is a frame of its own, laid over the one before once it stands.
+ * A piece that is a whole page, over the whole window, as it is read (?room=full, look.js). Low in the corner is the list of its versions
+ * (FullBar.jsx): one goes from one to another in the same state and at the same place of the page (to its top where they are in groups,
+ * pieces.js). Each is a frame of its own, laid over the one before once it stands. With no version in the address the list is open from the start.
  */
 export function FullPage({ piece, address }) {
-  const look = useMemo(() => lookOf(new URLSearchParams(address.split('?')[1]), piece), [address, piece]);
-  const { version } = look;
-  const { versions, states = [] } = piece;
+  const params = useMemo(() => new URLSearchParams(address.split('?')[1]), [address]);
+  const look = useMemo(() => lookOf(params, piece), [params, piece]);
+  const { states = [] } = piece;
+  const versions = useMemo(() => groupsOf(piece).flatMap((group) => group.versions), [piece]);
+  const isNamed = params.has('version');
+  const version = isNamed ? look.version : versions[0];
   const all = states.filter((one) => one !== ALL);
   // Its states are known once the first frame has told them: until then none is its first
   const first = all[0];
@@ -49,11 +52,11 @@ export function FullPage({ piece, address }) {
   const [sheets, setSheets] = useState([]);
   const [shown, setShown] = useState({});
   const [leads, setLeads] = useState(null);
+  const [isOpen, open] = useState(!isNamed);
   const wins = useRef(new Map());
   const count = useRef(0);
   const bar = useRef(null);
   const wanted = sheets.find(isIt);
-  useKeysOrPointer(bar);
   useEffect(() => markSeen(piece, [version]), [piece, version]);
   useEffect(() => setLeads(null), [address]);
 
@@ -68,7 +71,7 @@ export function FullPage({ piece, address }) {
     });
   }, [wanted, version, state, shown.now]);
 
-  // The one asked for stands: it is taken to the same place, and comes
+  // The one asked for stands: it is taken to the same place, or its top, and comes
   const [standing, setStanding] = useState([]);
   const isStanding = wanted && standing.includes(wanted.id);
   useEffect(() => {
@@ -76,7 +79,7 @@ export function FullPage({ piece, address }) {
     let isLeft = false;
     const win = wins.current.get(wanted.id);
     const before = sheets.find(({ id }) => id === shown.now);
-    const top = before && (before.state ?? first) === (wanted.state ?? first) ? shareOf(wins.current.get(before.id)) * scrolls(win) : 0;
+    const top = !piece.groups && before && (before.state ?? first) === (wanted.state ?? first) ? shareOf(wins.current.get(before.id)) * scrolls(win) : 0;
     win.scrollTo({ top, behavior: 'instant' });
     frames(2).then(() => {
       if (!isLeft) setShown((was) => ({ now: wanted.id, before: was.now }));
@@ -96,6 +99,7 @@ export function FullPage({ piece, address }) {
   const latest = useRef();
   latest.current = (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    if (e.key === 'Escape' && isOpen) return void open(false);
     if (e.key === 'Escape') return void link(close).onClick(e);
     const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (!by || versions.length < 2 || e.target.closest?.(TYPES)) return;
@@ -111,6 +115,12 @@ export function FullPage({ piece, address }) {
   const onStand = useCallback((id, win) => {
     wins.current.set(id, win);
     win.addEventListener('keydown', (e) => latest.current(e));
+    // One goes on with the page: the list is out of its way
+    const goOn = () => {
+      if (bar.current.contains(document.activeElement)) win.focus();
+      open(false);
+    };
+    for (const does of ['wheel', 'touchmove', 'pointerdown']) win.addEventListener(does, goOn, { passive: true });
     setStanding((were) => [...were, id]);
   }, []);
   const onLeave = useCallback((id) => {
@@ -141,52 +151,19 @@ export function FullPage({ piece, address }) {
           {...{ onStand, onLeave, onHear }}
         />
       ))}
-      <div
-        className="full-bar tool"
+      <FullBar
         ref={bar}
-        data-aside={isAside && !leads ? '' : undefined}
+        {...{ piece, versions, version, state, close, isAside, leads, isOpen }}
+        states={all}
+        isComing={shown.now !== wanted?.id}
+        onOpen={open}
+        onStep={step}
         // Over the bar, too, the wheel moves the page
         onWheel={(e) => wins.current.get(shown.now)?.scrollBy({ top: e.deltaY, behavior: 'instant' })}
-      >
-        {leads && <p className="full-bar__leads tool__glass t-meta" role="status">On the site this leads to <a href={leads}>{leads.length > 48 ? `${leads.slice(0, 46)}…` : leads}</a></p>}
-        <div className="full-bar__pill tool__glass t-meta" role="group" aria-label="This page">
-          {versions.length > 1 && <Step name="The one before" sign="tool__chevron tool__chevron--back" onPress={() => step(-1)} />}
-          <span className="full-bar__names">
-            {/* As wide as the longest, so that nothing moves away from under the pointer */}
-            {versions.map((one) => <span key={one} className="full-bar__name" data-shown={one === version ? '' : undefined} aria-hidden={one !== version}>{nameOfVersion(piece, one)}</span>)}
-          </span>
-          {versions.length > 1 && <Step name="The next one" sign="tool__chevron" onPress={() => step(1)} />}
-          {all.length > 1 && (
-            <span className="full-bar__pick">
-              <select
-                className="full-bar__list tool__press"
-                aria-label="What it shows"
-                value={state}
-                onChange={(e) => {
-                  write({ state: e.target.value });
-                  // The arrow keys are the versions' again
-                  e.target.blur();
-                }}
-              >
-                {all.map((one) => <option key={one} value={one}>{nameOf(one)}</option>)}
-              </select>
-              <span className="tool__chevron full-bar__down" aria-hidden="true" />
-            </span>
-          )}
-          <a className="full-bar__close tool__press" {...link(close)}>Close</a>
-        </div>
-        <p className="visually-hidden" role="status">{nameOfVersion(piece, version)}</p>
-      </div>
+      />
     </main>
   );
 }
-
-/** A mouse's press leaves the keyboard on the page, where it scrolls. */
-const Step = ({ name, sign, onPress }) => (
-  <button type="button" className="full-bar__step tool__press" aria-label={name} onMouseDown={(e) => e.preventDefault()} onClick={onPress}>
-    <span className={sign} aria-hidden="true" />
-  </button>
-);
 
 /** One version in one state, in its frame. is: 'shown', 'before': under the one that comes */
 function Sheet({ sheet, address, is, title, onStand, onLeave, onHear }) {

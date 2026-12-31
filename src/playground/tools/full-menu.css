@@ -1,0 +1,83 @@
+/* All versions of a whole page, over the bar's button (FullMenu.jsx) */
+.full-menu {
+  display: flex;
+  flex-direction: column;
+  width: min(21rem, 100vw - 24px);
+  max-height: min(44rem, 100dvh - var(--step) - 40px);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+/* A phone keeps half of the page to look at */
+@media (max-width: 640px) {
+  .full-menu {
+    max-height: 52dvh;
+  }
+}
+
+.full-menu__scrolls {
+  min-height: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-dark) transparent;
+}
+
+.full-menu__title {
+  padding: 10px var(--aside) 4px;
+}
+
+.full-menu__one {
+  width: 100%;
+  gap: 12px;
+  padding: 5px var(--aside) 5px 5px;
+}
+
+.full-menu__picture {
+  flex: none;
+  width: 64px;
+  aspect-ratio: 64 / 45;
+  border-radius: 6px;
+  background: var(--tool-lit);
+  overflow: hidden;
+}
+
+.full-menu__picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Without the paper that lies round a whole page in its picture */
+  scale: 1.1;
+}
+
+.full-menu__name {
+  text-wrap: pretty;
+}
+
+.full-menu__one[aria-current] {
+  background: var(--on-dark);
+  color: var(--bark);
+}
+
+/* Asked for, and on its way */
+.full-menu__one[data-coming] > .full-menu__name {
+  animation: full-menu-comes calc(2 * var(--dur-release)) var(--ease-tone) infinite alternate;
+}
+
+@keyframes full-menu-comes {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.full-menu__foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px;
+  border-top: 1px solid var(--line-dark);
+}

@@ -234,7 +234,8 @@ the owner says what they think of them.
 - **Each version stands in a window of its own**, as wide as the real one and made small: `vw` and media queries are the page's,
   and a mistake in one shows there and nowhere else.
 - **A whole page is read at full size:** a piece with `wide: 'page'` and `screen: true`, and no `shows`, has “Full page” beside the screens, `?room=full`: it lies over the whole
-  window, and a small bar (or the arrow keys) goes from version to version in the same state, at the same place of the page. Esc closes it.
+  window, and “Designs”, low in the corner as Studies is, lists all its versions with their small pictures (the board's: `node src/board/stills.js <name>`). The arrow keys, too, go from version
+  to version, in the same state, at the same place of the page. Without a `version` in the address the list is open from the start. Where there are many, `groups` says which belong together, and each begins at its top. Esc closes it.
 - **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
   `/playground/button?version=text&state=pressed&on=night`, `?room=phone` (`tablet`, `laptop`, `all`, or a width: `560`),
   `?way=near.pressed&speed=0.1`, stopped in the middle, `&speed=0&at=0.4`; `?tools=0` is the piece alone. Speed reaches CSS and `el.animate()`; what a script draws by the clock, and

@@ -52,7 +52,7 @@
 /* Once a key is used, what the pointer happens to rest on isn't lit, until it moves again (useKeysOrPointer.js) */
 @media (hover: hover) {
   /* (What is chosen keeps its own ground) */
-  .tool:not([data-keys]) .tool__press:not(:has(:checked)):hover {
+  .tool:not([data-keys]) .tool__press:not(:has(:checked), [aria-current='true']):hover {
     background: var(--tool-lit);
   }
 }

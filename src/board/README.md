@@ -13,7 +13,7 @@ How a task or a component gets here is in `AGENTS.md`, 9 and 10. This is for who
 | `board/` `gallery/` | Board and Components, with the one `Tile` and `Top`; how a card opens (`useOpening.js`) |
 | `card/` | a component's page: its screens (`Show`, `Screens`), what is said of the version on show (`About`), all the versions |
 | `talk/` | beside it: what is asked, the field, what was said |
-| `Still.jsx` `stills.js` | the small pictures, and the command that takes them |
+| `Still.jsx` `madeStills.js` `stills.js` | the small pictures, and the command that takes them |
 | `card-file.js` | the command that writes a task's file, for agents |
 
 ## Cards, and what lies on the board

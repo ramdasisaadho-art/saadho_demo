@@ -6,7 +6,7 @@ import { GROUNDS } from './grounds.js';
   How a piece is looked at, as the address says it, so that a link or a screenshot shows exactly that:
     ?version=ring       one of its versions
     ?room=phone         as on a phone, a tablet or a laptop (SCREENS);  all: the three beside each other;  or so many px wide: 560
-                        full: a whole page over the whole window, with a bar that goes from version to version (FullPage.jsx)
+                        full: a whole page over the whole window, with a list of its versions in the corner (FullPage.jsx)
                         Left out: close up, the thing alone, a small one larger than it is;  real: close up, in its true size
     ?state=playing      one of its states
     ?way=playing.paused the way from one to the other, played;  over=1: again and again

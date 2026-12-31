@@ -9,13 +9,14 @@ it is deleted once the designs are here.
 1. `pages/<name>/<Name>.jsx`, its component as the default export (`pages/soft-leaf/SoftLeaf.jsx`), and beside it its CSS, which it
    imports. The folder makes it a version; other files in it are its own parts.
 2. In `piece.jsx` its name under `names` and a sentence or two under `notes`, in plain words, for the owner. They are written out there
-   because the playground reads them before it loads anything.
+   because the playground reads them before it loads anything. And its key into the one of `groups` it belongs to (one that is in none stands
+   under “Whole pages”), and its small picture: `node src/board/stills.js donate-page`.
 3. A page that wants a colour or marks of its own says so beside its component, as a content page does in its front matter:
 
        export const theme = 'dusk';       // unless the address asks for another (?theme=)
        export const marks = 'leaf-gold';  // the set Ornament draws with; left out: the brush's own
 
-Taking one out: delete the folder and those two entries. (The loader of pages is `tools/shared/pageVersions.jsx`, which the Seva page uses too.)
+Taking one out: delete the folder and those three entries. (The loader of pages is `tools/shared/pageVersions.jsx`, which the Seva page uses too.)
 
     export default function SoftLeaf({ words, giving }) {
       const gift = useGift(giving);
@@ -139,6 +140,7 @@ The others the directions name are there already (`seva-beyond-cities`, `seva-wi
 
 ## Seeing it
 
+- All of them, one after another, with a list to choose from: `/playground/donate-page?room=full`.
 - As a real page: `/playground/donate-page?version=<name>&tools=0`, and `&state=` `whole` or `no-winter`.
 - Beside the others: `/playground/donate-page?version=<name>`; `&room=phone`, `tablet`, `laptop`, `all` or a width, `556`.
 - `/donate` itself doesn't exist yet: on the page "Donate" of the playground the piece stands where the page will be.

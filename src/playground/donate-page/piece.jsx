@@ -4,6 +4,13 @@ import { PAGES } from './given/pages.jsx';
 export default {
   part: ['donate/page'],
   tab: 'The whole page',
+  groups: {
+    'Four leaves: being refined': ['ease-leaves', 'ease-second'],
+    '“The gift opens” and what came of it': ['ease', 'ease-calm', 'ease-told', 'ease-hands', 'ease-first', 'ease-third', 'ease-fourth', 'ease-fifth', 'ease-sixth'],
+    'Other first screens, with the section after': ['pass', 'stream', 'lens', 'focus', 'clear', 'eyes', 'rest', 'within', 'apart', 'wall', 'round', 'sun', 'branch', 'brush', 'thread', 'names'],
+    'Only a first screen': ['warm-food', 'warm-circle', 'warm-gift', 'warm-caps', 'warm-hands'],
+    'Whole pages': [],
+  },
   names: {
     'ease-leaves': 'Four leaves of what you give to: scroll through all, press one, or skip',
     'ease-sixth': 'The first screen lies in shade, and the shade lifts',

@@ -1,0 +1,119 @@
+/* The button low in the corner of a whole page, and what stands over it (FullBar.jsx) */
+.full-bar {
+  position: absolute;
+  z-index: 3;
+  /* Clear of what stands at the foot of a first screen */
+  bottom: calc(6px + env(safe-area-inset-bottom));
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+  transition: opacity var(--dur-release) var(--ease-tone), translate var(--dur-release) var(--ease-tone);
+  animation: full-page-comes var(--dur-release) var(--ease-tone);
+}
+
+.full-bar > * {
+  pointer-events: auto;
+}
+
+/* Aside, but never from under the pointer or the keyboard */
+.full-bar[data-aside]:not(:hover, :has(:focus-visible)) {
+  opacity: 0;
+  translate: 0 calc(12px * var(--motion));
+}
+
+.full-bar[data-aside]:not(:hover, :has(:focus-visible)) > * {
+  pointer-events: none;
+}
+
+.full-bar__pill {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  border-radius: var(--r-pill);
+}
+
+.full-bar__pill .tool__press,
+.full-bar__pill :focus-visible {
+  border-radius: var(--r-pill);
+}
+
+.full-bar__step {
+  flex: none;
+  justify-content: center;
+  min-width: calc(var(--step) + 6px);
+}
+
+.full-bar__open[aria-expanded='true'] {
+  background: var(--tool-lit);
+}
+
+.full-bar__says {
+  max-width: min(21rem, 100%);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  overflow-wrap: anywhere;
+}
+
+.full-bar__says > a {
+  color: var(--ochre);
+}
+
+/* Which one it is: there for a moment, and never in the way */
+.full-bar .full-bar__name {
+  --says: 2600ms;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: min(21rem, 100vw - 24px);
+  opacity: 0;
+  pointer-events: none;
+  animation: full-bar-says var(--says) linear;
+}
+
+@keyframes full-bar-says {
+  8%,
+  80% {
+    opacity: 1;
+  }
+}
+
+.full-bar__pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--on-dark-2);
+}
+
+.full-bar__list {
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline-end: 26px;
+  border: 0;
+  background: none;
+  text-overflow: ellipsis;
+}
+
+/* The list opens on the system's own ground */
+.full-bar__list > option {
+  color: initial;
+}
+
+.full-bar__down {
+  position: absolute;
+  right: 12px;
+  translate: 0 -2px;
+  rotate: 135deg;
+  pointer-events: none;
+}
+
+.full-bar__close {
+  flex: none;
+  margin-inline-start: auto;
+}

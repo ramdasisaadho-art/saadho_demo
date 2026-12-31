@@ -13,6 +13,9 @@ import { PAGES } from './places.js';
                   word that isn't there makes a part of its own: ['talks/Foot']; left out, it is found by the folder's name
       tab,        what it is called among the pieces of that part, in plain words: 'Opens, film moves'
       names,      its versions, in plain words: { aside: 'Film steps aside' }
+      groups,     of a whole page with many versions, which belong together, in the order one goes through them at full size:
+                  { 'Only a first screen': ['food', 'gift'], 'Whole pages': [] }. Those that no group names are in the last.
+                  Versions in groups are unlike one another, so each is seen from its top; others at the same place of the page
       about,      what it is for, in one sentence, where the part's own isn't enough
       notes,      what is different in each version, and what to watch, in a sentence or two of plain words: { aside: 'The film …' }; of one
                   that has no versions the sentence alone. True to what is seen: look at it first
@@ -80,7 +83,7 @@ function toldOf(name) {
     // title: what they said before they had a part
     tab: said('tab') ?? said('title') ?? nameOf(name),
     names,
-    ...Object.fromEntries(['about', 'notes', 'plays', 'uses', 'picked', 'shows', 'on', 'wide', 'screen', 'tile'].map((field) => [field, said(field)])),
+    ...Object.fromEntries(['groups', 'about', 'notes', 'plays', 'uses', 'picked', 'shows', 'on', 'wide', 'screen', 'tile'].map((field) => [field, said(field)])),
   };
   const versions = Object.keys(written(name, 'versions', scope) ?? {});
   return { ...told, versions: inOrder(told, versions.length ? versions : Object.keys(names)) };
@@ -108,6 +111,15 @@ export { placesOf };
 export const isOnSite = (piece) => piece.versions.some((version) => standingOf(piece, version).status === ON_SITE);
 /** What is different in a version, and what to watch. */
 export const noteOf = ({ notes }, version) => (typeof notes === 'object' ? notes[version] : notes);
+
+/** Its versions by its groups, in the order one goes through them: [{ title, versions }]; without groups, all in one that has no title. */
+export function groupsOf({ groups, versions }) {
+  if (!groups) return [{ versions }];
+  const named = Object.values(groups).flat();
+  const all = Object.entries(groups).map(([title, own]) => ({ title, versions: own.filter((version) => versions.includes(version)) }));
+  all.at(-1).versions.push(...versions.filter((version) => !named.includes(version)));
+  return all.filter((group) => group.versions.length);
+}
 
 const byStanding = (a, b) => isOnSite(b) - isOnSite(a) || Boolean(b.uses && Object.keys(b.uses).length) - Boolean(a.uses && Object.keys(a.uses).length) || a.name.localeCompare(b.name);
 
