@@ -241,7 +241,8 @@
   /* What a talk tells and what is asked in it, in Hindi: left to the weight it is drawn light beside the serif */
   --type-hindi-told-axes: 'wght' 400;
   /* What a talk tells and what is asked in it, under its film: one size on every screen, between the small text and a wide
-     window's paragraph, with the paragraph's line height */
+     window's paragraph, a little closer set than a paragraph */
+  --type-told-lh: 1.4;
   --type-told-size: 1.0625rem;                                                        /* 17 */
 
   /* A code's digit, one to a box: as large as the highlight, a touch firmer, so that one figure holds its box */

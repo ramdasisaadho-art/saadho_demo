@@ -16,9 +16,9 @@
 }
 
 .flow-sheet {
-  /* In the paragraph's size and at its line height, in the serif */
+  /* In the paragraph's size, at the line height of what a talk tells, in the serif */
   --type-highlight-size: var(--type-body-size);
-  --type-highlight-lh: var(--type-body-lh);
+  --type-highlight-lh: var(--type-told-lh);
   --between: 0.5em;
   --apart: 1.3em;
   /* A word that was searched for has the brush's line, in the colour he says it in, which is legible at every hour of the valley. The one
@@ -31,7 +31,8 @@
 }
 
 .flow-sheet:lang(hi) {
-  --type-highlight-lh: var(--type-hindi-line-lh);
+  --type-highlight-lh: var(--type-told-lh);
+  --type-hindi-lh: var(--type-told-lh);
 }
 
 /* In his words' place, as long as they aren't there: where the lit one would rest. Mostly they are there before it is seen */

@@ -2,7 +2,7 @@
 .asked-in-talk {
   /* At the size of what the talk tells (tokens.css) */
   --type-body-s-size: var(--type-told-size);
-  --type-body-s-lh: var(--type-body-lh);
+  --type-body-s-lh: var(--type-told-lh);
   /* So many lines of the first are there before the press */
   --lines: 3;
   /* Where it stands as it folds: clear of what stays at the head of the page */
