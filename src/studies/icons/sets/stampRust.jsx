@@ -1,4 +1,4 @@
-import { BrushSign } from '#components/articles/ink/BrushSign.jsx';
+import { BrushSign } from '#components/ink/BrushSign.jsx';
 import { cx } from '#lib/cx.js';
 import { BLOCK, ICON_SET } from '#components/icons/iconSet.js';
 import { StampYouIcon } from '#components/icons/BrushIcons.jsx';
